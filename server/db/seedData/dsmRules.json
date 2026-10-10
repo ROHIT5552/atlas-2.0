@@ -11,7 +11,9 @@
     "pool_account_operator": "MSLDC (Kalwa, Navi Mumbai) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "MERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-gujarat",
@@ -25,7 +27,9 @@
     "pool_account_operator": "Gujarat SLDC (Gotri, Vadodara) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "GERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-rajasthan",
@@ -39,7 +43,9 @@
     "pool_account_operator": "Rajasthan SLDC (Heerapura, Jaipur) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "RERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-karnataka",
@@ -53,7 +59,9 @@
     "pool_account_operator": "Karnataka SLDC (Race Course Road, Bengaluru) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "KERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-tamil-nadu",
@@ -67,7 +75,9 @@
     "pool_account_operator": "Tamil Nadu SLDC (Chennai) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "TNERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-telangana",
@@ -81,7 +91,9 @@
     "pool_account_operator": "Telangana SLDC (Vidyut Soudha, Hyderabad) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "TSERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-andhra-pradesh",
@@ -95,7 +107,9 @@
     "pool_account_operator": "AP SLDC (Gunadala, Vijayawada) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "APERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-madhya-pradesh",
@@ -109,7 +123,9 @@
     "pool_account_operator": "MP SLDC (Nayagaon, Jabalpur) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "MPERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-uttar-pradesh",
@@ -123,7 +139,9 @@
     "pool_account_operator": "UPSLDC (Vibhuti Khand, Lucknow) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "UPERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-haryana",
@@ -137,7 +155,9 @@
     "pool_account_operator": "Haryana SLDC (Sewah, Panipat) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "HERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-punjab",
@@ -151,7 +171,9 @@
     "pool_account_operator": "Punjab SLDC (Patiala) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "PSERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-delhi",
@@ -165,7 +187,9 @@
     "pool_account_operator": "Delhi SLDC (Minto Road, New Delhi) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "DERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-chhattisgarh",
@@ -179,7 +203,9 @@
     "pool_account_operator": "Chhattisgarh SLDC (Danganiya, Raipur) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "CSERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-odisha",
@@ -193,7 +219,9 @@
     "pool_account_operator": "Odisha SLDC (Mancheswar, Bhubaneswar) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "OERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-west-bengal",
@@ -207,7 +235,9 @@
     "pool_account_operator": "WB SLDC (Howrah / Kolkata) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "WBERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-uttarakhand",
@@ -221,7 +251,9 @@
     "pool_account_operator": "Uttarakhand SLDC (Dehradun) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "UERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dsm-jharkhand",
@@ -235,6 +267,8 @@
     "pool_account_operator": "Jharkhand SLDC (Kusai Colony, Ranchi) / SLDC State Deviation Settlement Pool Account",
     "settlement_frequency": "Weekly commercial DSM settlement accounts issued by SLDC.",
     "source_regulation": "JSERC Deviation Settlement Mechanism Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

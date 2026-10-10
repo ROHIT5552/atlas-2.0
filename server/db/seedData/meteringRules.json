@@ -17,7 +17,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & MERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-gujarat",
@@ -37,7 +39,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & GERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-rajasthan",
@@ -57,7 +61,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & RERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-karnataka",
@@ -77,7 +83,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & KERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-tamil-nadu",
@@ -97,7 +105,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & TNERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-telangana",
@@ -117,7 +127,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & TSERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-andhra-pradesh",
@@ -137,7 +149,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & APERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-madhya-pradesh",
@@ -157,7 +171,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & MPERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-uttar-pradesh",
@@ -177,7 +193,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & UPERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-haryana",
@@ -197,7 +215,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & HERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-punjab",
@@ -217,7 +237,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & PSERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-delhi",
@@ -237,7 +259,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & DERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-chhattisgarh",
@@ -257,7 +281,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & CSERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-odisha",
@@ -277,7 +303,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & OERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-west-bengal",
@@ -297,7 +325,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & WBERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-uttarakhand",
@@ -317,7 +347,9 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & UERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "metering-jharkhand",
@@ -337,6 +369,8 @@
     "discom_integration_req": "Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.",
     "testing_calibration_frequency": "Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.",
     "source_code": "Central Electricity Authority (Installation and Operation of Meters) Regulations & JSERC Metering Code",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

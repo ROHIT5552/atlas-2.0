@@ -22,7 +22,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with MERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-gujarat",
@@ -47,7 +49,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with GERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-rajasthan",
@@ -72,7 +76,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with RERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-karnataka",
@@ -97,7 +103,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with KERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-tamil-nadu",
@@ -122,7 +130,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with TNERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-telangana",
@@ -147,7 +157,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with TSERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-andhra-pradesh",
@@ -172,7 +184,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with APERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-madhya-pradesh",
@@ -197,7 +211,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with MPERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-uttar-pradesh",
@@ -222,7 +238,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with UPERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-haryana",
@@ -247,7 +265,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with HERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-punjab",
@@ -272,7 +292,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with PSERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-delhi",
@@ -297,7 +319,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with DERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-chhattisgarh",
@@ -322,7 +346,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with CSERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-odisha",
@@ -347,7 +373,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with OERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-west-bengal",
@@ -372,7 +400,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with WBERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-uttarakhand",
@@ -397,7 +427,9 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with UERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-jharkhand",
@@ -422,6 +454,8 @@
     ],
     "penalty_for_non_compliance": "If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.",
     "source_regulation": "Ministry of Power Electricity (Amendment) Rules 2005 read with JSERC Captive Power Guidelines",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

@@ -29,7 +29,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-msedcl-greenenergyoa-2",
@@ -61,7 +63,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-msedcl-captivecssasexempt-3",
@@ -93,7 +97,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-msedcl-groupcaptive-4",
@@ -125,7 +131,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tata-power-mumbai-conventional3rdparty-5",
@@ -157,7 +165,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPC-D Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tata-power-mumbai-greenenergyoa-6",
@@ -189,7 +199,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPC-D Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tata-power-mumbai-captivecssasexempt-7",
@@ -221,7 +233,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPC-D Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tata-power-mumbai-groupcaptive-8",
@@ -253,7 +267,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPC-D Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-adani-electricity-mumbai-conventional3rdparty-9",
@@ -285,7 +301,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AEML Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-adani-electricity-mumbai-greenenergyoa-10",
@@ -317,7 +335,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AEML Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-adani-electricity-mumbai-captivecssasexempt-11",
@@ -349,7 +369,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AEML Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-adani-electricity-mumbai-groupcaptive-12",
@@ -381,7 +403,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AEML Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-best-undertaking-conventional3rdparty-13",
@@ -413,7 +437,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BEST Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-best-undertaking-greenenergyoa-14",
@@ -445,7 +471,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BEST Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-best-undertaking-captivecssasexempt-15",
@@ -477,7 +505,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BEST Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-best-undertaking-groupcaptive-16",
@@ -509,7 +539,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BEST Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dgvcl-conventional3rdparty-17",
@@ -541,7 +573,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dgvcl-greenenergyoa-18",
@@ -573,7 +607,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dgvcl-captivecssasexempt-19",
@@ -605,7 +641,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dgvcl-groupcaptive-20",
@@ -637,7 +675,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mgvcl-conventional3rdparty-21",
@@ -669,7 +709,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mgvcl-greenenergyoa-22",
@@ -701,7 +743,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mgvcl-captivecssasexempt-23",
@@ -733,7 +777,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mgvcl-groupcaptive-24",
@@ -765,7 +811,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pgvcl-conventional3rdparty-25",
@@ -797,7 +845,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pgvcl-greenenergyoa-26",
@@ -829,7 +879,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pgvcl-captivecssasexempt-27",
@@ -861,7 +913,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pgvcl-groupcaptive-28",
@@ -893,7 +947,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ugvcl-conventional3rdparty-29",
@@ -925,7 +981,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ugvcl-greenenergyoa-30",
@@ -957,7 +1015,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ugvcl-captivecssasexempt-31",
@@ -989,7 +1049,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ugvcl-groupcaptive-32",
@@ -1021,7 +1083,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UGVCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-torrent-power-gujarat-conventional3rdparty-33",
@@ -1053,7 +1117,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TORRENT-GJ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-torrent-power-gujarat-greenenergyoa-34",
@@ -1085,7 +1151,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TORRENT-GJ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-torrent-power-gujarat-captivecssasexempt-35",
@@ -1117,7 +1185,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TORRENT-GJ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-torrent-power-gujarat-groupcaptive-36",
@@ -1149,7 +1219,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TORRENT-GJ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jvvnl-conventional3rdparty-37",
@@ -1181,7 +1253,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jvvnl-greenenergyoa-38",
@@ -1213,7 +1287,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jvvnl-captivecssasexempt-39",
@@ -1245,7 +1321,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jvvnl-groupcaptive-40",
@@ -1277,7 +1355,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-avvnl-conventional3rdparty-41",
@@ -1309,7 +1389,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-avvnl-greenenergyoa-42",
@@ -1341,7 +1423,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-avvnl-captivecssasexempt-43",
@@ -1373,7 +1457,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-avvnl-groupcaptive-44",
@@ -1405,7 +1491,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "AVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jdvvnl-conventional3rdparty-45",
@@ -1437,7 +1525,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JdVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jdvvnl-greenenergyoa-46",
@@ -1469,7 +1559,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JdVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jdvvnl-captivecssasexempt-47",
@@ -1501,7 +1593,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JdVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jdvvnl-groupcaptive-48",
@@ -1533,7 +1627,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JdVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bescom-conventional3rdparty-49",
@@ -1565,7 +1661,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bescom-greenenergyoa-50",
@@ -1597,7 +1695,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bescom-captivecssasexempt-51",
@@ -1629,7 +1729,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bescom-groupcaptive-52",
@@ -1661,7 +1763,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mescom-conventional3rdparty-53",
@@ -1693,7 +1797,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mescom-greenenergyoa-54",
@@ -1725,7 +1831,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mescom-captivecssasexempt-55",
@@ -1757,7 +1865,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mescom-groupcaptive-56",
@@ -1789,7 +1899,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-hescom-conventional3rdparty-57",
@@ -1821,7 +1933,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "HESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-hescom-greenenergyoa-58",
@@ -1853,7 +1967,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "HESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-hescom-captivecssasexempt-59",
@@ -1885,7 +2001,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "HESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-hescom-groupcaptive-60",
@@ -1917,7 +2035,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "HESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-gescom-conventional3rdparty-61",
@@ -1949,7 +2069,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "GESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-gescom-greenenergyoa-62",
@@ -1981,7 +2103,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "GESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-gescom-captivecssasexempt-63",
@@ -2013,7 +2137,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "GESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-gescom-groupcaptive-64",
@@ -2045,7 +2171,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "GESCOM Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-karnataka-conventional3rdparty-65",
@@ -2077,7 +2205,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-KA Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-karnataka-greenenergyoa-66",
@@ -2109,7 +2239,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-KA Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-karnataka-captivecssasexempt-67",
@@ -2141,7 +2273,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-KA Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-karnataka-groupcaptive-68",
@@ -2173,7 +2307,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-KA Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tangedco-conventional3rdparty-69",
@@ -2205,7 +2341,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TANGEDCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tangedco-greenenergyoa-70",
@@ -2237,7 +2375,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TANGEDCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tangedco-captivecssasexempt-71",
@@ -2269,7 +2409,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TANGEDCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tangedco-groupcaptive-72",
@@ -2301,7 +2443,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TANGEDCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsspdcl-conventional3rdparty-73",
@@ -2333,7 +2477,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsspdcl-greenenergyoa-74",
@@ -2365,7 +2511,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsspdcl-captivecssasexempt-75",
@@ -2397,7 +2545,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsspdcl-groupcaptive-76",
@@ -2429,7 +2579,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsnpdcl-conventional3rdparty-77",
@@ -2461,7 +2613,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSNPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsnpdcl-greenenergyoa-78",
@@ -2493,7 +2647,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSNPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsnpdcl-captivecssasexempt-79",
@@ -2525,7 +2681,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSNPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsnpdcl-groupcaptive-80",
@@ -2557,7 +2715,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSNPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apspdcl-conventional3rdparty-81",
@@ -2589,7 +2749,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apspdcl-greenenergyoa-82",
@@ -2621,7 +2783,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apspdcl-captivecssasexempt-83",
@@ -2653,7 +2817,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apspdcl-groupcaptive-84",
@@ -2685,7 +2851,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apepdcl-conventional3rdparty-85",
@@ -2717,7 +2885,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APEPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apepdcl-greenenergyoa-86",
@@ -2749,7 +2919,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APEPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apepdcl-captivecssasexempt-87",
@@ -2781,7 +2953,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APEPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apepdcl-groupcaptive-88",
@@ -2813,7 +2987,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APEPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apcpdcl-conventional3rdparty-89",
@@ -2845,7 +3021,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APCPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apcpdcl-greenenergyoa-90",
@@ -2877,7 +3055,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APCPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apcpdcl-captivecssasexempt-91",
@@ -2909,7 +3089,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APCPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-apcpdcl-groupcaptive-92",
@@ -2941,7 +3123,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "APCPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-jabalpur-conventional3rdparty-93",
@@ -2973,7 +3157,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-EZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-jabalpur-greenenergyoa-94",
@@ -3005,7 +3191,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-EZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-jabalpur-captivecssasexempt-95",
@@ -3037,7 +3225,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-EZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-jabalpur-groupcaptive-96",
@@ -3069,7 +3259,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-EZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-indore-conventional3rdparty-97",
@@ -3101,7 +3293,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-WZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-indore-greenenergyoa-98",
@@ -3133,7 +3327,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-WZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-indore-captivecssasexempt-99",
@@ -3165,7 +3361,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-WZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mppkvvcl-indore-groupcaptive-100",
@@ -3197,7 +3395,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPPKVVCL-WZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mpmkvvcl-bhopal-conventional3rdparty-101",
@@ -3229,7 +3429,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPMKVVCL-CZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mpmkvvcl-bhopal-greenenergyoa-102",
@@ -3261,7 +3463,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPMKVVCL-CZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mpmkvvcl-bhopal-captivecssasexempt-103",
@@ -3293,7 +3497,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPMKVVCL-CZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mpmkvvcl-bhopal-groupcaptive-104",
@@ -3325,7 +3531,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MPMKVVCL-CZ Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pvvnl-conventional3rdparty-105",
@@ -3357,7 +3565,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pvvnl-greenenergyoa-106",
@@ -3389,7 +3599,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pvvnl-captivecssasexempt-107",
@@ -3421,7 +3633,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pvvnl-groupcaptive-108",
@@ -3453,7 +3667,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dvvnl-conventional3rdparty-109",
@@ -3485,7 +3701,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dvvnl-greenenergyoa-110",
@@ -3517,7 +3735,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dvvnl-captivecssasexempt-111",
@@ -3549,7 +3769,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dvvnl-groupcaptive-112",
@@ -3581,7 +3803,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mvvnl-conventional3rdparty-113",
@@ -3613,7 +3837,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mvvnl-greenenergyoa-114",
@@ -3645,7 +3871,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mvvnl-captivecssasexempt-115",
@@ -3677,7 +3905,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-mvvnl-groupcaptive-116",
@@ -3709,7 +3939,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "MVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-puvvnl-conventional3rdparty-117",
@@ -3741,7 +3973,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PuVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-puvvnl-greenenergyoa-118",
@@ -3773,7 +4007,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PuVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-puvvnl-captivecssasexempt-119",
@@ -3805,7 +4041,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PuVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-puvvnl-groupcaptive-120",
@@ -3837,7 +4075,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PuVVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-kesco-conventional3rdparty-121",
@@ -3869,7 +4109,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "KESCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-kesco-greenenergyoa-122",
@@ -3901,7 +4143,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "KESCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-kesco-captivecssasexempt-123",
@@ -3933,7 +4177,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "KESCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-kesco-groupcaptive-124",
@@ -3965,7 +4211,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "KESCO Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-npcl-noida-conventional3rdparty-125",
@@ -3997,7 +4245,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-npcl-noida-greenenergyoa-126",
@@ -4029,7 +4279,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-npcl-noida-captivecssasexempt-127",
@@ -4061,7 +4313,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-npcl-noida-groupcaptive-128",
@@ -4093,7 +4347,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dhbvn-conventional3rdparty-129",
@@ -4125,7 +4381,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dhbvn-greenenergyoa-130",
@@ -4157,7 +4415,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dhbvn-captivecssasexempt-131",
@@ -4189,7 +4449,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-dhbvn-groupcaptive-132",
@@ -4221,7 +4483,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "DHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-uhbvn-conventional3rdparty-133",
@@ -4253,7 +4517,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-uhbvn-greenenergyoa-134",
@@ -4285,7 +4551,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-uhbvn-captivecssasexempt-135",
@@ -4317,7 +4585,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-uhbvn-groupcaptive-136",
@@ -4349,7 +4619,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UHBVN Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pspcl-conventional3rdparty-137",
@@ -4381,7 +4653,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PSPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pspcl-greenenergyoa-138",
@@ -4413,7 +4687,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PSPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pspcl-captivecssasexempt-139",
@@ -4445,7 +4721,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PSPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-pspcl-groupcaptive-140",
@@ -4477,7 +4755,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "PSPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-rajdhani-conventional3rdparty-141",
@@ -4509,7 +4789,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BRPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-rajdhani-greenenergyoa-142",
@@ -4541,7 +4823,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BRPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-rajdhani-captivecssasexempt-143",
@@ -4573,7 +4857,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BRPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-rajdhani-groupcaptive-144",
@@ -4605,7 +4891,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BRPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-yamuna-conventional3rdparty-145",
@@ -4637,7 +4925,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BYPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-yamuna-greenenergyoa-146",
@@ -4669,7 +4959,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BYPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-yamuna-captivecssasexempt-147",
@@ -4701,7 +4993,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BYPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-bses-yamuna-groupcaptive-148",
@@ -4733,7 +5027,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "BYPL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpddl-delhi-conventional3rdparty-149",
@@ -4765,7 +5061,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPDDL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpddl-delhi-greenenergyoa-150",
@@ -4797,7 +5095,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPDDL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpddl-delhi-captivecssasexempt-151",
@@ -4829,7 +5129,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPDDL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpddl-delhi-groupcaptive-152",
@@ -4861,7 +5163,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPDDL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ndmc-delhi-conventional3rdparty-153",
@@ -4893,7 +5197,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NDMC Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ndmc-delhi-greenenergyoa-154",
@@ -4925,7 +5231,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NDMC Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ndmc-delhi-captivecssasexempt-155",
@@ -4957,7 +5265,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NDMC Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-ndmc-delhi-groupcaptive-156",
@@ -4989,7 +5299,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "NDMC Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cspdcl-conventional3rdparty-157",
@@ -5021,7 +5333,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cspdcl-greenenergyoa-158",
@@ -5053,7 +5367,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cspdcl-captivecssasexempt-159",
@@ -5085,7 +5401,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cspdcl-groupcaptive-160",
@@ -5117,7 +5435,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CSPDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpcodl-conventional3rdparty-161",
@@ -5149,7 +5469,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPCODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpcodl-greenenergyoa-162",
@@ -5181,7 +5503,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPCODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpcodl-captivecssasexempt-163",
@@ -5213,7 +5537,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPCODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpcodl-groupcaptive-164",
@@ -5245,7 +5571,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPCODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpwodl-conventional3rdparty-165",
@@ -5277,7 +5605,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPWODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpwodl-greenenergyoa-166",
@@ -5309,7 +5639,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPWODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpwodl-captivecssasexempt-167",
@@ -5341,7 +5673,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPWODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpwodl-groupcaptive-168",
@@ -5373,7 +5707,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPWODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpnodl-conventional3rdparty-169",
@@ -5405,7 +5741,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPNODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpnodl-greenenergyoa-170",
@@ -5437,7 +5775,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPNODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpnodl-captivecssasexempt-171",
@@ -5469,7 +5809,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPNODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpnodl-groupcaptive-172",
@@ -5501,7 +5843,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPNODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpsodl-conventional3rdparty-173",
@@ -5533,7 +5877,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPSODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpsodl-greenenergyoa-174",
@@ -5565,7 +5911,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPSODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpsodl-captivecssasexempt-175",
@@ -5597,7 +5945,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPSODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tpsodl-groupcaptive-176",
@@ -5629,7 +5979,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TPSODL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-wbsedcl-conventional3rdparty-177",
@@ -5661,7 +6013,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "WBSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-wbsedcl-greenenergyoa-178",
@@ -5693,7 +6047,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "WBSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-wbsedcl-captivecssasexempt-179",
@@ -5725,7 +6081,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "WBSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-wbsedcl-groupcaptive-180",
@@ -5757,7 +6115,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "WBSEDCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-kolkata-conventional3rdparty-181",
@@ -5789,7 +6149,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-WB Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-kolkata-greenenergyoa-182",
@@ -5821,7 +6183,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-WB Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-kolkata-captivecssasexempt-183",
@@ -5853,7 +6217,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-WB Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-cesc-kolkata-groupcaptive-184",
@@ -5885,7 +6251,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "CESC-WB Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-upcl-conventional3rdparty-185",
@@ -5917,7 +6285,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-upcl-greenenergyoa-186",
@@ -5949,7 +6319,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-upcl-captivecssasexempt-187",
@@ -5981,7 +6353,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-upcl-groupcaptive-188",
@@ -6013,7 +6387,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "UPCL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jbvnl-conventional3rdparty-189",
@@ -6045,7 +6421,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JBVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jbvnl-greenenergyoa-190",
@@ -6077,7 +6455,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JBVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jbvnl-captivecssasexempt-191",
@@ -6109,7 +6489,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JBVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-jbvnl-groupcaptive-192",
@@ -6141,7 +6523,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "JBVNL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsuil-jamshedpur-conventional3rdparty-193",
@@ -6173,7 +6557,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSUIL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsuil-jamshedpur-greenenergyoa-194",
@@ -6205,7 +6591,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSUIL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsuil-jamshedpur-captivecssasexempt-195",
@@ -6237,7 +6625,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSUIL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oacharge-tsuil-jamshedpur-groupcaptive-196",
@@ -6269,6 +6659,8 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source_document": "TSUIL Open Access Schedule FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

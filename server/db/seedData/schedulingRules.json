@@ -14,7 +14,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "MERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-gujarat",
@@ -31,7 +33,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "GERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-rajasthan",
@@ -48,7 +52,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "RERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-karnataka",
@@ -65,7 +71,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "KERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-tamil-nadu",
@@ -82,7 +90,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "TNERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-telangana",
@@ -99,7 +109,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "TSERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-andhra-pradesh",
@@ -116,7 +128,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "APERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-madhya-pradesh",
@@ -133,7 +147,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "MPERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-uttar-pradesh",
@@ -150,7 +166,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "UPERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-haryana",
@@ -167,7 +185,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "HERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-punjab",
@@ -184,7 +204,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "PSERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-delhi",
@@ -201,7 +223,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "DERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-chhattisgarh",
@@ -218,7 +242,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "CSERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-odisha",
@@ -235,7 +261,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "OERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-west-bengal",
@@ -252,7 +280,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "WBERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-uttarakhand",
@@ -269,7 +299,9 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "UERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "scheduling-jharkhand",
@@ -286,6 +318,8 @@
     "qca_pooling_allowed": true,
     "qca_framework": "Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.",
     "source_regulation": "JSERC Forecasting, Scheduling and Deviation Settlement Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

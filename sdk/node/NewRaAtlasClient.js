@@ -1,148 +1,119 @@
-/**
- * NewRa Atlas Client SDK (Node.js / TypeScript)
- * The Single Source of Truth client for NewRa Lens, GridFlex, Connect, VPP, and Ledger.
- */
-
-class NewRaAtlasClient {
-  constructor({ baseUrl = "http://localhost:8000" } = {}) {
-    this.baseUrl = baseUrl.replace(/\/$/, "");
-  }
-
-  async _fetch(endpoint, options = {}) {
-    const url = `${this.baseUrl}${endpoint}`;
-    const res = await fetch(url, options);
-    if (!res.ok) {
-      throw new Error(`[NewRa Atlas Error] ${res.status} ${res.statusText} on ${url}`);
-    }
-    return res.json();
-  }
-
-  // --- ENGINE 4: Consumer Eligibility Checker ---
-  async checkConsumerEligibility({ stateId, discomId, contractDemandKva, voltageCode }) {
-    return this._fetch("/api/v1/atlas/eligibility/consumer", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        state_id: stateId,
-        discom_id: discomId,
-        contract_demand_kva: contractDemandKva,
-        voltage_code: voltageCode
-      })
-    });
-  }
-
-  // --- ENGINE 5: Generator Eligibility Checker ---
-  async checkGeneratorEligibility({ stateId, technology, capacityMw, gridType }) {
-    return this._fetch("/api/v1/atlas/eligibility/generator", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        state_id: stateId,
-        technology,
-        capacity_mw: capacityMw,
-        grid_type: gridType
-      })
-    });
-  }
-
-  // --- ENGINE 3: Connectivity Matrix ---
-  async getConnectivityMatrix({ stateId, voltageCode } = {}) {
-    const q = new URLSearchParams();
-    if (stateId) q.append("state_id", stateId);
-    if (voltageCode) q.append("voltage_code", voltageCode);
-    return this._fetch(`/api/v1/atlas/connectivity/matrix?${q.toString()}`);
-  }
-
-  // --- DOWNSTREAM: NewRa Lens (BillScan & Bill Optimizer) ---
-  async getLensBillAuditRules({ discomId, categoryId, voltageCode }) {
-    const q = new URLSearchParams({
-      discom_id: discomId,
-      category_id: categoryId || "",
-      voltage_code: voltageCode || ""
-    });
-    return this._fetch(`/api/v1/atlas/lens/bill-audit?${q.toString()}`);
-  }
-
-  // --- DOWNSTREAM: GridFlex (Settlement & Commercial Engine) ---
-  async getGridFlexSettlement({ stateId, discomId, voltageCode }) {
-    const q = new URLSearchParams({
-      state_id: stateId || "",
-      discom_id: discomId || "",
-      voltage_code: voltageCode || ""
-    });
-    return this._fetch(`/api/v1/atlas/gridflex/settlement-rules?${q.toString()}`);
-  }
-
-  // --- DOWNSTREAM: NewRa VPP (15-min Dispatch & DSM) ---
-  async getVppDsmParameters({ stateId }) {
-    const q = new URLSearchParams({ state_id: stateId });
-    return this._fetch(`/api/v1/atlas/vpp/dsm-parameters?${q.toString()}`);
-  }
-
-  // --- DOWNSTREAM: NewRa Connect (Execution & Approval SSoT) ---
-  async getConnectComplianceChecklist({ stateId }) {
-    const q = new URLSearchParams({ state_id: stateId });
-    return this._fetch(`/api/v1/atlas/connect/statutory-checklist?${q.toString()}`);
-  }
-
-  // --- DOWNSTREAM: NewRa Ledger (15-min Reconciliation) ---
-  async getLedgerReconciliationFactors({ stateId, discomId, billingMonth }) {
-    const q = new URLSearchParams({
-      state_id: stateId || "",
-      discom_id: discomId || "",
-      billing_month: billingMonth || ""
-    });
-    return this._fetch(`/api/v1/atlas/ledger/reconciliation-factors?${q.toString()}`);
-  }
-
-  // --- REGULATORY PASSPORT GENERATOR ---
-  async generateRegulatoryPassport({ stateId, gesId, fy } = {}) {
-    const q = new URLSearchParams();
-    if (stateId) q.append("state_id", stateId);
-    if (gesId) q.append("ges_id", gesId);
-    if (fy) q.append("fy", fy);
-    return this._fetch(`/api/v1/atlas/passport/generate?${q.toString()}`);
-  }
-
-  // --- NEWRA GUARD COMPLIANCE RULEBOOK ---
-  async getGuardComplianceRules({ stateId } = {}) {
-    const q = new URLSearchParams();
-    if (stateId) q.append("state_id", stateId);
-    return this._fetch(`/api/v1/atlas/guard/compliance-rules?${q.toString()}`);
-  }
-
-  // --- STAGE 6: DISCOM BILL AUDIT ENGINE ---
-  async auditDiscomBill(params = {}) {
-    const q = new URLSearchParams(params).toString();
-    return this._fetch(`/api/v1/atlas/lifecycle/bill-audit?${q}`);
-  }
-
-  // --- STAGE 2: CAPTIVE 26/51 STRUCTURING ENGINE ---
-  async structureCaptiveEquity(payload = {}) {
-    return this._fetch("/api/v1/atlas/lifecycle/captive-structuring", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-  }
-
-  // --- STAGE 4: 96-BLOCK DISPATCH VECTOR ---
-  async get96BlockDispatchVector(params = {}) {
-    const q = new URLSearchParams(params).toString();
-    return this._fetch(`/api/v1/atlas/lifecycle/dispatch-vector-96?${q}`);
-  }
-
-  // --- STAGE 5: SETTLEMENT & LOSS WATERFALL ---
-  async simulateSettlementWaterfall(params = {}) {
-    const q = new URLSearchParams(params).toString();
-    return this._fetch(`/api/v1/atlas/lifecycle/settlement-waterfall?${q}`);
-  }
-
-  // --- REGULATORY CHANGE & RISK PROPAGATOR ---
-  async simulateRegulatoryChange(params = {}) {
-    const q = new URLSearchParams(params).toString();
-    return this._fetch(`/api/v1/atlas/lifecycle/change-impact?${q}`);
+class AtlasClientError extends Error {
+  constructor(data, status) {
+    super(data.error || `Atlas request failed (${status})`);
+    this.name = "AtlasClientError";
+    this.status = status;
+    this.code = data.code;
+    this.details = data.details || [];
+    this.requestId = data.request_id;
   }
 }
-
-module.exports = { NewRaAtlasClient };
+function canonical(input = {}) {
+  const aliases = {
+    stateId: "state_id",
+    discomId: "discom_id",
+    categoryId: "consumer_category_id",
+    consumerCategoryId: "consumer_category_id",
+    voltageCode: "voltage_level",
+    voltageLevel: "voltage_level",
+    financialYear: "financial_year",
+    assessmentDate: "assessment_date",
+    procurementType: "procurement_type",
+    atlasVersion: "atlas_version",
+    generatorStateId: "generator_state_id",
+    generatorVoltage: "generator_voltage",
+  };
+  return Object.fromEntries(
+    Object.entries(input)
+      .filter(([, v]) => v !== undefined && v !== null && v !== "")
+      .map(([k, v]) => [aliases[k] || k, v]),
+  );
+}
+class NewRaAtlasClient {
+  constructor({
+    baseUrl = "http://127.0.0.1:8000",
+    timeoutMs = 30000,
+    token,
+  } = {}) {
+    this.baseUrl = baseUrl.replace(/\/$/, "");
+    this.timeoutMs = timeoutMs;
+    this.token = token;
+  }
+  async request(route, { method = "GET", body, signal } = {}) {
+    const timeout = AbortSignal.timeout(this.timeoutMs);
+    const res = await fetch(`${this.baseUrl}/api/v2/atlas${route}`, {
+      method,
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      headers: {
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(this.token ? { Authorization: `Bearer ${this.token}` } : {}),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => {
+      throw new AtlasClientError(
+        {
+          error: "Atlas returned an unreadable response",
+          request_id: res.headers.get("X-Request-ID"),
+        },
+        res.status,
+      );
+    });
+    if (!res.ok) throw new AtlasClientError(data, res.status);
+    return data;
+  }
+  resolve(context, options) {
+    return this.request("/resolve", {
+      ...options,
+      method: "POST",
+      body: canonical(context),
+    });
+  }
+  resolveGet(context, options) {
+    return this.request(
+      `/resolve?${new URLSearchParams(canonical(context))}`,
+      options,
+    );
+  }
+  calculate(kind, context, inputs = {}, options) {
+    return this.request(`/calculate/${encodeURIComponent(kind)}`, {
+      ...options,
+      method: "POST",
+      body: { ...inputs, context: canonical(context) },
+    });
+  }
+  feed(product, context, options) {
+    return this.request(
+      `/feed/${encodeURIComponent(product)}?${new URLSearchParams(canonical(context))}`,
+      options,
+    );
+  }
+  compare(before, after) {
+    return this.request(`/compare?${new URLSearchParams({ before, after })}`);
+  }
+  catalogue(kind, filters = {}, options) {
+    return this.request(
+      `/catalogue/${encodeURIComponent(kind)}?${new URLSearchParams(canonical(filters))}`,
+      options,
+    );
+  }
+  health(options) {
+    return this.request("/health/ready", options);
+  }
+  getRegulatoryProfile(context) {
+    return this.resolve(context);
+  }
+  getGridFlexSettlementRules(context) {
+    return this.feed("gridflex", context);
+  }
+  getLensBillAuditRules(context) {
+    return this.feed("lens", context);
+  }
+  getLedgerReconciliationFactors(context) {
+    return this.feed("ledger", context);
+  }
+}
+module.exports = NewRaAtlasClient;
+module.exports.NewRaAtlasClient = NewRaAtlasClient;
+module.exports.AtlasClientError = AtlasClientError;
+module.exports.canonical = canonical;

@@ -70,7 +70,9 @@
       }
     ],
     "source": "MERC Case No. 226 of 2024 (MYT Order FY 2025-26 to FY 2029-30)",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tata-power-mumbai-2",
@@ -143,7 +145,9 @@
       }
     ],
     "source": "MERC Case No. 221 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-adani-electricity-mumbai-3",
@@ -216,7 +220,9 @@
       }
     ],
     "source": "MERC Case No. 229 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-best-undertaking-4",
@@ -289,7 +295,9 @@
       }
     ],
     "source": "MERC Case No. 222 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-dgvcl-5",
@@ -362,7 +370,9 @@
       }
     ],
     "source": "GERC Tariff Order in Case No. 2280/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mgvcl-6",
@@ -435,7 +445,9 @@
       }
     ],
     "source": "GERC Tariff Order Case No. 2281/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-pgvcl-7",
@@ -508,7 +520,9 @@
       }
     ],
     "source": "GERC Tariff Order Case No. 2282/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-ugvcl-8",
@@ -581,7 +595,9 @@
       }
     ],
     "source": "GERC Tariff Order Case No. 2283/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-torrent-power-gujarat-9",
@@ -654,7 +670,9 @@
       }
     ],
     "source": "GERC Tariff Order Case No. 2284/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-jvvnl-10",
@@ -703,7 +721,9 @@
       }
     ],
     "source": "RERC Tariff Order in Petition No. RERC-2134/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-avvnl-11",
@@ -752,7 +772,9 @@
       }
     ],
     "source": "RERC Tariff Order in Petition No. RERC-2135/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-jdvvnl-12",
@@ -801,7 +823,9 @@
       }
     ],
     "source": "RERC Tariff Order in Petition No. RERC-2136/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-bescom-13",
@@ -850,7 +874,9 @@
       }
     ],
     "source": "KERC Tariff Order Case No. S/01/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mescom-14",
@@ -899,7 +925,9 @@
       }
     ],
     "source": "KERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-hescom-15",
@@ -948,7 +976,9 @@
       }
     ],
     "source": "KERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-gescom-16",
@@ -997,7 +1027,9 @@
       }
     ],
     "source": "KERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-cesc-karnataka-17",
@@ -1046,7 +1078,9 @@
       }
     ],
     "source": "KERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tangedco-18",
@@ -1119,7 +1153,9 @@
       }
     ],
     "source": "TNERC Multi Year Tariff Order No. 7 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tsspdcl-19",
@@ -1168,7 +1204,9 @@
       }
     ],
     "source": "TSERC Retail Supply Tariff Order for FY 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tsnpdcl-20",
@@ -1217,7 +1255,9 @@
       }
     ],
     "source": "TSERC Retail Supply Tariff Order 2025-26",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-apspdcl-21",
@@ -1266,7 +1306,9 @@
       }
     ],
     "source": "APERC Tariff Order in OP No. 71 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-apepdcl-22",
@@ -1315,7 +1357,9 @@
       }
     ],
     "source": "APERC Tariff Order OP No. 72 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-apcpdcl-23",
@@ -1364,7 +1408,9 @@
       }
     ],
     "source": "APERC Tariff Order OP No. 73 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mppkvvcl-jabalpur-24",
@@ -1413,7 +1459,9 @@
       }
     ],
     "source": "MPERC Tariff Order in Petition No. 24 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mppkvvcl-indore-25",
@@ -1462,7 +1510,9 @@
       }
     ],
     "source": "MPERC Tariff Order Case 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mpmkvvcl-bhopal-26",
@@ -1511,7 +1561,9 @@
       }
     ],
     "source": "MPERC Tariff Order Case 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-pvvnl-27",
@@ -1560,7 +1612,9 @@
       }
     ],
     "source": "UPERC Tariff Order in Petition No. 1990/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-dvvnl-28",
@@ -1609,7 +1663,9 @@
       }
     ],
     "source": "UPERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-mvvnl-29",
@@ -1658,7 +1714,9 @@
       }
     ],
     "source": "UPERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-puvvnl-30",
@@ -1707,7 +1765,9 @@
       }
     ],
     "source": "UPERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-kesco-31",
@@ -1756,7 +1816,9 @@
       }
     ],
     "source": "UPERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-npcl-noida-32",
@@ -1805,7 +1867,9 @@
       }
     ],
     "source": "UPERC Tariff Order in Petition No. 1991/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-dhbvn-33",
@@ -1854,7 +1918,9 @@
       }
     ],
     "source": "HERC Tariff Order in Case No. HERC/PRO-21/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-uhbvn-34",
@@ -1903,7 +1969,9 @@
       }
     ],
     "source": "HERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-pspcl-35",
@@ -1952,7 +2020,9 @@
       }
     ],
     "source": "PSERC Tariff Order for FY 2025-26 in Petition No. 04 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-bses-rajdhani-36",
@@ -2025,7 +2095,9 @@
       }
     ],
     "source": "DERC Tariff Order Case No. 34/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-bses-yamuna-37",
@@ -2098,7 +2170,9 @@
       }
     ],
     "source": "DERC Tariff Order Case No. 35/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tpddl-delhi-38",
@@ -2171,7 +2245,9 @@
       }
     ],
     "source": "DERC Tariff Order Case No. 36/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-ndmc-delhi-39",
@@ -2244,7 +2320,9 @@
       }
     ],
     "source": "DERC Tariff Order 2024-25",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-cspdcl-40",
@@ -2293,7 +2371,9 @@
       }
     ],
     "source": "CSERC Tariff Order in Petition No. 12/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tpcodl-41",
@@ -2342,7 +2422,9 @@
       }
     ],
     "source": "OERC Retail Supply Tariff Order Case No. 112/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tpwodl-42",
@@ -2391,7 +2473,9 @@
       }
     ],
     "source": "OERC Tariff Order Case No. 113/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tpnodl-43",
@@ -2440,7 +2524,9 @@
       }
     ],
     "source": "OERC Tariff Order Case No. 114/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tpsodl-44",
@@ -2489,7 +2575,9 @@
       }
     ],
     "source": "OERC Tariff Order Case No. 115/2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-wbsedcl-45",
@@ -2538,7 +2626,9 @@
       }
     ],
     "source": "WBERC Tariff Order in Case No. TP-95/23-24",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-cesc-kolkata-46",
@@ -2587,7 +2677,9 @@
       }
     ],
     "source": "WBERC Tariff Order Case No. TP-96/23-24",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-upcl-47",
@@ -2648,7 +2740,9 @@
       }
     ],
     "source": "UERC Tariff Order in Petition No. 03 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-jbvnl-48",
@@ -2697,7 +2791,9 @@
       }
     ],
     "source": "JSERC Tariff Order in Case No. 04 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tod-tsuil-jamshedpur-49",
@@ -2746,6 +2842,8 @@
       }
     ],
     "source": "JSERC Tariff Order Case No. 07 of 2024",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

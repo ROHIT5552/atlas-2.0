@@ -255,9 +255,9 @@ discoms.forEach(discom => {
   ];
 
   const fyList = [
-    { fy: 'FY 2025-26', from: '2025-04-01', until: '2026-03-31', status: 'Official Verified', multiplier: 1.0 },
+    { fy: 'FY 2025-26', from: '2025-04-01', until: '2026-03-31', status: 'Example data', multiplier: 1.0 },
     { fy: 'FY 2024-25', from: '2024-04-01', until: '2025-03-31', status: 'Superseded', multiplier: 0.96 },
-    { fy: 'FY 2026-27 (Draft)', from: '2026-04-01', until: '2027-03-31', status: 'Pending Verification', multiplier: 1.04 }
+    { fy: 'FY 2026-27 (Draft)', from: '2026-04-01', until: '2027-03-31', status: 'Example data', multiplier: 1.04 }
   ];
 
   categoriesList.forEach(cat => {
@@ -321,7 +321,7 @@ discoms.forEach(discom => {
       color: slot.color
     })),
     source: discom.tariff_order_ref,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 });
 

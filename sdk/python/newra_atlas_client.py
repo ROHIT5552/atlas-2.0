@@ -1,114 +1,61 @@
-"""
-NewRa Atlas Client SDK (Python)
-The Single Source of Truth client for GridFlex, ResourceLab, and financial solvers.
-"""
+"""NewRa Atlas v2 client. Python 3.10+, standard library only."""
+import json
+from urllib.request import Request, urlopen
+from urllib.parse import urlencode, quote
+from urllib.error import HTTPError
 
-import requests
-from typing import Optional, Dict, Any
+
+class AtlasClientError(Exception):
+    def __init__(self, data, status):
+        super().__init__(data.get('error', f'Atlas request failed ({status})'))
+        self.status, self.code, self.details = status, data.get('code'), data.get('details', [])
+        self.request_id = data.get('request_id')
+
 
 class NewRaAtlasClient:
-    def __init__(self, base_url: str = "http://localhost:8000"):
-        self.base_url = base_url.rstrip("/")
+    def __init__(self, base_url='http://127.0.0.1:8000', timeout=30, token=None):
+        self.base_url, self.timeout, self.token = base_url.rstrip('/'), timeout, token
 
-    def _get(self, endpoint: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        url = f"{self.base_url}{endpoint}"
-        resp = requests.get(url, params=params)
-        resp.raise_for_status()
-        return resp.json()
+    def request(self, route, method='GET', body=None):
+        headers = {'Content-Type': 'application/json'} if body is not None else {}
+        if self.token:
+            headers['Authorization'] = f'Bearer {self.token}'
+        request = Request(f'{self.base_url}/api/v2/atlas{route}', data=json.dumps(body).encode() if body is not None else None, headers=headers, method=method)
+        try:
+            with urlopen(request, timeout=self.timeout) as response:
+                return json.load(response)
+        except HTTPError as error:
+            try:
+                data = json.load(error)
+            except ValueError:
+                data = {'error': 'Atlas returned an unreadable error response'}
+            data.setdefault('request_id', error.headers.get('X-Request-ID'))
+            raise AtlasClientError(data, error.code) from error
 
-    def _post(self, endpoint: str, payload: Dict[str, Any]) -> Dict[str, Any]:
-        url = f"{self.base_url}{endpoint}"
-        resp = requests.post(url, json=payload)
-        resp.raise_for_status()
-        return resp.json()
+    @staticmethod
+    def _params(context):
+        return {k: str(v).lower() if isinstance(v, bool) else v for k, v in context.items() if v is not None and v != ''}
 
-    # --- ENGINE 4: Consumer Eligibility Checker (GES) ---
-    def check_consumer_eligibility(self, state_id: str, discom_id: str, contract_demand_kva: float, voltage_code: str = "33 kV") -> Dict[str, Any]:
-        return self._post("/api/v1/atlas/eligibility/consumer", {
-            "state_id": state_id,
-            "discom_id": discom_id,
-            "contract_demand_kva": contract_demand_kva,
-            "voltage_code": voltage_code
-        })
+    def resolve(self, context):
+        return self.request('/resolve', 'POST', context)
 
-    # --- ENGINE 5: Generator Eligibility Checker (GEP) ---
-    def check_generator_eligibility(self, state_id: str, technology: str, capacity_mw: float, grid_type: str = "InSTS / STU") -> Dict[str, Any]:
-        return self._post("/api/v1/atlas/eligibility/generator", {
-            "state_id": state_id,
-            "technology": technology,
-            "capacity_mw": capacity_mw,
-            "grid_type": grid_type
-        })
+    def resolve_get(self, context):
+        return self.request('/resolve?' + urlencode(self._params(context)))
 
-    # --- ENGINE 3: Connectivity Matrix & Technical Losses ---
-    def get_connectivity_matrix(self, state_id: Optional[str] = None, voltage_code: Optional[str] = None) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/connectivity/matrix", {
-            "state_id": state_id,
-            "voltage_code": voltage_code
-        })
+    def calculate(self, kind, context, inputs=None):
+        return self.request('/calculate/' + kind, 'POST', {**(inputs or {}), 'context': context})
 
-    # --- DOWNSTREAM: GridFlex Settlement & Landed Cost ---
-    def get_gridflex_settlement(self, state_id: str, discom_id: str, voltage_code: str = "33 kV") -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/gridflex/settlement-rules", {
-            "state_id": state_id,
-            "discom_id": discom_id,
-            "voltage_code": voltage_code
-        })
+    def feed(self, product, context):
+        return self.request('/feed/' + product + '?' + urlencode(self._params(context)))
 
-    # --- DOWNSTREAM: NewRa VPP Dispatch & DSM Bands ---
-    def get_vpp_dsm_parameters(self, state_id: str) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/vpp/dsm-parameters", {
-            "state_id": state_id
-        })
+    def compare(self, before, after):
+        return self.request('/compare?' + urlencode({'before': before, 'after': after}))
 
-    # --- DOWNSTREAM: NewRa Connect Statutory Checklist ---
-    def get_connect_checklist(self, state_id: str) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/connect/statutory-checklist", {
-            "state_id": state_id
-        })
+    def catalogue(self, kind, filters=None):
+        return self.request('/catalogue/' + quote(kind, safe='') + '?' + urlencode(self._params(filters or {})))
 
-    # --- DOWNSTREAM: NewRa Ledger Reconciliation Factors ---
-    def get_ledger_reconciliation(self, state_id: str, discom_id: str = "", billing_month: str = "") -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/ledger/reconciliation-factors", {
-            "state_id": state_id,
-            "discom_id": discom_id,
-            "billing_month": billing_month
-        })
+    def health(self):
+        return self.request('/health/ready')
 
-    # --- REGULATORY PASSPORT GENERATOR ---
-    def generate_regulatory_passport(self, state_id: str, ges_id: str = "GES-DEFAULT", fy: str = "FY 2025-26") -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/passport/generate", {
-            "state_id": state_id,
-            "ges_id": ges_id,
-            "fy": fy
-        })
-
-    # --- NEWRA GUARD COMPLIANCE RULEBOOK ---
-    def get_guard_compliance_rules(self, state_id: str) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/guard/compliance-rules", {
-            "state_id": state_id
-        })
-
-    # --- STAGE 6: DISCOM BILL AUDIT ENGINE ---
-    def audit_discom_bill(self, **kwargs) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/lifecycle/bill-audit", kwargs)
-
-    # --- STAGE 2: CAPTIVE 26/51 STRUCTURING ENGINE ---
-    def structure_captive_equity(self, payload: Dict[str, Any]) -> Dict[str, Any]:
-        return self._post("/api/v1/atlas/lifecycle/captive-structuring", payload)
-
-    # --- STAGE 4: 96-BLOCK DISPATCH VECTOR ---
-    def get_96_block_dispatch_vector(self, state_id: str, discom_id: str = "msedcl", base_ppa_rate: float = 3.60) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/lifecycle/dispatch-vector-96", {
-            "state_id": state_id,
-            "discom_id": discom_id,
-            "base_ppa_rate": base_ppa_rate
-        })
-
-    # --- STAGE 5: SETTLEMENT & LOSS WATERFALL ---
-    def simulate_settlement_waterfall(self, **kwargs) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/lifecycle/settlement-waterfall", kwargs)
-
-    # --- REGULATORY CHANGE & RISK PROPAGATOR ---
-    def simulate_regulatory_change(self, **kwargs) -> Dict[str, Any]:
-        return self._get("/api/v1/atlas/lifecycle/change-impact", kwargs)
+    def get_regulatory_profile(self, context):
+        return self.resolve(context)

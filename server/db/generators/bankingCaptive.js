@@ -24,7 +24,7 @@ states.forEach(state => {
     settlement_cycle: '15-minute time block reconciliation aggregated on monthly billing cycle',
     plain_language_summary: `In ${state.name}, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a ${state.id === 'rajasthan' ? '10%' : '2-5%'} banking fee. Cross-TOD restrictions apply to protect peak grid supply.`,
     source_order: `${state.regulator_code} Renewable Energy Banking and Open Access Regulations`,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 
   // Detailed Captive & Group Captive Profile
@@ -51,7 +51,7 @@ states.forEach(state => {
     ],
     penalty_for_non_compliance: 'If equity or consumption thresholds are breached in any FY, the entire plant status defaults to Third-Party IPP, and DISCOM shall levy 100% CSS and Additional Surcharge with retrospective interest.',
     source_regulation: `Ministry of Power Electricity (Amendment) Rules 2005 read with ${state.regulator_code} Captive Power Guidelines`,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 });
 

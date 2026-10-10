@@ -1,0 +1,322 @@
+import { useEffect, useState } from "react";
+import { Download } from "lucide-react";
+import { request, query, download } from "../services/atlas";
+import { Badge, Empty, Field, Notice, Loading } from "./Common";
+import TariffLibrary from "./TariffLibrary";
+
+const COLLECTIONS = {
+  tariffs: "Tariffs",
+  regulatoryDocuments: "Regulation templates",
+  todProfiles: "Time of day",
+  oaCharges: "Open access charges",
+  bankingRules: "Banking",
+  captiveRules: "Captive",
+  lossRules: "Network losses",
+  meteringRules: "Metering",
+  schedulingRules: "Scheduling",
+  dsmRules: "DSM",
+  states: "States",
+  discoms: "DISCOMs",
+};
+
+export default function Library({ context, bootstrap, navigate, user }) {
+  const [selection, setSelection] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return Object.fromEntries(
+      ["state_id", "discom_id", "period_id", "category_id"].map((key) => [
+        key,
+        params.get(`tariff_${key}`) || context[key] || "",
+      ]),
+    );
+  });
+  return (
+    <>
+      <TariffLibrary
+        bootstrap={bootstrap}
+        context={context}
+        navigate={navigate}
+        user={user}
+        selection={selection}
+        setSelection={setSelection}
+      />
+      <details className="atlas-details">
+        <summary>Browse regulations and other library records</summary>
+        <RecordCatalogue
+          key={`${selection.state_id}:${selection.discom_id}`}
+          context={{ ...context, ...selection }}
+        />
+      </details>
+    </>
+  );
+}
+
+function RecordCatalogue({ context }) {
+  const [kind, setKind] = useState("tariffs");
+  const [filter, setFilter] = useState("");
+  const [scope, setScope] = useState("context");
+  const [offset, setOffset] = useState(0);
+  const [limit, setLimit] = useState(25);
+  const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(true);
+  const [selected, setSelected] = useState(null);
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    const abort = new AbortController();
+    const timer = setTimeout(
+      () => {
+        request(
+          `/catalogue/${kind}?${query({
+            q: filter.trim(),
+            limit,
+            offset,
+            ...(scope === "context"
+              ? { state_id: context.state_id, discom_id: context.discom_id }
+              : {}),
+          })}`,
+          { signal: abort.signal },
+        )
+          .then((r) => {
+            setData(r);
+            setError("");
+            setBusy(false);
+          })
+          .catch((e) => {
+            if (e.name !== "AbortError") {
+              setError(e.message);
+              setBusy(false);
+            }
+          });
+      },
+      filter ? 250 : 0,
+    );
+    return () => {
+      clearTimeout(timer);
+      abort.abort();
+    };
+  }, [
+    kind,
+    filter,
+    limit,
+    offset,
+    scope,
+    context.state_id,
+    context.discom_id,
+    retry,
+  ]);
+  function change(setter, value) {
+    setter(value);
+    setOffset(0);
+    setSelected(null);
+    setBusy(true);
+    setError("");
+    setData(null);
+  }
+  function move(next) {
+    setOffset(next);
+    setBusy(true);
+    setError("");
+    setSelected(null);
+  }
+  const rows = data?.records || [],
+    page = data?.pagination;
+  return (
+    <section className="atlas-section" aria-label="Library records">
+      <div className="atlas-form-grid">
+        <Field name="Record collection">
+          <select
+            value={kind}
+            onChange={(e) => change(setKind, e.target.value)}
+          >
+            {Object.entries(COLLECTIONS).map(([key, name]) => (
+              <option key={key} value={key}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field name="Filter records">
+          <input
+            type="search"
+            value={filter}
+            onChange={(e) => change(setFilter, e.target.value)}
+            placeholder="Name, year or category"
+          />
+        </Field>
+        <Field name="Library scope">
+          <select
+            value={scope}
+            onChange={(e) => change(setScope, e.target.value)}
+          >
+            <option value="context">Current state and DISCOM</option>
+            <option value="all">All states and DISCOMs</option>
+          </select>
+        </Field>
+        <Field name="Records per page">
+          <select
+            value={limit}
+            onChange={(e) => change(setLimit, Number(e.target.value))}
+          >
+            {[25, 50, 100].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </Field>
+      </div>
+      <p>
+        Browse every matching record. Generated references have no verified
+        document link.
+      </p>
+      <Notice error>{error}</Notice>
+      {error && (
+        <button
+          onClick={() => {
+            setBusy(true);
+            setError("");
+            setRetry((n) => n + 1);
+          }}
+        >
+          Try again
+        </button>
+      )}
+      <div aria-busy={busy} className="atlas-library-content">
+        {busy ? (
+          <Loading label="Loading matching records…" />
+        ) : (
+          !error && (
+            <>
+              <div className="atlas-section-heading">
+                <p role="status">
+                  {page?.total
+                    ? `${offset + 1}–${Math.min(offset + limit, page.total)} of ${page.total} matching records`
+                    : "0 matching records"}
+                </p>
+                <button
+                  disabled={!rows.length}
+                  onClick={() =>
+                    download(
+                      `atlas-${kind}-page-${Math.floor(offset / limit) + 1}.json`,
+                      {
+                        collection: kind,
+                        scope,
+                        filters: {
+                          q: filter,
+                          ...(scope === "context"
+                            ? {
+                                state_id: context.state_id,
+                                discom_id: context.discom_id,
+                              }
+                            : {}),
+                        },
+                        ...data,
+                      },
+                    )
+                  }
+                >
+                  <Download size={16} /> Export this page
+                </button>
+              </div>
+              {rows.length ? (
+                <div
+                  className="atlas-table-wrap"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Scrollable library table"
+                >
+                  <table>
+                    <caption className="atlas-sr-only">
+                      {COLLECTIONS[kind]} matching the selected filters
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Record</th>
+                        <th scope="col">Period / scope</th>
+                        <th scope="col">Review status</th>
+                        <th scope="col">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((r) => (
+                        <tr key={r.id}>
+                          <td>
+                            {r.name ||
+                              r.tariff_category_name ||
+                              r.title ||
+                              r.document_title ||
+                              r.oa_type ||
+                              r.id}
+                            <small>{r.id}</small>
+                          </td>
+                          <td>
+                            {r.financial_year ||
+                              r.voltage_level ||
+                              r.effective_from ||
+                              r.state_id ||
+                              "—"}
+                          </td>
+                          <td>
+                            <Badge status={r.review_status} />
+                          </td>
+                          <td>
+                            <button
+                              onClick={() => setSelected(r)}
+                              aria-expanded={selected?.id === r.id}
+                              aria-controls="library-record-details"
+                            >
+                              Open record
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <Empty>
+                  No records match. Clear the filter or browse all states and
+                  DISCOMs.
+                </Empty>
+              )}
+              <nav className="atlas-pagination" aria-label="Library pages">
+                <button
+                  disabled={offset === 0}
+                  onClick={() => move(Math.max(0, offset - limit))}
+                >
+                  Previous page
+                </button>
+                <span>
+                  Page {Math.floor(offset / limit) + 1} of{" "}
+                  {Math.max(1, Math.ceil((page?.total || 0) / limit))}
+                </span>
+                <button
+                  disabled={!page?.has_more}
+                  onClick={() => move(offset + limit)}
+                >
+                  Next page
+                </button>
+              </nav>
+            </>
+          )
+        )}
+      </div>
+      {selected && (
+        <section
+          className="atlas-inspector"
+          id="library-record-details"
+          aria-label="Record details"
+        >
+          <div className="atlas-section-heading">
+            <h2>Record details</h2>
+            <button onClick={() => setSelected(null)}>Close details</button>
+          </div>
+          <p>
+            {selected.id} · Revision {selected.revision}
+          </p>
+          <pre>{JSON.stringify(selected, null, 2)}</pre>
+        </section>
+      )}
+    </section>
+  );
+}

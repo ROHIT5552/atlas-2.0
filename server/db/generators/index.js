@@ -38,7 +38,8 @@ console.log('--- Generating NewRa Regulatory Library Seed Data ---');
 
 Object.entries(datasets).forEach(([filename, data]) => {
   const filePath = path.join(seedDir, filename);
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
+  const examples = data.map(row => ({ ...row, verification_status: 'Example data', review_status: 'example', data_origin: 'generated-template', ...('status' in row ? { status: 'Example data' } : {}), ...('verification_badge' in row ? { verification_badge: 'Example data' } : {}) }));
+  fs.writeFileSync(filePath, JSON.stringify(examples, null, 2), 'utf-8');
   console.log(`✓ Wrote ${filename} (${Array.isArray(data) ? data.length + ' records' : 'Object'})`);
 });
 

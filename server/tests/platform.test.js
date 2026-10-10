@@ -1,0 +1,272 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { once } = require("node:events");
+const { createApp } = require("../server");
+const { createStore } = require("../atlas/store");
+const { createCatalogue } = require("../atlas/catalogue");
+const { readConfig } = require("../platform/config");
+const { createTelemetry } = require("../platform/http");
+
+async function serve(t, options = {}) {
+  const store = createStore(":memory:");
+  const lines = [];
+  const telemetry = createTelemetry({
+    write: (line) => lines.push(JSON.parse(line)),
+  });
+  const config = {
+    ...readConfig({}),
+    clientDist: __dirname + "/fixtures/frontend",
+    ...options,
+  };
+  const app = createApp(store, { config, telemetry });
+  const server = app.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(async () => {
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+    store.close();
+  });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const fetchApi = (route, init) => fetch(`${base}/api/v2/atlas${route}`, init);
+  return { store, app, base, fetchApi, lines };
+}
+const post = (body, headers = {}) => ({
+  method: "POST",
+  headers: { "Content-Type": "application/json", ...headers },
+  body: JSON.stringify(body),
+});
+
+test("runtime configuration fails early on unsafe or invalid deployment settings", () => {
+  for (const env of [
+    { PORT: "NaN" },
+    { PORT: "65536" },
+    { ATLAS_SECURE_COOKIE: "yes" },
+    { ATLAS_TRUST_PROXY_HOPS: "-1" },
+    { NODE_ENV: "production" },
+    { NODE_ENV: "production", ATLAS_PUBLIC_URL: "http://atlas.example" },
+    { ATLAS_ALLOWED_ORIGINS: "https://atlas.example/path" },
+  ])
+    assert.throws(() => readConfig(env));
+  const config = readConfig({
+    NODE_ENV: "production",
+    ATLAS_PUBLIC_URL: "https://atlas.example",
+    ATLAS_TRUST_PROXY_HOPS: "1",
+  });
+  assert.equal(config.secureCookie, true);
+  assert.equal(config.trustProxy, 1);
+});
+
+test("catalogue pages reach every record exactly once and bound invalid inputs", () => {
+  const store = createStore(":memory:");
+  try {
+    const catalogue = createCatalogue(store),
+      ids = [];
+    for (let offset = 0; offset < 900; offset += 100)
+      ids.push(
+        ...catalogue
+          .page("tariffs", { limit: "100", offset: String(offset) })
+          .records.map((r) => r.id),
+      );
+    assert.equal(ids.length, 882);
+    assert.equal(new Set(ids).size, 882);
+    const scoped = catalogue.page("tariffs", {
+      state_id: "gujarat",
+      discom_id: "ugvcl",
+      limit: "100",
+    });
+    assert.ok(scoped.records.length);
+    assert.ok(
+      scoped.records.every(
+        (r) => r.state_id === "gujarat" && r.discom_id === "ugvcl",
+      ),
+    );
+    assert.equal(
+      catalogue.page("tariffs", { q: "%" }).pagination.total,
+      store.records("tariffs").filter((r) => JSON.stringify(r).includes("%"))
+        .length,
+    );
+    assert.equal(
+      catalogue.page("tariffs", { q: "' OR 1=1 --" }).pagination.total,
+      0,
+    );
+    for (const value of ["0", "101", "-1", "1.5", "Infinity", ["25"]])
+      assert.throws(() => catalogue.page("tariffs", { limit: value }));
+    assert.throws(() => catalogue.search(["bad"]));
+  } finally {
+    store.close();
+  }
+});
+
+test("cached reference data is immutable and refreshes after committed edits and rollback", () => {
+  const store = createStore(":memory:");
+  try {
+    const first = store.library();
+    assert.equal(store.library(), first);
+    assert.ok(Object.isFrozen(first.tariffs[0]));
+    const id = first.tariffs[0].id;
+    store.updateRecord(
+      "tariffs",
+      id,
+      { name: "Updated cache record" },
+      "test",
+      1,
+    );
+    const second = store.library();
+    assert.notEqual(second, first);
+    assert.equal(
+      second.tariffs.find((r) => r.id === id).name,
+      "Updated cache record",
+    );
+    assert.throws(() =>
+      store.transaction(() => {
+        store.sql
+          .prepare(
+            "UPDATE records SET payload=json_set(payload,'$.name','rolled back') WHERE kind=? AND id=?",
+          )
+          .run("tariffs", id);
+        throw new Error("rollback");
+      }),
+    );
+    assert.equal(
+      store.library().tariffs.find((r) => r.id === id).name,
+      "Updated cache record",
+    );
+    assert.notEqual(first.tariffs[0].name, "Updated cache record");
+  } finally {
+    store.close();
+  }
+});
+
+test("HTTP failures retain request IDs, reject malformed bodies and hide internal details", async (t) => {
+  const { fetchApi, base, store, lines } = await serve(t);
+  for (const [init, expected, code] of [
+    [
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{broken",
+      },
+      400,
+      "invalid_json",
+    ],
+    [post([]), 400, "invalid_body"],
+    [
+      {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: "secret=not-json",
+      },
+      415,
+      "unsupported_media_type",
+    ],
+    [
+      post({ username: {}, password: "private-password" }),
+      422,
+      "validation_error",
+    ],
+  ]) {
+    const response = await fetchApi("/session", init),
+      data = await response.json();
+    assert.equal(response.status, expected);
+    assert.equal(data.code, code);
+    assert.equal(data.request_id, response.headers.get("X-Request-ID"));
+    assert.match(
+      response.headers.get("Content-Type"),
+      /application\/problem\+json/,
+    );
+  }
+  const missing = await fetch(
+    `${base}/api/no-such-route?password=private-query`,
+  );
+  assert.equal(missing.status, 404);
+  assert.ok((await missing.json()).request_id);
+  // Inject a dependency failure and verify it never appears in the public response or access log.
+  store.library = () => {
+    throw new Error("private-database-path-and-secret");
+  };
+  const failure = await fetchApi("/bootstrap");
+  assert.equal(failure.status, 500);
+  assert.ok(!(await failure.text()).includes("private-database"));
+  const logged = JSON.stringify(lines);
+  assert.ok(!logged.includes("private-query"));
+  assert.ok(!logged.includes("private-password"));
+  assert.ok(!logged.includes("private-database"));
+});
+
+test("origin protection compares schemes and successful logins do not consume failure budget", async (t) => {
+  const { fetchApi, base, store } = await serve(t, { loginRateLimit: 2 });
+  store.addUser("operator", "unique-password-123", "publisher");
+  const credentials = { username: "operator", password: "unique-password-123" };
+  assert.equal(
+    (
+      await fetchApi(
+        "/session",
+        post(credentials, { Origin: base.replace("http:", "https:") }),
+      )
+    ).status,
+    403,
+  );
+  for (let i = 0; i < 3; i++)
+    assert.equal(
+      (await fetchApi("/session", post(credentials, { Origin: base }))).status,
+      200,
+    );
+  for (let i = 0; i < 2; i++)
+    assert.equal(
+      (await fetchApi("/session", post({ ...credentials, password: "wrong" })))
+        .status,
+      401,
+    );
+  const blocked = await fetchApi("/session", post(credentials));
+  assert.equal(blocked.status, 429);
+  assert.ok(Number(blocked.headers.get("Retry-After")) > 0);
+});
+
+test("health reports real dependencies and publisher-only operations; headers protect the frontend", async (t) => {
+  const { fetchApi, app, base, store } = await serve(t);
+  assert.equal((await fetchApi("/health/live")).status, 200);
+  assert.equal((await fetchApi("/health/ready")).status, 200);
+  app.locals.draining = true;
+  assert.equal((await fetchApi("/health/ready")).status, 503);
+  assert.equal((await fetchApi("/health/live")).status, 200);
+  assert.equal((await fetchApi("/operations")).status, 401);
+  store.addUser("publisher", "unique-password-123", "publisher");
+  const login = await fetchApi(
+    "/session",
+    post({ username: "publisher", password: "unique-password-123" }),
+  );
+  const cookie = login.headers.get("set-cookie").split(";")[0];
+  const operations = await fetchApi("/operations", {
+    headers: { Cookie: cookie },
+  });
+  assert.equal(operations.status, 200);
+  const data = await operations.json();
+  assert.ok(data.runtime.requests > 0);
+  assert.equal(data.database.schema_version, 3);
+  const page = await fetch(base);
+  assert.match(
+    page.headers.get("Content-Security-Policy"),
+    /script-src 'self'/,
+  );
+  assert.equal(page.headers.get("X-Frame-Options"), "DENY");
+  assert.equal(page.headers.get("X-Content-Type-Options"), "nosniff");
+  assert.equal(page.headers.get("X-Powered-By"), null);
+  assert.equal(page.headers.get("Cache-Control"), "no-cache");
+});
+
+test("readiness fails if the frontend is missing; API documentation covers paginated reads", async (t) => {
+  const { fetchApi } = await serve(t, {
+    clientDist: __dirname + "/missing-frontend",
+  });
+  assert.equal((await fetchApi("/health/ready")).status, 503);
+  const document = await (await fetchApi("/openapi.json")).json();
+  assert.equal(document.openapi, "3.1.0");
+  assert.ok(document.paths["/catalogue/{kind}"].get);
+  assert.ok(document.paths["/operations"].get.security.length);
+  const paged = await fetchApi("/catalogue/tariffs?limit=25");
+  const data = await paged.json();
+  assert.equal(data.records.length, 25);
+  assert.equal(data.pagination.total, 882);
+  assert.ok(JSON.stringify(data).length < 40000);
+  assert.equal((await fetchApi("/catalogue/tariffs?limit=101")).status, 422);
+});

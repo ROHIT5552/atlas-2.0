@@ -3,36 +3,54 @@
     "id": "lt",
     "code": "LT",
     "name": "Low Tension (LT)",
-    "voltage_range": "< 1 kV (230 V / 415 V)"
+    "voltage_range": "< 1 kV (230 V / 415 V)",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ht",
     "code": "HT",
     "name": "High Tension (HT)",
-    "voltage_range": "11 kV to 33 kV"
+    "voltage_range": "11 kV to 33 kV",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "eht",
     "code": "EHT",
     "name": "Extra High Tension (EHT)",
-    "voltage_range": "66 kV to 400 kV"
+    "voltage_range": "66 kV to 400 kV",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-consumer",
     "code": "OA-CONS",
     "name": "Open Access Consumer (Third Party / Exchange)",
-    "voltage_range": "11 kV and above"
+    "voltage_range": "11 kV and above",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "geoa-consumer",
     "code": "GEOA-CONS",
     "name": "Green Energy Open Access Consumer",
-    "voltage_range": "11 kV and above (100 kW+)"
+    "voltage_range": "11 kV and above (100 kW+)",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "captive-user",
     "code": "CAPTIVE",
     "name": "Captive / Group Captive Consumer",
-    "voltage_range": "11 kV and above"
+    "voltage_range": "11 kV and above",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

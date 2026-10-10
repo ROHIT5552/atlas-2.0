@@ -1,3 +1,5 @@
+> Atlas 2.0 migration: this handbook describes the original v1 system. Use README.md and IMPLEMENTATION_STATUS.md for the active contracts, review controls, launch instructions and known release gates. v1 calculations are retired.
+
 # NewRa Atlas — Developer Handbook & Architecture Guide
 
 Welcome to the **NewRa Atlas** engineering codebase. This handbook provides technical architecture, mathematical formulations, component hierarchies, design tokens, API contracts, SDK patterns, and developer workflows for building and maintaining NewRa Atlas.

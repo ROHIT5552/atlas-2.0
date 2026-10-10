@@ -82,10 +82,11 @@ states.forEach(state => {
       effective_date: item.eff_date,
       expiry_date: '2027-03-31',
       file_size_mb: item.size_mb,
-      download_url: `${state.regulator_website}/documents/${item.doc_no.replace(/\//g, '_')}.pdf`,
+      download_url: null,
+      template_url: `${state.regulator_website}/documents/${item.doc_no.replace(/\//g, '_')}.pdf`,
       summary: item.summary,
       status: 'Active',
-      verification_badge: 'Official Verified'
+      verification_badge: 'Example data'
     });
   });
 });

@@ -24,7 +24,7 @@ states.forEach(state => {
     discom_integration_req: 'Joint meter reading (JMR) protocol conducted on 1st day of every calendar month by DISCOM, STU, and Consumer representatives.',
     testing_calibration_frequency: 'Annual testing & calibration by NABL accredited third-party laboratory / STU Testing Division.',
     source_code: `Central Electricity Authority (Installation and Operation of Meters) Regulations & ${state.regulator_code} Metering Code`,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 
   // Scheduling Rules per State
@@ -43,7 +43,7 @@ states.forEach(state => {
     qca_pooling_allowed: true,
     qca_framework: 'Qualified Coordinating Agency (QCA) authorized for pooling multiple wind/solar generators at pooling substation level.',
     source_regulation: `${state.regulator_code} Forecasting, Scheduling and Deviation Settlement Regulations`,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 
   // DSM Rules per State
@@ -59,7 +59,7 @@ states.forEach(state => {
     pool_account_operator: `${state.sldc_code} / SLDC State Deviation Settlement Pool Account`,
     settlement_frequency: 'Weekly commercial DSM settlement accounts issued by SLDC.',
     source_regulation: `${state.regulator_code} Deviation Settlement Mechanism Regulations`,
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 });
 

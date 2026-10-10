@@ -1,0 +1,19 @@
+* text=auto
+*.js text eol=lf
+*.jsx text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.cmd text eol=crlf
+.gitignore text eol=lf
+.dockerignore text eol=lf
+.gitattributes text eol=lf
+.env.example text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ttf binary

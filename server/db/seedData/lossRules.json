@@ -10,7 +10,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-maharashtra-220kv-2",
@@ -23,7 +25,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-maharashtra-132kv110kv-3",
@@ -36,7 +40,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-maharashtra-66kv33kv-4",
@@ -49,7 +55,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-maharashtra-11kv22kv-5",
@@ -62,7 +70,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-maharashtra-415vlt-6",
@@ -75,7 +85,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-400kv-7",
@@ -88,7 +100,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-220kv-8",
@@ -101,7 +115,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-132kv110kv-9",
@@ -114,7 +130,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-66kv33kv-10",
@@ -127,7 +145,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-11kv22kv-11",
@@ -140,7 +160,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-gujarat-415vlt-12",
@@ -153,7 +175,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-400kv-13",
@@ -166,7 +190,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-220kv-14",
@@ -179,7 +205,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-132kv110kv-15",
@@ -192,7 +220,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-66kv33kv-16",
@@ -205,7 +235,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-11kv22kv-17",
@@ -218,7 +250,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-rajasthan-415vlt-18",
@@ -231,7 +265,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-400kv-19",
@@ -244,7 +280,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-220kv-20",
@@ -257,7 +295,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-132kv110kv-21",
@@ -270,7 +310,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-66kv33kv-22",
@@ -283,7 +325,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-11kv22kv-23",
@@ -296,7 +340,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-karnataka-415vlt-24",
@@ -309,7 +355,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-400kv-25",
@@ -322,7 +370,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-220kv-26",
@@ -335,7 +385,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-132kv110kv-27",
@@ -348,7 +400,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-66kv33kv-28",
@@ -361,7 +415,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-11kv22kv-29",
@@ -374,7 +430,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-tamil-nadu-415vlt-30",
@@ -387,7 +445,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-400kv-31",
@@ -400,7 +460,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-220kv-32",
@@ -413,7 +475,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-132kv110kv-33",
@@ -426,7 +490,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-66kv33kv-34",
@@ -439,7 +505,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-11kv22kv-35",
@@ -452,7 +520,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-telangana-415vlt-36",
@@ -465,7 +535,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-400kv-37",
@@ -478,7 +550,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-220kv-38",
@@ -491,7 +565,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-132kv110kv-39",
@@ -504,7 +580,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-66kv33kv-40",
@@ -517,7 +595,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-11kv22kv-41",
@@ -530,7 +610,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-andhra-pradesh-415vlt-42",
@@ -543,7 +625,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-400kv-43",
@@ -556,7 +640,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-220kv-44",
@@ -569,7 +655,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-132kv110kv-45",
@@ -582,7 +670,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-66kv33kv-46",
@@ -595,7 +685,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-11kv22kv-47",
@@ -608,7 +700,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-madhya-pradesh-415vlt-48",
@@ -621,7 +715,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-400kv-49",
@@ -634,7 +730,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-220kv-50",
@@ -647,7 +745,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-132kv110kv-51",
@@ -660,7 +760,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-66kv33kv-52",
@@ -673,7 +775,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-11kv22kv-53",
@@ -686,7 +790,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttar-pradesh-415vlt-54",
@@ -699,7 +805,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-400kv-55",
@@ -712,7 +820,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-220kv-56",
@@ -725,7 +835,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-132kv110kv-57",
@@ -738,7 +850,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-66kv33kv-58",
@@ -751,7 +865,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-11kv22kv-59",
@@ -764,7 +880,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-haryana-415vlt-60",
@@ -777,7 +895,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-400kv-61",
@@ -790,7 +910,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-220kv-62",
@@ -803,7 +925,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-132kv110kv-63",
@@ -816,7 +940,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-66kv33kv-64",
@@ -829,7 +955,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-11kv22kv-65",
@@ -842,7 +970,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-punjab-415vlt-66",
@@ -855,7 +985,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-400kv-67",
@@ -868,7 +1000,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-220kv-68",
@@ -881,7 +1015,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-132kv110kv-69",
@@ -894,7 +1030,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-66kv33kv-70",
@@ -907,7 +1045,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-11kv22kv-71",
@@ -920,7 +1060,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-delhi-415vlt-72",
@@ -933,7 +1075,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-400kv-73",
@@ -946,7 +1090,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-220kv-74",
@@ -959,7 +1105,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-132kv110kv-75",
@@ -972,7 +1120,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-66kv33kv-76",
@@ -985,7 +1135,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-11kv22kv-77",
@@ -998,7 +1150,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-chhattisgarh-415vlt-78",
@@ -1011,7 +1165,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-400kv-79",
@@ -1024,7 +1180,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-220kv-80",
@@ -1037,7 +1195,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-132kv110kv-81",
@@ -1050,7 +1210,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-66kv33kv-82",
@@ -1063,7 +1225,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-11kv22kv-83",
@@ -1076,7 +1240,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-odisha-415vlt-84",
@@ -1089,7 +1255,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-400kv-85",
@@ -1102,7 +1270,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-220kv-86",
@@ -1115,7 +1285,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-132kv110kv-87",
@@ -1128,7 +1300,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-66kv33kv-88",
@@ -1141,7 +1315,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-11kv22kv-89",
@@ -1154,7 +1330,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-west-bengal-415vlt-90",
@@ -1167,7 +1345,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-400kv-91",
@@ -1180,7 +1360,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-220kv-92",
@@ -1193,7 +1375,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-132kv110kv-93",
@@ -1206,7 +1390,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-66kv33kv-94",
@@ -1219,7 +1405,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-11kv22kv-95",
@@ -1232,7 +1420,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-uttarakhand-415vlt-96",
@@ -1245,7 +1435,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-400kv-97",
@@ -1258,7 +1450,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-220kv-98",
@@ -1271,7 +1465,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-132kv110kv-99",
@@ -1284,7 +1480,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-66kv33kv-100",
@@ -1297,7 +1495,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-11kv22kv-101",
@@ -1310,7 +1510,9 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "loss-jharkhand-415vlt-102",
@@ -1323,6 +1525,8 @@
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
     "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

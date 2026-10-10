@@ -16,7 +16,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Industrial', 'HT Commercial', 'EHT Industrial', 'EV Charging', 'Agriculture', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '33 kV', '66 kV', '110 kV', '132 kV', '220 kV'],
     oa_applicability: 'Conventional OA >= 1 MW; GEOA >= 100 kW; Captive No Minimum Capacity',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tata-power-mumbai',
@@ -34,7 +34,7 @@ const discoms = [
     connection_categories: ['LT Commercial', 'LT Industrial', 'HT Commercial', 'HT Industrial', 'EV Charging', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '33 kV', '110 kV'],
     oa_applicability: 'Available for HT/EHT consumers >= 1 MW and Green OA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'adani-electricity-mumbai',
@@ -52,7 +52,7 @@ const discoms = [
     connection_categories: ['LT Commercial', 'LT Industrial', 'HT Commercial', 'HT Industrial', 'EV Charging', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '33 kV'],
     oa_applicability: 'Open access active for commercial and industrial bulk loads',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'best-undertaking',
@@ -70,7 +70,7 @@ const discoms = [
     connection_categories: ['LT Commercial', 'LT Industrial', 'HT Commercial', 'HT Industrial', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '33 kV'],
     oa_applicability: 'Open access applicable for consumers >= 1 MW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Gujarat
   {
@@ -89,7 +89,7 @@ const discoms = [
     connection_categories: ['LT Industrial (LTMD)', 'HT Industrial (HTP-I)', 'HTP-II Commercial', 'HTP-III Heavy Industrial', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '66 kV', '132 kV', '220 kV'],
     oa_applicability: 'Full OA >= 1 MW; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'mgvcl',
@@ -107,7 +107,7 @@ const discoms = [
     connection_categories: ['LTMD Industrial', 'HTP-I Industrial', 'HTP-II Commercial', 'HTP-IV Agriculture'],
     voltage_levels: ['415 V', '11 kV', '66 kV', '132 kV'],
     oa_applicability: 'Active for all HT/EHT categories',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'pgvcl',
@@ -125,7 +125,7 @@ const discoms = [
     connection_categories: ['LTMD Industrial', 'HTP-I Industrial', 'HTP-II Commercial', 'HTP-III Heavy', 'Wind/Solar Parks Auxiliary'],
     voltage_levels: ['415 V', '11 kV', '66 kV', '132 kV', '220 kV'],
     oa_applicability: 'Extensive wind/solar open access corridor',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'ugvcl',
@@ -143,7 +143,7 @@ const discoms = [
     connection_categories: ['LTMD Industrial', 'HTP-I Industrial', 'HTP-II Commercial', 'HTP-IV Agricultural'],
     voltage_levels: ['415 V', '11 kV', '66 kV', '132 kV'],
     oa_applicability: 'Full OA >= 1 MW; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'torrent-power-gujarat',
@@ -161,7 +161,7 @@ const discoms = [
     connection_categories: ['LTMD Industrial', 'HTMD-1 Industrial', 'HTMD-2 Commercial', 'HTMD-3 Bulk Supply', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV'],
     oa_applicability: 'Open access enabled for HT/EHT consumers',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Rajasthan
   {
@@ -180,7 +180,7 @@ const discoms = [
     connection_categories: ['Small Industrial (LT)', 'Medium Industrial (LT)', 'Large Industrial (HT)', 'Commercial (HT)', 'Mixed Load HT', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Conventional OA >= 1 MW; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'avvnl',
@@ -198,7 +198,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Industrial', 'Commercial HT', 'Mining Supply HT', 'Agriculture'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Active for industrial and mining clusters',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'jdvvnl',
@@ -216,7 +216,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Large Industrial', 'Commercial HT', 'Solar Auxiliary', 'Agriculture'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV', '400 kV'],
     oa_applicability: 'Major solar corridor OA hub',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Karnataka
   {
@@ -235,7 +235,7 @@ const discoms = [
     connection_categories: ['LT-5 Industrial', 'HT-2(a) Industrial', 'HT-2(b) Commercial', 'HT-2(c) IT/BT Establishments', 'EV Charging LT/HT'],
     voltage_levels: ['415 V', '11 kV', '66 kV', '110 kV', '220 kV'],
     oa_applicability: 'High volume OA for Tech Parks & Manufacturing >= 1 MW and GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'mescom',
@@ -253,7 +253,7 @@ const discoms = [
     connection_categories: ['LT-5 Industrial', 'HT-2(a) Industrial', 'HT-2(b) Commercial', 'Port / Marine HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '110 kV'],
     oa_applicability: 'Available for HT/EHT industrial users',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'hescom',
@@ -271,7 +271,7 @@ const discoms = [
     connection_categories: ['LT-5 Industrial', 'HT-2(a) Industrial (Sugar/Distillery)', 'HT-2(b) Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '110 kV', '220 kV'],
     oa_applicability: 'Wind/Sugar co-gen active corridor',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'gescom',
@@ -289,7 +289,7 @@ const discoms = [
     connection_categories: ['LT-5 Industrial', 'HT-2(a) Industrial (Steel/Cement)', 'HT-2(b) Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '110 kV', '220 kV'],
     oa_applicability: 'Heavy industrial OA for steel and cement plants',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'cesc-karnataka',
@@ -307,7 +307,7 @@ const discoms = [
     connection_categories: ['LT-5 Industrial', 'HT-2(a) Industrial', 'HT-2(b) Commercial', 'Tourism HT'],
     voltage_levels: ['415 V', '11 kV', '66 kV', '110 kV'],
     oa_applicability: 'Available for HT/EHT consumers',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Tamil Nadu
   {
@@ -326,7 +326,7 @@ const discoms = [
     connection_categories: ['HT Tariff I-A (Industrial)', 'HT Tariff II-A (Commercial)', 'HT Tariff III (IT Parks)', 'EHT Industrial', 'LT III-B Industrial', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '22 kV', '33 kV', '66 kV', '110 kV', '230 kV'],
     oa_applicability: 'Open Access >= 1 MW; Green Energy OA >= 100 kW; Captive Wind/Solar legacy',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Telangana
   {
@@ -345,7 +345,7 @@ const discoms = [
     connection_categories: ['LT-III Industrial', 'HT-I(A) Industrial (11/33/132 kV)', 'HT-II Commercial (11/33/132 kV)', 'HT-I(B) Energy Intensive (Ferro Alloys)', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Conventional OA >= 1 MW; GEOA >= 100 kW; Captive Solar/Wind active',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tsnpdcl',
@@ -363,7 +363,7 @@ const discoms = [
     connection_categories: ['LT-III Industrial', 'HT-I(A) Industrial (11/33/132 kV)', 'HT-II Commercial', 'Mining & Coal Washeries HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Available for HT/EHT consumers',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Andhra Pradesh
   {
@@ -382,7 +382,7 @@ const discoms = [
     connection_categories: ['LT-III Industrial', 'HT-I Industrial (11/33/132 kV)', 'HT-II Commercial', 'HT-I(B) Ferro Alloys', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Conventional OA >= 1 MW; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'apepdcl',
@@ -400,7 +400,7 @@ const discoms = [
     connection_categories: ['LT-III Industrial', 'HT-I Industrial (Steel/Pharma/Port)', 'HT-II Commercial', 'EHT Heavy Industrial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'High industrial open access utilization',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'apcpdcl',
@@ -418,7 +418,7 @@ const discoms = [
     connection_categories: ['LT-III Industrial', 'HT-I Industrial', 'HT-II Commercial', 'Agro-processing HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Conventional and Green Energy OA enabled',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Madhya Pradesh
   {
@@ -437,7 +437,7 @@ const discoms = [
     connection_categories: ['LV-4 Industrial', 'HV-3.1 Industrial (11/33/132/220 kV)', 'HV-3.2 Non-Industrial (Commercial)', 'HV-3.4 Coal Mines', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Conventional OA >= 1 MW; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'mppkvvcl-indore',
@@ -455,7 +455,7 @@ const discoms = [
     connection_categories: ['LV-4 Industrial', 'HV-3.1 Industrial (Auto/Pharma)', 'HV-3.2 Commercial', 'HV-3.3 Bulk Supply'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Significant industrial open access penetration in Pithampur & Dewas',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'mpmkvvcl-bhopal',
@@ -473,7 +473,7 @@ const discoms = [
     connection_categories: ['LV-4 Industrial', 'HV-3.1 Industrial', 'HV-3.2 Commercial', 'HV-3.3 Railway Traction'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Available for HT/EHT consumers',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Uttar Pradesh
   {
@@ -492,7 +492,7 @@ const discoms = [
     connection_categories: ['LMV-6 Small & Medium Industrial', 'HV-2 Large & Heavy Industrial (11/33/132 kV)', 'HV-1 Commercial', 'HV-3 Railway Traction', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'High volume OA demand in NCR corridor; GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'dvvnl',
@@ -510,7 +510,7 @@ const discoms = [
     connection_categories: ['LMV-6 Industrial', 'HV-2 Industrial (Glass/Foundry)', 'HV-1 Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Open access active for industrial glass and foundry clusters',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'mvvnl',
@@ -528,7 +528,7 @@ const discoms = [
     connection_categories: ['LMV-6 Industrial', 'HV-2 Industrial', 'HV-1 Commercial', 'HV-4 Public Institutions'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Available for HT/EHT consumers >= 1 MW and GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'puvvnl',
@@ -546,7 +546,7 @@ const discoms = [
     connection_categories: ['LMV-6 Industrial', 'HV-2 Heavy Industrial (Aluminium/Chemicals in Sonbhadra)', 'HV-1 Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV', '400 kV'],
     oa_applicability: 'Significant heavy industrial & captive operations in Singrauli-Sonbhadra belt',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'kesco',
@@ -564,7 +564,7 @@ const discoms = [
     connection_categories: ['LMV-6 Industrial (Leather/Textiles)', 'HV-2 Industrial', 'HV-1 Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV'],
     oa_applicability: 'Open access active for tannery & textile clusters',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'npcl-noida',
@@ -582,7 +582,7 @@ const discoms = [
     connection_categories: ['LMV-6 Industrial', 'HV-2 Industrial (Data Centers/Electronics)', 'HV-1 Commercial', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Rapidly growing open access corridor for Data Centers & Tech parks',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Haryana
   {
@@ -601,7 +601,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Industrial (11/33/66/132 kV)', 'HT Non-Domestic (Commercial/IT)', 'Bulk Supply HT', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV'],
     oa_applicability: 'Very heavy open access & GEOA activity in Gurugram, Manesar, and Faridabad industrial parks',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'uhbvn',
@@ -619,7 +619,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Industrial (Textiles/Plywood in Panipat & Yamunanagar)', 'HT Commercial', 'Bulk Supply'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV'],
     oa_applicability: 'Active for Kundli, Rai, Panipat industrial belts',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Punjab
   {
@@ -638,7 +638,7 @@ const discoms = [
     connection_categories: ['Small Power (SP)', 'Medium Supply (MS)', 'Large Supply (LS) HT/EHT Industrial', 'NRS (Commercial HT)', 'Bulk Supply', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV', '220 kV'],
     oa_applicability: 'Open access active for large textile, steel induction furnaces, and auto parts in Ludhiana & Mandi Gobindgarh',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Delhi
   {
@@ -657,7 +657,7 @@ const discoms = [
     connection_categories: ['Non-Domestic Commercial (LT/HT)', 'Industrial (LT/HT)', 'Public Utilities', 'EV Charging', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV'],
     oa_applicability: 'Open Access enabled for institutional, commercial malls, and airports (DIAL)',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'bses-yamuna',
@@ -675,7 +675,7 @@ const discoms = [
     connection_categories: ['Non-Domestic Commercial', 'Industrial', 'Public Utilities', 'DMRC Traction'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV'],
     oa_applicability: 'Available for HT/EHT consumers >= 1 MW and GEOA >= 100 kW',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tpddl-delhi',
@@ -693,7 +693,7 @@ const discoms = [
     connection_categories: ['Industrial (Bawana/Narela)', 'Non-Domestic Commercial', 'DMRC Traction', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV'],
     oa_applicability: 'Active industrial open access in Bawana and Narela industrial estates',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'ndmc-delhi',
@@ -711,7 +711,7 @@ const discoms = [
     connection_categories: ['Commercial HT/LT', 'Public Utilities', 'Government Buildings', 'Domestic'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV'],
     oa_applicability: 'Green OA utilized for government complex decarbonization',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Chhattisgarh
   {
@@ -730,7 +730,7 @@ const discoms = [
     connection_categories: ['LV-5 Industrial', 'HV-1 Steel & Ferro Alloys', 'HV-2 Mines & Cement', 'HV-3 Heavy Industries', 'HV-4 Non-Industrial Commercial'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Major heavy industrial OA market for Sponge Iron, Steel, and Aluminium',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Odisha
   {
@@ -749,7 +749,7 @@ const discoms = [
     connection_categories: ['General Purpose (Commercial HT)', 'Large Industry HT (11/33 kV)', 'Heavy Industry EHT (132/220 kV)', 'Port & Petrochem HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'High EHT open access demand around Angul, Paradeep, and Dhenkanal',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tpwodl',
@@ -767,7 +767,7 @@ const discoms = [
     connection_categories: ['Large Industry HT', 'Heavy Industry EHT (Aluminium & Steel)', 'Mining HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV', '400 kV'],
     oa_applicability: 'Extensive captive & EHT industrial open access in Jharsuguda & Rourkela',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tpnodl',
@@ -785,7 +785,7 @@ const discoms = [
     connection_categories: ['Large Industry HT', 'Heavy Industry EHT (Kalinganagar Mega Steel)', 'Mining Iron Ore HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Active EHT open access for steel plants in Kalinganagar and mines in Keonjhar',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tpsodl',
@@ -803,7 +803,7 @@ const discoms = [
     connection_categories: ['Large Industry HT (Paper/Alumina)', 'Heavy Industry EHT', 'Commercial HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'Available for HT/EHT consumers',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // West Bengal
   {
@@ -822,7 +822,7 @@ const discoms = [
     connection_categories: ['Commercial HT', 'Industrial HT (11/33 kV)', 'Heavy Industrial EHT (66/132/220 kV)', 'Port & Petrochemical (Haldia)', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV', '220 kV'],
     oa_applicability: 'Open access active in Durgapur-Asansol industrial belt and Haldia port cluster',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'cesc-kolkata',
@@ -840,7 +840,7 @@ const discoms = [
     connection_categories: ['Commercial HT', 'Industrial HT', 'Institutional Bulk', 'EV Charging'],
     voltage_levels: ['415 V', '6 kV', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Open access available for commercial towers, metro, and manufacturing',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Uttarakhand
   {
@@ -859,7 +859,7 @@ const discoms = [
     connection_categories: ['LT Industry', 'HT Industry (RTS-5)', 'HT Commercial (RTS-2)', 'Mixed Load HT', 'EV Charging'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '66 kV', '132 kV', '220 kV'],
     oa_applicability: 'Very active OA in SIDCUL Haridwar & Pantnagar industrial parks',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   // Jharkhand
   {
@@ -878,7 +878,7 @@ const discoms = [
     connection_categories: ['LT Industrial', 'HT Special Service (HTSS - Induction Furnaces)', 'HT Industrial (HTS)', 'HT Commercial', 'Mining HT'],
     voltage_levels: ['415 V', '11 kV', '33 kV', '132 kV', '220 kV'],
     oa_applicability: 'High demand open access for Sponge Iron, Steel Furnaces, Coal Washeries',
-    status: 'Official Verified'
+    status: 'Example data'
   },
   {
     id: 'tsuil-jamshedpur',
@@ -896,7 +896,7 @@ const discoms = [
     connection_categories: ['HT Industrial (Auto Ancillaries)', 'HT Commercial', 'Domestic High Rise'],
     voltage_levels: ['415 V', '6.6 kV', '11 kV', '33 kV', '132 kV'],
     oa_applicability: 'Open access active for Adityapur auto ancillary cluster',
-    status: 'Official Verified'
+    status: 'Example data'
   }
 ];
 

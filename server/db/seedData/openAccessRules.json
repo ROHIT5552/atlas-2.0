@@ -15,7 +15,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-gujarat",
@@ -33,7 +35,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-rajasthan",
@@ -51,7 +55,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-karnataka",
@@ -69,7 +75,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-tamil-nadu",
@@ -87,7 +95,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-telangana",
@@ -105,7 +115,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-andhra-pradesh",
@@ -123,7 +135,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-madhya-pradesh",
@@ -141,7 +155,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-uttar-pradesh",
@@ -159,7 +175,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-haryana",
@@ -177,7 +195,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-punjab",
@@ -195,7 +215,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-delhi",
@@ -213,7 +235,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-chhattisgarh",
@@ -231,7 +255,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-odisha",
@@ -249,7 +275,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-west-bengal",
@@ -267,7 +295,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-uttarakhand",
@@ -285,7 +315,9 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "oa-rules-jharkhand",
@@ -303,6 +335,8 @@
     "single_window_portal": "National Open Access Registry (NOAR) & National Green Energy OA Portal",
     "approval_turnaround_days": 15,
     "priority_order": "1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

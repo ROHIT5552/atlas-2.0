@@ -1,0 +1,47 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+dist-ssr/
+
+# Local configuration and credentials. Commit only the safe template.
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+.pypirc
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Runtime storage and backups, including backups outside server/data.
+server/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+local-admin.txt
+backups/
+outputs/
+*.bak
+*.backup
+
+# Logs, reports and local tool state
+*.log
+coverage/
+test-results/
+playwright-report/
+.railway/
+.vercel/
+.netlify/
+.wrangler/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

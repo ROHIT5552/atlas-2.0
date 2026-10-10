@@ -1,13 +1,15 @@
 {
   "name": "client",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "lint": "oxlint --deny-warnings src/App.jsx src/atlas src/services/atlas.js src/components/ErrorBoundary.jsx",
+    "preview": "vite preview",
+    "format": "prettier --write src/App.jsx src/atlas src/services/atlas.js ../server/atlas/catalogue.js ../server/atlas/knowledge.js ../server/atlas/weknora.js ../server/tests/knowledge.test.js ../server/platform ../server/server.js ../server/tests/platform.test.js ../server/tests/client.test.js ../scripts/check-syntax.js src/components/ErrorBoundary.jsx ../sdk/node/NewRaAtlasClient.js ../server/tests/hosting.test.js ../scripts/package-hosting.js",
+    "format:check": "prettier --check src/App.jsx src/atlas src/services/atlas.js ../server/atlas/catalogue.js ../server/atlas/knowledge.js ../server/atlas/weknora.js ../server/tests/knowledge.test.js ../server/platform ../server/server.js ../server/tests/platform.test.js ../server/tests/client.test.js ../scripts/check-syntax.js src/components/ErrorBoundary.jsx ../sdk/node/NewRaAtlasClient.js ../server/tests/hosting.test.js ../scripts/package-hosting.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -27,6 +29,7 @@
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
     "oxlint": "^1.79.0",
+    "prettier": "3.9.9",
     "vite": "^8.2.2"
   }
 }

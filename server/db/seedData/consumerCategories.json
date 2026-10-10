@@ -13,7 +13,10 @@
       "132 kV",
       "220 kV"
     ],
-    "description": "Continuous chemical, cement, metals, glass, pharma, and automotive manufacturing plants."
+    "description": "Continuous chemical, cement, metals, glass, pharma, and automotive manufacturing plants.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ht-industrial-noncont",
@@ -25,7 +28,10 @@
       "22 kV",
       "33 kV"
     ],
-    "description": "General fabrication, textiles, packaging, plastic molding, and discrete engineering facilities."
+    "description": "General fabrication, textiles, packaging, plastic molding, and discrete engineering facilities.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ht-commercial",
@@ -37,7 +43,10 @@
       "22 kV",
       "33 kV"
     ],
-    "description": "Commercial towers, shopping complexes, IT/ITeS data campuses, corporate offices, large healthcare."
+    "description": "Commercial towers, shopping complexes, IT/ITeS data campuses, corporate offices, large healthcare.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "eht-heavy-industrial",
@@ -51,7 +60,10 @@
       "220 kV",
       "400 kV"
     ],
-    "description": "Heavy energy-intensive metallurgical, chlor-alkali, smelters, and large bulk industrial parks."
+    "description": "Heavy energy-intensive metallurgical, chlor-alkali, smelters, and large bulk industrial parks.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "lt-industrial-md",
@@ -61,7 +73,10 @@
     "voltage_applicability": [
       "415 V"
     ],
-    "description": "Light engineering, food processing, small machine shops, cold storages."
+    "description": "Light engineering, food processing, small machine shops, cold storages.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "lt-commercial-md",
@@ -72,7 +87,10 @@
       "230 V",
       "415 V"
     ],
-    "description": "Retail stores, banks, restaurants, commercial establishments, warehouses."
+    "description": "Retail stores, banks, restaurants, commercial establishments, warehouses.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ev-charging-station",
@@ -84,7 +102,10 @@
       "11 kV",
       "33 kV"
     ],
-    "description": "Dedicated public fast-charging plazas, fleet hubs, and highway battery swapping stations."
+    "description": "Dedicated public fast-charging plazas, fleet hubs, and highway battery swapping stations.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "railway-traction-bulk",
@@ -99,7 +120,10 @@
       "132 kV",
       "220 kV"
     ],
-    "description": "High-speed rail, Indian Railways traction substations, and Urban Metro rail networks."
+    "description": "High-speed rail, Indian Railways traction substations, and Urban Metro rail networks.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "public-water-works",
@@ -111,7 +135,10 @@
       "11 kV",
       "33 kV"
     ],
-    "description": "Municipal water supply pumping stations, sewage treatment plants (STPs), and drainage."
+    "description": "Municipal water supply pumping stations, sewage treatment plants (STPs), and drainage.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "agriculture-ht-lift",
@@ -123,6 +150,9 @@
       "11 kV",
       "33 kV"
     ],
-    "description": "Government and cooperative lift irrigation pumping networks and farm irrigation."
+    "description": "Government and cooperative lift irrigation pumping networks and farm irrigation.",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

@@ -21,7 +21,7 @@ const states = [
     scheduling_framework: '15-minute time block scheduling with MSLDC Kalwa. RE generators >= 5 MW mandatory forecasting & scheduling via QCA.',
     dsm_framework: 'MERC Deviation Settlement Mechanism Regulations 2024 linking intra-state deviation rates with CERC DSM frequency index.',
     discom_count: 4,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -46,7 +46,7 @@ const states = [
     scheduling_framework: 'Mandatory day-ahead and intraday scheduling with Gujarat SLDC with 16 revision slots.',
     dsm_framework: 'GERC Deviation Settlement Mechanism Regulations with commercial pool settlement for generators and OA consumers.',
     discom_count: 5,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -71,7 +71,7 @@ const states = [
     scheduling_framework: 'Day-ahead and intra-day scheduling through RVPNL SLDC with QCA pooling for large solar parks in Bhadla/Jaisalmer.',
     dsm_framework: 'RERC DSM Regulations operated with state deviation pool account.',
     discom_count: 3,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -96,7 +96,7 @@ const states = [
     scheduling_framework: '15-minute scheduling on SLDC portal. RE generators aggregate via Qualified Coordinating Agencies (QCAs).',
     dsm_framework: 'KERC DSM Regulations with deviation settlement accounts settled on weekly cycles.',
     discom_count: 5,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -121,7 +121,7 @@ const states = [
     scheduling_framework: 'Real-time dispatch and 15-min scheduling with TN SLDC; dynamic wind forecasting.',
     dsm_framework: 'TNERC DSM Regulations with specific commercial penalty mechanisms for over/under-injection.',
     discom_count: 1,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -146,7 +146,7 @@ const states = [
     scheduling_framework: 'SLDC scheduling mandatory for generators >= 5 MW; 15-min day ahead and intraday scheduling.',
     dsm_framework: 'TSERC DSM framework aligned with southern regional grid frequency bands.',
     discom_count: 2,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -171,7 +171,7 @@ const states = [
     scheduling_framework: 'Day-ahead scheduling and revision matrix handled by AP SLDC.',
     dsm_framework: 'APERC Forecasting, Scheduling and DSM Regulations for solar and wind generators.',
     discom_count: 3,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -196,7 +196,7 @@ const states = [
     scheduling_framework: 'SLDC Jabalpur manages 15-minute time block scheduling.',
     dsm_framework: 'MPERC Deviation Settlement Mechanism Regulations for grid discipline.',
     discom_count: 3,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -221,7 +221,7 @@ const states = [
     scheduling_framework: 'Mandatory SLDC scheduling via UP SLDC web portal.',
     dsm_framework: 'UPERC DSM Regulations aligned with CERC grid code norms.',
     discom_count: 6,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -246,7 +246,7 @@ const states = [
     scheduling_framework: 'Day-ahead 15-minute scheduling through HVPNL SLDC.',
     dsm_framework: 'HERC DSM framework for commercial settlement of imbalances.',
     discom_count: 2,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -271,7 +271,7 @@ const states = [
     scheduling_framework: 'PSTCL SLDC oversees 15-min scheduling for all OA consumers.',
     dsm_framework: 'PSERC DSM Regulations linking intra-state imbalances to regional pool rates.',
     discom_count: 1,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -296,7 +296,7 @@ const states = [
     scheduling_framework: 'Strict intra-state scheduling managed by Delhi SLDC with 15-min time blocks.',
     dsm_framework: 'DERC Deviation Settlement Mechanism Regulations closely tracking Northern Regional pool.',
     discom_count: 4,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -321,7 +321,7 @@ const states = [
     scheduling_framework: '15-min block scheduling managed through CSPTCL SLDC Raipur.',
     dsm_framework: 'CSERC Deviation Settlement Mechanism Regulations for grid balancing.',
     discom_count: 1,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -346,7 +346,7 @@ const states = [
     scheduling_framework: 'SLDC Bhubaneswar administers 15-min intra-state scheduling.',
     dsm_framework: 'OERC DSM Regulations for commercial settlement of power deviations.',
     discom_count: 4,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -371,7 +371,7 @@ const states = [
     scheduling_framework: 'WB SLDC oversees 15-min scheduling for intra-state grid users.',
     dsm_framework: 'WBERC Deviation Settlement Mechanism Regulations.',
     discom_count: 2,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -396,7 +396,7 @@ const states = [
     scheduling_framework: '15-minute time block scheduling through PTCUL SLDC.',
     dsm_framework: 'UERC Deviation Settlement Mechanism Regulations.',
     discom_count: 1,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   },
   {
@@ -421,7 +421,7 @@ const states = [
     scheduling_framework: '15-min scheduling operated by JUSNL SLDC Ranchi.',
     dsm_framework: 'JSERC Deviation Settlement Mechanism Regulations.',
     discom_count: 2,
-    status: 'Official Verified',
+    status: 'Example data',
     last_updated: '2025-04-01'
   }
 ];

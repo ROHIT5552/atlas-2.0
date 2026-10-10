@@ -24,7 +24,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Maharashtra, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "MERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-gujarat",
@@ -51,7 +53,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Gujarat, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "GERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-rajasthan",
@@ -78,7 +82,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Rajasthan, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 10% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "RERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-karnataka",
@@ -105,7 +111,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Karnataka, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "KERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-tamil-nadu",
@@ -132,7 +140,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Tamil Nadu, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "TNERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-telangana",
@@ -159,7 +169,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Telangana, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "TSERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-andhra-pradesh",
@@ -186,7 +198,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Andhra Pradesh, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "APERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-madhya-pradesh",
@@ -213,7 +227,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Madhya Pradesh, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "MPERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-uttar-pradesh",
@@ -240,7 +256,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Uttar Pradesh, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "UPERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-haryana",
@@ -267,7 +285,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Haryana, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "HERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-punjab",
@@ -294,7 +314,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Punjab, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "PSERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-delhi",
@@ -321,7 +343,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Delhi, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "DERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-chhattisgarh",
@@ -348,7 +372,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Chhattisgarh, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "CSERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-odisha",
@@ -375,7 +401,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Odisha, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "OERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-west-bengal",
@@ -402,7 +430,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In West Bengal, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "WBERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-uttarakhand",
@@ -429,7 +459,9 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Uttarakhand, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "UERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "banking-jharkhand",
@@ -456,6 +488,8 @@
     "settlement_cycle": "15-minute time block reconciliation aggregated on monthly billing cycle",
     "plain_language_summary": "In Jharkhand, captive and green open access consumers can bank surplus renewable generation with the distribution licensee on a monthly settlement cycle. Energy is banked after deducting a 2-5% banking fee. Cross-TOD restrictions apply to protect peak grid supply.",
     "source_order": "JSERC Renewable Energy Banking and Open Access Regulations",
-    "verification_status": "Official Verified"
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

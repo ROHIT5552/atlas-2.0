@@ -32,7 +32,10 @@
       "220 kV"
     ],
     "oa_applicability": "Conventional OA >= 1 MW; GEOA >= 100 kW; Captive No Minimum Capacity",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tata-power-mumbai",
@@ -63,7 +66,10 @@
       "110 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers >= 1 MW and Green OA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "adani-electricity-mumbai",
@@ -93,7 +99,10 @@
       "33 kV"
     ],
     "oa_applicability": "Open access active for commercial and industrial bulk loads",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "best-undertaking",
@@ -122,7 +131,10 @@
       "33 kV"
     ],
     "oa_applicability": "Open access applicable for consumers >= 1 MW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dgvcl",
@@ -153,7 +165,10 @@
       "220 kV"
     ],
     "oa_applicability": "Full OA >= 1 MW; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mgvcl",
@@ -181,7 +196,10 @@
       "132 kV"
     ],
     "oa_applicability": "Active for all HT/EHT categories",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "pgvcl",
@@ -211,7 +229,10 @@
       "220 kV"
     ],
     "oa_applicability": "Extensive wind/solar open access corridor",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ugvcl",
@@ -239,7 +260,10 @@
       "132 kV"
     ],
     "oa_applicability": "Full OA >= 1 MW; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "torrent-power-gujarat",
@@ -269,7 +293,10 @@
       "132 kV"
     ],
     "oa_applicability": "Open access enabled for HT/EHT consumers",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "jvvnl",
@@ -300,7 +327,10 @@
       "220 kV"
     ],
     "oa_applicability": "Conventional OA >= 1 MW; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "avvnl",
@@ -329,7 +359,10 @@
       "132 kV"
     ],
     "oa_applicability": "Active for industrial and mining clusters",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "jdvvnl",
@@ -360,7 +393,10 @@
       "400 kV"
     ],
     "oa_applicability": "Major solar corridor OA hub",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "bescom",
@@ -390,7 +426,10 @@
       "220 kV"
     ],
     "oa_applicability": "High volume OA for Tech Parks & Manufacturing >= 1 MW and GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mescom",
@@ -418,7 +457,10 @@
       "110 kV"
     ],
     "oa_applicability": "Available for HT/EHT industrial users",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "hescom",
@@ -446,7 +488,10 @@
       "220 kV"
     ],
     "oa_applicability": "Wind/Sugar co-gen active corridor",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "gescom",
@@ -474,7 +519,10 @@
       "220 kV"
     ],
     "oa_applicability": "Heavy industrial OA for steel and cement plants",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "cesc-karnataka",
@@ -502,7 +550,10 @@
       "110 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tangedco",
@@ -535,7 +586,10 @@
       "230 kV"
     ],
     "oa_applicability": "Open Access >= 1 MW; Green Energy OA >= 100 kW; Captive Wind/Solar legacy",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tsspdcl",
@@ -565,7 +619,10 @@
       "220 kV"
     ],
     "oa_applicability": "Conventional OA >= 1 MW; GEOA >= 100 kW; Captive Solar/Wind active",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tsnpdcl",
@@ -594,7 +651,10 @@
       "220 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "apspdcl",
@@ -624,7 +684,10 @@
       "220 kV"
     ],
     "oa_applicability": "Conventional OA >= 1 MW; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "apepdcl",
@@ -653,7 +716,10 @@
       "220 kV"
     ],
     "oa_applicability": "High industrial open access utilization",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "apcpdcl",
@@ -681,7 +747,10 @@
       "132 kV"
     ],
     "oa_applicability": "Conventional and Green Energy OA enabled",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mppkvvcl-jabalpur",
@@ -711,7 +780,10 @@
       "220 kV"
     ],
     "oa_applicability": "Conventional OA >= 1 MW; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mppkvvcl-indore",
@@ -740,7 +812,10 @@
       "220 kV"
     ],
     "oa_applicability": "Significant industrial open access penetration in Pithampur & Dewas",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mpmkvvcl-bhopal",
@@ -769,7 +844,10 @@
       "220 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "pvvnl",
@@ -799,7 +877,10 @@
       "220 kV"
     ],
     "oa_applicability": "High volume OA demand in NCR corridor; GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dvvnl",
@@ -826,7 +907,10 @@
       "132 kV"
     ],
     "oa_applicability": "Open access active for industrial glass and foundry clusters",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "mvvnl",
@@ -854,7 +938,10 @@
       "132 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers >= 1 MW and GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "puvvnl",
@@ -883,7 +970,10 @@
       "400 kV"
     ],
     "oa_applicability": "Significant heavy industrial & captive operations in Singrauli-Sonbhadra belt",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "kesco",
@@ -909,7 +999,10 @@
       "33 kV"
     ],
     "oa_applicability": "Open access active for tannery & textile clusters",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "npcl-noida",
@@ -937,7 +1030,10 @@
       "132 kV"
     ],
     "oa_applicability": "Rapidly growing open access corridor for Data Centers & Tech parks",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "dhbvn",
@@ -967,7 +1063,10 @@
       "132 kV"
     ],
     "oa_applicability": "Very heavy open access & GEOA activity in Gurugram, Manesar, and Faridabad industrial parks",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "uhbvn",
@@ -996,7 +1095,10 @@
       "132 kV"
     ],
     "oa_applicability": "Active for Kundli, Rai, Panipat industrial belts",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "pspcl",
@@ -1028,7 +1130,10 @@
       "220 kV"
     ],
     "oa_applicability": "Open access active for large textile, steel induction furnaces, and auto parts in Ludhiana & Mandi Gobindgarh",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "bses-rajdhani",
@@ -1057,7 +1162,10 @@
       "66 kV"
     ],
     "oa_applicability": "Open Access enabled for institutional, commercial malls, and airports (DIAL)",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "bses-yamuna",
@@ -1085,7 +1193,10 @@
       "66 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers >= 1 MW and GEOA >= 100 kW",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tpddl-delhi",
@@ -1113,7 +1224,10 @@
       "66 kV"
     ],
     "oa_applicability": "Active industrial open access in Bawana and Narela industrial estates",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "ndmc-delhi",
@@ -1141,7 +1255,10 @@
       "66 kV"
     ],
     "oa_applicability": "Green OA utilized for government complex decarbonization",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "cspdcl",
@@ -1171,7 +1288,10 @@
       "220 kV"
     ],
     "oa_applicability": "Major heavy industrial OA market for Sponge Iron, Steel, and Aluminium",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tpcodl",
@@ -1200,7 +1320,10 @@
       "220 kV"
     ],
     "oa_applicability": "High EHT open access demand around Angul, Paradeep, and Dhenkanal",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tpwodl",
@@ -1229,7 +1352,10 @@
       "400 kV"
     ],
     "oa_applicability": "Extensive captive & EHT industrial open access in Jharsuguda & Rourkela",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tpnodl",
@@ -1257,7 +1383,10 @@
       "220 kV"
     ],
     "oa_applicability": "Active EHT open access for steel plants in Kalinganagar and mines in Keonjhar",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tpsodl",
@@ -1285,7 +1414,10 @@
       "220 kV"
     ],
     "oa_applicability": "Available for HT/EHT consumers",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "wbsedcl",
@@ -1316,7 +1448,10 @@
       "220 kV"
     ],
     "oa_applicability": "Open access active in Durgapur-Asansol industrial belt and Haldia port cluster",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "cesc-kolkata",
@@ -1345,7 +1480,10 @@
       "132 kV"
     ],
     "oa_applicability": "Open access available for commercial towers, metro, and manufacturing",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "upcl",
@@ -1376,7 +1514,10 @@
       "220 kV"
     ],
     "oa_applicability": "Very active OA in SIDCUL Haridwar & Pantnagar industrial parks",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "jbvnl",
@@ -1406,7 +1547,10 @@
       "220 kV"
     ],
     "oa_applicability": "High demand open access for Sponge Iron, Steel Furnaces, Coal Washeries",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   },
   {
     "id": "tsuil-jamshedpur",
@@ -1434,6 +1578,9 @@
       "132 kV"
     ],
     "oa_applicability": "Open access active for Adityapur auto ancillary cluster",
-    "status": "Official Verified"
+    "status": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template"
   }
 ]

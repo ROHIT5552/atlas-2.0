@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/brand/fonts/instrument-sans-variable.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #07122a;
+  color: #eff3f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  touch-action: manipulation;
+}
+a {
+  text-underline-offset: 3px;
+}
+table {
+  border-collapse: collapse;
+  text-indent: 0;
+}
+pre {
+  font-family: var(--font-mono);
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #415474 #07122a;
+}
+@media print {
+  :root,
+  .atlas-app {
+    color-scheme: light;
+    background: white !important;
+    color: black !important;
+  }
+  .atlas-header,
+  .atlas-sidebar,
+  .atlas-skip,
+  .atlas-app button {
+    display: none !important;
+  }
+  .atlas-layout {
+    display: block !important;
+  }
+  .atlas-main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

@@ -10,10 +10,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://merc.gov.in/documents/MERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-maharashtra-2",
@@ -26,10 +30,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://merc.gov.in/documents/MERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-maharashtra-3",
@@ -42,10 +50,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://merc.gov.in/documents/MERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MERC_OA_2024.pdf"
   },
   {
     "id": "doc-maharashtra-4",
@@ -58,10 +70,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://merc.gov.in/documents/MERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-maharashtra-5",
@@ -74,10 +90,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://merc.gov.in/documents/MERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-maharashtra-6",
@@ -90,10 +110,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://merc.gov.in/documents/MAHATRANSCO (MSETCL)_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MAHATRANSCO (MSETCL)_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-maharashtra-7",
@@ -106,10 +130,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://merc.gov.in/documents/MSLDC (Kalwa, Navi Mumbai)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://merc.gov.in/documents/MSLDC (Kalwa, Navi Mumbai)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-gujarat-8",
@@ -122,10 +150,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://gercin.org/documents/GERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-gujarat-9",
@@ -138,10 +170,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://gercin.org/documents/GERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-gujarat-10",
@@ -154,10 +190,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://gercin.org/documents/GERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GERC_OA_2024.pdf"
   },
   {
     "id": "doc-gujarat-11",
@@ -170,10 +210,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://gercin.org/documents/GERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-gujarat-12",
@@ -186,10 +230,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://gercin.org/documents/GERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-gujarat-13",
@@ -202,10 +250,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://gercin.org/documents/GETCO_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/GETCO_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-gujarat-14",
@@ -218,10 +270,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://gercin.org/documents/Gujarat SLDC (Gotri, Vadodara)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://gercin.org/documents/Gujarat SLDC (Gotri, Vadodara)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-rajasthan-15",
@@ -234,10 +290,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-rajasthan-16",
@@ -250,10 +310,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-rajasthan-17",
@@ -266,10 +330,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RERC_OA_2024.pdf"
   },
   {
     "id": "doc-rajasthan-18",
@@ -282,10 +350,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-rajasthan-19",
@@ -298,10 +370,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-rajasthan-20",
@@ -314,10 +390,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/RVPNL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/RVPNL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-rajasthan-21",
@@ -330,10 +410,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://rerc.rajasthan.gov.in/documents/Rajasthan SLDC (Heerapura, Jaipur)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://rerc.rajasthan.gov.in/documents/Rajasthan SLDC (Heerapura, Jaipur)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-karnataka-22",
@@ -346,10 +430,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-karnataka-23",
@@ -362,10 +450,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-karnataka-24",
@@ -378,10 +470,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KERC_OA_2024.pdf"
   },
   {
     "id": "doc-karnataka-25",
@@ -394,10 +490,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-karnataka-26",
@@ -410,10 +510,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-karnataka-27",
@@ -426,10 +530,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://kerc.karnataka.gov.in/documents/KPTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/KPTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-karnataka-28",
@@ -442,10 +550,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://kerc.karnataka.gov.in/documents/Karnataka SLDC (Race Course Road, Bengaluru)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://kerc.karnataka.gov.in/documents/Karnataka SLDC (Race Course Road, Bengaluru)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-tamil-nadu-29",
@@ -458,10 +570,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://tnerc.gov.in/documents/TNERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TNERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-tamil-nadu-30",
@@ -474,10 +590,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://tnerc.gov.in/documents/TNERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TNERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-tamil-nadu-31",
@@ -490,10 +610,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://tnerc.gov.in/documents/TNERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TNERC_OA_2024.pdf"
   },
   {
     "id": "doc-tamil-nadu-32",
@@ -506,10 +630,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://tnerc.gov.in/documents/TNERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TNERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-tamil-nadu-33",
@@ -522,10 +650,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://tnerc.gov.in/documents/TNERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TNERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-tamil-nadu-34",
@@ -538,10 +670,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://tnerc.gov.in/documents/TANTRANSCO_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/TANTRANSCO_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-tamil-nadu-35",
@@ -554,10 +690,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://tnerc.gov.in/documents/Tamil Nadu SLDC (Chennai)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tnerc.gov.in/documents/Tamil Nadu SLDC (Chennai)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-telangana-36",
@@ -570,10 +710,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://tserc.gov.in/documents/TSERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-telangana-37",
@@ -586,10 +730,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://tserc.gov.in/documents/TSERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-telangana-38",
@@ -602,10 +750,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://tserc.gov.in/documents/TSERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSERC_OA_2024.pdf"
   },
   {
     "id": "doc-telangana-39",
@@ -618,10 +770,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://tserc.gov.in/documents/TSERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-telangana-40",
@@ -634,10 +790,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://tserc.gov.in/documents/TSERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-telangana-41",
@@ -650,10 +810,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://tserc.gov.in/documents/TSTRANSCO_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/TSTRANSCO_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-telangana-42",
@@ -666,10 +830,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://tserc.gov.in/documents/Telangana SLDC (Vidyut Soudha, Hyderabad)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://tserc.gov.in/documents/Telangana SLDC (Vidyut Soudha, Hyderabad)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-andhra-pradesh-43",
@@ -682,10 +850,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://aperc.gov.in/documents/APERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-andhra-pradesh-44",
@@ -698,10 +870,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://aperc.gov.in/documents/APERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-andhra-pradesh-45",
@@ -714,10 +890,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://aperc.gov.in/documents/APERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APERC_OA_2024.pdf"
   },
   {
     "id": "doc-andhra-pradesh-46",
@@ -730,10 +910,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://aperc.gov.in/documents/APERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-andhra-pradesh-47",
@@ -746,10 +930,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://aperc.gov.in/documents/APERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-andhra-pradesh-48",
@@ -762,10 +950,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://aperc.gov.in/documents/APTRANSCO_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/APTRANSCO_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-andhra-pradesh-49",
@@ -778,10 +970,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://aperc.gov.in/documents/AP SLDC (Gunadala, Vijayawada)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://aperc.gov.in/documents/AP SLDC (Gunadala, Vijayawada)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-madhya-pradesh-50",
@@ -794,10 +990,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://mperc.in/documents/MPERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-madhya-pradesh-51",
@@ -810,10 +1010,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://mperc.in/documents/MPERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-madhya-pradesh-52",
@@ -826,10 +1030,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://mperc.in/documents/MPERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPERC_OA_2024.pdf"
   },
   {
     "id": "doc-madhya-pradesh-53",
@@ -842,10 +1050,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://mperc.in/documents/MPERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-madhya-pradesh-54",
@@ -858,10 +1070,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://mperc.in/documents/MPERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-madhya-pradesh-55",
@@ -874,10 +1090,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://mperc.in/documents/MPPTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MPPTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-madhya-pradesh-56",
@@ -890,10 +1110,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://mperc.in/documents/MP SLDC (Nayagaon, Jabalpur)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://mperc.in/documents/MP SLDC (Nayagaon, Jabalpur)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-uttar-pradesh-57",
@@ -906,10 +1130,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://uperc.org/documents/UPERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-uttar-pradesh-58",
@@ -922,10 +1150,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://uperc.org/documents/UPERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-uttar-pradesh-59",
@@ -938,10 +1170,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://uperc.org/documents/UPERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPERC_OA_2024.pdf"
   },
   {
     "id": "doc-uttar-pradesh-60",
@@ -954,10 +1190,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://uperc.org/documents/UPERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-uttar-pradesh-61",
@@ -970,10 +1210,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://uperc.org/documents/UPERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-uttar-pradesh-62",
@@ -986,10 +1230,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://uperc.org/documents/UPPTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPPTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-uttar-pradesh-63",
@@ -1002,10 +1250,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://uperc.org/documents/UPSLDC (Vibhuti Khand, Lucknow)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uperc.org/documents/UPSLDC (Vibhuti Khand, Lucknow)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-haryana-64",
@@ -1018,10 +1270,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://herc.gov.in/documents/HERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-haryana-65",
@@ -1034,10 +1290,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://herc.gov.in/documents/HERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-haryana-66",
@@ -1050,10 +1310,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://herc.gov.in/documents/HERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HERC_OA_2024.pdf"
   },
   {
     "id": "doc-haryana-67",
@@ -1066,10 +1330,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://herc.gov.in/documents/HERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-haryana-68",
@@ -1082,10 +1350,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://herc.gov.in/documents/HERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-haryana-69",
@@ -1098,10 +1370,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://herc.gov.in/documents/HVPNL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/HVPNL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-haryana-70",
@@ -1114,10 +1390,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://herc.gov.in/documents/Haryana SLDC (Sewah, Panipat)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://herc.gov.in/documents/Haryana SLDC (Sewah, Panipat)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-punjab-71",
@@ -1130,10 +1410,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-punjab-72",
@@ -1146,10 +1430,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-punjab-73",
@@ -1162,10 +1450,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSERC_OA_2024.pdf"
   },
   {
     "id": "doc-punjab-74",
@@ -1178,10 +1470,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-punjab-75",
@@ -1194,10 +1490,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-punjab-76",
@@ -1210,10 +1510,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://pserc.punjab.gov.in/documents/PSTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/PSTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-punjab-77",
@@ -1226,10 +1530,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://pserc.punjab.gov.in/documents/Punjab SLDC (Patiala)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://pserc.punjab.gov.in/documents/Punjab SLDC (Patiala)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-delhi-78",
@@ -1242,10 +1550,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://derc.gov.in/documents/DERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-delhi-79",
@@ -1258,10 +1570,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://derc.gov.in/documents/DERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-delhi-80",
@@ -1274,10 +1590,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://derc.gov.in/documents/DERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DERC_OA_2024.pdf"
   },
   {
     "id": "doc-delhi-81",
@@ -1290,10 +1610,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://derc.gov.in/documents/DERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-delhi-82",
@@ -1306,10 +1630,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://derc.gov.in/documents/DERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-delhi-83",
@@ -1322,10 +1650,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://derc.gov.in/documents/DTL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/DTL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-delhi-84",
@@ -1338,10 +1670,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://derc.gov.in/documents/Delhi SLDC (Minto Road, New Delhi)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://derc.gov.in/documents/Delhi SLDC (Minto Road, New Delhi)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-chhattisgarh-85",
@@ -1354,10 +1690,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://cserc.gov.in/documents/CSERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-chhattisgarh-86",
@@ -1370,10 +1710,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://cserc.gov.in/documents/CSERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-chhattisgarh-87",
@@ -1386,10 +1730,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://cserc.gov.in/documents/CSERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSERC_OA_2024.pdf"
   },
   {
     "id": "doc-chhattisgarh-88",
@@ -1402,10 +1750,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://cserc.gov.in/documents/CSERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-chhattisgarh-89",
@@ -1418,10 +1770,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://cserc.gov.in/documents/CSERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-chhattisgarh-90",
@@ -1434,10 +1790,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://cserc.gov.in/documents/CSPTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/CSPTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-chhattisgarh-91",
@@ -1450,10 +1810,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://cserc.gov.in/documents/Chhattisgarh SLDC (Danganiya, Raipur)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://cserc.gov.in/documents/Chhattisgarh SLDC (Danganiya, Raipur)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-odisha-92",
@@ -1466,10 +1830,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://oerc.gov.in/documents/OERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-odisha-93",
@@ -1482,10 +1850,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://oerc.gov.in/documents/OERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-odisha-94",
@@ -1498,10 +1870,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://oerc.gov.in/documents/OERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OERC_OA_2024.pdf"
   },
   {
     "id": "doc-odisha-95",
@@ -1514,10 +1890,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://oerc.gov.in/documents/OERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-odisha-96",
@@ -1530,10 +1910,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://oerc.gov.in/documents/OERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-odisha-97",
@@ -1546,10 +1930,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://oerc.gov.in/documents/OPTCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/OPTCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-odisha-98",
@@ -1562,10 +1950,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://oerc.gov.in/documents/Odisha SLDC (Mancheswar, Bhubaneswar)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://oerc.gov.in/documents/Odisha SLDC (Mancheswar, Bhubaneswar)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-west-bengal-99",
@@ -1578,10 +1970,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://wberc.gov.in/documents/WBERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-west-bengal-100",
@@ -1594,10 +1990,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://wberc.gov.in/documents/WBERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-west-bengal-101",
@@ -1610,10 +2010,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://wberc.gov.in/documents/WBERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBERC_OA_2024.pdf"
   },
   {
     "id": "doc-west-bengal-102",
@@ -1626,10 +2030,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://wberc.gov.in/documents/WBERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-west-bengal-103",
@@ -1642,10 +2050,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://wberc.gov.in/documents/WBERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-west-bengal-104",
@@ -1658,10 +2070,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://wberc.gov.in/documents/WBSETCL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WBSETCL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-west-bengal-105",
@@ -1674,10 +2090,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://wberc.gov.in/documents/WB SLDC (Howrah _ Kolkata)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://wberc.gov.in/documents/WB SLDC (Howrah _ Kolkata)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-uttarakhand-106",
@@ -1690,10 +2110,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://uerc.gov.in/documents/UERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/UERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-uttarakhand-107",
@@ -1706,10 +2130,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://uerc.gov.in/documents/UERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/UERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-uttarakhand-108",
@@ -1722,10 +2150,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://uerc.gov.in/documents/UERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/UERC_OA_2024.pdf"
   },
   {
     "id": "doc-uttarakhand-109",
@@ -1738,10 +2170,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://uerc.gov.in/documents/UERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/UERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-uttarakhand-110",
@@ -1754,10 +2190,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://uerc.gov.in/documents/UERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/UERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-uttarakhand-111",
@@ -1770,10 +2210,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://uerc.gov.in/documents/PTCUL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/PTCUL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-uttarakhand-112",
@@ -1786,10 +2230,14 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://uerc.gov.in/documents/Uttarakhand SLDC (Dehradun)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://uerc.gov.in/documents/Uttarakhand SLDC (Dehradun)_SCH_OA_2024.pdf"
   },
   {
     "id": "doc-jharkhand-113",
@@ -1802,10 +2250,14 @@
     "effective_date": "2025-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 4.8,
-    "download_url": "https://jserc.org/documents/JSERC_TO_2024_01.pdf",
+    "download_url": null,
     "summary": "Comprehensive Multi-Year Retail Tariff Order for state distribution licensees covering FY 2025-26 tariff schedules, demand charges, TOD slots, and Cross Subsidy Surcharges.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JSERC_TO_2024_01.pdf"
   },
   {
     "id": "doc-jharkhand-114",
@@ -1818,10 +2270,14 @@
     "effective_date": "2023-09-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.9,
-    "download_url": "https://jserc.org/documents/JSERC_GEOA_REG-2023.pdf",
+    "download_url": null,
     "summary": "State framework aligned with Ministry of Power GEOA Rules allowing 100 kW minimum demand, uniform charges, and single-window approval registry.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JSERC_GEOA_REG-2023.pdf"
   },
   {
     "id": "doc-jharkhand-115",
@@ -1834,10 +2290,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.6,
-    "download_url": "https://jserc.org/documents/JSERC_OA_2024.pdf",
+    "download_url": null,
     "summary": "Detailed terms and conditions for grant of Short-Term, Medium-Term, and Long-Term Open Access on transmission and distribution systems.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JSERC_OA_2024.pdf"
   },
   {
     "id": "doc-jharkhand-116",
@@ -1850,10 +2310,14 @@
     "effective_date": "2024-06-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.4,
-    "download_url": "https://jserc.org/documents/JSERC_RE-BANK_2024.pdf",
+    "download_url": null,
     "summary": "Governing rules for energy banking, banking charges, TOD cross-settlement restrictions, and end-of-year surplus compensation.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JSERC_RE-BANK_2024.pdf"
   },
   {
     "id": "doc-jharkhand-117",
@@ -1866,10 +2330,14 @@
     "effective_date": "2024-04-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 3.1,
-    "download_url": "https://jserc.org/documents/JSERC_DSM_2024_04.pdf",
+    "download_url": null,
     "summary": "Operational regulations governing 15-minute time block scheduling, RE forecasting, error tolerance bands (±10%), and state deviation pool settlement.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JSERC_DSM_2024_04.pdf"
   },
   {
     "id": "doc-jharkhand-118",
@@ -1882,10 +2350,14 @@
     "effective_date": "2024-07-15",
     "expiry_date": "2027-03-31",
     "file_size_mb": 2.2,
-    "download_url": "https://jserc.org/documents/JUSNL_PROC_CONN_2024.pdf",
+    "download_url": null,
     "summary": "Technical specifications for substation bay allocation, dedicated feeder construction, telemetry SCADA integration, and check metering.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/JUSNL_PROC_CONN_2024.pdf"
   },
   {
     "id": "doc-jharkhand-119",
@@ -1898,9 +2370,13 @@
     "effective_date": "2024-03-01",
     "expiry_date": "2027-03-31",
     "file_size_mb": 1.8,
-    "download_url": "https://jserc.org/documents/Jharkhand SLDC (Kusai Colony, Ranchi)_SCH_OA_2024.pdf",
+    "download_url": null,
     "summary": "Operating procedure for QCA registration, day-ahead schedule submissions, 16 revision windows, and real-time curtailment priority.",
-    "status": "Active",
-    "verification_badge": "Official Verified"
+    "status": "Example data",
+    "verification_badge": "Example data",
+    "verification_status": "Example data",
+    "review_status": "example",
+    "data_origin": "generated-template",
+    "template_url": "https://jserc.org/documents/Jharkhand SLDC (Kusai Colony, Ranchi)_SCH_OA_2024.pdf"
   }
 ]

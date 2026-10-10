@@ -236,7 +236,7 @@ states.forEach(state => {
     single_window_portal: 'National Open Access Registry (NOAR) & National Green Energy OA Portal',
     approval_turnaround_days: 15,
     priority_order: '1. Must Run RE / Captive, 2. Long-term OA, 3. Medium-term OA, 4. Short-term OA',
-    verification_status: 'Official Verified'
+    verification_status: 'Example data'
   });
 
   // Voltage-wise Technical Loss Rules
@@ -261,7 +261,7 @@ states.forEach(state => {
       effective_until: '2026-03-31',
       financial_year: 'FY 2025-26',
       source: `${state.regulator_code} Transmission and Wheeling Tariff Order`,
-      verification_status: 'Official Verified'
+      verification_status: 'Example data'
     });
   });
 });
@@ -308,7 +308,7 @@ discoms.forEach(discom => {
       effective_until: '2026-03-31',
       financial_year: 'FY 2025-26',
       source_document: `${discom.code} Open Access Schedule FY 2025-26`,
-      verification_status: 'Official Verified'
+      verification_status: 'Example data'
     });
   });
 });
