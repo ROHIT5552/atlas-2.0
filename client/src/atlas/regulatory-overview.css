@@ -37,7 +37,7 @@
 }
 .atlas-reg-toolbar p svg {
   flex-shrink: 0;
-  color: #82d6d0;
+  color: var(--atlas-accent);
   margin-top: 2px;
 }
 .atlas-reg-context {
@@ -86,38 +86,56 @@
 .atlas-reg-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid var(--atlas-line);
-  margin-bottom: 30px;
-  background: #0a1931;
+  gap: 14px;
+  margin-bottom: 24px;
 }
-.atlas-app .atlas-reg-metrics button {
+.atlas-app .atlas-reg-metric {
   min-width: 0;
+  min-height: 132px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 10px;
-  padding: 20px 18px;
-  border: 0;
-  border-right: 1px solid var(--atlas-line);
-  border-radius: 0;
-  background: transparent;
+  gap: 9px;
+  padding: 17px;
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-surface);
   text-align: left;
+  --metric-color: var(--atlas-accent);
 }
-.atlas-app .atlas-reg-metrics button:last-child {
-  border-right: 0;
+.atlas-app .atlas-reg-metric:hover {
+  border-color: var(--atlas-control-line);
+  background: var(--atlas-panel);
 }
-.atlas-app .atlas-reg-metrics button:hover {
-  background: #132640;
+.atlas-app .atlas-reg-metric[data-tone="amber"] {
+  --metric-color: var(--atlas-warning);
 }
-.atlas-reg-metrics button > span {
+.atlas-app .atlas-reg-metric[data-tone="green"] {
+  --metric-color: var(--atlas-success);
+}
+.atlas-app .atlas-reg-metric[data-tone="lavender"] {
+  --metric-color: #cabaef;
+}
+.atlas-reg-metric-label {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 6px;
   font-size: 13px;
-  color: #d5deeb;
+  line-height: 1.35;
+  color: var(--atlas-ink);
+}
+.atlas-reg-metric-label svg {
+  color: var(--metric-color);
 }
 .atlas-reg-metrics strong {
-  font-size: 29px;
-  line-height: 1.1;
-  font-weight: 600;
+  color: var(--metric-color);
+  font-size: 31px;
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 .atlas-reg-metrics em,
@@ -187,7 +205,7 @@
 }
 .atlas-reg-bar-link svg {
   margin-left: 0 !important;
-  color: #82d6d0;
+  color: var(--atlas-accent);
 }
 .atlas-reg-bar {
   display: block;
@@ -499,12 +517,6 @@
   .atlas-reg-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .atlas-app .atlas-reg-metrics button:nth-child(2) {
-    border-right: 0;
-  }
-  .atlas-app .atlas-reg-metrics button:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--atlas-line);
-  }
 }
 @media (max-width: 600px) {
   .atlas-reg-toolbar {
@@ -605,4 +617,73 @@
 }
 .atlas-reg-source-check p {
   margin-block: 0.35rem;
+}
+
+.atlas-overview-intro {
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 22px;
+  background: linear-gradient(112deg, #161f39, var(--atlas-surface) 68%);
+  border: 1px solid var(--atlas-line);
+  border-radius: 16px;
+}
+.atlas-overview-intro h1 {
+  margin: 0;
+  letter-spacing: -0.035em;
+  font-size: 2.3rem;
+}
+.atlas-overview-intro p {
+  margin: 9px 0 0;
+  max-width: 62ch;
+}
+.atlas-overview-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.atlas-app .atlas-overview-actions a {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--atlas-control-line);
+  border-radius: 999px;
+  color: var(--atlas-ink);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 620;
+}
+.atlas-app .atlas-overview-actions a svg {
+  margin: 0;
+}
+.atlas-app .atlas-overview-actions .atlas-overview-primary {
+  background: var(--atlas-accent-strong);
+  border-color: #5579cd;
+}
+.atlas-app .atlas-overview-actions .atlas-overview-primary:hover {
+  background: #395eac;
+}
+.atlas-app .atlas-overview-actions .atlas-overview-secondary {
+  background: var(--atlas-panel);
+  color: var(--atlas-accent);
+}
+.atlas-app .atlas-overview-actions .atlas-overview-secondary:hover {
+  background: var(--atlas-raised);
+}
+.atlas-reg-overview > .atlas-map {
+  margin-bottom: 28px;
+}
+.atlas-reg-overview .atlas-map h2 svg {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .atlas-overview-intro {
+    gap: 16px;
+    padding: 18px;
+  }
+  .atlas-overview-intro h1 {
+    font-size: 1.8rem;
+  }
 }

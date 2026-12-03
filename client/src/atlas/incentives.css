@@ -117,7 +117,7 @@
 .atlas-benefit-slots strong {
   display: block;
   margin-bottom: 4px;
-  color: #eff3f8;
+  color: var(--atlas-ink);
   font-size: 13px;
 }
 .atlas-benefit-coverage {

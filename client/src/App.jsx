@@ -1,6 +1,6 @@
 import { label, fmt } from "./atlas/format";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, LogOut, Download } from "lucide-react";
+import { ArrowRight, LogOut, Download, LockKeyhole } from "lucide-react";
 import { request, query, download } from "./services/atlas";
 import {
   Field,
@@ -15,6 +15,7 @@ import Search from "./atlas/Search";
 import Catalogue from "./atlas/Library";
 import Navigation from "./atlas/Navigation";
 import DataQuality from "./atlas/DataQuality";
+import ContextActions from "./atlas/ContextActions";
 import {
   PAGES,
   LIBRARY_PAGES,
@@ -85,16 +86,31 @@ function App() {
   const context = loc.context,
     fingerprint = JSON.stringify(context),
     isReady = !!bootstrap;
-  function navigate(page, c = context, viewParams = {}) {
+  const currentPage = PAGES.find((page) => page.key === loc.page);
+  function navigate(page, c = context, viewParams = {}, hash = "") {
     const destination = page === "library" ? "tariffs" : page;
     const search = new URLSearchParams(location.search);
     if (destination !== "review") search.delete("source_id");
     for (const [key, value] of Object.entries(viewParams))
       search.set(key, value);
-    history.pushState({}, "", pageHref(destination, c, search.toString()));
+    history.pushState(
+      {},
+      "",
+      pageHref(destination, c, search.toString()) + hash,
+    );
     setLoc({ page: destination, context: c });
     if (destination !== loc.page)
       window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  function openCoverageMap() {
+    if (loc.page !== "overview") {
+      navigate("overview", context, {}, "#india-coverage");
+      return;
+    }
+    if (location.hash !== "#india-coverage") location.hash = "india-coverage";
+    const map = document.getElementById("india-coverage");
+    map?.scrollIntoView({ block: "start" });
+    map?.focus({ preventScroll: true });
   }
   function changeBrowseContext(fields) {
     const next = { ...context, ...fields };
@@ -112,7 +128,13 @@ function App() {
       next.voltage_level = "";
       delete next.connection_type;
     }
-    if (JSON.stringify(next) !== fingerprint) navigate(loc.page, next);
+    if (JSON.stringify(next) !== fingerprint)
+      navigate(
+        loc.page,
+        next,
+        {},
+        location.hash === "#india-coverage" ? location.hash : "",
+      );
     else setLoc((currentLocation) => ({ ...currentLocation }));
   }
   function changeContext(fields) {
@@ -147,7 +169,9 @@ function App() {
         ),
       );
     }
-    main.current?.focus({ preventScroll: true });
+    if (location.hash !== "#india-coverage") {
+      main.current?.focus({ preventScroll: true });
+    }
     document.title = `${PAGES.find((page) => page.key === loc.page)?.title || "Workspace"} · NewRa Atlas`;
   }, [loc.page, isReady]);
   useEffect(() => {
@@ -265,13 +289,25 @@ function App() {
           onClick={() => navigate("overview")}
           aria-label="NewRa Atlas home"
         >
-          <span className="atlas-mark">N</span>
+          <img
+            className="atlas-mark"
+            src="/brand/newra-symbol-aqua.png"
+            alt=""
+            width="32"
+            height="32"
+          />
           <span>
             NewRa <strong>Atlas</strong>
           </span>
         </button>
-        <Search onSelect={selectSearch} />
+        <Search
+          onSelect={selectSearch}
+          onNavigate={navigate}
+          onCoverageMap={openCoverageMap}
+          currentPage={loc.page}
+        />
         <span className="atlas-account">
+          <LockKeyhole size={13} aria-hidden="true" />
           {user ? `${user.username} · ${user.role}` : "Read-only access"}
         </span>
         {user ? (
@@ -298,10 +334,19 @@ function App() {
         <Navigation page={loc.page} context={context} navigate={navigate} />
         <main id="atlas-main" className="atlas-main" ref={main} tabIndex={-1}>
           <Notice error={!!startupError}>{startupError}</Notice>
-          <div className="atlas-page-heading">
-            <h1>{PAGES.find((page) => page.key === loc.page)?.title}</h1>
-            <p>{PAGES.find((page) => page.key === loc.page)?.description}</p>
-          </div>
+          {loc.page !== "overview" && (
+            <>
+              <div className="atlas-page-heading">
+                <h1>{currentPage?.title}</h1>
+                <p>{currentPage?.description}</p>
+              </div>
+              <ContextActions
+                page={loc.page}
+                context={context}
+                navigate={navigate}
+              />
+            </>
+          )}
           {["workspace", "scenarios"].includes(loc.page) && (
             <details
               className="atlas-context-fold"

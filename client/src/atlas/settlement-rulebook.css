@@ -48,7 +48,7 @@
 }
 .atlas-rule-flow li::before {
   content: counter(settlement-step);
-  color: #73d9d4;
+  color: var(--atlas-accent);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

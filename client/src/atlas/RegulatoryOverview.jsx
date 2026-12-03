@@ -1,6 +1,11 @@
 import { useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowRight,
+  CalendarDays,
+  ClipboardCheck,
+  FileSearch,
+  MapPin,
   CheckCircle2,
   CircleDashed,
   Download,
@@ -12,6 +17,7 @@ import {
 import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
 import { Empty, Field, Notice } from "./Common";
+import AtlasMap from "./AtlasMap";
 import { fmt, label } from "./format";
 import { coverageSummary } from "./brain-map-data";
 import { pageHref } from "./routes";
@@ -311,17 +317,50 @@ export function ChangeRegister({ context }) {
   );
 }
 
+function OverviewMetric({
+  label,
+  value,
+  total,
+  detail,
+  icon: Icon,
+  tone,
+  onClick,
+  disabled,
+}) {
+  return (
+    <button
+      className="atlas-reg-metric"
+      data-tone={tone}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      <span className="atlas-reg-metric-label">
+        {label}
+        <Icon size={16} aria-hidden="true" />
+      </span>
+      <strong>
+        {fmt(value)}
+        {total !== undefined && <em> / {fmt(total)}</em>}
+      </strong>
+      <small>{detail}</small>
+    </button>
+  );
+}
+
 export default function RegulatoryOverview({
   context,
   bootstrap,
   onContextChange,
   navigate,
 }) {
-  const { data, error, busy, retry } = useReference("/regulatory-overview", {
-    state_id: context.state_id,
-    discom_id: context.discom_id,
-    assessment_date: context.assessment_date,
-  });
+  const { data, previousData, error, busy, retry } = useReference(
+    "/regulatory-overview",
+    {
+      state_id: context.state_id,
+      discom_id: context.discom_id,
+      assessment_date: context.assessment_date,
+    },
+  );
   const [sourceFilter, setSourceFilter] = useState("pending");
   const [search, setSearch] = useState("");
   const [sourceLimit, setSourceLimit] = useState(6);
@@ -338,7 +377,12 @@ export default function RegulatoryOverview({
     setSourceLimit(6);
     focus(register);
   }
-  const registry = data?.registry;
+  const nationalOverview =
+    data ??
+    (busy && previousData?.assessment_date === context.assessment_date
+      ? previousData
+      : null);
+  const registry = nationalOverview?.registry;
   const sources =
     data?.sources.filter(
       (source) =>
@@ -355,6 +399,32 @@ export default function RegulatoryOverview({
   const summaries = data ? coverageSummary(data.coverage) : [];
   return (
     <div className="atlas-reg-overview">
+      <section
+        className="atlas-overview-intro"
+        aria-labelledby="atlas-overview-title"
+      >
+        <div>
+          <h1 id="atlas-overview-title">Regulatory overview</h1>
+          <p>
+            Find applicable electricity rules, tariff schedules and official
+            evidence across India.
+          </p>
+        </div>
+        <div className="atlas-overview-actions">
+          <JumpLink
+            page="workspace"
+            context={context}
+            navigate={navigate}
+            className="atlas-overview-primary"
+          >
+            Explore applicability
+          </JumpLink>
+          <a href="#india-coverage" className="atlas-overview-secondary">
+            <MapPin size={16} aria-hidden="true" /> India coverage map
+            <ArrowDown size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
       <div className="atlas-reg-toolbar">
         <p>
           <ShieldCheck size={18} aria-hidden="true" />
@@ -381,7 +451,7 @@ export default function RegulatoryOverview({
       />
       {error ? (
         <ReadError error={error} retry={retry} />
-      ) : busy ? (
+      ) : !nationalOverview ? (
         <OverviewLoading />
       ) : (
         <>
@@ -391,39 +461,65 @@ export default function RegulatoryOverview({
                 ? "Published contexts available"
                 : "Research library · review pending"}
             </ReviewStatus>
-            <span>All-India register · validity on {data.assessment_date}</span>
+            <span>
+              All-India register · validity on{" "}
+              {nationalOverview.assessment_date}
+            </span>
           </div>
           <div
             className="atlas-reg-metrics"
             aria-label="National regulatory KPIs"
+            aria-busy={busy}
           >
-            <button onClick={() => focus(published)}>
-              <span>Published rule sets</span>
-              <strong>{fmt(registry.active_validated_packages)}</strong>
-              <small>Active and validated on the selected date</small>
-            </button>
-            <button onClick={() => showSources("reviewed")}>
-              <span>Independently reviewed</span>
-              <strong>
-                {fmt(registry.reviewed_sources)}
-                <em> / {fmt(registry.registered_sources)}</em>
-              </strong>
-              <small>Documents in the registered-source inventory</small>
-            </button>
-            <button onClick={() => showSources("pending")}>
-              <span>Sources awaiting review</span>
-              <strong>{fmt(registry.pending_sources)}</strong>
-              <small>Research registration does not approve a rule</small>
-            </button>
-            <button onClick={() => showSources("checks")}>
-              <span>Review calendar gaps</span>
-              <strong>{fmt(registry.checks_without_schedule)}</strong>
-              <small>
-                No check date · {registry.overdue_checks} overdue ·{" "}
-                {registry.checks_due_today} due today
-              </small>
-            </button>
+            <OverviewMetric
+              label="Published rule sets"
+              value={registry.active_validated_packages}
+              detail="Active and validated on the selected date"
+              icon={ShieldCheck}
+              tone="blue"
+              disabled={busy}
+              onClick={() => focus(published)}
+            />
+            <OverviewMetric
+              label="Independently reviewed"
+              value={registry.reviewed_sources}
+              total={registry.registered_sources}
+              detail="Documents in the registered-source inventory"
+              icon={ClipboardCheck}
+              tone="green"
+              disabled={busy}
+              onClick={() => showSources("reviewed")}
+            />
+            <OverviewMetric
+              label="Sources awaiting review"
+              value={registry.pending_sources}
+              detail="Research registration does not approve a rule"
+              icon={FileSearch}
+              tone="amber"
+              disabled={busy}
+              onClick={() => showSources("pending")}
+            />
+            <OverviewMetric
+              label="Review calendar gaps"
+              value={registry.checks_without_schedule}
+              detail={`No check date · ${registry.overdue_checks} overdue · ${registry.checks_due_today} due today`}
+              icon={CalendarDays}
+              tone="lavender"
+              disabled={busy}
+              onClick={() => showSources("checks")}
+            />
           </div>
+        </>
+      )}
+      <AtlasMap
+        bootstrap={bootstrap}
+        context={context}
+        onContextChange={onContextChange}
+        navigate={navigate}
+        coverage={data?.coverage}
+      />
+      {data && (
+        <>
           <section
             className="atlas-reg-recheck"
             aria-label="Official-source recheck results"

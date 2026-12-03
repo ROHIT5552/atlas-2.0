@@ -111,7 +111,7 @@
   border: 1px solid #3b506e;
   border-radius: 12px;
   background: #0d1e37;
-  color: #eff3f8;
+  color: var(--atlas-ink);
   z-index: 1;
 }
 .atlas-app .atlas-brain-node:hover {
@@ -130,8 +130,8 @@
   border-color: #559c80;
 }
 .atlas-app .atlas-brain-node.dimmed {
-  background: #09162d;
-  border-color: #263653;
+  background: var(--atlas-surface);
+  border-color: var(--atlas-line);
 }
 .atlas-brain-node-title {
   display: flex;
@@ -154,7 +154,7 @@
 }
 .atlas-brain-node-count b {
   font-variant-numeric: tabular-nums;
-  color: #eff3f8;
+  color: var(--atlas-ink);
   font-weight: 650;
 }
 .atlas-brain-node small {
@@ -312,7 +312,7 @@
   margin: 0;
   max-height: 460px;
   overflow-y: auto;
-  scrollbar-color: #415474 #09162d;
+  scrollbar-color: var(--atlas-control-line) var(--atlas-surface);
 }
 .atlas-brain-records li {
   margin: 0;
@@ -428,7 +428,7 @@
   max-width: 100%;
   max-height: 650px;
   margin-top: 20px;
-  scrollbar-color: #415474 #09162d;
+  scrollbar-color: var(--atlas-control-line) var(--atlas-surface);
 }
 .atlas-app .atlas-brain-matrix {
   min-width: 840px;
@@ -457,7 +457,7 @@
   min-width: 200px;
   position: sticky;
   left: 0;
-  background: #09162d;
+  background: var(--atlas-surface);
   z-index: 2;
 }
 .atlas-app .atlas-brain-matrix thead th:first-child {

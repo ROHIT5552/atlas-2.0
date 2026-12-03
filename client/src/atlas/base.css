@@ -8,8 +8,24 @@
   color-scheme: dark;
   font-family: "Instrument Sans", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
-  background: #07122a;
-  color: #eff3f8;
+  --atlas-canvas: #0b1020;
+  --atlas-surface: #11182b;
+  --atlas-panel: #151f35;
+  --atlas-raised: #1a2743;
+  --atlas-input: #0d1629;
+  --atlas-line: #293650;
+  --atlas-border: var(--atlas-line);
+  --atlas-control-line: #506386;
+  --atlas-ink: #f1f5ff;
+  --atlas-muted: #aebbd3;
+  --atlas-accent: #adc1ff;
+  --atlas-accent-strong: #2b4b92;
+  --atlas-focus: #b2cbff;
+  --atlas-success: #87e6c2;
+  --atlas-warning: #ffd095;
+  --atlas-radius: 12px;
+  background: var(--atlas-canvas);
+  color: var(--atlas-ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -48,7 +64,7 @@ svg {
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: #415474 #07122a;
+  scrollbar-color: var(--atlas-control-line) var(--atlas-canvas);
 }
 @media print {
   :root,
