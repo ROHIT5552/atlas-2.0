@@ -1,6 +1,11 @@
 const { resolve, requireResolution, validatePackage } = require("./resolver");
 const { AtlasError, context, text, voltageMatches } = require("./validation");
 const calc = require("./calculations");
+const {
+  networkLosses,
+  simulateLosses,
+  lossStages,
+} = require("./network-losses");
 const { reviewCoverage } = require("./regulatory-review");
 function createService(store) {
   const resolution = (input) =>
@@ -95,17 +100,23 @@ function createService(store) {
     },
     calculate(kind, input) {
       if (kind === "change") return calc.change(input);
+      if (kind === "loss-scenario") return simulateLosses(input);
       const r = requireResolution(resolution(input));
       const neededScope = {
         bill: "bill",
         settlement: "settlement",
         "settlement-compare": "settlement",
         dispatch: "dispatch",
+        losses: "losses",
       }[kind];
       if (
         r.status === "resolved" &&
         neededScope &&
-        !r.scope?.includes(neededScope)
+        !r.scope?.includes(neededScope) &&
+        !(
+          kind === "losses" &&
+          r.scope?.some((s) => ["settlement", "dispatch"].includes(s))
+        )
       )
         throw new AtlasError(
           `Package is not approved for ${neededScope} calculations`,
@@ -132,6 +143,7 @@ function createService(store) {
           example_snapshot: r.example_snapshot,
         };
       if (kind === "dispatch") return calc.dispatch(r);
+      if (kind === "losses") return networkLosses(r, input);
       if (kind === "bill") return calc.bill(r, input);
       if (kind === "settlement") return calc.settlement(r, input);
       if (kind === "settlement-compare")
@@ -157,6 +169,7 @@ function createService(store) {
           status: r.status,
           atlas_version: r.atlas_version,
           example_snapshot: r.example_snapshot,
+          network_loss_stages: lossStages(r),
           segments: [
             {
               segment: "Injection connection",

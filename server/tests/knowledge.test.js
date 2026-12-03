@@ -177,9 +177,32 @@ test("local use cases preserve pending rates, dash values and missing ToD withou
   assert.equal(rates.ai_generated, false);
   assert.equal(rates.commercial_use, false);
   assert.ok(rates.citations.length);
+  const lt = await service.ask({
+    ...mh,
+    category_id: "LT II",
+    assessment_date: "2026-10-17",
+    topic: "rates",
+  });
+  assert.equal(lt.context.assessment_date, "2026-10-17");
+  assert.deepEqual(
+    [...new Set(lt.facts.map((f) => f.band))],
+    ["A: 0-20 kW", "B: >20 to <=50 kW", "C: >50 kW"],
+  );
+  assert.ok(lt.facts[0].conditions.some((c) => c.includes("exactly 20 kW")));
   const tod = await service.ask({ ...mh, topic: "tod" });
-  assert.equal(tod.facts.length, 0);
-  assert.match(tod.answer, /does not establish a zero/);
+  assert.ok(tod.facts.some((s) => s.rate_delta === 20 && s.unit === "%"));
+  assert.ok(
+    tod.facts.some((s) => s.rate_delta === -25 && s.months.includes(10)),
+  );
+  assert.equal(tod.commercial_use, false);
+  assert.ok(tod.citations.some((s) => s.clause?.includes("18.13")));
+  const missingTod = await service.ask({
+    ...mh,
+    category_id: "LT I(A)",
+    topic: "tod",
+  });
+  assert.equal(missingTod.facts.length, 0);
+  assert.match(missingTod.answer, /does not establish a zero/);
   const reviewed = await service.ask({
     ...mh,
     topic: "rates",
@@ -355,6 +378,8 @@ test("jurisdiction, licensee, effective dates and independent review constrain r
   const { store, dir, source } = setup(t),
     s = source({
       jurisdiction: "maharashtra",
+      applicability_scope: "discom",
+      discom_ids: ["msedcl"],
       effective_from: "2026-08-31",
       effective_until: "2026-11-30",
     }),
@@ -418,6 +443,48 @@ test("known MSEDCL source derives its licensee scope from the registered officia
     service.documents().sources.find((s) => s.id === source.id).discom_id,
     "msedcl",
   );
+});
+
+test("explicit licensee scope cannot be broadened while indexing remote evidence", async (t) => {
+  const { store, dir, source } = setup(t),
+    s = source({
+      jurisdiction: "maharashtra",
+      applicability_scope: "discom",
+      discom_ids: ["msedcl"],
+    }),
+    remote = await remoteFixture(t);
+  const service = createKnowledge(store, {
+    config: { ...remote.config, evidenceDir: dir },
+  });
+  for (const input of [
+    { state_wide: true },
+    { discom_id: "tata-power-mumbai" },
+  ]) {
+    await assert.rejects(
+      () =>
+        service.index(
+          { source_id: s.id, kb_id: "kb-fixture", ...input },
+          "editor",
+        ),
+      /state-wide|outside/,
+    );
+  }
+  assert.equal(remote.requests.length, 0);
+  await service.index({ source_id: s.id, kb_id: "kb-fixture" }, "editor");
+  remote.rows = [passage()];
+  assert.ok(
+    (await service.ask({ ...mh, question: "captive ownership" })).passages
+      .length,
+  );
+  const count = remote.requests.length;
+  const result = await service.ask({
+    ...mh,
+    discom_id: "tata-power-mumbai",
+    category_id: undefined,
+    question: "captive ownership",
+  });
+  assert.equal(remote.requests.length, count);
+  assert.equal(result.passages.length, 0);
 });
 
 test("upstream outage degrades to explicitly labelled notes without leaking credentials", async (t) => {

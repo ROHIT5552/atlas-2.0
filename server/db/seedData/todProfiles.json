@@ -16,7 +16,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -28,7 +30,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -40,7 +44,9 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -52,7 +58,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -64,15 +72,19 @@
         "tariff_addition": 1.1,
         "tariff_rebate": 0,
         "rate_delta": 1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "super-peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MERC Case No. 226 of 2024 (MYT Order FY 2025-26 to FY 2029-30)",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tata-power-mumbai-2",
@@ -91,7 +103,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -103,7 +117,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -115,7 +131,9 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -127,7 +145,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -139,15 +159,19 @@
         "tariff_addition": 1.1,
         "tariff_rebate": 0,
         "rate_delta": 1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "super-peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MERC Case No. 221 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-adani-electricity-mumbai-3",
@@ -166,7 +190,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -178,7 +204,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -190,7 +218,9 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -202,7 +232,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -214,15 +246,19 @@
         "tariff_addition": 1.1,
         "tariff_rebate": 0,
         "rate_delta": 1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "super-peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MERC Case No. 229 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-best-undertaking-4",
@@ -241,7 +277,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -253,7 +291,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -265,7 +305,9 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -277,7 +319,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -289,15 +333,19 @@
         "tariff_addition": 1.1,
         "tariff_rebate": 0,
         "rate_delta": 1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "super-peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MERC Case No. 222 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-dgvcl-5",
@@ -316,7 +364,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.85,
         "rate_delta": -0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -328,7 +378,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -340,7 +392,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -352,7 +406,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -364,15 +420,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "GERC Tariff Order in Case No. 2280/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mgvcl-6",
@@ -391,7 +451,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.85,
         "rate_delta": -0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -403,7 +465,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -415,7 +479,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -427,7 +493,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -439,15 +507,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "GERC Tariff Order Case No. 2281/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-pgvcl-7",
@@ -466,7 +538,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.85,
         "rate_delta": -0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -478,7 +552,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -490,7 +566,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -502,7 +580,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -514,15 +594,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "GERC Tariff Order Case No. 2282/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-ugvcl-8",
@@ -541,7 +625,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.85,
         "rate_delta": -0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -553,7 +639,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -565,7 +653,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -577,7 +667,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -589,15 +681,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "GERC Tariff Order Case No. 2283/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-torrent-power-gujarat-9",
@@ -616,7 +712,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.85,
         "rate_delta": -0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -628,7 +726,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -640,7 +740,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -652,7 +754,9 @@
         "tariff_addition": 0.85,
         "tariff_rebate": 0,
         "rate_delta": 0.85,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -664,15 +768,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "GERC Tariff Order Case No. 2284/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-jvvnl-10",
@@ -691,7 +799,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -703,7 +813,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -715,15 +827,19 @@
         "tariff_addition": 1.25,
         "tariff_rebate": 0,
         "rate_delta": 1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "RERC Tariff Order in Petition No. RERC-2134/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-avvnl-11",
@@ -742,7 +858,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -754,7 +872,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -766,15 +886,19 @@
         "tariff_addition": 1.25,
         "tariff_rebate": 0,
         "rate_delta": 1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "RERC Tariff Order in Petition No. RERC-2135/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-jdvvnl-12",
@@ -793,7 +917,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -805,7 +931,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -817,15 +945,19 @@
         "tariff_addition": 1.25,
         "tariff_rebate": 0,
         "rate_delta": 1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "RERC Tariff Order in Petition No. RERC-2136/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-bescom-13",
@@ -844,7 +976,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -856,7 +990,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -868,15 +1004,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "KERC Tariff Order Case No. S/01/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mescom-14",
@@ -895,7 +1035,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -907,7 +1049,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -919,15 +1063,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "KERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-hescom-15",
@@ -946,7 +1094,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -958,7 +1108,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -970,15 +1122,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "KERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-gescom-16",
@@ -997,7 +1153,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1009,7 +1167,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1021,15 +1181,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "KERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-cesc-karnataka-17",
@@ -1048,7 +1212,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1060,7 +1226,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1072,15 +1240,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "KERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tangedco-18",
@@ -1099,7 +1271,9 @@
         "tariff_addition": 1.35,
         "tariff_rebate": 0,
         "rate_delta": 1.35,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -1111,7 +1285,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1123,7 +1299,9 @@
         "tariff_addition": 1.35,
         "tariff_rebate": 0,
         "rate_delta": 1.35,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -1135,7 +1313,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0.68,
         "rate_delta": -0.68,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1147,15 +1327,33 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
+        "type": "normal",
+        "color": "#64748b"
+      },
+      {
+        "slot_index": 6,
+        "slot_name": "Synthetic transition",
+        "start_time": "21:00",
+        "end_time": "22:00",
+        "tariff_addition": 0,
+        "tariff_rebate": 0,
+        "rate_delta": 0,
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       }
     ],
-    "source": "TNERC Multi Year Tariff Order No. 7 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tsspdcl-19",
@@ -1174,7 +1372,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1186,7 +1386,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1198,15 +1400,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "TSERC Retail Supply Tariff Order for FY 2025-26",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tsnpdcl-20",
@@ -1225,7 +1431,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1237,7 +1445,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1249,15 +1459,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "TSERC Retail Supply Tariff Order 2025-26",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-apspdcl-21",
@@ -1276,7 +1490,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1288,7 +1504,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1300,15 +1518,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "APERC Tariff Order in OP No. 71 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-apepdcl-22",
@@ -1327,7 +1549,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1339,7 +1563,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1351,15 +1577,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "APERC Tariff Order OP No. 72 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-apcpdcl-23",
@@ -1378,7 +1608,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1390,7 +1622,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1402,15 +1636,19 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "APERC Tariff Order OP No. 73 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mppkvvcl-jabalpur-24",
@@ -1429,7 +1667,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.2,
         "rate_delta": -1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1441,7 +1681,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1453,15 +1695,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MPERC Tariff Order in Petition No. 24 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mppkvvcl-indore-25",
@@ -1480,7 +1726,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.2,
         "rate_delta": -1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1492,7 +1740,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1504,15 +1754,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MPERC Tariff Order Case 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mpmkvvcl-bhopal-26",
@@ -1531,7 +1785,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.2,
         "rate_delta": -1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1543,7 +1799,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1555,15 +1813,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "MPERC Tariff Order Case 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-pvvnl-27",
@@ -1582,7 +1844,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1594,7 +1858,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1606,15 +1872,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order in Petition No. 1990/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-dvvnl-28",
@@ -1633,7 +1903,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1645,7 +1917,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1657,15 +1931,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-mvvnl-29",
@@ -1684,7 +1962,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1696,7 +1976,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1708,15 +1990,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-puvvnl-30",
@@ -1735,7 +2021,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1747,7 +2035,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1759,15 +2049,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-kesco-31",
@@ -1786,7 +2080,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1798,7 +2094,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1810,15 +2108,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-npcl-noida-32",
@@ -1837,7 +2139,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.1,
         "rate_delta": -1.1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1849,7 +2153,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1861,15 +2167,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "UPERC Tariff Order in Petition No. 1991/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-dhbvn-33",
@@ -1888,7 +2198,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1900,7 +2212,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1912,15 +2226,19 @@
         "tariff_addition": 1.25,
         "tariff_rebate": 0,
         "rate_delta": 1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "HERC Tariff Order in Case No. HERC/PRO-21/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-uhbvn-34",
@@ -1939,7 +2257,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -1951,7 +2271,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -1963,15 +2285,19 @@
         "tariff_addition": 1.25,
         "tariff_rebate": 0,
         "rate_delta": 1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "HERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-pspcl-35",
@@ -1990,7 +2316,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.25,
         "rate_delta": -1.25,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2002,7 +2330,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2014,15 +2344,19 @@
         "tariff_addition": 1.35,
         "tariff_rebate": 0,
         "rate_delta": 1.35,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "PSERC Tariff Order for FY 2025-26 in Petition No. 04 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-bses-rajdhani-36",
@@ -2041,7 +2375,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2053,7 +2389,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2065,7 +2403,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -2077,7 +2417,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2089,15 +2431,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "DERC Tariff Order Case No. 34/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-bses-yamuna-37",
@@ -2116,7 +2462,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2128,7 +2476,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2140,7 +2490,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -2152,7 +2504,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2164,15 +2518,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "DERC Tariff Order Case No. 35/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tpddl-delhi-38",
@@ -2191,7 +2549,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2203,7 +2563,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2215,7 +2577,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -2227,7 +2591,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2239,15 +2605,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "DERC Tariff Order Case No. 36/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-ndmc-delhi-39",
@@ -2266,7 +2636,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.5,
         "rate_delta": -1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2278,7 +2650,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2290,7 +2664,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -2302,7 +2678,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2314,15 +2692,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "DERC Tariff Order 2024-25",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-cspdcl-40",
@@ -2341,7 +2723,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       },
@@ -2353,7 +2737,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2365,15 +2751,19 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "CSERC Tariff Order in Petition No. 12/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tpcodl-41",
@@ -2392,7 +2782,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2404,7 +2796,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2416,15 +2810,19 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "OERC Retail Supply Tariff Order Case No. 112/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tpwodl-42",
@@ -2443,7 +2841,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2455,7 +2855,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2467,15 +2869,19 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "OERC Tariff Order Case No. 113/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tpnodl-43",
@@ -2494,7 +2900,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2506,7 +2914,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2518,15 +2928,19 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "OERC Tariff Order Case No. 114/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tpsodl-44",
@@ -2545,7 +2959,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2557,7 +2973,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2569,15 +2987,19 @@
         "tariff_addition": 0.8,
         "tariff_rebate": 0,
         "rate_delta": 0.8,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       }
     ],
-    "source": "OERC Tariff Order Case No. 115/2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-wbsedcl-45",
@@ -2596,7 +3018,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2608,7 +3032,9 @@
         "tariff_addition": 1.5,
         "tariff_rebate": 0,
         "rate_delta": 1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -2620,15 +3046,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.2,
         "rate_delta": -1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       }
     ],
-    "source": "WBERC Tariff Order in Case No. TP-95/23-24",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-cesc-kolkata-46",
@@ -2647,7 +3077,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2659,7 +3091,9 @@
         "tariff_addition": 1.5,
         "tariff_rebate": 0,
         "rate_delta": 1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -2671,15 +3105,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 1.2,
         "rate_delta": -1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       }
     ],
-    "source": "WBERC Tariff Order Case No. TP-96/23-24",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-upcl-47",
@@ -2698,7 +3136,9 @@
         "tariff_addition": 1,
         "tariff_rebate": 0,
         "rate_delta": 1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#f59e0b"
       },
@@ -2710,7 +3150,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2722,7 +3164,9 @@
         "tariff_addition": 1.5,
         "tariff_rebate": 0,
         "rate_delta": 1.5,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -2734,15 +3178,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       }
     ],
-    "source": "UERC Tariff Order in Petition No. 03 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-jbvnl-48",
@@ -2761,7 +3209,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2773,7 +3223,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -2785,15 +3237,19 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       }
     ],
-    "source": "JSERC Tariff Order in Case No. 04 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   },
   {
     "id": "tod-tsuil-jamshedpur-49",
@@ -2812,7 +3268,9 @@
         "tariff_addition": 0,
         "tariff_rebate": 0,
         "rate_delta": 0,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "normal",
         "color": "#64748b"
       },
@@ -2824,7 +3282,9 @@
         "tariff_addition": 1.2,
         "tariff_rebate": 0,
         "rate_delta": 1.2,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "peak",
         "color": "#ef4444"
       },
@@ -2836,14 +3296,18 @@
         "tariff_addition": 0,
         "tariff_rebate": 1,
         "rate_delta": -1,
-        "unit": "Rs/kWh",
+        "unit": "Rs/kVAh",
+        "adjustment_type": "fixed",
+        "basis": "energy_charge",
         "type": "rebate",
         "color": "#10b981"
       }
     ],
-    "source": "JSERC Tariff Order Case No. 07 of 2024",
+    "source": "Synthetic unverified ToD template; no regulatory source",
     "verification_status": "Example data",
     "review_status": "example",
-    "data_origin": "generated-template"
+    "data_origin": "generated-template",
+    "voltage_level": "33 kV",
+    "notes": "Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability."
   }
 ]

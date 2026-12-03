@@ -16,7 +16,8 @@
     "package:hosting": "node scripts/package-hosting.js",
     "lint": "npm run lint --prefix client",
     "check:syntax": "node scripts/check-syntax.js",
-    "check": "npm run check:syntax && npm test && npm run lint && npm run build",
+    "check:data": "node scripts/check-reference-data.js",
+    "check": "npm run check:syntax && npm run check:data && npm test && npm run lint && npm run build",
     "format:check": "npm run format:check --prefix client",
     "format": "npm run format --prefix client"
   },

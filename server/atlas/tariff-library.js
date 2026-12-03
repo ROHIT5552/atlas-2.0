@@ -1,5 +1,8 @@
 const { AtlasError, same, date, digest, fiscalYear } = require("./validation");
 const research = require("../reference/regulatory-review-2026-10-10.json");
+const { categoryTod } = require("./tod");
+const { directory } = require("./directory");
+const { validatePackage } = require("./resolver");
 
 function scalar(value, name) {
   if (value === undefined || value === "") return "";
@@ -36,15 +39,17 @@ function tariffLibrary(store, input = {}) {
     mode = scalar(input.mode, "Mode");
   if (!stateId || !discomId) throw new AtlasError("Choose a state and DISCOM");
   if (assessmentDate) date(assessmentDate);
-  if (mode && !["example", "published"].includes(mode))
+  if (mode && !["example", "published", "reference"].includes(mode))
     throw new AtlasError("Unsupported tariff library mode");
   const library = store.library();
-  const state = library.states.find((s) => same(s.id, stateId));
-  const discom = library.discoms.find((d) => same(d.id, discomId));
+  const entities = directory(library);
+  const state = entities.states.find((s) => same(s.id, stateId));
+  const discom = entities.discoms.find((d) => same(d.id, discomId));
   if (!state || !discom) throw new AtlasError("State or DISCOM not found", 404);
   if (!same(discom.state_id, state.id))
     throw new AtlasError("The DISCOM does not belong to the selected state");
   const periods = new Map();
+  const blockedPackages = [];
   function period(meta) {
     if (!periods.has(meta.id))
       periods.set(meta.id, { ...meta, categories: new Map() });
@@ -84,6 +89,13 @@ function tariffLibrary(store, input = {}) {
           same(p.context.state_id, state.id) &&
           same(p.context.discom_id, discom.id),
       )) {
+      try {
+        validatePackage(pack, store);
+      } catch (error) {
+        if (!(error instanceof AtlasError)) throw error;
+        blockedPackages.push(pack.atlas_version);
+        continue;
+      }
       const p = period({
         id: `published:${pack.effective_from}:${pack.effective_until}`,
         label: `${fy(pack.context)} · Published`,
@@ -131,12 +143,15 @@ function tariffLibrary(store, input = {}) {
           voltage: pack.context.voltage_level,
           route: pack.context.procurement_type,
           review_status: "published",
+          source_references: citations(
+            pack.rules.tod_slots.flatMap((s) => s.source_references || []),
+          ),
         });
       c.voltage_levels.push(pack.context.voltage_level);
     }
   }
 
-  if (!mode) {
+  if (!mode || mode === "reference") {
     for (const item of research.category_candidates.filter(
       (c) => same(c.jurisdiction, state.id) && same(c.licensee_id, discom.id),
     )) {
@@ -170,24 +185,41 @@ function tariffLibrary(store, input = {}) {
       c.conditions.push(
         "Category family extracted from the order. Detailed eligibility, load/slab bands and subsequent changes await review.",
       );
+      c.tod.push(
+        ...categoryTod(
+          state.id,
+          discom.id,
+          item.tariff_code,
+          p.effective_from,
+          p.effective_until,
+        ),
+      );
       for (const r of research.tariff_extracts.filter(
         (r) =>
           r.source_id === item.source_id && r.tariff_code === item.tariff_code,
       )) {
         c.rates.push({
-          id: `${item.tariff_code}:${r.voltage_class_as_printed}`,
+          id: `${item.tariff_code}:${r.variant_id || r.voltage_class_as_printed}`,
           voltage: r.voltage_class_as_printed,
+          band: r.band_as_printed || null,
+          raw_source_cells: r.raw_source_cells || null,
           context: null,
-          charges: [
+          charges: r.charges || [
             charge("Demand", r.demand_charge, r.demand_unit),
             charge("Energy", r.energy_charge, r.energy_unit),
             charge("Wheeling", r.wheeling_charge, r.energy_unit),
           ],
-          conditions: [
+          conditions: r.conditions || [
             "Base schedule only. A source dash remains unassessed; FAC, taxes, ToD and complete billing conditions require review.",
           ],
           source_references: [
-            { title: source.title, url: source.url, page: r.page },
+            {
+              title: source.title,
+              url: source.url,
+              page: r.page,
+              clause: r.clause,
+              checked_on: r.checked_on || source.checked_on,
+            },
           ],
           review_status: r.review_status,
           commercial_use: false,
@@ -200,6 +232,7 @@ function tariffLibrary(store, input = {}) {
     for (const r of library.tariffs.filter(
       (t) =>
         (mode !== "example" || t.review_status === "example") &&
+        (mode !== "reference" || t.review_status !== "example") &&
         same(t.state_id, state.id) &&
         same(t.discom_id, discom.id),
     )) {
@@ -284,6 +317,7 @@ function tariffLibrary(store, input = {}) {
           same(t.state_id, state.id) &&
           same(t.discom_id, discom.id) &&
           t.tariff_category_code === r.tariff_category_code &&
+          t.voltage_level === r.voltage_level &&
           t.effective_from === p.effective_from &&
           (t.effective_until || t.effective_to || null) === p.effective_until,
       )) {
@@ -295,6 +329,8 @@ function tariffLibrary(store, input = {}) {
           c.tod.push({
             profile_id: tod.id,
             season: tod.season,
+            voltage: tod.voltage_level,
+            conditions: [tod.notes].filter(Boolean),
             slots: tod.slots,
             review_status: "example",
           });
@@ -366,6 +402,11 @@ function tariffLibrary(store, input = {}) {
     assessment_categories: [...assessmentCategories.values()],
     detail: detail || null,
     warnings: [
+      ...(blockedPackages.length
+        ? [
+            `${blockedPackages.length} published package(s) failed current evidence checks and are excluded from these tariff records.`,
+          ]
+        : []),
       "Categories come from this DISCOM's tariff schedules. Research and example records are not approved calculation inputs.",
     ],
   };

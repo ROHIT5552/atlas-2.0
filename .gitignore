@@ -29,6 +29,7 @@ server/data/
 local-admin.txt
 backups/
 outputs/
+tmp/
 *.bak
 *.backup
 

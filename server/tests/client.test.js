@@ -5,6 +5,174 @@ const path = require("node:path");
 const client = import(
   pathToFileURL(path.resolve(__dirname, "../../client/src/services/atlas.js"))
 );
+const routes = import(
+  pathToFileURL(path.resolve(__dirname, "../../client/src/atlas/routes.js"))
+);
+const visuals = import(
+  pathToFileURL(
+    path.resolve(__dirname, "../../client/src/atlas/visual-data.js"),
+  )
+);
+
+test("research answers inherit the assessment date, use Indian local midnight and stay inside the selected period", async () => {
+  const { researchDate } = await import(
+    pathToFileURL(path.resolve(__dirname, "../../client/src/atlas/format.js"))
+  );
+  const period = {
+    effective_from: "2026-04-01",
+    effective_until: "2027-03-31",
+  };
+  const midnight = new Date("2026-10-16T22:30:00Z");
+  assert.equal(researchDate(period, "2026-10-17", midnight), "2026-10-17");
+  assert.equal(researchDate(period, "", midnight), "2026-10-17");
+  assert.equal(researchDate(period, "2026-06-01", midnight), "2026-06-01");
+  assert.equal(researchDate(period, "2025-01-01", midnight), "2026-04-01");
+  assert.equal(researchDate(period, "2028-01-01", midnight), "2027-03-31");
+});
+
+test("brain-map bookmarks and cross-subject links preserve the selected visualization and exact context", async () => {
+  const { pageFromLocation, pageHref } = await routes;
+  assert.equal(pageFromLocation("?view=brain-map"), "brain-map");
+  const href = pageHref(
+    "tod",
+    { state_id: "manipur", discom_id: "mspdcl", assessment_date: "2026-10-17" },
+    "?view=brain-map&map_topic=tod&map_panel=coverage&map_layout=outline&unknown=value",
+  );
+  const p = new URLSearchParams(href);
+  assert.equal(p.get("map_topic"), "tod");
+  assert.equal(p.get("map_panel"), "coverage");
+  assert.equal(p.get("map_layout"), "outline");
+  assert.equal(p.get("state_id"), "manipur");
+  assert.equal(p.get("discom_id"), "mspdcl");
+  assert.equal(p.get("assessment_date"), "2026-10-17");
+  assert.equal(p.get("view"), "tod");
+  assert.equal(p.has("unknown"), false);
+});
+
+test("ToD visual splits overnight bands and applies both season and validity dates", async () => {
+  const { todDaySegments } = await visuals;
+  const slots = [
+    {
+      slot_name: "Night",
+      start_time: "22:00",
+      end_time: "06:00",
+      months: [10],
+      effective_from: "2026-10-01",
+      effective_until: "2026-10-31",
+    },
+    { slot_name: "Day", start_time: "06:00", end_time: "22:00", months: [10] },
+    {
+      slot_name: "Summer",
+      start_time: "00:00",
+      end_time: "24:00",
+      months: [6],
+    },
+  ];
+  const day = todDaySegments(slots, "2026-10-10");
+  assert.deepEqual(
+    day.active.map((s) => s.slot_name),
+    ["Night", "Day"],
+  );
+  assert.deepEqual(
+    day.segments.map((s) => [s.start, s.end, day.active[s.index].slot_name]),
+    [
+      [0, 360, "Night"],
+      [360, 1320, "Day"],
+      [1320, 1440, "Night"],
+    ],
+  );
+  assert.equal(todDaySegments(slots, "2027-10-10").segments[0].index, null);
+  assert.deepEqual(todDaySegments(slots).active, []);
+});
+
+test("ToD visual exposes missing and overlapping hours instead of assigning a rate", async () => {
+  const { todDaySegments } = await visuals;
+  const day = todDaySegments([
+    { start_time: "06:00", end_time: "12:00" },
+    { start_time: "10:00", end_time: "18:00" },
+  ]);
+  assert.deepEqual(
+    day.segments.map((s) => [s.start, s.end, s.index, s.conflict]),
+    [
+      [0, 360, null, false],
+      [360, 600, 0, false],
+      [600, 720, null, true],
+      [720, 1080, 1, false],
+      [1080, 1440, null, false],
+    ],
+  );
+  assert.equal(
+    todDaySegments([{ start_time: "25:00", end_time: "06:00" }]).invalid,
+    true,
+  );
+});
+
+test("absolute ToD rates need a known normal rate before the visual calls them a rebate", async () => {
+  const { todTone } = await visuals;
+  const slot = { adjustment_type: "absolute", energy_rate: 5 };
+  assert.equal(todTone(slot), "rate");
+  assert.equal(todTone(slot, 7), "rebate");
+  assert.equal(todTone(slot, 4), "surcharge");
+  assert.equal(todTone(slot, 5), "neutral");
+  assert.equal(todTone({ rate_delta: -20, unit: "%" }), "rebate");
+});
+
+test("existing library bookmarks open their subject and new subject URLs resolve directly", async () => {
+  const { pageFromLocation } = await routes;
+  assert.equal(
+    pageFromLocation("?view=library", "#open-access"),
+    "open-access",
+  );
+  assert.equal(
+    pageFromLocation("?view=library", "#central-laws"),
+    "central-laws",
+  );
+  assert.equal(pageFromLocation("?view=library", "#tod"), "tod");
+  assert.equal(pageFromLocation("?view=settlement"), "settlement");
+  assert.equal(pageFromLocation("?view=losses"), "losses");
+  assert.equal(pageFromLocation("?view=regulations"), "regulations");
+  assert.equal(pageFromLocation("?view=unknown"), "overview");
+  assert.equal(pageFromLocation(""), "overview");
+});
+
+test("regulatory navigation keeps subject bookmarks and assessment tools while making overview the entry point", async () => {
+  const { NAV_GROUPS, LIBRARY_PAGES, pageFromLocation } = await routes;
+  assert.equal(NAV_GROUPS[0].pages[0].key, "overview");
+  assert.ok(LIBRARY_PAGES.includes("tariffs"));
+  assert.ok(LIBRARY_PAGES.includes("brain-map"));
+  assert.ok(!LIBRARY_PAGES.includes("workspace"));
+  assert.equal(pageFromLocation("?view=workspace"), "workspace");
+  assert.equal(pageFromLocation("?view=scenarios"), "scenarios");
+  assert.equal(pageFromLocation("?view=library", "#unknown"), "tariffs");
+  const keys = NAV_GROUPS.flatMap((group) =>
+    group.pages.map((page) => page.key),
+  );
+  assert.equal(keys.length, new Set(keys).size);
+});
+
+test("subject links retain tariff selection, assessment date and an explicit all-DISCOM scope", async () => {
+  const { pageHref, pageFromLocation } = await routes;
+  const href = pageHref(
+    "regulations",
+    {
+      state_id: "maharashtra",
+      discom_id: "",
+      assessment_date: "2026-10-10",
+      mode: "published",
+    },
+    "?view=library&tariff_period_id=period-1&tariff_category_id=HT-I&stale_filter=old",
+  );
+  const params = new URLSearchParams(href);
+  assert.equal(pageFromLocation(href), "regulations");
+  assert.equal(params.get("tariff_category_id"), "HT-I");
+  assert.equal(params.get("tariff_period_id"), "period-1");
+  assert.equal(params.get("assessment_date"), "2026-10-10");
+  assert.equal(params.get("state_id"), "maharashtra");
+  assert.equal(params.has("discom_id"), true);
+  assert.equal(params.get("discom_id"), "");
+  assert.equal(params.has("stale_filter"), false);
+  assert.equal(pageFromLocation(pageHref("library", {})), "tariffs");
+});
 
 test("browser client retries a transient read once but never repeats a save", async (t) => {
   const { request } = await client;

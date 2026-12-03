@@ -156,6 +156,99 @@ function createStore(
       );
   }
   let cachedLibrary, cachedStamp;
+  // Correct untouched generated examples only. Preserve edited records and all packages.
+  if (!sql.prepare("SELECT 1 FROM migrations WHERE version=4").get()) {
+    transaction(() => {
+      let corrected = 0;
+      for (const kind of ["openAccessRules", "lossRules", "oaCharges"]) {
+        const seeds = JSON.parse(
+          fs.readFileSync(
+            path.join(__dirname, "../db/seedData", `${kind}.json`),
+            "utf8",
+          ),
+        );
+        for (const seed of seeds) {
+          const row = sql
+            .prepare(
+              "SELECT payload,revision FROM records WHERE kind=? AND id=?",
+            )
+            .get(kind, seed.id);
+          if (!row || row.revision !== 1) continue;
+          const old = JSON.parse(row.payload);
+          if (
+            old.data_origin !== "generated-template" ||
+            old.review_status !== "example"
+          )
+            continue;
+          if (
+            Object.keys(seed).every(
+              (key) =>
+                digest({ value: old[key] }) === digest({ value: seed[key] }),
+            )
+          )
+            continue;
+          sql
+            .prepare(
+              "UPDATE records SET payload=?,revision=revision+1 WHERE kind=? AND id=?",
+            )
+            .run(JSON.stringify({ ...old, ...seed }), kind, seed.id);
+          corrected++;
+        }
+      }
+      sql.prepare("INSERT INTO migrations VALUES (4, datetime('now'))").run();
+      audit("system", "CORRECT_GENERATED_OA_EXAMPLES", "library", {
+        corrected,
+        details:
+          "Removed unverified shared OA assumptions and corrected sequential loss totals. Edited records and published packages are unchanged.",
+      });
+    });
+  }
+  if (!sql.prepare("SELECT 1 FROM migrations WHERE version=5").get()) {
+    transaction(() => {
+      let corrected = 0;
+      for (const kind of ["tariffs", "todProfiles"]) {
+        const seeds = JSON.parse(
+          fs.readFileSync(
+            path.join(__dirname, "../db/seedData", `${kind}.json`),
+            "utf8",
+          ),
+        );
+        for (const seed of seeds) {
+          const row = sql
+            .prepare(
+              "SELECT payload,revision FROM records WHERE kind=? AND id=?",
+            )
+            .get(kind, seed.id);
+          if (!row || row.revision !== 1) continue;
+          const old = JSON.parse(row.payload);
+          if (
+            old.data_origin !== "generated-template" ||
+            old.review_status !== "example"
+          )
+            continue;
+          if (
+            Object.keys(seed).every(
+              (key) =>
+                digest({ value: old[key] }) === digest({ value: seed[key] }),
+            )
+          )
+            continue;
+          sql
+            .prepare(
+              "UPDATE records SET payload=?,revision=revision+1 WHERE kind=? AND id=?",
+            )
+            .run(JSON.stringify({ ...old, ...seed }), kind, seed.id);
+          corrected++;
+        }
+      }
+      sql.prepare("INSERT INTO migrations VALUES (5, datetime('now'))").run();
+      audit("system", "CORRECT_GENERATED_TOD_EXAMPLES", "library", {
+        corrected,
+        details:
+          "Matched synthetic ToD units to kVAh, added exact voltage scope and closed example time gaps. Removed unsupported category-wide applicability. Edited records and packages are preserved.",
+      });
+    });
+  }
   const freeze = (value) => {
     if (value && typeof value === "object" && !Object.isFrozen(value)) {
       for (const child of Object.values(value)) freeze(child);
@@ -167,8 +260,19 @@ function createStore(
     // total_changes catches this connection; data_version catches other connections.
     const stamp = `${sql.prepare("SELECT total_changes() AS n").get().n}:${sql.prepare("PRAGMA data_version").get().data_version}`;
     if (!cachedLibrary || stamp !== cachedStamp) {
-      cachedLibrary = freeze(Object.fromEntries(TABLES.map(kind => [kind,
-        sql.prepare("SELECT payload FROM records WHERE kind=? ORDER BY rowid").all(kind).map(row => JSON.parse(row.payload))])));
+      cachedLibrary = freeze(
+        Object.fromEntries(
+          TABLES.map((kind) => [
+            kind,
+            sql
+              .prepare(
+                "SELECT payload FROM records WHERE kind=? ORDER BY rowid",
+              )
+              .all(kind)
+              .map((row) => JSON.parse(row.payload)),
+          ]),
+        ),
+      );
       cachedStamp = stamp;
     }
     return cachedLibrary;
@@ -303,6 +407,34 @@ function createStore(
         throw new AtlasError("Document hash must be a SHA-256 digest");
       if (input.effective_until && input.effective_from > input.effective_until)
         throw new AtlasError("Source dates are reversed");
+      const applicability =
+        require("./source-applicability").validateSourceApplicability(
+          { ...input, jurisdiction: input.jurisdiction || "central" },
+          this.library(),
+        );
+      if (input.supersedes) {
+        const prior = this.sources().find((s) => s.id === input.supersedes);
+        if (!prior)
+          throw new AtlasError(
+            "The source being corrected does not exist",
+            404,
+          );
+        if (
+          text(input.correction_reason, "Correction reason", 5000).length < 20
+        )
+          throw new AtlasError(
+            "Explain the evidenced correction in at least 20 characters",
+          );
+        if (
+          input.url !== prior.url ||
+          (prior.document_hash &&
+            input.document_hash?.toLowerCase() !==
+              prior.document_hash.toLowerCase())
+        )
+          throw new AtlasError(
+            "A metadata correction must preserve the official URL and document fingerprint. Register changed document bytes as a new instrument version.",
+          );
+      }
       const source = {
         id: randomUUID(),
         title: text(input.title, "Title"),
@@ -310,11 +442,15 @@ function createStore(
         authority: text(input.authority, "Authority"),
         legal_status: input.legal_status || "unassessed",
         jurisdiction: input.jurisdiction || "central",
+        ...applicability,
         publication_date: input.publication_date || null,
         effective_from: input.effective_from || null,
         effective_until: input.effective_until || null,
         next_check_date: input.next_check_date || null,
         supersedes: input.supersedes || null,
+        correction_reason: input.supersedes
+          ? input.correction_reason.trim()
+          : null,
         document_hash: input.document_hash || null,
         clause: input.clause || null,
         page: input.page || null,
@@ -342,13 +478,12 @@ function createStore(
             409,
             "independent_review_required",
           );
-        if (
-          !source.document_hash ||
-          !source.publication_date ||
-          !source.effective_from
-        )
+        const missing = require("./source-applicability").reviewPrerequisites(
+          source,
+        );
+        if (missing.length)
           throw new AtlasError(
-            "Record the document hash, publication date and effective date before review",
+            `Complete source review prerequisites: ${missing.join(", ")}`,
           );
         if (text(notes, "Review notes", 5000).length < 20)
           throw new AtlasError(

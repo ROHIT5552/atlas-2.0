@@ -1,10 +1,31 @@
 import { label } from "./format";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { request } from "../services/atlas";
 import { Field, Notice, Badge, Empty, Components, Json } from "./Common";
 import ServiceHealth from "./ServiceHealth";
 import KnowledgeSetup from "./KnowledgeSetup";
-export default function Review({ context, user, setUser, reload, refresh }) {
+import ReviewPacket from "./ReviewPacket";
+export default function Review({
+  context,
+  bootstrap,
+  user,
+  setUser,
+  reload,
+  refresh,
+}) {
+  const registration = useRef(null),
+    sourceRecord = useRef(null);
+  const [registrationOpen, setRegistrationOpen] = useState(false);
+  const searchSourceId =
+    new URLSearchParams(location.search).get("source_id") || "";
+  const [sourceFocusOverride, setSourceFocusOverride] = useState(null);
+  const focusedSource =
+    sourceFocusOverride?.urlId === searchSourceId
+      ? sourceFocusOverride.sourceId
+      : searchSourceId;
+  function setFocusedSource(sourceId) {
+    setSourceFocusOverride({ urlId: searchSourceId, sourceId });
+  }
   const [username, setUsername] = useState("admin"),
     [password, setPassword] = useState(""),
     [sources, setSources] = useState([]),
@@ -26,6 +47,12 @@ export default function Review({ context, user, setUser, reload, refresh }) {
       document_hash: "",
       next_check_date: "",
       excerpt: "",
+      page: "",
+      clause: "",
+      applicability_scope: "unassessed",
+      discom_ids: [],
+      supersedes: "",
+      correction_reason: "",
     }),
     [draft, setDraft] = useState(""),
     [account, setAccount] = useState({
@@ -54,6 +81,36 @@ export default function Review({ context, user, setUser, reload, refresh }) {
         });
     return () => a.abort();
   }, [refresh, user]);
+  useEffect(() => {
+    if (focusedSource && sources.some((s) => s.id === focusedSource))
+      sourceRecord.current?.scrollIntoView({ block: "start" });
+  }, [focusedSource, sources]);
+  useEffect(() => {
+    if (registrationOpen) {
+      registration.current?.scrollIntoView({ block: "start" });
+      registration.current
+        ?.querySelector("input")
+        ?.focus({ preventScroll: true });
+    }
+  }, [registrationOpen, source.supersedes]);
+  function prepareCorrection(record) {
+    setSource({
+      ...source,
+      ...record,
+      publication_date: record.publication_date || "",
+      effective_from: record.effective_from || "",
+      effective_until: record.effective_until || "",
+      next_check_date: record.next_check_date || "",
+      document_hash: record.document_hash || "",
+      page: record.page || "",
+      clause: record.clause || "",
+      applicability_scope: record.applicability_scope || "unassessed",
+      discom_ids: record.discom_ids || [],
+      supersedes: record.id,
+      correction_reason: "",
+    });
+    setRegistrationOpen(true);
+  }
   async function action(fn, success) {
     setBusy(true);
     setMessage("");
@@ -106,6 +163,7 @@ export default function Review({ context, user, setUser, reload, refresh }) {
   return (
     <>
       <Notice error={!!error}>{error || message}</Notice>
+      <ReviewPacket refresh={refresh} canWrite={canWrite} onLoad={setDraft} />
       {user?.role === "publisher" && <ServiceHealth />}
       {!user ? (
         <section className="atlas-section atlas-signin">
@@ -162,13 +220,34 @@ export default function Review({ context, user, setUser, reload, refresh }) {
           Registration does not verify the document.
         </p>
         {canWrite && (
-          <details className="atlas-details">
-            <summary>Register a source document</summary>
+          <details
+            className="atlas-details"
+            ref={registration}
+            open={registrationOpen}
+            onToggle={(e) => setRegistrationOpen(e.currentTarget.open)}
+          >
+            <summary>
+              {source.supersedes
+                ? "Register an evidenced source correction"
+                : "Register a source document"}
+            </summary>
+            {source.supersedes && (
+              <Notice>
+                Correction to source {source.supersedes}. The original record
+                stays intact. This creates a new pending record requiring
+                another person’s review.
+              </Notice>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 action(async () => {
-                  await request("/sources", { method: "POST", body: source });
+                  const saved = await request("/sources", {
+                    method: "POST",
+                    body: source,
+                  });
+                  setFocusedSource(saved.id);
+                  setRegistrationOpen(false);
                 }, "Source registered for independent review.");
               }}
             >
@@ -183,6 +262,7 @@ export default function Review({ context, user, setUser, reload, refresh }) {
                     <input
                       type={key === "url" ? "url" : "text"}
                       required
+                      readOnly={Boolean(source.supersedes && key === "url")}
                       value={source[key]}
                       onChange={(e) =>
                         setSource((v) => ({ ...v, [key]: e.target.value }))
@@ -211,6 +291,60 @@ export default function Review({ context, user, setUser, reload, refresh }) {
                     ))}
                   </select>
                 </Field>
+                <Field
+                  name="Source applicability"
+                  hint="This controls which utilities may retrieve and use the document; it does not establish legal eligibility."
+                >
+                  <select
+                    value={source.applicability_scope}
+                    onChange={(e) =>
+                      setSource((s) => ({
+                        ...s,
+                        applicability_scope: e.target.value,
+                        discom_ids: [],
+                        jurisdiction:
+                          e.target.value === "central"
+                            ? "central"
+                            : s.jurisdiction === "central"
+                              ? context.state_id
+                              : s.jurisdiction,
+                      }))
+                    }
+                  >
+                    <option value="unassessed">Not assessed</option>
+                    <option value="central">Central / national</option>
+                    <option value="state">State-wide framework</option>
+                    <option value="discom">Specific DISCOMs / licensees</option>
+                  </select>
+                </Field>
+                {source.applicability_scope === "discom" && (
+                  <Field
+                    name="Applicable DISCOMs / licensees"
+                    hint="Choose every named licensee covered by this document."
+                  >
+                    <select
+                      multiple
+                      required
+                      value={source.discom_ids}
+                      onChange={(e) =>
+                        setSource((s) => ({
+                          ...s,
+                          discom_ids: [...e.target.selectedOptions].map(
+                            (o) => o.value,
+                          ),
+                        }))
+                      }
+                    >
+                      {bootstrap.discoms
+                        .filter((d) => d.state_id === source.jurisdiction)
+                        .map((d) => (
+                          <option key={d.id} value={d.id}>
+                            {d.name}
+                          </option>
+                        ))}
+                    </select>
+                  </Field>
+                )}
                 {[
                   ["publication_date", "Publication date"],
                   ["effective_from", "Effective from"],
@@ -234,11 +368,53 @@ export default function Review({ context, user, setUser, reload, refresh }) {
               >
                 <input
                   value={source.document_hash}
+                  readOnly={Boolean(
+                    source.supersedes &&
+                    sources.find((s) => s.id === source.supersedes)
+                      ?.document_hash,
+                  )}
                   onChange={(e) =>
                     setSource((v) => ({ ...v, document_hash: e.target.value }))
                   }
                 />
               </Field>
+              <div className="atlas-form-grid">
+                <Field name="PDF page locator">
+                  <input
+                    value={source.page}
+                    onChange={(e) =>
+                      setSource((s) => ({ ...s, page: e.target.value }))
+                    }
+                  />
+                </Field>
+                <Field name="Clause locator">
+                  <input
+                    value={source.clause}
+                    onChange={(e) =>
+                      setSource((s) => ({ ...s, clause: e.target.value }))
+                    }
+                  />
+                </Field>
+              </div>
+              {source.supersedes && (
+                <Field
+                  name="Correction reason and supporting evidence"
+                  hint="At least 20 characters. Cite the official evidence supporting the date or applicability correction; leave unknown dates blank."
+                >
+                  <textarea
+                    required
+                    minLength={20}
+                    rows={3}
+                    value={source.correction_reason}
+                    onChange={(e) =>
+                      setSource((s) => ({
+                        ...s,
+                        correction_reason: e.target.value,
+                      }))
+                    }
+                  />
+                </Field>
+              )}
               <Field name="Extraction notes">
                 <textarea
                   rows="3"
@@ -248,7 +424,34 @@ export default function Review({ context, user, setUser, reload, refresh }) {
                   }
                 />
               </Field>
-              <button disabled={busy}>Register for review</button>
+              <div className="atlas-actions">
+                <button
+                  disabled={
+                    busy ||
+                    Boolean(
+                      source.supersedes &&
+                      source.correction_reason.trim().length < 20,
+                    )
+                  }
+                >
+                  Register for review
+                </button>
+                {source.supersedes && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSource((s) => ({
+                        ...s,
+                        supersedes: "",
+                        correction_reason: "",
+                      }));
+                      setRegistrationOpen(false);
+                    }}
+                  >
+                    Cancel correction
+                  </button>
+                )}
+              </div>
             </form>
           </details>
         )}
@@ -258,51 +461,105 @@ export default function Review({ context, user, setUser, reload, refresh }) {
             catalogue remains available as examples.
           </Empty>
         )}
-        {sources.map((s) => (
-          <article className="atlas-record" key={s.id}>
-            <div className="atlas-section-heading">
-              <h3>
-                <a href={s.url} target="_blank" rel="noreferrer">
-                  {s.title}
-                </a>
-              </h3>
-              <Badge status={s.review_status} />
-            </div>
+        {focusedSource && (
+          <div className="atlas-actions">
             <p>
-              {s.authority} · Legal status: {s.legal_status} · Effective{" "}
-              {s.effective_from || "not assessed"}
+              {sources.find((s) => s.id === focusedSource)?.title ||
+                "The selected source is not registered."}
             </p>
-            <small>
-              Source ID: {s.id} · Registered by {s.created_by}
-              {s.reviewed_by ? ` · Reviewed by ${s.reviewed_by}` : ""}
-            </small>
-            {canReview && s.review_status !== "reviewed" && (
-              <button
-                disabled={
-                  busy ||
-                  s.created_by === user.username ||
-                  notes.trim().length < 20
-                }
-                onClick={() =>
-                  action(
-                    () =>
-                      request(`/sources/${s.id}/review`, {
-                        method: "POST",
-                        body: { notes },
-                      }),
-                    "Source review recorded.",
-                  )
-                }
-              >
-                Record independent source review
-              </button>
-            )}
-            <Json value={s} />
-          </article>
-        ))}
+            <button onClick={() => setFocusedSource("")}>
+              Show all registered sources
+            </button>
+          </div>
+        )}
+        {sources
+          .filter((s) => !focusedSource || s.id === focusedSource)
+          .map((s) => (
+            <article
+              className="atlas-record"
+              key={s.id}
+              ref={s.id === focusedSource ? sourceRecord : undefined}
+            >
+              <div className="atlas-section-heading">
+                <h3>
+                  <a
+                    href={s.official_check?.resolved_url || s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {s.title}
+                  </a>
+                </h3>
+                <Badge status={s.review_status} />
+              </div>
+              <p>
+                {s.authority} · Legal status: {s.legal_status} · Effective{" "}
+                {s.effective_from || "not assessed"}
+              </p>
+              <small>
+                Source ID: {s.id} · Registered by {s.created_by}
+                {s.reviewed_by ? ` · Reviewed by ${s.reviewed_by}` : ""}
+              </small>
+              <p>
+                Applicability: {label(s.applicability_scope || "unassessed")}
+                {s.discom_ids?.length
+                  ? ` · ${s.discom_ids.map((id) => bootstrap.discoms.find((d) => d.id === id)?.name || id).join(", ")}`
+                  : ""}
+                .
+              </p>
+              {s.supersedes && (
+                <p>
+                  Correction to source {s.supersedes}: {s.correction_reason}
+                </p>
+              )}
+              {s.review_status !== "reviewed" &&
+                s.review_prerequisites?.length > 0 && (
+                  <Notice>
+                    Before source review: {s.review_prerequisites.join(", ")}.
+                    Dates must come from official evidence.
+                  </Notice>
+                )}
+              {canWrite && (
+                <button disabled={busy} onClick={() => prepareCorrection(s)}>
+                  Register evidenced correction
+                </button>
+              )}
+              {canReview && s.review_status !== "reviewed" && (
+                <p>
+                  <a href="#review-decision-notes">
+                    Write review decision notes
+                  </a>
+                  . Another person must review this record.
+                </p>
+              )}
+              {canReview && s.review_status !== "reviewed" && (
+                <button
+                  disabled={
+                    busy ||
+                    Boolean(s.review_prerequisites?.length) ||
+                    s.created_by === user.username ||
+                    notes.trim().length < 20
+                  }
+                  onClick={() =>
+                    action(
+                      () =>
+                        request(`/sources/${s.id}/review`, {
+                          method: "POST",
+                          body: { notes },
+                        }),
+                      "Source review recorded.",
+                    )
+                  }
+                >
+                  Record independent source review
+                </button>
+              )}
+              <Json value={s} />
+            </article>
+          ))}
       </section>
       {canReview && (
-        <section className="atlas-section">
+        <section className="atlas-section" id="review-decision-notes">
           <h2>Review decision notes</h2>
           <Field
             name="Evidence and applicability checks"

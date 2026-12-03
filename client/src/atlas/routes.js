@@ -1,0 +1,158 @@
+export const NAV_GROUPS = [
+  {
+    label: "Regulatory layer",
+    pages: [
+      {
+        key: "overview",
+        label: "Overview",
+        title: "Regulatory overview",
+        description:
+          "Find applicable rules, trace official evidence and see what still needs review.",
+      },
+      {
+        key: "workspace",
+        label: "Applicability explorer",
+        title: "Applicability explorer",
+        description:
+          "Select an exact regulatory context and preserve a versioned assessment.",
+      },
+      {
+        key: "changes",
+        label: "Changes & versions",
+        title: "Changes and versions",
+        description:
+          "Inspect dated instrument references, publication activity and rule-set differences.",
+      },
+      {
+        key: "coverage",
+        label: "Coverage & gaps",
+        title: "Coverage and gaps",
+        description:
+          "See what is published, what is missing and what needs review.",
+      },
+    ],
+  },
+  {
+    label: "Library",
+    pages: [
+      {
+        key: "brain-map",
+        label: "Brain map",
+        title: "Atlas brain map",
+        description:
+          "Explore how the library connects, inspect evidence and compare coverage across states.",
+      },
+      {
+        key: "tariffs",
+        label: "Tariffs & connections",
+        title: "Tariffs and connections",
+        description:
+          "Find a tariff schedule and the consumer categories defined by it.",
+      },
+      {
+        key: "tod",
+        label: "Time of day (ToD)",
+        title: "Time of day",
+        description:
+          "Browse tariff hours, surcharges and rebates by state and connection.",
+      },
+      {
+        key: "incentives",
+        label: "Incentives & subsidies",
+        title: "Incentives, rebates and subsidies",
+        description:
+          "Find benefits by state, DISCOM and consumer eligibility, with official sources and coverage gaps.",
+      },
+      {
+        key: "open-access",
+        label: "Open access",
+        title: "Open access",
+        description:
+          "Check state access rules, eligibility and the evidence behind them.",
+      },
+      {
+        key: "settlement",
+        label: "Energy settlement",
+        title: "Energy settlement",
+        description:
+          "Combine state settlement clauses, resolve project-specific branches and trace the remaining gaps.",
+      },
+      {
+        key: "losses",
+        label: "Network losses",
+        title: "Network losses",
+        description:
+          "Trace energy deductions across the networks used by your route.",
+      },
+      {
+        key: "central-laws",
+        label: "Acts & central rules",
+        title: "Acts and central rules",
+        description:
+          "Browse the Electricity Act, amendments, central rules and CERC references.",
+      },
+      {
+        key: "regulations",
+        label: "State regulations",
+        title: "State regulations and records",
+        description:
+          "Browse state and DISCOM records, with their source and review status.",
+      },
+    ],
+  },
+  {
+    label: "Evidence & tools",
+    pages: [
+      {
+        key: "scenarios",
+        label: "Rule calculations",
+        title: "Rule calculations",
+        description:
+          "Calculate from the selected package with explicit inputs and assumptions.",
+      },
+      {
+        key: "review",
+        label: "Evidence review",
+        title: "Evidence review",
+        description:
+          "Register evidence, review applicability and publish approved packages.",
+      },
+    ],
+  },
+];
+
+export const PAGES = NAV_GROUPS.flatMap((group) => group.pages);
+export const LIBRARY_PAGES = NAV_GROUPS.find(
+  (group) => group.label === "Library",
+).pages.map((page) => page.key);
+
+export function pageFromLocation(search, hash = "") {
+  const view = new URLSearchParams(search).get("view");
+  if (view === "library") {
+    const section = hash.slice(1);
+    return LIBRARY_PAGES.includes(section) ? section : "tariffs";
+  }
+  return PAGES.some((page) => page.key === view) ? view : "overview";
+}
+
+export function pageHref(page, context, search = "") {
+  const params = new URLSearchParams(search);
+  // Keep tariff selections when visiting another subject and returning later.
+  for (const key of [...params.keys()]) {
+    if (
+      !key.startsWith("tariff_") &&
+      !["map_topic", "map_panel", "map_layout", "source_id"].includes(key)
+    )
+      params.delete(key);
+  }
+  params.set("view", page === "library" ? "tariffs" : page);
+  for (const [key, value] of Object.entries(context)) {
+    if (
+      value !== undefined &&
+      value !== null &&
+      (value !== "" || key === "discom_id")
+    )
+      params.set(key, value);
+  }
+  return `?${params}`;
+}

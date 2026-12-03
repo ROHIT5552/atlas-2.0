@@ -6,13 +6,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-maharashtra-220kv-2",
@@ -21,13 +21,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-maharashtra-132kv110kv-3",
@@ -36,13 +36,13 @@
     "transmission_loss_pct": 3.18,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.18,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-maharashtra-66kv33kv-4",
@@ -50,14 +50,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.18,
     "wheeling_loss_pct": 3.6,
-    "total_technical_loss_pct": 6.78,
+    "total_technical_loss_pct": 6.66552,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-maharashtra-11kv22kv-5",
@@ -65,14 +65,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.18,
     "wheeling_loss_pct": 7.2,
-    "total_technical_loss_pct": 10.38,
+    "total_technical_loss_pct": 10.15104,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-maharashtra-415vlt-6",
@@ -80,14 +80,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.18,
     "wheeling_loss_pct": 11.52,
-    "total_technical_loss_pct": 14.7,
+    "total_technical_loss_pct": 14.333664,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-400kv-7",
@@ -96,13 +96,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-220kv-8",
@@ -111,13 +111,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-132kv110kv-9",
@@ -126,13 +126,13 @@
     "transmission_loss_pct": 3.52,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.52,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-66kv33kv-10",
@@ -140,14 +140,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.52,
     "wheeling_loss_pct": 1.75,
-    "total_technical_loss_pct": 5.27,
+    "total_technical_loss_pct": 5.2084,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-11kv22kv-11",
@@ -155,14 +155,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.52,
     "wheeling_loss_pct": 3.5,
-    "total_technical_loss_pct": 7.02,
+    "total_technical_loss_pct": 6.8968,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-gujarat-415vlt-12",
@@ -170,14 +170,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.52,
     "wheeling_loss_pct": 5.6,
-    "total_technical_loss_pct": 9.12,
+    "total_technical_loss_pct": 8.92288,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "GERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-400kv-13",
@@ -186,13 +186,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-220kv-14",
@@ -201,13 +201,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-132kv110kv-15",
@@ -216,13 +216,13 @@
     "transmission_loss_pct": 3.35,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.35,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-66kv33kv-16",
@@ -230,14 +230,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.35,
     "wheeling_loss_pct": 2.4,
-    "total_technical_loss_pct": 5.75,
+    "total_technical_loss_pct": 5.6696,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-11kv22kv-17",
@@ -245,14 +245,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.35,
     "wheeling_loss_pct": 4.8,
-    "total_technical_loss_pct": 8.15,
+    "total_technical_loss_pct": 7.9892,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-rajasthan-415vlt-18",
@@ -260,14 +260,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.35,
     "wheeling_loss_pct": 7.68,
-    "total_technical_loss_pct": 11.03,
+    "total_technical_loss_pct": 10.77272,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "RERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-400kv-19",
@@ -276,13 +276,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-220kv-20",
@@ -291,13 +291,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-132kv110kv-21",
@@ -306,13 +306,13 @@
     "transmission_loss_pct": 3.05,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.05,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-66kv33kv-22",
@@ -320,14 +320,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.05,
     "wheeling_loss_pct": 2.05,
-    "total_technical_loss_pct": 5.1,
+    "total_technical_loss_pct": 5.037475,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-11kv22kv-23",
@@ -335,14 +335,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.05,
     "wheeling_loss_pct": 4.1,
-    "total_technical_loss_pct": 7.15,
+    "total_technical_loss_pct": 7.02495,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-karnataka-415vlt-24",
@@ -350,14 +350,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.05,
     "wheeling_loss_pct": 6.56,
-    "total_technical_loss_pct": 9.61,
+    "total_technical_loss_pct": 9.40992,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "KERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-400kv-25",
@@ -366,13 +366,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-220kv-26",
@@ -381,13 +381,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-132kv110kv-27",
@@ -396,13 +396,13 @@
     "transmission_loss_pct": 3.75,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.75,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-66kv33kv-28",
@@ -410,14 +410,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.75,
     "wheeling_loss_pct": 2.8,
-    "total_technical_loss_pct": 6.55,
+    "total_technical_loss_pct": 6.445,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-11kv22kv-29",
@@ -425,14 +425,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.75,
     "wheeling_loss_pct": 5.6,
-    "total_technical_loss_pct": 9.35,
+    "total_technical_loss_pct": 9.14,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-tamil-nadu-415vlt-30",
@@ -440,14 +440,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.75,
     "wheeling_loss_pct": 8.96,
-    "total_technical_loss_pct": 12.71,
+    "total_technical_loss_pct": 12.374,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TNERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-400kv-31",
@@ -456,13 +456,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-220kv-32",
@@ -471,13 +471,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-132kv110kv-33",
@@ -486,13 +486,13 @@
     "transmission_loss_pct": 3.25,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.25,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-66kv33kv-34",
@@ -500,14 +500,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.25,
     "wheeling_loss_pct": 2.45,
-    "total_technical_loss_pct": 5.7,
+    "total_technical_loss_pct": 5.620375,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-11kv22kv-35",
@@ -515,14 +515,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.25,
     "wheeling_loss_pct": 4.9,
-    "total_technical_loss_pct": 8.15,
+    "total_technical_loss_pct": 7.99075,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-telangana-415vlt-36",
@@ -530,14 +530,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.25,
     "wheeling_loss_pct": 7.84,
-    "total_technical_loss_pct": 11.09,
+    "total_technical_loss_pct": 10.8352,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "TSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-400kv-37",
@@ -546,13 +546,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-220kv-38",
@@ -561,13 +561,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-132kv110kv-39",
@@ -576,13 +576,13 @@
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.2,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-66kv33kv-40",
@@ -590,14 +590,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 2.35,
-    "total_technical_loss_pct": 5.55,
+    "total_technical_loss_pct": 5.4748,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-11kv22kv-41",
@@ -605,14 +605,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 4.7,
-    "total_technical_loss_pct": 7.9,
+    "total_technical_loss_pct": 7.7496,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-andhra-pradesh-415vlt-42",
@@ -620,14 +620,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 7.52,
-    "total_technical_loss_pct": 10.72,
+    "total_technical_loss_pct": 10.47936,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "APERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-400kv-43",
@@ -636,13 +636,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-220kv-44",
@@ -651,13 +651,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-132kv110kv-45",
@@ -666,13 +666,13 @@
     "transmission_loss_pct": 3.4,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.4,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-66kv33kv-46",
@@ -680,14 +680,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.4,
     "wheeling_loss_pct": 2.6,
-    "total_technical_loss_pct": 6,
+    "total_technical_loss_pct": 5.9116,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-11kv22kv-47",
@@ -695,14 +695,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.4,
     "wheeling_loss_pct": 5.2,
-    "total_technical_loss_pct": 8.6,
+    "total_technical_loss_pct": 8.4232,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-madhya-pradesh-415vlt-48",
@@ -710,14 +710,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.4,
     "wheeling_loss_pct": 8.32,
-    "total_technical_loss_pct": 11.72,
+    "total_technical_loss_pct": 11.43712,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "MPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-400kv-49",
@@ -726,13 +726,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-220kv-50",
@@ -741,13 +741,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-132kv110kv-51",
@@ -756,13 +756,13 @@
     "transmission_loss_pct": 3.65,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.65,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-66kv33kv-52",
@@ -770,14 +770,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.65,
     "wheeling_loss_pct": 3.25,
-    "total_technical_loss_pct": 6.9,
+    "total_technical_loss_pct": 6.781375,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-11kv22kv-53",
@@ -785,14 +785,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.65,
     "wheeling_loss_pct": 6.5,
-    "total_technical_loss_pct": 10.15,
+    "total_technical_loss_pct": 9.91275,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttar-pradesh-415vlt-54",
@@ -800,14 +800,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.65,
     "wheeling_loss_pct": 10.4,
-    "total_technical_loss_pct": 14.05,
+    "total_technical_loss_pct": 13.6704,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UPERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-400kv-55",
@@ -816,13 +816,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-220kv-56",
@@ -831,13 +831,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-132kv110kv-57",
@@ -846,13 +846,13 @@
     "transmission_loss_pct": 2.95,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.95,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-66kv33kv-58",
@@ -860,14 +860,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 2.95,
     "wheeling_loss_pct": 2.7,
-    "total_technical_loss_pct": 5.65,
+    "total_technical_loss_pct": 5.57035,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-11kv22kv-59",
@@ -875,14 +875,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 2.95,
     "wheeling_loss_pct": 5.4,
-    "total_technical_loss_pct": 8.35,
+    "total_technical_loss_pct": 8.1907,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-haryana-415vlt-60",
@@ -890,14 +890,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 2.95,
     "wheeling_loss_pct": 8.64,
-    "total_technical_loss_pct": 11.59,
+    "total_technical_loss_pct": 11.33512,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "HERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-400kv-61",
@@ -906,13 +906,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-220kv-62",
@@ -921,13 +921,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-132kv110kv-63",
@@ -936,13 +936,13 @@
     "transmission_loss_pct": 2.85,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.85,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-66kv33kv-64",
@@ -950,14 +950,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 2.85,
     "wheeling_loss_pct": 2.55,
-    "total_technical_loss_pct": 5.4,
+    "total_technical_loss_pct": 5.327325,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-11kv22kv-65",
@@ -965,14 +965,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 2.85,
     "wheeling_loss_pct": 5.1,
-    "total_technical_loss_pct": 7.95,
+    "total_technical_loss_pct": 7.80465,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-punjab-415vlt-66",
@@ -980,14 +980,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 2.85,
     "wheeling_loss_pct": 8.16,
-    "total_technical_loss_pct": 11.01,
+    "total_technical_loss_pct": 10.77744,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "PSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-400kv-67",
@@ -996,13 +996,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-220kv-68",
@@ -1011,13 +1011,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-132kv110kv-69",
@@ -1026,13 +1026,13 @@
     "transmission_loss_pct": 1.95,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.95,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-66kv33kv-70",
@@ -1040,14 +1040,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 1.95,
     "wheeling_loss_pct": 2.1,
-    "total_technical_loss_pct": 4.05,
+    "total_technical_loss_pct": 4.00905,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-11kv22kv-71",
@@ -1055,14 +1055,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 1.95,
     "wheeling_loss_pct": 4.2,
-    "total_technical_loss_pct": 6.15,
+    "total_technical_loss_pct": 6.0681,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-delhi-415vlt-72",
@@ -1070,14 +1070,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 1.95,
     "wheeling_loss_pct": 6.72,
-    "total_technical_loss_pct": 8.67,
+    "total_technical_loss_pct": 8.53896,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "DERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-400kv-73",
@@ -1086,13 +1086,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-220kv-74",
@@ -1101,13 +1101,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-132kv110kv-75",
@@ -1116,13 +1116,13 @@
     "transmission_loss_pct": 3.1,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.1,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-66kv33kv-76",
@@ -1130,14 +1130,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.1,
     "wheeling_loss_pct": 2.15,
-    "total_technical_loss_pct": 5.25,
+    "total_technical_loss_pct": 5.18335,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-11kv22kv-77",
@@ -1145,14 +1145,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.1,
     "wheeling_loss_pct": 4.3,
-    "total_technical_loss_pct": 7.4,
+    "total_technical_loss_pct": 7.2667,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-chhattisgarh-415vlt-78",
@@ -1160,14 +1160,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.1,
     "wheeling_loss_pct": 6.88,
-    "total_technical_loss_pct": 9.98,
+    "total_technical_loss_pct": 9.76672,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "CSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-400kv-79",
@@ -1176,13 +1176,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-220kv-80",
@@ -1191,13 +1191,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-132kv110kv-81",
@@ -1206,13 +1206,13 @@
     "transmission_loss_pct": 3.3,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.3,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-66kv33kv-82",
@@ -1220,14 +1220,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.3,
     "wheeling_loss_pct": 2.3,
-    "total_technical_loss_pct": 5.6,
+    "total_technical_loss_pct": 5.5241,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-11kv22kv-83",
@@ -1235,14 +1235,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.3,
     "wheeling_loss_pct": 4.6,
-    "total_technical_loss_pct": 7.9,
+    "total_technical_loss_pct": 7.7482,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-odisha-415vlt-84",
@@ -1250,14 +1250,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.3,
     "wheeling_loss_pct": 7.36,
-    "total_technical_loss_pct": 10.66,
+    "total_technical_loss_pct": 10.41712,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "OERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-400kv-85",
@@ -1266,13 +1266,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-220kv-86",
@@ -1281,13 +1281,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-132kv110kv-87",
@@ -1296,13 +1296,13 @@
     "transmission_loss_pct": 3.45,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.45,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-66kv33kv-88",
@@ -1310,14 +1310,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.45,
     "wheeling_loss_pct": 2.9,
-    "total_technical_loss_pct": 6.35,
+    "total_technical_loss_pct": 6.24995,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-11kv22kv-89",
@@ -1325,14 +1325,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.45,
     "wheeling_loss_pct": 5.8,
-    "total_technical_loss_pct": 9.25,
+    "total_technical_loss_pct": 9.0499,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-west-bengal-415vlt-90",
@@ -1340,14 +1340,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.45,
     "wheeling_loss_pct": 9.28,
-    "total_technical_loss_pct": 12.73,
+    "total_technical_loss_pct": 12.40984,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "WBERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-400kv-91",
@@ -1356,13 +1356,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-220kv-92",
@@ -1371,13 +1371,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-132kv110kv-93",
@@ -1386,13 +1386,13 @@
     "transmission_loss_pct": 2.7,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.7,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-66kv33kv-94",
@@ -1400,14 +1400,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 2.7,
     "wheeling_loss_pct": 2.05,
-    "total_technical_loss_pct": 4.75,
+    "total_technical_loss_pct": 4.69465,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-11kv22kv-95",
@@ -1415,14 +1415,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 2.7,
     "wheeling_loss_pct": 4.1,
-    "total_technical_loss_pct": 6.8,
+    "total_technical_loss_pct": 6.6893,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-uttarakhand-415vlt-96",
@@ -1430,14 +1430,14 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 2.7,
     "wheeling_loss_pct": 6.56,
-    "total_technical_loss_pct": 9.26,
+    "total_technical_loss_pct": 9.08288,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "UERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-400kv-97",
@@ -1446,13 +1446,13 @@
     "transmission_loss_pct": 1.8,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 1.8,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-220kv-98",
@@ -1461,13 +1461,13 @@
     "transmission_loss_pct": 2.5,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 2.5,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-132kv110kv-99",
@@ -1476,13 +1476,13 @@
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 0,
     "total_technical_loss_pct": 3.2,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-66kv33kv-100",
@@ -1490,14 +1490,14 @@
     "voltage_level": "66 kV / 33 kV",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 2.45,
-    "total_technical_loss_pct": 5.65,
+    "total_technical_loss_pct": 5.5716,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-11kv22kv-101",
@@ -1505,14 +1505,14 @@
     "voltage_level": "11 kV / 22 kV",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 4.9,
-    "total_technical_loss_pct": 8.1,
+    "total_technical_loss_pct": 7.9432,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   },
   {
     "id": "loss-jharkhand-415vlt-102",
@@ -1520,13 +1520,13 @@
     "voltage_level": "415 V (LT)",
     "transmission_loss_pct": 3.2,
     "wheeling_loss_pct": 7.84,
-    "total_technical_loss_pct": 11.04,
+    "total_technical_loss_pct": 10.78912,
+    "loss_method": "sequential",
+    "applicability_note": "Synthetic two-stage intra-state example only; not a DISCOM-approved loss order. ISTS and injection-side networks are unassessed.",
     "effective_from": "2025-04-01",
     "effective_until": "2026-03-31",
     "financial_year": "FY 2025-26",
-    "source": "JSERC Transmission and Wheeling Tariff Order",
-    "verification_status": "Example data",
-    "review_status": "example",
-    "data_origin": "generated-template"
+    "source": "Synthetic scenario; no regulatory source",
+    "verification_status": "Example data"
   }
 ]

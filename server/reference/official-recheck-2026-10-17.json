@@ -1,0 +1,1327 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-17",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "A dated recheck of the original 18 registered sources, plus selected Maharashtra/MSEDCL primary extracts. Retrieval, extraction, independent approval and publication are separate. This is not an all-India legal-currentness certificate.",
+  "sources": [
+    {
+      "id": "derc-geoa-first-2026",
+      "title": "DERC GEOA First Amendment Regulations, 2026 - notification dated 17 June 2026",
+      "url": "https://www.derc.gov.in/sites/default/files/First%20Amendment%20GEOA.pdf",
+      "authority": "DERC",
+      "jurisdiction": "delhi",
+      "legal_status": "notified",
+      "page": "1-2",
+      "clause": "Clauses 1-4; amendments to 2(l), 2(p), 8(a)",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Deletes the 11 kV eligibility wording, retains 100 kW single/aggregated load within the same licensee area and the captive exception. Commencement depends on Gazette publication; exact publication date is not established by the signed notification alone.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "derc-geoa-first-2026",
+      "document_hash": "e4e249a3bd2369b8a1d139c68adabb3a108b5bf169c7d758c158a9b6b45239e4",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2016",
+      "title": "MERC Distribution Open Access Regulations, 2016",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2016-English.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2, 17-26",
+      "clause": "Regulations 3, 8, 14, 17, 19, 20",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Read with the 2019 and 2023 amendments; older banking/ToD text is not a standalone current policy.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2016",
+      "document_hash": "b5d32d1a25a6aa2f1a934f13bbf450a988f2f3d61e53f10c6f972bff6d95b32e",
+      "document_pages": 103,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2019",
+      "title": "MERC DOA First Amendment Regulations, 2019",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "15-25",
+      "clause": "Regulations 3.2, 19, 20",
+      "publication_date": "2019-06-08",
+      "effective_from": "2019-06-08",
+      "notes": "English text and Gazette date read; monthly banking and settlement commencement conditions require the consolidated chain.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2019",
+      "document_hash": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+      "document_pages": 26,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2023",
+      "title": "MERC DOA Second Amendment Regulations, 2023",
+      "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "6-9",
+      "clause": "Regulations 2.2, 3.3-3.4, 8.1, 14.7-14.8, 17.1, 20.4-20.5",
+      "publication_date": "2023-11-10",
+      "effective_from": "2023-11-10",
+      "notes": "Green eligibility, circle aggregation for MSEDCL, metering and 8% in-kind banking. No cash purchase is inferred from lapsed energy.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2023",
+      "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+      "document_pages": 9,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-draft-2026",
+      "title": "Draft MERC DOA Regulations, 2026 (proposal only)",
+      "url": "https://merc.gov.in/wp-content/uploads/2026/09/2.-Draft-MERC-DOA-Regulations-2026-1.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "draft",
+      "page": "1",
+      "clause": "Draft short title",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Official register still labels this as a draft on the check date. Do not use draft rates or conditions as operative.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-draft-2026",
+      "document_hash": "60b92d3c5db4668c4bb9ff25f96aef2c119cf738d1d2a1b9318ce75b25ec8e0f",
+      "document_pages": 89,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "cerc-rec-gazette-2026",
+      "title": "CERC REC First Amendment Regulations, 2026 - Gazette copy",
+      "url": "https://cercind.gov.in/regulations/207-GAZ.pdf",
+      "authority": "CERC / Gazette of India",
+      "jurisdiction": "central",
+      "legal_status": "effective",
+      "page": "1, 6-9",
+      "clause": "Regulation 1.2",
+      "publication_date": "2026-04-01",
+      "effective_from": "2026-04-01",
+      "notes": "Publication date corroborated by CERC current register. Gazette and notification are distinct evidence records; eligibility procedures remain to reconcile.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "cerc-rec-gazette-2026",
+      "document_hash": "fcd8d88eef182888efeee92425e1aafa839ca6cbbeb07aace8f04d4c0709c9ae",
+      "document_pages": 9,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "central",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-myt-2024",
+      "title": "MERC Multi Year Tariff Regulations, 2024",
+      "url": "https://merc.gov.in/wp-content/uploads/2024/08/MYT-Regulations_2024_English-1.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1",
+      "clause": "Regulations 1.3, 1.5",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Regulation 1.3 covers tariff determination from 1 April 2025 to 31 March 2030; commencement is Gazette publication, not the control-period start. Exact Gazette publication not yet confirmed.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-myt-2024",
+      "document_hash": "b6a3dab2447632dac6300cd1a0ab76afdf0a6597ce8ed0e76b3166238b3a17ae",
+      "document_pages": 242,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-supply-code-2021",
+      "title": "MERC Supply Code and Standards of Performance Regulations, 2021",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/Supply-Code-Regulations-2021-English.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-3",
+      "clause": "Regulations 1.5-1.6, 2.2(l)",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Statewide scope, consumer voltage classifications and Gazette commencement read. Detailed amendments and performance clauses remain to reconcile.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-supply-code-2021",
+      "document_hash": "8a158ef352db6217fe37eef866c62bc3d7f063d3151f93889419565583ebbb8e",
+      "document_pages": 80,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-supply-notification-2026",
+      "title": "MERC Electricity Ombudsman territorial jurisdiction notification, 27 March 2026",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/Final-Notification-Approved-27032026.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2",
+      "clause": "Territorial jurisdiction; immediate effect",
+      "publication_date": null,
+      "effective_from": "2026-03-27",
+      "notes": "Changes Ombudsman jurisdiction and withdraws Pune Ombudsman arrangement. Not a tariff or new supply-code regulation.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-supply-notification-2026",
+      "document_hash": "a73a3f785e3efcc057a4a66fbc24daa7369ae3c6b8ba2e0404236d58ad861c98",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "msedcl-smart-meter-355",
+      "title": "MSEDCL Commercial Circular 355: OA smart meters, 13 October 2026",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/10/Smart-Meter-Circular-355-1.pdf",
+      "authority": "MSEDCL",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1",
+      "clause": "Directions 1-4",
+      "publication_date": null,
+      "effective_from": "2026-10-13",
+      "notes": "All existing HT OA and upcoming OA connections to have specified smart meters, NABL testing and approved SOC cost recovery. No flat meter fee is stated. Document date 13 October; separate publication date not established.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-smart-meter-355",
+      "document_hash": "ba21664a1966e3c1a40bc7304e8f96aec8e27a2753e3d622fbd29618e5e99389",
+      "document_pages": 1,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "msedcl-tose-354",
+      "title": "MSEDCL Circular 354: revised Tax on Sale of Electricity",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/04/Commercial-Circular-354_Revision-in-Rate-of-ToSE_15-04-2026-F.Rv_.pdf",
+      "authority": "MSEDCL / Government of Maharashtra",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2",
+      "clause": "Circular; government notification 19 December 2025",
+      "publication_date": null,
+      "effective_from": "2025-12-01",
+      "notes": "Tax applies to electricity sold by the utility under the attached notification; do not automatically levy it on third-party OA energy. Tax on sale and electricity duty are distinct.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-tose-354",
+      "document_hash": "42e56b62207f9a15bdc991daca8cce16d43546bc6fa3dd58c2d474c93281b129",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "msedcl-myt-2025",
+      "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+      "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+      "authority": "MERC / MSEDCL",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "644, 678-680",
+      "clause": "7.34.17-7.34.18; 7.36.28; 7.37",
+      "publication_date": null,
+      "effective_from": "2025-04-01",
+      "notes": "Wheeling losses 7.5% HT / 12% LT; additional-surcharge claim not approved for fifth control period. Read with March 2026 post-remand order: revised rates prevail; unchanged provisions continue. Later orders still require review.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-myt-2025",
+      "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+      "document_pages": 827,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "insts-208-2024",
+      "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+      "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+      "authority": "MERC / MSLDC official copy",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "73-74, 84-85, 99",
+      "clause": "Table 20; 5.6.5-5.6.9; Table 29; 10.1.1",
+      "publication_date": null,
+      "effective_from": "2025-04-01",
+      "notes": "Commission-approved loss trajectory and transmission tariffs, not STU proposed figures. Renewable MTOA/LTOA choice is conditional on application election. Subsequent tariff changes and route allocation still require review.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "insts-208-2024",
+      "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+      "document_pages": 101,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "msedcl-march-2026",
+      "title": "MSEDCL post-remand tariff order, 25 March 2026",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+      "authority": "MERC / MSEDCL",
+      "jurisdiction": "maharashtra",
+      "evidence_level": "operative_clauses_read",
+      "legal_status": "effective",
+      "review_status": "pending_independent_review",
+      "checked_on": "2026-10-17",
+      "commercial_use": false,
+      "notes": "Case 75/2025. Paragraphs 26.5-26.10 distinguish tariff and banking history. FY 2026-27 LT/HT schedules on PDF pages 95 and 100 start 1 April 2026. Later court orders, circulars, FAC, taxes and detailed applicability remain to be reviewed. Document date is recorded separately; exact publication date has not been independently confirmed.",
+      "publication_date": null,
+      "effective_from": "2025-07-01",
+      "page": "89-90, 95, 100",
+      "clause": "26.5-26.10; FY 2026-27 schedules",
+      "local_evidence": "msedcl-2026-order",
+      "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+      "document_pages": 123,
+      "order_date": "2026-03-25",
+      "live_check_result": "document_checked",
+      "recheck_note": "Live 123-page post-remand order matches stored fingerprint. Read FY 2026-27 LT page 95, HT/EHV page 100, CSS page 106, ToD pages 76-79 and operative order pages 89-90. Order date, upload month and schedule start are distinct. Later litigation remains a review check.",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "kerc-dspv-tariff-2026",
+      "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20Tariff%20Order%20from%2025.08.2026.pdf",
+      "document_hash": "4799995f52c9047adf7a679d1ef76e30b354268bae92a07b095b917c7e9bf855",
+      "local_evidence": "kerc-dspv-tariff-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "KERC DSPV tariff order dated 25 August 2026",
+      "authority": "KERC",
+      "jurisdiction": "karnataka",
+      "legal_status": "effective",
+      "order_date": "2026-08-25",
+      "publication_date": null,
+      "effective_from": "2026-08-25",
+      "page": "15-16",
+      "clause": "Operative directions (i)-(viii)",
+      "document_pages": 18,
+      "notes": "Generation/export purchase tariffs for eligible DSPV arrangements, not retail consumer tariffs. New period 25 August 2026 to 30 June 2029 or further order, subject to PPA/application/commissioning conditions. Earlier tariff extended through 24 August 2026. Selected operative pages visually checked; independent review pending.",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "kerc-dspv-regulations-2026",
+      "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20(Grid%20Interactive%20Distributed%20Solar%20Photovoltaic%20(DSPV)%20Plants)%20Regulations,%202026.pdf",
+      "document_hash": "652aafc011d1e07f6bcae189b7dfade3866d51a83082541429744dae3c4791f5",
+      "local_evidence": "kerc-dspv-regulations-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "KERC Grid Interactive DSPV Plants Regulations, 2026 - Gazette copy",
+      "authority": "KERC",
+      "jurisdiction": "karnataka",
+      "legal_status": "effective",
+      "notification_date": "2026-08-19",
+      "publication_date": "2026-08-24",
+      "effective_from": "2026-08-24",
+      "page": "1, 3",
+      "clause": "Gazette Issue 164 / Volume 161; regulations 1.1-1.3",
+      "document_pages": 28,
+      "notes": "Notification dated 19 August 2026, Gazette dated 24 August 2026. Regulation 1.2 commences on Gazette notification and preserves terms of earlier agreements. Cover and commencement clause visually checked; detailed scheme eligibility remains for independent review.",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "mop-geoa-aggregation-2024",
+      "url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "document_hash": "261c86b4c47d1af53d39b9d159ef9fcf83eadfe3eb330c341f0ed35ed0f3cd3a",
+      "local_evidence": "mop-geoa-aggregation-2024",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "MoP alignment with GEOA regulations on aggregation - letter 12 February 2024",
+      "authority": "Ministry of Power",
+      "jurisdiction": "central",
+      "legal_status": "unassessed",
+      "letter_date": "2024-02-12",
+      "publication_date": null,
+      "effective_from": null,
+      "page": "1-4",
+      "clause": "F. No. 13/02/2023-RCM; paragraphs 1-3; attached GSR 381(E), 23 May 2023",
+      "document_pages": 4,
+      "notes": "Recovered exact letter and attached 2023 amendment. Central text says same electricity division of one licensee, 100 kW single/aggregated, and no captive load limit. Letter asks states to align; it is not a new tariff or evidence that Maharashtra complied. Maharashtra circle wording still needs legal reconciliation. CMS upload in July 2025 is migration metadata, not the letter or Gazette date.",
+      "applicability_scope": "central",
+      "discom_ids": []
+    },
+    {
+      "id": "mop-consumer-rights-draft-2026",
+      "url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+      "document_hash": "e508848e66521143121182a3452636ad2afc40ae84e74145e87d5e91d139f7f8",
+      "local_evidence": "mop-consumer-rights-draft-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "Draft Electricity (Rights of Consumers) Amendment Rules, 2026 - MoP consultation",
+      "authority": "Ministry of Power",
+      "jurisdiction": "central",
+      "legal_status": "draft",
+      "circulation_date": "2026-03-12",
+      "publication_date": null,
+      "effective_from": null,
+      "page": "1-4",
+      "clause": "Cover letter 23/05/2020-R&R-I (Part-1) Vol II; proposed rules 1 and 8A",
+      "document_pages": 13,
+      "notes": "Scanned consultation PDF, cover and selected proposal pages visually checked. Comments sought by 11 April 2026. Proposed 1 October 2026 commencement and revised ToD deadlines remain proposals; no final notification established in this recovery. Keep outside current tariffs and calculation rules.",
+      "applicability_scope": "central",
+      "discom_ids": []
+    }
+  ],
+  "additional_source_ids": [
+    "derc-geoa-first-2026",
+    "merc-doa-2016",
+    "merc-doa-2019",
+    "merc-doa-2023",
+    "merc-doa-draft-2026",
+    "cerc-rec-gazette-2026",
+    "merc-myt-2024",
+    "merc-supply-code-2021",
+    "merc-supply-notification-2026",
+    "msedcl-smart-meter-355",
+    "msedcl-tose-354",
+    "msedcl-myt-2025",
+    "insts-208-2024",
+    "kerc-dspv-tariff-2026",
+    "kerc-dspv-regulations-2026",
+    "mop-geoa-aggregation-2024",
+    "mop-consumer-rights-draft-2026"
+  ],
+  "checks": [
+    {
+      "id": "19a985e5-ee0a-4cfc-9d4e-5774a2c9da0b",
+      "title": "Government of India Union Territory directory",
+      "url": "https://www.mha.gov.in/en/division_of_mha/AGMUT_Cadre_Management",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "directory",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "b99bc007ce6523c3b46a494817f52d867bed03b93ecf683798c72e383c2f818a",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Current eight-UT table is present; historical prose still describes pre-merger territories. Use for discovery, not legal jurisdiction or tariff approval.",
+      "independent_approval": false
+    },
+    {
+      "id": "f0315f00-644e-45ab-915a-988b49cbfe9d",
+      "title": "CERC regulator directory",
+      "url": "https://cercind.gov.in/serc.html",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "directory",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "efd241e2f79e4c5a555d2ccd9782a37a7edfa55cc5586c726d5656baf923136f",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Contains outdated regulator names/domains, including the former joint Manipur/Mizoram reference. Validate each authority with its own current website.",
+      "independent_approval": false
+    },
+    {
+      "id": "8a1db663-ea0b-4dae-83b0-3c041aaf2cde",
+      "title": "BESCOM distributed solar instruments",
+      "url": "https://tic.bescom.org/SRTPV/",
+      "jurisdiction": "karnataka",
+      "checked_on": "2026-10-17",
+      "classification": "official_document_register",
+      "retrieval_status": "recovered",
+      "check_result": "register_screened",
+      "retrieved_sha256": null,
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Recovered BESCOM official document register on its valid TLS hostname and preserved the linked KERC tariff order dated 25 August 2026 and DSPV Gazette regulations. DSPV export/purchase instruments do not establish retail tariff or OA coverage.",
+      "independent_approval": false,
+      "retrieval_error": null,
+      "alternative_url": "https://srtpv.bescom.org/SRTPV/",
+      "initial_observation": {
+        "retrieval_status": "retrieval_gap",
+        "check_result": "retrieval_gap",
+        "retrieval_error": "Hostname/IP does not match certificate's altnames: Host: tic.bescom.org. is not in the cert's altnames: DNS:srtpv.bescom.org",
+        "finding": "Registered URL fails TLS hostname validation. The accessible srtpv.bescom.org portal is an application/consent portal, not the operative KERC tariff order. Current KERC instruments remain to retrieve.",
+        "alternative_url": "https://srtpv.bescom.org/SRTPV/index.jsp"
+      },
+      "resolution_status": "resolved",
+      "resolved_url": "https://srtpv.bescom.org/SRTPV/",
+      "recovered_document_ids": [
+        "kerc-dspv-tariff-2026",
+        "kerc-dspv-regulations-2026"
+      ],
+      "recovery_documents": [
+        {
+          "id": "kerc-dspv-tariff-2026",
+          "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20Tariff%20Order%20from%2025.08.2026.pdf",
+          "document_hash": "4799995f52c9047adf7a679d1ef76e30b354268bae92a07b095b917c7e9bf855",
+          "page": "15-16",
+          "clause": "Operative directions (i)-(viii)"
+        },
+        {
+          "id": "kerc-dspv-regulations-2026",
+          "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20(Grid%20Interactive%20Distributed%20Solar%20Photovoltaic%20(DSPV)%20Plants)%20Regulations,%202026.pdf",
+          "document_hash": "652aafc011d1e07f6bcae189b7dfade3866d51a83082541429744dae3c4791f5",
+          "page": "1, 3",
+          "clause": "Gazette Issue 164 / Volume 161; regulations 1.1-1.3"
+        }
+      ],
+      "recovery_provenance": {
+        "register_url": "https://srtpv.bescom.org/SRTPV/",
+        "section": "SRTPV Tariff / Orders",
+        "method": "Official register links followed; TLS verified"
+      }
+    },
+    {
+      "id": "ff6ce586-9aae-46f9-bce9-860bad300d3b",
+      "title": "MSEDCL commercial circulars",
+      "url": "https://portal.mahadiscom.in/custom/commercial-circulars.php",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "f0c481d11018ef4d59f20dd6d1e1d9a6e1be927f7331a7f454cc555fc0aef97f",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Screened the current register. Retrieved Circular 355 of 13 October 2026 (OA smart meters) and Circular 354 of 15 April 2026 (tax on sale). Circulars do not override MERC tariff rulings.",
+      "independent_approval": false
+    },
+    {
+      "id": "b70ee853-6f5d-45f5-9eef-092eb604dcaa",
+      "title": "DERC regulations register",
+      "url": "https://www.derc.gov.in/derc-regulations",
+      "jurisdiction": "delhi",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "130f430474c40021b564f724fe0294fed911fe0ea585c44aae371bb3d18a3577",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Retrieved the GEOA First Amendment notification dated 17 June 2026: clauses 2-4 delete the 11 kV eligibility wording from the 2024 definitions and Regulation 8(a). Commencement is Gazette publication, whose exact date remains to confirm. Other linked instruments and licensee tariff schedules still require extraction.",
+      "independent_approval": false
+    },
+    {
+      "id": "31e94e8e-363d-4b48-8799-53fe7277f4df",
+      "title": "Draft Electricity (Rights of Consumers) Amendment Rules, 2026",
+      "url": "https://powermin.gov.in/sites/default/files/webform/notices/Seeking_comments_on_Draft_Electricity_Rights_of_Consumers_Amendment_Rules_2026.pdf",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "draft",
+      "retrieval_status": "recovered",
+      "check_result": "document_checked",
+      "retrieved_sha256": null,
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Recovered exact MoP consultation PDF from the Ministry migrated CMS. Cover dated 12 March 2026; proposed commencement is not evidence of final notification. Draft remains excluded from operative rules.",
+      "independent_approval": false,
+      "retrieval_error": null,
+      "initial_observation": {
+        "retrieval_status": "retrieval_gap",
+        "check_result": "retrieval_gap",
+        "retrieval_error": "HTTP 404",
+        "finding": "Registered MoP URL returns HTTP 404. Indexed draft text is not a live final notification. Proposed 1 October 2026 commencement does not make this draft operative.",
+        "alternative_url": null
+      },
+      "resolution_status": "resolved",
+      "resolved_url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+      "alternative_url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+      "recovered_document_ids": [
+        "mop-consumer-rights-draft-2026"
+      ],
+      "recovery_documents": [
+        {
+          "id": "mop-consumer-rights-draft-2026",
+          "url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+          "document_hash": "e508848e66521143121182a3452636ad2afc40ae84e74145e87d5e91d139f7f8",
+          "page": "1-4",
+          "clause": "Cover letter 23/05/2020-R&R-I (Part-1) Vol II; proposed rules 1 and 8A"
+        }
+      ],
+      "recovery_provenance": {
+        "cms_search_url": "https://www.powermin.gov.in/cms/wp-json/custom/api/search?s=Rights%20of%20Consumers",
+        "cms_document_id": 22172,
+        "method": "Official CMS title and attachment metadata matched to exact PDF; TLS verified"
+      }
+    },
+    {
+      "id": "e9ba2068-14f6-408f-9fba-e4569b6f969e",
+      "title": "CERC draft regulations register",
+      "url": "https://cercind.gov.in/Draft_reg_hin.html",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "draft_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "dd87c64347404dcf1f65d52e2d5f3584e58e5b0fd3fa621b7258bc44d934221f",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Draft archive retrieved. Draft proposals remain separate from current regulations; archive presence or absence cannot establish finality.",
+      "independent_approval": false
+    },
+    {
+      "id": "f0d02349-51bc-4164-83a9-b6a95b7b5fda",
+      "title": "CERC current regulations register",
+      "url": "https://cercind.gov.in/current_reg.html",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "ce99727f8c743aa555399b13468b4b69f69c3186b24edebf371958cb8f0acbd6",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Current register reconciles REC Gazette publication 1 April 2026 and DSM Third Amendment Gazette publication 7 September 2026. CERC provisions do not automatically replace intrastate settlement rules.",
+      "independent_approval": false
+    },
+    {
+      "id": "941c7d0c-c5ce-49b3-89cc-5970e91be07a",
+      "title": "MERC supply code and consumer grievance register",
+      "url": "https://new.merc.gov.in/regulation_type/current-regulations-cgrf-distribution-licensee-obligation/",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "eac0b7b813c2fa2d7e6ad79c7885d10d46088d04fc63f6f8f728a748753c20d9",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Retrieved Supply Code 2021 and the 27 March 2026 notification. The latter changes Electricity Ombudsman territorial jurisdiction; it is not a new tariff or supply code.",
+      "independent_approval": false
+    },
+    {
+      "id": "23a72139-f7ea-411f-a1ec-5f5e8a0e9163",
+      "title": "MERC current tariff regulations",
+      "url": "https://new.merc.gov.in/regulation_type/current-regulations-tariff-regulations/",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "2ea63fe92a39d407cc594087da44cd29c78d8636a6bbdbb09da07400d80b6615",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Retrieved actual MYT Regulations 2024. Regulation 1.3 covers 1 April 2025 to 31 March 2030; this is not a MYT Regulations 2025 instrument.",
+      "independent_approval": false
+    },
+    {
+      "id": "5f83f406-53da-47bc-8ff7-f162f774fb89",
+      "title": "Draft MERC Distribution Open Access Regulations, 2026",
+      "url": "https://new.merc.gov.in/regulation_type/draft-regulations/",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "draft_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "e3128bdfceef86c58af7414460010724af21f1ac0250b86756c8589b0a4fb478",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "The official draft register still lists DOA Regulations 2026 as a draft. Retrieved the 89-page proposal; no operative substitution for DOA 2016 plus 2019/2023 amendments is inferred.",
+      "independent_approval": false
+    },
+    {
+      "id": "cf82d0d1-7b5d-4d64-a89a-5b4746167015",
+      "title": "MERC current open access regulations",
+      "url": "https://new.merc.gov.in/regulation_type/current-regulations-open-access/",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "document_register",
+      "retrieval_status": "retrieved",
+      "check_result": "register_screened",
+      "retrieved_sha256": "148e9ecaa9773eb8348b9ff0bb038fdf6df81d52f7855aa8fd14a4b185d3b1a6",
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Retrieved DOA 2016 and the 2019/2023 amendments. Read green eligibility, aggregation, metering and banking clauses together with the MSEDCL post-remand order. Register retrieval alone is not a complete amendment/court search.",
+      "independent_approval": false
+    },
+    {
+      "id": "6541f828-ad31-4b37-ba67-f21df4b6d060",
+      "title": "Green OA aggregation clarification with 2023 amendment",
+      "url": "https://powermin.gov.in/sites/default/files/Alignment_with_Open_Access_Regulations_GEOA_12022024.pdf",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "clarification_letter",
+      "retrieval_status": "recovered",
+      "check_result": "document_checked",
+      "retrieved_sha256": null,
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Recovered exact MoP letter dated 12 February 2024 and attached 2023 amendment through the Ministry migrated CMS. Central division wording confirmed; Maharashtra circle wording remains a legal interpretation gap.",
+      "independent_approval": false,
+      "retrieval_error": null,
+      "initial_observation": {
+        "retrieval_status": "retrieval_gap",
+        "check_result": "retrieval_gap",
+        "retrieval_error": "HTTP 404",
+        "finding": "Registered MoP URL returns HTTP 404. The previously recorded central division aggregation wording and the live Maharashtra circle wording remain unresolved; do not automatically aggregate connections.",
+        "alternative_url": null
+      },
+      "resolution_status": "resolved",
+      "resolved_url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "alternative_url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "recovered_document_ids": [
+        "mop-geoa-aggregation-2024"
+      ],
+      "recovery_documents": [
+        {
+          "id": "mop-geoa-aggregation-2024",
+          "url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+          "document_hash": "261c86b4c47d1af53d39b9d159ef9fcf83eadfe3eb330c341f0ed35ed0f3cd3a",
+          "page": "1-4",
+          "clause": "F. No. 13/02/2023-RCM; paragraphs 1-3; attached GSR 381(E), 23 May 2023"
+        }
+      ],
+      "recovery_provenance": {
+        "cms_search_url": "https://www.powermin.gov.in/cms/wp-json/custom/api/search?s=Alignment",
+        "cms_document_id": 15542,
+        "method": "Official CMS title and attachment metadata matched to exact PDF; TLS verified"
+      }
+    },
+    {
+      "id": "318ee1a9-d14d-428e-9f14-b7c5ea6b3a60",
+      "title": "CERC REC First Amendment Regulations, 2026",
+      "url": "https://cercind.gov.in/regulations/207-Noti.pdf",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "operative_instrument",
+      "retrieval_status": "retrieved",
+      "check_result": "document_checked",
+      "retrieved_sha256": "e07f9b660d2a3bfb42c2727f4a2779b5d64bc847f6f999f0d782945130eac6dd",
+      "registered_sha256": "e07f9b660d2a3bfb42c2727f4a2779b5d64bc847f6f999f0d782945130eac6dd",
+      "fingerprint_matches": true,
+      "finding": "Live notification matches the stored fingerprint. Retrieved Gazette copy and reconciled publication on 1 April 2026 with CERC current register; commencement follows publication. REC entitlement still requires the complete eligibility/procedure chain.",
+      "independent_approval": false
+    },
+    {
+      "id": "b4e86841-aee5-4c9f-a006-88699d4b2bce",
+      "title": "CERC DSM Third Amendment Regulations, 2026",
+      "url": "https://cercind.gov.in/regulations/208-notification.pdf",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "operative_instrument",
+      "retrieval_status": "retrieved",
+      "check_result": "document_checked",
+      "retrieved_sha256": "fd94954d82d9772b02fb9ec1a6aa936473a6dd67af0bb548308ec192d3df6aa6",
+      "registered_sha256": "fd94954d82d9772b02fb9ec1a6aa936473a6dd67af0bb548308ec192d3df6aa6",
+      "fingerprint_matches": true,
+      "finding": "Live notification matches the stored fingerprint. Notification 25 August 2026, specified commencement 31 August 2026, Gazette publication 7 September 2026. These dates are distinct. No state DSM adoption inferred.",
+      "independent_approval": false
+    },
+    {
+      "id": "4dc756c8-aa33-4e5b-b657-7891c2915edc",
+      "title": "Electricity (Amendment) Rules, 2026, G.S.R. 186(E)",
+      "url": "https://egazette.gov.in/WriteReadData/2026/270954.pdf",
+      "jurisdiction": "central",
+      "checked_on": "2026-10-17",
+      "classification": "operative_instrument",
+      "retrieval_status": "retrieved",
+      "check_result": "document_checked",
+      "retrieved_sha256": "7729fed7267f6bf5c9e4cd6ac5aacaf37662de865fab4cce03df8ad121abb1cc",
+      "registered_sha256": "7729fed7267f6bf5c9e4cd6ac5aacaf37662de865fab4cce03df8ad121abb1cc",
+      "fingerprint_matches": true,
+      "finding": "Live Gazette download matches the bundled fingerprint. Printed issue/notification 13 March 2026; electronic identifier 14 March. Exact publication date remains for confirmation. Deferred clauses commence 1 April 2026. A 26%/51% calculation alone does not certify captive compliance.",
+      "independent_approval": false
+    },
+    {
+      "id": "89788c53-8957-4981-8ded-0a8b6f412f96",
+      "title": "MSEDCL post-remand tariff order, 25 March 2026",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "operative_instrument",
+      "retrieval_status": "retrieved",
+      "check_result": "document_checked",
+      "retrieved_sha256": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+      "registered_sha256": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+      "fingerprint_matches": true,
+      "finding": "Live 123-page post-remand order matches stored fingerprint. Read FY 2026-27 LT page 95, HT/EHV page 100, CSS page 106, ToD pages 76-79 and operative order pages 89-90. Order date, upload month and schedule start are distinct. Later litigation remains a review check.",
+      "independent_approval": false
+    },
+    {
+      "id": "9b5c1562-bc1d-4932-9831-7e186517bb01",
+      "title": "MERC Case No. 75 of 2025 — MSEDCL review order (candidate)",
+      "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-10-17",
+      "classification": "historical_order",
+      "retrieval_status": "retrieved",
+      "check_result": "document_checked",
+      "retrieved_sha256": "1fe4743ba3c0736f1ce9a091c57913eaf94f474b1c168e82880b66cbaa05389d",
+      "registered_sha256": "1fe4743ba3c0736f1ce9a091c57913eaf94f474b1c168e82880b66cbaa05389d",
+      "fingerprint_matches": true,
+      "finding": "Live 86-page June 2025 order matches stored fingerprint. Historical predecessor to the March 2026 post-remand ruling. Do not apply its rates without the remand, interim and later order chain.",
+      "independent_approval": false
+    }
+  ],
+  "loss_schedules": [
+    {
+      "id": "insts-loss-2025",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "network": "Maharashtra InSTS",
+      "stage": "transmission",
+      "voltage_scope": "Intra-state transmission system actually used by the approved route",
+      "rate_percent": 3.28,
+      "rate_basis": "Commission-approved InSTS loss allowance; route-specific energy accounting still requires the applicable procedure",
+      "effective_from": "2025-04-01",
+      "effective_until": "2026-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": 85,
+          "clause": "7.1.9; Table 29 (approved column); 10.1.1",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "insts-loss-2026",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "network": "Maharashtra InSTS",
+      "stage": "transmission",
+      "voltage_scope": "Intra-state transmission system actually used by the approved route",
+      "rate_percent": 3.26,
+      "rate_basis": "Commission-approved InSTS loss allowance; route-specific energy accounting still requires the applicable procedure",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": 85,
+          "clause": "7.1.9; Table 29 (approved column); 10.1.1",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "insts-loss-2027",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "network": "Maharashtra InSTS",
+      "stage": "transmission",
+      "voltage_scope": "Intra-state transmission system actually used by the approved route",
+      "rate_percent": 3.24,
+      "rate_basis": "Commission-approved InSTS loss allowance; route-specific energy accounting still requires the applicable procedure",
+      "effective_from": "2027-04-01",
+      "effective_until": "2028-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": 85,
+          "clause": "7.1.9; Table 29 (approved column); 10.1.1",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "insts-loss-2028",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "network": "Maharashtra InSTS",
+      "stage": "transmission",
+      "voltage_scope": "Intra-state transmission system actually used by the approved route",
+      "rate_percent": 3.22,
+      "rate_basis": "Commission-approved InSTS loss allowance; route-specific energy accounting still requires the applicable procedure",
+      "effective_from": "2028-04-01",
+      "effective_until": "2029-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": 85,
+          "clause": "7.1.9; Table 29 (approved column); 10.1.1",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "insts-loss-2029",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "network": "Maharashtra InSTS",
+      "stage": "transmission",
+      "voltage_scope": "Intra-state transmission system actually used by the approved route",
+      "rate_percent": 3.2,
+      "rate_basis": "Commission-approved InSTS loss allowance; route-specific energy accounting still requires the applicable procedure",
+      "effective_from": "2029-04-01",
+      "effective_until": "2030-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": 85,
+          "clause": "7.1.9; Table 29 (approved column); 10.1.1",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-wheeling-ht",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "network": "MSEDCL distribution",
+      "stage": "distribution",
+      "voltage_scope": "HT",
+      "rate_percent": 7.5,
+      "rate_basis": "Commission-approved wheeling loss at the stated distribution voltage; injection/drawal points and denominator need route reconciliation",
+      "effective_from": "2025-04-01",
+      "effective_until": "2030-03-31",
+      "source_references": [
+        {
+          "source_id": "msedcl-myt-2025",
+          "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+          "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+          "page": 644,
+          "clause": "7.34.17",
+          "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+          "checked_on": "2026-10-17"
+        },
+        {
+          "source_id": "msedcl-march-2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "page": 90,
+          "clause": "Operative order: all other parts of Case 217/2024 remain unchanged",
+          "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-wheeling-lt",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "network": "MSEDCL distribution",
+      "stage": "distribution",
+      "voltage_scope": "LT",
+      "rate_percent": 12,
+      "rate_basis": "Commission-approved wheeling loss at the stated distribution voltage; injection/drawal points and denominator need route reconciliation",
+      "effective_from": "2025-04-01",
+      "effective_until": "2030-03-31",
+      "source_references": [
+        {
+          "source_id": "msedcl-myt-2025",
+          "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+          "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+          "page": 644,
+          "clause": "7.34.17",
+          "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+          "checked_on": "2026-10-17"
+        },
+        {
+          "source_id": "msedcl-march-2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "page": 90,
+          "clause": "Operative order: all other parts of Case 217/2024 remain unchanged",
+          "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    }
+  ],
+  "oa_findings": [
+    {
+      "id": "mh-green-eligibility",
+      "topic": "eligibility",
+      "title": "Green OA eligibility and aggregation",
+      "finding": "100 kW contract demand or sanctioned load, including eligible aggregated connections. State text uses the same MSEDCL electricity circle; other licensees use their entire licence area. Captive consumers have no load threshold. Central division wording still requires reconciliation. kW is not kVA.",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "effective_from": "2023-11-10",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "merc-doa-2023",
+          "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+          "title": "MERC DOA Second Amendment Regulations, 2023",
+          "page": "6-8",
+          "clause": "2.1(19)(a); 3.3",
+          "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-green-procedure",
+      "topic": "procedure",
+      "title": "Nodal agency and green attributes",
+      "finding": "MSLDC is nodal agency for short-term GEOA; STU for medium/long-term. Multiple connections must notify allocation shares in advance. OA consumption quantum must not change for at least twelve time blocks. Green attributes must accompany the energy; separately sold RECs do not qualify this supply as green OA.",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "effective_from": "2023-11-10",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "merc-doa-2023",
+          "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+          "title": "MERC DOA Second Amendment Regulations, 2023",
+          "page": "7-8",
+          "clause": "3.3 provisos; 8.1",
+          "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-green-metering",
+      "topic": "metering",
+      "title": "Meters for green OA below 1 MW",
+      "finding": "Green OA with contract demand below 1 MW uses a special energy meter for HT and a ToD meter for eligible LT consumers. Eligibility and licensee technical specifications still apply.",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "effective_from": "2023-11-10",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "merc-doa-2023",
+          "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+          "title": "MERC DOA Second Amendment Regulations, 2023",
+          "page": 9,
+          "clause": "17.1 second proviso",
+          "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-smart-meter-oct2026",
+      "topic": "metering",
+      "title": "OA smart-meter directions of 13 October 2026",
+      "finding": "Circular 355 directs smart meters for existing HT OA and upcoming OA connections, NABL testing before commissioning and recovery of main/check meter, testing and installation costs under the approved Schedule of Charges. It states no single flat fee. The circular also cites a 60-day licensee SEM testing/installation period under DOA 17.4.",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "effective_from": "2026-10-13",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "msedcl-smart-meter-355",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/10/Smart-Meter-Circular-355-1.pdf",
+          "title": "MSEDCL Commercial Circular 355: OA smart meters, 13 October 2026",
+          "page": 1,
+          "clause": "Directions 1-4; cited DOA 8.6, 17.3-17.4",
+          "document_hash": "ba21664a1966e3c1a40bc7304e8f96aec8e27a2753e3d622fbd29618e5e99389",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-css-fy27-industry",
+      "topic": "charges",
+      "title": "Industry CSS for FY 2026-27",
+      "finding": "The approved CSS columns print INR 2.11/kWh and INR 2.07/kVAh for HT I(A)(i) industry at both HT and EHV. Use the applicable billing unit; captive and other exemptions require evidence. Do not infer CSS from the energy tariff or treat a source dash as zero.",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "source_references": [
+        {
+          "source_id": "msedcl-march-2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "page": 106,
+          "clause": "FY 2026-27 approved CSS columns; industry rows",
+          "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-additional-surcharge",
+      "topic": "charges",
+      "title": "Additional surcharge claim declined",
+      "finding": "The Commission did not approve MSEDCL's additional-surcharge claim for the fifth control period in paragraph 7.36.28. The GEOA fixed-charge exception is separately conditional. This is a source finding, not a blanket numeric zero for every route; subsequent orders and the actual transaction must be checked.",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "effective_from": "2025-04-01",
+      "effective_until": "2030-03-31",
+      "source_references": [
+        {
+          "source_id": "msedcl-myt-2025",
+          "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+          "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+          "page": "678-679",
+          "clause": "7.36.22-7.36.28",
+          "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+          "checked_on": "2026-10-17"
+        },
+        {
+          "source_id": "merc-doa-2023",
+          "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+          "title": "MERC DOA Second Amendment Regulations, 2023",
+          "page": 9,
+          "clause": "14.8 provisos",
+          "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+          "checked_on": "2026-10-17"
+        },
+        {
+          "source_id": "msedcl-march-2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "page": 90,
+          "clause": "Unchanged portions of MYT order",
+          "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-insts-fy27-charges",
+      "topic": "charges",
+      "title": "FY 2026-27 transmission tariff and election",
+      "finding": "Table 20 prints INR 297.22/kW/month (long/medium term), INR 0.52/kWh and INR 0.51/kVAh (short-term/collective/RE). Paragraph 5.6.9 allows RE MTOA/LTOA applicants to elect per-unit or kW/month charging at application; it does not extend that choice to short-term RE. Reconcile the per-unit multiplier in 5.6.6 and the applicable election before costing.",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "source_references": [
+        {
+          "source_id": "insts-208-2024",
+          "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+          "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+          "page": "73-74",
+          "clause": "Table 20; 5.6.5-5.6.9",
+          "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-bank-8percent",
+      "topic": "banking",
+      "title": "Monthly banking with 8% energy charge",
+      "finding": "Monthly banking under amended Regulation 20.3 has no inter-month carry-forward. Regulation 20.4 charges 8% of the energy banked in kind; this is not 8% of all generation or of a money bill. Unused banked surplus lapses at cycle end under 20.5. Generator REC eligibility remains subject to the current CERC framework.",
+      "state_id": "maharashtra",
+      "discom_ids": [],
+      "effective_from": "2023-11-10",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "merc-doa-2019",
+          "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+          "title": "MERC DOA First Amendment Regulations, 2019",
+          "page": "24-25",
+          "clause": "20.3",
+          "document_hash": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+          "checked_on": "2026-10-17"
+        },
+        {
+          "source_id": "merc-doa-2023",
+          "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+          "title": "MERC DOA Second Amendment Regulations, 2023",
+          "page": 9,
+          "clause": "20.4-20.5",
+          "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "msedcl-bank-tod-direction",
+      "topic": "settlement",
+      "title": "Banking transfers follow the revised ToD bands",
+      "finding": "Normal energy may be drawn in the same normal band and solar; solar only in solar; peak may be drawn in any listed band. Normal/solar cannot be drawn in peak. Keep 00:00-06:00 and 06:00-09:00 separate; do not assume unrestricted transfers between normal bands. Monthly accounting and 15-minute meter/schedule ledgers still require review.",
+      "state_id": "maharashtra",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "effective_from": "2025-07-01",
+      "effective_until": null,
+      "source_references": [
+        {
+          "source_id": "msedcl-march-2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "page": "78-79, 89-90",
+          "clause": "18.21-18.22; 26.5-26.10; operative order",
+          "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "delhi-geoa-first-2026",
+      "state_id": "delhi",
+      "discom_ids": [],
+      "topic": "eligibility",
+      "title": "June 2026 notification deletes 11 kV eligibility wording",
+      "finding": "DERC notification dated 17 June 2026 deletes the 11 kV restriction from the Entity and Green Energy Open Access Consumer definitions and Regulation 8(a). It retains 100 kW single/aggregated load within the same distribution-licensee area and the captive load exception. Clause 1(2) requires Gazette publication for commencement; the exact publication date remains to verify. No automatic LT eligibility approval is made.",
+      "notification_date": "2026-06-17",
+      "effective_from": null,
+      "effective_until": null,
+      "applicability_status": "commencement_unconfirmed",
+      "source_references": [
+        {
+          "source_id": "derc-geoa-first-2026",
+          "url": "https://www.derc.gov.in/sites/default/files/First%20Amendment%20GEOA.pdf",
+          "title": "DERC GEOA First Amendment Regulations, 2026 - notification dated 17 June 2026",
+          "page": "1-2",
+          "clause": "Clauses 1-4; 2(l), 2(p), 8(a)",
+          "document_hash": "e4e249a3bd2369b8a1d139c68adabb3a108b5bf169c7d758c158a9b6b45239e4",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    }
+  ],
+  "demo_gaps": [
+    {
+      "id": "independent-review",
+      "title": "Independent approval",
+      "detail": "All extractions remain pending independent source and exact-context rule review. No package is published by this recheck."
+    },
+    {
+      "id": "later-orders",
+      "title": "Later orders and litigation",
+      "detail": "A secondary copy identifies Bombay High Court judgment 2026:BHC-OS:10584-DB, 24 April 2026, WP(L) 12167/2026, concerning the 25 March order. Primary court copy and subsequent APTEL appeals/interim stays must be checked before publication. Dismissal of the writ is not a merits approval."
+    },
+    {
+      "id": "network-route",
+      "title": "Exact network route and accounting",
+      "detail": "Confirm injection/drawal points, networks traversed, route-specific loss denominator, metering and MSLDC procedure. No ISTS loss or EHV distribution exemption is inferred."
+    },
+    {
+      "id": "tariff-conditions",
+      "title": "Detailed billing and category mapping",
+      "detail": "Confirm FAC, taxes, meter/load eligibility, exact 20 kW unit boundary, phase charges and unmetered agriculture cells. Public-service/EV codes differ between tariff and CSS tables; do not auto-join them."
+    },
+    {
+      "id": "aggregation-conflict",
+      "title": "Aggregation wording",
+      "detail": "Recovered MoP letter confirms central division wording; Maharashtra 2023 amendment uses circle for MSEDCL. Reconcile before any multi-connection aggregation. This does not block document retrieval closure."
+    },
+    {
+      "id": "national-coverage",
+      "title": "Other states and utilities",
+      "detail": "This detailed fill covers MSEDCL and Maharashtra InSTS. Tariff, ToD, OA, settlement and loss coverage for the remaining utility/category combinations is incomplete."
+    }
+  ],
+  "untrusted_directory_links": [
+    {
+      "url": "https://www.maharashtrastu.com/",
+      "checked_on": "2026-10-17",
+      "finding": "Linked directory domain returned unrelated cinema content at recheck; not used as official evidence. Actual InSTS order retrieved from MSLDC official portal."
+    }
+  ]
+}

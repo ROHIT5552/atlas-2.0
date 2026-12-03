@@ -86,6 +86,13 @@ function packageFixture(store) {
           end_time: "24:00",
           rate_delta: 0,
           unit: "INR/kWh",
+          source_references: [
+            {
+              source_id: source.id,
+              page: "1",
+              clause: "Synthetic ToD arithmetic fixture",
+            },
+          ],
         },
       ],
       banking_policy: {

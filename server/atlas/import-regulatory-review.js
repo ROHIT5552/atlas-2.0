@@ -38,7 +38,7 @@ function importReview(store, evidenceDirectory) {
       result.existing.push(existing.id);
       continue;
     }
-    if (bytes) {
+    if (bytes && store.filename !== ':memory:') {
       const directory = path.join(path.dirname(store.filename), "evidence");
       fs.mkdirSync(directory, { recursive: true });
       fs.writeFileSync(
@@ -52,7 +52,7 @@ function importReview(store, evidenceDirectory) {
     const source = store.saveSource(
       {
         ...item,
-        excerpt: `Research checked ${review.as_of}; ${item.evidence_level}. ${item.notes} Independent review pending. Research reference only; no commercial approval inferred.`,
+        excerpt: `Research checked ${item.checked_on || review.as_of}; ${item.evidence_level}. ${item.notes} Independent review pending. Research reference only; no commercial approval inferred.`,
       },
       "workspace-regulatory-recheck",
     );

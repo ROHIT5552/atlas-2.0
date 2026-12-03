@@ -16,7 +16,18 @@ const VERSION = require("./package.json").version;
 const { createStore, TABLES } = require("./atlas/store");
 const { createService } = require("./atlas/service");
 const { regulatoryReview } = require("./atlas/regulatory-review");
+const { openAccessReview } = require("./atlas/open-access");
+const { centralLaws } = require("./atlas/central-laws");
+const { incentivesReview } = require("./atlas/incentives");
+const { directory } = require("./atlas/directory");
+const { brainMap } = require("./atlas/brain-map");
+const { regulatoryOverview } = require("./atlas/regulatory-overview");
+const { msedclReviewPacket } = require("./atlas/review-packet");
+const { dataQuality, referenceIntegrity } = require("./atlas/data-quality");
+const { settlementScenario } = require("./atlas/energy-settlement");
+const { settlementRulebook } = require("./atlas/settlement-rulebook");
 const { tariffLibrary } = require("./atlas/tariff-library");
+const { timeOfDayReview, illustrateTod } = require("./atlas/tod");
 const { createKnowledge } = require("./atlas/knowledge");
 const { AtlasError, same, voltageMatches } = require("./atlas/validation");
 function createApp(store = createStore(), options = {}) {
@@ -31,6 +42,7 @@ function createApp(store = createStore(), options = {}) {
   const telemetry =
     options.telemetry || createTelemetry({ enabled: config.logging });
   const catalogue = createCatalogue(store);
+  const referenceDataReady = referenceIntegrity().status === "passed";
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
   app.locals.store = store;
@@ -91,13 +103,15 @@ function createApp(store = createStore(), options = {}) {
       /* report dependency failure without internal details */
     }
     const frontend = fs.existsSync(path.join(config.clientDist, "index.html"));
-    const ready = database && frontend && !app.locals.draining;
+    const ready =
+      database && frontend && referenceDataReady && !app.locals.draining;
     res.status(ready ? 200 : 503).json({
       status: ready ? "ready" : "unavailable",
       version: VERSION,
       checks: {
         database,
         frontend,
+        reference_data: referenceDataReady,
         accepting_requests: !app.locals.draining,
       },
     });
@@ -113,21 +127,54 @@ function createApp(store = createStore(), options = {}) {
   );
   app.get(`${prefix}/bootstrap`, (req, res) => {
     const l = store.library();
+    const entities = directory(l);
     res.json({
       version: VERSION,
-      states: l.states,
-      discoms: l.discoms,
+      states: entities.states,
+      discoms: entities.discoms,
+      directory: { complete: entities.complete, note: entities.note },
       categories: l.consumerCategories,
       voltages: l.voltageLevels,
       coverage: service.coverage(),
     });
   });
   app.get(`${prefix}/coverage`, (req, res) => res.json(service.coverage()));
+  app.get(`${prefix}/data-quality`, (req, res) =>
+    res.json(dataQuality(store, req.query)),
+  );
+  app.get(`${prefix}/brain-map`, (req, res) =>
+    res.json(brainMap(store, req.query)),
+  );
+  app.get(`${prefix}/regulatory-overview`, (req, res) =>
+    res.json(regulatoryOverview(store, req.query)),
+  );
+  app.get(`${prefix}/review-packet/msedcl`, (req, res) =>
+    res.json(msedclReviewPacket(store)),
+  );
   app.get(`${prefix}/regulatory-review`, (req, res) =>
     res.json(regulatoryReview(store)),
   );
+  app.get(`${prefix}/open-access`, (req, res) =>
+    res.json(openAccessReview(store, req.query)),
+  );
+  app.get(`${prefix}/central-laws`, (req, res) =>
+    res.json(centralLaws(req.query)),
+  );
+  app.post(`${prefix}/calculate/settlement-scenario`, (req, res) =>
+    res.json(settlementScenario(req.body)),
+  );
+  app.get(`${prefix}/settlement-rules`, (req, res) =>
+    res.json(settlementRulebook(store, req.query)),
+  );
   app.get(`${prefix}/tariff-library`, (req, res) =>
     res.json(tariffLibrary(store, req.query)),
+  );
+  app.get(`${prefix}/incentives`, (req, res) =>
+    res.json(incentivesReview(store, req.query)),
+  );
+  app.get(`${prefix}/tod`, (req, res) => res.json(timeOfDayReview(req.query)));
+  app.post(`${prefix}/tod/illustrate`, (req, res) =>
+    res.json(illustrateTod(req.body)),
   );
   app.get(`${prefix}/session`, (req, res) =>
     res.json({ user: store.authenticate(token(req)) }),
@@ -263,7 +310,13 @@ function createApp(store = createStore(), options = {}) {
     res.json(service.feed(req.params.product, req.query)),
   );
   app.get(`${prefix}/sources`, (req, res) =>
-    res.json({ sources: store.sources() }),
+    res.json({
+      sources: store.sources().map((s) => ({
+        ...s,
+        review_prerequisites:
+          require("./atlas/source-applicability").reviewPrerequisites(s),
+      })),
+    }),
   );
   app.post(`${prefix}/sources`, role(), (req, res) =>
     res.status(201).json(store.saveSource(req.body, req.user.username)),
@@ -358,7 +411,9 @@ function createApp(store = createStore(), options = {}) {
     ),
   );
   app.get(`${prefix}/search`, (req, res) =>
-    res.json(catalogue.search(req.query.q)),
+    res.json(
+      catalogue.search(req.query.q, req.query.include_examples === "true"),
+    ),
   );
   // Catalogue aliases intentionally avoid the retired v1 calculation module.
   const aliases = {

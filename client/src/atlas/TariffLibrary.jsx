@@ -3,6 +3,7 @@ import { request, query, download } from "../services/atlas";
 import { Field, Notice, Loading, Empty, Badge, Json } from "./Common";
 import { label } from "./format";
 import AskAtlas from "./AskAtlas";
+import TodSchedule from "./TodSchedule";
 
 function useTariffs(filters) {
   const fingerprint = query(filters);
@@ -100,7 +101,30 @@ export default function TariffLibrary({
   setSelection,
   user,
 }) {
-  const { data, error, loading, retry } = useTariffs(selection);
+  const [showExamples, setShowExamples] = useState(() => {
+    const p = new URLSearchParams(location.search);
+    return (
+      p.get("tariff_show_examples") === "true" ||
+      p.get("tariff_period_id")?.startsWith("example:") ||
+      false
+    );
+  });
+  useEffect(() => {
+    const sync = () => {
+      const p = new URLSearchParams(location.search);
+      setShowExamples(
+        p.get("tariff_show_examples") === "true" ||
+          p.get("tariff_period_id")?.startsWith("example:") ||
+          false,
+      );
+    };
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, []);
+  const { data, error, loading, retry } = useTariffs({
+    ...selection,
+    mode: showExamples ? "" : "reference",
+  });
   const detail = data?.detail;
   const period = data?.periods.find((p) => p.id === data.selected_period_id);
   useEffect(() => {
@@ -119,6 +143,7 @@ export default function TariffLibrary({
   const refs = [
     ...(detail?.sources || []),
     ...(detail?.rates.flatMap((r) => r.source_references) || []),
+    ...(detail?.tod.flatMap((t) => t.source_references || []) || []),
   ];
   const distinctRefs = [
     ...new Map(refs.map((r) => [`${r.url || r.title}:${r.page}`, r])).values(),
@@ -147,6 +172,27 @@ export default function TariffLibrary({
         Choose a state, DISCOM and tariff period. Consumer and connection
         categories follow that schedule.
       </p>
+      <label className="atlas-check">
+        <input
+          type="checkbox"
+          checked={showExamples}
+          onChange={(e) => {
+            const enabled = e.target.checked;
+            const url = new URL(location.href);
+            if (enabled) url.searchParams.set("tariff_show_examples", "true");
+            else url.searchParams.delete("tariff_show_examples");
+            for (const key of ["tariff_period_id", "tariff_category_id"])
+              url.searchParams.delete(key);
+            history.replaceState({}, "", url);
+            setShowExamples(enabled);
+            setSelection({
+              state_id: selection.state_id,
+              discom_id: selection.discom_id,
+            });
+          }}
+        />
+        Include generated examples for exploration
+      </label>
       <div className="atlas-form-grid atlas-tariff-controls">
         <Field name="State">
           <select
@@ -167,7 +213,10 @@ export default function TariffLibrary({
             ))}
           </select>
         </Field>
-        <Field name="DISCOM">
+        <Field
+          name="DISCOM"
+          hint="Recorded utilities only; licensed areas and current names still need review."
+        >
           <select
             value={selection.discom_id}
             onChange={(e) =>
@@ -240,6 +289,13 @@ export default function TariffLibrary({
       </div>
       {loading && <Loading label="Loading the tariff schedule…" />}
       <Notice error>{error}</Notice>
+      {data?.warnings
+        .filter((w) => w.includes("failed current evidence"))
+        .map((w) => (
+          <Notice error key={w}>
+            {w}
+          </Notice>
+        ))}
       {error && <button onClick={retry}>Retry tariff schedule</button>}
       {!loading && !error && !detail && (
         <Empty>
@@ -275,7 +331,8 @@ export default function TariffLibrary({
             )
           )}
           <AskAtlas
-            key={`${data.state.id}:${data.discom.id}:${data.selected_period_id}:${data.selected_category_id}`}
+            key={`${data.state.id}:${data.discom.id}:${data.selected_period_id}:${data.selected_category_id}:${context.assessment_date}`}
+            assessmentDate={context.assessment_date}
             scope={{
               state_id: data.state.id,
               discom_id: data.discom.id,
@@ -298,6 +355,7 @@ export default function TariffLibrary({
             <div key={r.id} className="atlas-tariff-variant">
               <h4>
                 {r.voltage || "Voltage not recorded"}
+                {r.band ? ` · ${r.band}` : ""}
                 {r.context?.procurement_type
                   ? ` · ${label(r.context.procurement_type)}`
                   : ""}
@@ -306,11 +364,11 @@ export default function TariffLibrary({
                 className="atlas-table-wrap"
                 tabIndex={0}
                 role="region"
-                aria-label={`Rates for ${r.voltage || "category"}`}
+                aria-label={`Rates for ${r.band || r.voltage || "category"}`}
               >
                 <table>
                   <caption className="atlas-sr-only">
-                    {detail.code} rates at {r.voltage}
+                    {detail.code} rates at {r.voltage} {r.band || ""}
                   </caption>
                   <thead>
                     <tr>
@@ -341,7 +399,9 @@ export default function TariffLibrary({
               </div>
               {r.conditions.length > 0 && (
                 <details className="atlas-details">
-                  <summary>Conditions and adjustments · {r.voltage}</summary>
+                  <summary>
+                    Conditions and adjustments · {r.band || r.voltage}
+                  </summary>
                   <ul>
                     {r.conditions.map((v, i) => (
                       <li key={i}>{v}</li>
@@ -382,36 +442,29 @@ export default function TariffLibrary({
                     {t.route ? ` · ${label(t.route)}` : ""}
                   </p>
                 )}
-                <div
-                  className="atlas-table-wrap"
-                  tabIndex={0}
-                  role="region"
-                  aria-label="Category time of day slots"
-                >
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Slot</th>
-                        <th scope="col">Time</th>
-                        <th scope="col">Adjustment</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {t.slots.map((s, i) => (
-                        <tr key={i}>
-                          <td>{s.slot_name}</td>
-                          <td>
-                            {s.start_time}–{s.end_time}
-                          </td>
-                          <td>
-                            {s.rate_delta ?? "Not recorded"}{" "}
-                            {s.unit || "Unit not recorded"}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                {t.effective_from && (
+                  <p>
+                    {t.voltage_scope} · {t.effective_from} to{" "}
+                    {t.effective_until}
+                  </p>
+                )}
+                <TodSchedule
+                  profile={t}
+                  assessmentDate={
+                    context.assessment_date < period.effective_from ||
+                    (period.effective_until &&
+                      context.assessment_date > period.effective_until)
+                      ? period.effective_from
+                      : context.assessment_date
+                  }
+                />
+                {t.conditions?.length > 0 && (
+                  <ul>
+                    {t.conditions.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))
           )}

@@ -15,7 +15,7 @@
       "evidence_level": "operative_clauses_read",
       "legal_status": "effective",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
       "notes": "Case 75/2025. Paragraphs 26.5-26.10 distinguish tariff and banking history. FY 2026-27 LT/HT schedules on PDF pages 95 and 100 start 1 April 2026. Later court orders, circulars, FAC, taxes and detailed applicability remain to be reviewed. Document date is recorded separately; exact publication date has not been independently confirmed.",
       "publication_date": null,
@@ -25,7 +25,13 @@
       "local_evidence": "msedcl-2026-order",
       "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
       "document_pages": 123,
-      "order_date": "2026-03-25"
+      "order_date": "2026-03-25",
+      "live_check_result": "document_checked",
+      "recheck_note": "Live 123-page post-remand order matches stored fingerprint. Read FY 2026-27 LT page 95, HT/EHV page 100, CSS page 106, ToD pages 76-79 and operative order pages 89-90. Order date, upload month and schedule start are distinct. Later litigation remains a review check.",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
     },
     {
       "id": "captive-rules-2026",
@@ -36,7 +42,7 @@
       "evidence_level": "operative_clauses_read",
       "legal_status": "effective",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
       "notes": "Replaces Rule 3. General commencement on publication; Rule 3(2)(d)(ii), (iii) and (4) commence 1 April 2026. Group entities, storage, weighted ownership, individual consumption caps and nodal verification require more than a 26%/51% check.",
       "notification_date": "2026-03-13",
@@ -48,13 +54,21 @@
       "clause": "Commencement; Rule 3; Schedule III",
       "commencement_exceptions": [
         {
-          "clauses": ["3(2)(d)(ii)", "3(2)(d)(iii)", "3(4)"],
+          "clauses": [
+            "3(2)(d)(ii)",
+            "3(2)(d)(iii)",
+            "3(4)"
+          ],
           "effective_from": "2026-04-01"
         }
       ],
       "local_evidence": "electricity-amendment-rules-2026",
       "document_hash": "7729fed7267f6bf5c9e4cd6ac5aacaf37662de865fab4cce03df8ad121abb1cc",
-      "document_pages": 9
+      "document_pages": 9,
+      "live_check_result": "document_checked",
+      "recheck_note": "Live Gazette download matches the bundled fingerprint. Printed issue/notification 13 March 2026; electronic identifier 14 March. Exact publication date remains for confirmation. Deferred clauses commence 1 April 2026. A 26%/51% calculation alone does not certify captive compliance.",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "cerc-dsm-2026",
@@ -65,10 +79,10 @@
       "evidence_level": "operative_clauses_read",
       "legal_status": "effective",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Regulation 1.2 specifies 31 August 2026 commencement. CERC jurisdiction must be distinguished from intrastate DSM and state adoption. Document date is recorded separately; exact publication date has not been independently confirmed.",
-      "publication_date": null,
+      "notes": "Notification 25 August 2026; Regulation 1.2 specifies commencement 31 August; Gazette publication 7 September 2026 as shown in current CERC register. Central jurisdiction is distinct from intrastate DSM.",
+      "publication_date": "2026-09-07",
       "effective_from": "2026-08-31",
       "gazette_date": "2026-09-07",
       "page": "1-4",
@@ -76,7 +90,11 @@
       "local_evidence": "cerc-dsm-third-amendment-2026",
       "document_hash": "fd94954d82d9772b02fb9ec1a6aa936473a6dd67af0bb548308ec192d3df6aa6",
       "document_pages": 4,
-      "notification_date": "2026-08-25"
+      "notification_date": "2026-08-25",
+      "live_check_result": "document_checked",
+      "recheck_note": "Live notification matches the stored fingerprint. Notification 25 August 2026, specified commencement 31 August 2026, Gazette publication 7 September 2026. These dates are distinct. No state DSM adoption inferred.",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "cerc-rec-2026",
@@ -87,17 +105,22 @@
       "evidence_level": "operative_clauses_read",
       "legal_status": "notified",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Notification dated 24 March; commencement is Gazette publication, listed as 1 April 2026 in the current register. Gazette copy and complete procedure chain still require review. Document date is recorded separately; exact publication date has not been independently confirmed.",
-      "publication_date": null,
+      "notes": "Notification dated 24 March 2026; Gazette publication and commencement 1 April 2026 corroborated by current register and retrieved Gazette. Complete REC eligibility/procedure chain still awaits review.",
+      "publication_date": "2026-04-01",
       "gazette_date": "2026-04-01",
       "page": "1-7",
       "clause": "1.2",
       "local_evidence": "cerc-rec-first-amendment-2026",
       "document_hash": "e07f9b660d2a3bfb42c2727f4a2779b5d64bc847f6f999f0d782945130eac6dd",
       "document_pages": 7,
-      "notification_date": "2026-03-24"
+      "notification_date": "2026-03-24",
+      "live_check_result": "document_checked",
+      "recheck_note": "Live notification matches the stored fingerprint. Retrieved Gazette copy and reconciled publication on 1 April 2026 with CERC current register; commencement follows publication. REC entitlement still requires the complete eligibility/procedure chain.",
+      "effective_from": "2026-04-01",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "green-oa-aggregation",
@@ -105,16 +128,24 @@
       "url": "https://powermin.gov.in/sites/default/files/Alignment_with_Open_Access_Regulations_GEOA_12022024.pdf",
       "authority": "Ministry of Power",
       "jurisdiction": "central",
-      "evidence_level": "operative_clauses_read",
+      "evidence_level": "document_checked",
       "legal_status": "notified",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
       "notes": "Central rule permits 100 kW aggregation across connections in the same electricity division of one licensee; captive consumers have no load limit. It does not establish a universal 11 kV minimum or automatic state approvals. Document date is recorded separately; exact publication date has not been independently confirmed.",
       "publication_date": null,
       "page": "1",
       "clause": "Rule 2(1)(b) and 5(2), as amended in 2023",
-      "letter_date": "2024-02-12"
+      "letter_date": "2024-02-12",
+      "live_check_result": "document_checked",
+      "recheck_note": "Recovered exact MoP letter dated 12 February 2024 and attached 2023 amendment through the Ministry migrated CMS. Central division wording confirmed; Maharashtra circle wording remains a legal interpretation gap.",
+      "resolved_url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "recovered_document_ids": [
+        "mop-geoa-aggregation-2024"
+      ],
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "merc-oa-current",
@@ -125,9 +156,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Lists DOA 2016 and amendments 2019/2023. The generated DOA 2024 description has no supporting source in Atlas."
+      "notes": "Lists DOA 2016 and amendments 2019/2023. The generated DOA 2024 description has no supporting source in Atlas.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Retrieved DOA 2016 and the 2019/2023 amendments. Read green eligibility, aggregation, metering and banking clauses together with the MSEDCL post-remand order. Register retrieval alone is not a complete amendment/court search.",
+      "applicability_scope": "state",
+      "discom_ids": []
     },
     {
       "id": "merc-oa-draft",
@@ -138,9 +173,13 @@
       "evidence_level": "register_screened",
       "legal_status": "draft",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "2026 DOA appears in the draft register. Do not replace operative rules without a final notification."
+      "notes": "2026 DOA appears in the draft register. Do not replace operative rules without a final notification.",
+      "live_check_result": "register_screened",
+      "recheck_note": "The official draft register still lists DOA Regulations 2026 as a draft. Retrieved the 89-page proposal; no operative substitution for DOA 2016 plus 2019/2023 amendments is inferred.",
+      "applicability_scope": "state",
+      "discom_ids": []
     },
     {
       "id": "merc-myt-current",
@@ -151,9 +190,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Lists MYT Regulations 2024. The generated MYT Regulations 2025 label is unsupported."
+      "notes": "Lists MYT Regulations 2024. The generated MYT Regulations 2025 label is unsupported.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Retrieved actual MYT Regulations 2024. Regulation 1.3 covers 1 April 2025 to 31 March 2030; this is not a MYT Regulations 2025 instrument.",
+      "applicability_scope": "state",
+      "discom_ids": []
     },
     {
       "id": "merc-supply-current",
@@ -164,9 +207,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Supply Code/SOP/Power Quality 2021, 2024 amendment and practice directions; service-specific conditions and subsequent notifications require review."
+      "notes": "Supply Code/SOP/Power Quality 2021, 2024 amendment and practice directions; service-specific conditions and subsequent notifications require review.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Retrieved Supply Code 2021 and the 27 March 2026 notification. The latter changes Electricity Ombudsman territorial jurisdiction; it is not a new tariff or supply code.",
+      "applicability_scope": "state",
+      "discom_ids": []
     },
     {
       "id": "cerc-current",
@@ -177,9 +224,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "2026 DSM, REC, tariff amendment, carbon certificates and VPPA guidelines; GNA 2025 amendments with 2026 procedures. Register discovery is not full applicability verification."
+      "notes": "2026 DSM, REC, tariff amendment, carbon certificates and VPPA guidelines; GNA 2025 amendments with 2026 procedures. Register discovery is not full applicability verification.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Current register reconciles REC Gazette publication 1 April 2026 and DSM Third Amendment Gazette publication 7 September 2026. CERC provisions do not automatically replace intrastate settlement rules.",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "cerc-drafts",
@@ -190,9 +241,13 @@
       "evidence_level": "register_screened",
       "legal_status": "draft",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "IEGC Second Amendment 2026 comments remain open until 21 October 2026. Draft archives also retain DSM consultation after final notification; consult the current register and Gazette."
+      "notes": "IEGC Second Amendment 2026 comments remain open until 21 October 2026. Draft archives also retain DSM consultation after final notification; consult the current register and Gazette.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Draft archive retrieved. Draft proposals remain separate from current regulations; archive presence or absence cannot establish finality.",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "consumer-rights-draft",
@@ -200,12 +255,20 @@
       "url": "https://powermin.gov.in/sites/default/files/webform/notices/Seeking_comments_on_Draft_Electricity_Rights_of_Consumers_Amendment_Rules_2026.pdf",
       "authority": "Ministry of Power",
       "jurisdiction": "central",
-      "evidence_level": "register_screened",
+      "evidence_level": "document_checked",
       "legal_status": "draft",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Consultation proposes 1 October 2026 commencement. A proposed date does not make a draft operative. Later final notification was not established in this review."
+      "notes": "Consultation proposes 1 October 2026 commencement. A proposed date does not make a draft operative. Later final notification was not established in this review.",
+      "live_check_result": "document_checked",
+      "recheck_note": "Recovered exact MoP consultation PDF from the Ministry migrated CMS. Cover dated 12 March 2026; proposed commencement is not evidence of final notification. Draft remains excluded from operative rules.",
+      "resolved_url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+      "recovered_document_ids": [
+        "mop-consumer-rights-draft-2026"
+      ],
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "delhi-2026",
@@ -216,9 +279,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Lists GEOA First Amendment 2026, tariff Second Amendment 2026, net-metering Second Amendment Guidelines 2026 and supply-code directions. Retail tariff and FPPAS need separate licensee/period checks."
+      "notes": "Lists GEOA First Amendment 2026, tariff Second Amendment 2026, net-metering Second Amendment Guidelines 2026 and supply-code directions. Retail tariff and FPPAS need separate licensee/period checks.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Retrieved the GEOA First Amendment notification dated 17 June 2026: clauses 2-4 delete the 11 kV eligibility wording from the 2024 definitions and Regulation 8(a). Commencement is Gazette publication, whose exact date remains to confirm. Other linked instruments and licensee tariff schedules still require extraction.",
+      "applicability_scope": "state",
+      "discom_ids": []
     },
     {
       "id": "msedcl-tax-2026",
@@ -229,9 +296,15 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Circular 354 dated 15 April 2026 concerns Tax on Sale of Electricity; base tariff alone does not establish the current bill."
+      "notes": "Circular 354 dated 15 April 2026 concerns Tax on Sale of Electricity; base tariff alone does not establish the current bill.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Screened the current register. Retrieved Circular 355 of 13 October 2026 (OA smart meters) and Circular 354 of 15 April 2026 (tax on sale). Circulars do not override MERC tariff rulings.",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
     },
     {
       "id": "karnataka-dspv-2026",
@@ -242,9 +315,20 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Lists DSPV Regulations 2026, tariff order from 25 August 2026 and virtual/group net-metering SOP. Retail MYT and current surcharges remain unverified."
+      "notes": "Lists DSPV Regulations 2026, tariff order from 25 August 2026 and virtual/group net-metering SOP. Retail MYT and current surcharges remain unverified.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Recovered BESCOM official document register on its valid TLS hostname and preserved the linked KERC tariff order dated 25 August 2026 and DSPV Gazette regulations. DSPV export/purchase instruments do not establish retail tariff or OA coverage.",
+      "resolved_url": "https://srtpv.bescom.org/SRTPV/",
+      "recovered_document_ids": [
+        "kerc-dspv-tariff-2026",
+        "kerc-dspv-regulations-2026"
+      ],
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "bescom"
+      ]
     },
     {
       "id": "regulator-directory",
@@ -255,9 +339,13 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Discovery directory; some links are historical. Validate current jurisdiction and licensees with each commission."
+      "notes": "Discovery directory; some links are historical. Validate current jurisdiction and licensees with each commission.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Contains outdated regulator names/domains, including the former joint Manipur/Mizoram reference. Validate each authority with its own current website.",
+      "applicability_scope": "central",
+      "discom_ids": []
     },
     {
       "id": "ut-directory",
@@ -268,9 +356,397 @@
       "evidence_level": "register_screened",
       "legal_status": "unassessed",
       "review_status": "pending_independent_review",
-      "checked_on": "2026-10-10",
+      "checked_on": "2026-10-17",
       "commercial_use": false,
-      "notes": "Eight current UTs, including merged Dadra and Nagar Haveli and Daman and Diu. Geography coverage is separate from regulatory approval."
+      "notes": "Eight current UTs, including merged Dadra and Nagar Haveli and Daman and Diu. Geography coverage is separate from regulatory approval.",
+      "live_check_result": "register_screened",
+      "recheck_note": "Current eight-UT table is present; historical prose still describes pre-merger territories. Use for discovery, not legal jurisdiction or tariff approval.",
+      "applicability_scope": "central",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2016",
+      "title": "MERC Distribution Open Access Regulations, 2016",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2016-English.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2, 17-26",
+      "clause": "Regulations 3, 8, 14, 17, 19, 20",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Read with the 2019 and 2023 amendments; older banking/ToD text is not a standalone current policy.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2016",
+      "document_hash": "b5d32d1a25a6aa2f1a934f13bbf450a988f2f3d61e53f10c6f972bff6d95b32e",
+      "document_pages": 103,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2019",
+      "title": "MERC DOA First Amendment Regulations, 2019",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "15-25",
+      "clause": "Regulations 3.2, 19, 20",
+      "publication_date": "2019-06-08",
+      "effective_from": "2019-06-08",
+      "notes": "English text and Gazette date read; monthly banking and settlement commencement conditions require the consolidated chain.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2019",
+      "document_hash": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+      "document_pages": 26,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-2023",
+      "title": "MERC DOA Second Amendment Regulations, 2023",
+      "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "6-9",
+      "clause": "Regulations 2.2, 3.3-3.4, 8.1, 14.7-14.8, 17.1, 20.4-20.5",
+      "publication_date": "2023-11-10",
+      "effective_from": "2023-11-10",
+      "notes": "Green eligibility, circle aggregation for MSEDCL, metering and 8% in-kind banking. No cash purchase is inferred from lapsed energy.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-2023",
+      "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+      "document_pages": 9,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-doa-draft-2026",
+      "title": "Draft MERC DOA Regulations, 2026 (proposal only)",
+      "url": "https://merc.gov.in/wp-content/uploads/2026/09/2.-Draft-MERC-DOA-Regulations-2026-1.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "draft",
+      "page": "1",
+      "clause": "Draft short title",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Official register still labels this as a draft on the check date. Do not use draft rates or conditions as operative.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-doa-draft-2026",
+      "document_hash": "60b92d3c5db4668c4bb9ff25f96aef2c119cf738d1d2a1b9318ce75b25ec8e0f",
+      "document_pages": 89,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "cerc-rec-gazette-2026",
+      "title": "CERC REC First Amendment Regulations, 2026 - Gazette copy",
+      "url": "https://cercind.gov.in/regulations/207-GAZ.pdf",
+      "authority": "CERC / Gazette of India",
+      "jurisdiction": "central",
+      "legal_status": "effective",
+      "page": "1, 6-9",
+      "clause": "Regulation 1.2",
+      "publication_date": "2026-04-01",
+      "effective_from": "2026-04-01",
+      "notes": "Publication date corroborated by CERC current register. Gazette and notification are distinct evidence records; eligibility procedures remain to reconcile.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "cerc-rec-gazette-2026",
+      "document_hash": "fcd8d88eef182888efeee92425e1aafa839ca6cbbeb07aace8f04d4c0709c9ae",
+      "document_pages": 9,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "central",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-myt-2024",
+      "title": "MERC Multi Year Tariff Regulations, 2024",
+      "url": "https://merc.gov.in/wp-content/uploads/2024/08/MYT-Regulations_2024_English-1.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1",
+      "clause": "Regulations 1.3, 1.5",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Regulation 1.3 covers tariff determination from 1 April 2025 to 31 March 2030; commencement is Gazette publication, not the control-period start. Exact Gazette publication not yet confirmed.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-myt-2024",
+      "document_hash": "b6a3dab2447632dac6300cd1a0ab76afdf0a6597ce8ed0e76b3166238b3a17ae",
+      "document_pages": 242,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-supply-code-2021",
+      "title": "MERC Supply Code and Standards of Performance Regulations, 2021",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/Supply-Code-Regulations-2021-English.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-3",
+      "clause": "Regulations 1.5-1.6, 2.2(l)",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Statewide scope, consumer voltage classifications and Gazette commencement read. Detailed amendments and performance clauses remain to reconcile.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-supply-code-2021",
+      "document_hash": "8a158ef352db6217fe37eef866c62bc3d7f063d3151f93889419565583ebbb8e",
+      "document_pages": 80,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "merc-supply-notification-2026",
+      "title": "MERC Electricity Ombudsman territorial jurisdiction notification, 27 March 2026",
+      "url": "https://merc.gov.in/wp-content/uploads/2022/07/Final-Notification-Approved-27032026.pdf",
+      "authority": "MERC",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2",
+      "clause": "Territorial jurisdiction; immediate effect",
+      "publication_date": null,
+      "effective_from": "2026-03-27",
+      "notes": "Changes Ombudsman jurisdiction and withdraws Pune Ombudsman arrangement. Not a tariff or new supply-code regulation.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "merc-supply-notification-2026",
+      "document_hash": "a73a3f785e3efcc057a4a66fbc24daa7369ae3c6b8ba2e0404236d58ad861c98",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "msedcl-smart-meter-355",
+      "title": "MSEDCL Commercial Circular 355: OA smart meters, 13 October 2026",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/10/Smart-Meter-Circular-355-1.pdf",
+      "authority": "MSEDCL",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1",
+      "clause": "Directions 1-4",
+      "publication_date": null,
+      "effective_from": "2026-10-13",
+      "notes": "All existing HT OA and upcoming OA connections to have specified smart meters, NABL testing and approved SOC cost recovery. No flat meter fee is stated. Document date 13 October; separate publication date not established.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-smart-meter-355",
+      "document_hash": "ba21664a1966e3c1a40bc7304e8f96aec8e27a2753e3d622fbd29618e5e99389",
+      "document_pages": 1,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "msedcl-tose-354",
+      "title": "MSEDCL Circular 354: revised Tax on Sale of Electricity",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/04/Commercial-Circular-354_Revision-in-Rate-of-ToSE_15-04-2026-F.Rv_.pdf",
+      "authority": "MSEDCL / Government of Maharashtra",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "1-2",
+      "clause": "Circular; government notification 19 December 2025",
+      "publication_date": null,
+      "effective_from": "2025-12-01",
+      "notes": "Tax applies to electricity sold by the utility under the attached notification; do not automatically levy it on third-party OA energy. Tax on sale and electricity duty are distinct.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-tose-354",
+      "document_hash": "42e56b62207f9a15bdc991daca8cce16d43546bc6fa3dd58c2d474c93281b129",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "msedcl-myt-2025",
+      "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+      "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+      "authority": "MERC / MSEDCL",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "644, 678-680",
+      "clause": "7.34.17-7.34.18; 7.36.28; 7.37",
+      "publication_date": null,
+      "effective_from": "2025-04-01",
+      "notes": "Wheeling losses 7.5% HT / 12% LT; additional-surcharge claim not approved for fifth control period. Read with March 2026 post-remand order: revised rates prevail; unchanged provisions continue. Later orders still require review.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "msedcl-myt-2025",
+      "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+      "document_pages": 827,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ]
+    },
+    {
+      "id": "insts-208-2024",
+      "title": "MERC InSTS MYT order, Case 208/2024, 28 March 2025",
+      "url": "https://dsm.mahasldc.in/mhoa/viewDownloadableDoc/ddf9a4a4-63b1-4196-98c1-49951d5cbb49",
+      "authority": "MERC / MSLDC official copy",
+      "jurisdiction": "maharashtra",
+      "legal_status": "effective",
+      "page": "73-74, 84-85, 99",
+      "clause": "Table 20; 5.6.5-5.6.9; Table 29; 10.1.1",
+      "publication_date": null,
+      "effective_from": "2025-04-01",
+      "notes": "Commission-approved loss trajectory and transmission tariffs, not STU proposed figures. Renewable MTOA/LTOA choice is conditional on application election. Subsequent tariff changes and route allocation still require review.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "insts-208-2024",
+      "document_hash": "3d9c27a44b3c589c23a5b5df1156a9ea8176c6cde12ff17b9dc9f70c6800dbff",
+      "document_pages": 101,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "derc-geoa-first-2026",
+      "title": "DERC GEOA First Amendment Regulations, 2026 - notification dated 17 June 2026",
+      "url": "https://www.derc.gov.in/sites/default/files/First%20Amendment%20GEOA.pdf",
+      "authority": "DERC",
+      "jurisdiction": "delhi",
+      "legal_status": "notified",
+      "page": "1-2",
+      "clause": "Clauses 1-4; amendments to 2(l), 2(p), 8(a)",
+      "publication_date": null,
+      "effective_from": null,
+      "notes": "Deletes the 11 kV eligibility wording, retains 100 kW single/aggregated load within the same licensee area and the captive exception. Commencement depends on Gazette publication; exact publication date is not established by the signed notification alone.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "derc-geoa-first-2026",
+      "document_hash": "e4e249a3bd2369b8a1d139c68adabb3a108b5bf169c7d758c158a9b6b45239e4",
+      "document_pages": 2,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "kerc-dspv-tariff-2026",
+      "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20Tariff%20Order%20from%2025.08.2026.pdf",
+      "document_hash": "4799995f52c9047adf7a679d1ef76e30b354268bae92a07b095b917c7e9bf855",
+      "local_evidence": "kerc-dspv-tariff-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "KERC DSPV tariff order dated 25 August 2026",
+      "authority": "KERC",
+      "jurisdiction": "karnataka",
+      "legal_status": "effective",
+      "order_date": "2026-08-25",
+      "publication_date": null,
+      "effective_from": "2026-08-25",
+      "page": "15-16",
+      "clause": "Operative directions (i)-(viii)",
+      "document_pages": 18,
+      "notes": "Generation/export purchase tariffs for eligible DSPV arrangements, not retail consumer tariffs. New period 25 August 2026 to 30 June 2029 or further order, subject to PPA/application/commissioning conditions. Earlier tariff extended through 24 August 2026. Selected operative pages visually checked; independent review pending.",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "kerc-dspv-regulations-2026",
+      "url": "https://srtpv.bescom.org/SRTPV/document/KERC%20(Grid%20Interactive%20Distributed%20Solar%20Photovoltaic%20(DSPV)%20Plants)%20Regulations,%202026.pdf",
+      "document_hash": "652aafc011d1e07f6bcae189b7dfade3866d51a83082541429744dae3c4791f5",
+      "local_evidence": "kerc-dspv-regulations-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "KERC Grid Interactive DSPV Plants Regulations, 2026 - Gazette copy",
+      "authority": "KERC",
+      "jurisdiction": "karnataka",
+      "legal_status": "effective",
+      "notification_date": "2026-08-19",
+      "publication_date": "2026-08-24",
+      "effective_from": "2026-08-24",
+      "page": "1, 3",
+      "clause": "Gazette Issue 164 / Volume 161; regulations 1.1-1.3",
+      "document_pages": 28,
+      "notes": "Notification dated 19 August 2026, Gazette dated 24 August 2026. Regulation 1.2 commences on Gazette notification and preserves terms of earlier agreements. Cover and commencement clause visually checked; detailed scheme eligibility remains for independent review.",
+      "applicability_scope": "state",
+      "discom_ids": []
+    },
+    {
+      "id": "mop-geoa-aggregation-2024",
+      "url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "document_hash": "261c86b4c47d1af53d39b9d159ef9fcf83eadfe3eb330c341f0ed35ed0f3cd3a",
+      "local_evidence": "mop-geoa-aggregation-2024",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "MoP alignment with GEOA regulations on aggregation - letter 12 February 2024",
+      "authority": "Ministry of Power",
+      "jurisdiction": "central",
+      "legal_status": "unassessed",
+      "letter_date": "2024-02-12",
+      "publication_date": null,
+      "effective_from": null,
+      "page": "1-4",
+      "clause": "F. No. 13/02/2023-RCM; paragraphs 1-3; attached GSR 381(E), 23 May 2023",
+      "document_pages": 4,
+      "notes": "Recovered exact letter and attached 2023 amendment. Central text says same electricity division of one licensee, 100 kW single/aggregated, and no captive load limit. Letter asks states to align; it is not a new tariff or evidence that Maharashtra complied. Maharashtra circle wording still needs legal reconciliation. CMS upload in July 2025 is migration metadata, not the letter or Gazette date.",
+      "applicability_scope": "central",
+      "discom_ids": []
+    },
+    {
+      "id": "mop-consumer-rights-draft-2026",
+      "url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+      "document_hash": "e508848e66521143121182a3452636ad2afc40ae84e74145e87d5e91d139f7f8",
+      "local_evidence": "mop-consumer-rights-draft-2026",
+      "evidence_level": "selected_clauses_read",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17",
+      "title": "Draft Electricity (Rights of Consumers) Amendment Rules, 2026 - MoP consultation",
+      "authority": "Ministry of Power",
+      "jurisdiction": "central",
+      "legal_status": "draft",
+      "circulation_date": "2026-03-12",
+      "publication_date": null,
+      "effective_from": null,
+      "page": "1-4",
+      "clause": "Cover letter 23/05/2020-R&R-I (Part-1) Vol II; proposed rules 1 and 8A",
+      "document_pages": 13,
+      "notes": "Scanned consultation PDF, cover and selected proposal pages visually checked. Comments sought by 11 April 2026. Proposed 1 October 2026 commencement and revised ToD deadlines remain proposals; no final notification established in this recovery. Keep outside current tariffs and calculation rules.",
+      "applicability_scope": "central",
+      "discom_ids": []
     }
   ],
   "jurisdictions": [
@@ -417,12 +893,13 @@
     {
       "id": "manipur",
       "name": "Manipur",
-      "authority": "Validate current regulator register",
-      "source_url": "https://cercind.gov.in/serc.html",
-      "screening_status": "not_established",
-      "findings": "Current retail order not established; an older MSPDCL MYT document is insufficient.",
+      "authority": "MnERC",
+      "source_url": "https://mnerc.mn.gov.in/tariff-order-mspdcl/",
+      "screening_status": "order_located",
+      "findings": "Independent MnERC has functioned since 23 July 2024. MSPDCL FY 2026-27 retail order dated 14 May 2026 and its 17 June corrigendum are listed by MnERC. Benefits have selected extracts; full tariff categories, ToD and OA loss applicability still require review.",
       "in_example_catalogue": false,
-      "commercial_status": "not_published"
+      "commercial_status": "not_published",
+      "checked_on": "2026-10-12"
     },
     {
       "id": "meghalaya",
@@ -578,11 +1055,12 @@
       "id": "dadra-nagar-haveli-daman-diu",
       "name": "Dadra and Nagar Haveli and Daman and Diu",
       "authority": "JERC Goa & UTs",
-      "source_url": "https://jercuts.gov.in/wp-content/uploads/2026/06/Final-Trans-Order-176-of-2026.pdf",
+      "source_url": "https://jercuts.gov.in/wp-content/uploads/2025/09/dnhddpdcl-ready-to-upload-order-1.pdf",
       "screening_status": "order_located",
-      "findings": "DNHDDPCL 176/2026 order located; merged UT counted once.",
+      "findings": "DNH and DD Power Distribution Corporation Limited retail MYT order, petition 145/2025, dated 25 September 2025, covers FY 2025-26 to FY 2029-30. The separate DNHDDPCL 176/2026 transmission order must not be used as its retail tariff. Later changes and exact applicability remain unreviewed.",
       "in_example_catalogue": false,
-      "commercial_status": "not_published"
+      "commercial_status": "not_published",
+      "checked_on": "2026-10-12"
     },
     {
       "id": "delhi",
@@ -647,8 +1125,9 @@
       "id": "G02",
       "severity": "critical",
       "title": "Current order chain incomplete",
-      "detail": "MSEDCL evidence stopped at June 2025; March 2026 post-remand order was missing. Review court stays, corrigenda and retrospective adjustments per issue.",
-      "status": "open"
+      "detail": "The March 2026 post-remand MSEDCL order and original March 2025 MYT order are now preserved. Later court stays, corrigenda, circulars and retrospective adjustments still require complete issue-specific reconciliation.",
+      "status": "open",
+      "checked_on": "2026-10-17"
     },
     {
       "id": "G03",
@@ -668,8 +1147,9 @@
       "id": "G05",
       "severity": "high",
       "title": "Categories need licensee-specific codes",
-      "detail": "Ten generic categories omit domestic/BPL, load/slab/HP bands, public-service distinctions, seasonal supply and EHV variants.",
-      "status": "open"
+      "detail": "MSEDCL now has 23 source category families and 53 LT/HT/EHV source rows, including load/slab/HP/phase distinctions. Detailed eligibility, ambiguous unmetered cells, inconsistent tariff/CSS codes and other licensee schedules remain to resolve.",
+      "status": "open",
+      "checked_on": "2026-10-17"
     },
     {
       "id": "G06",
@@ -689,8 +1169,9 @@
       "id": "G08",
       "severity": "high",
       "title": "Variable charges need current-period evidence",
-      "detail": "FAC/FPPAS, additional surcharge, losses, SLDC, ToSE/duty/taxes, subsidies, ToD and service fees have different validity periods.",
-      "status": "open"
+      "detail": "Maharashtra InSTS/MSEDCL loss allowances, selected OA charges and dated ToD/banking clauses have been extracted. FAC/FPPAS, exact route charging/elections, SLDC fees, taxes, subsidies and later amendments still need context-specific evidence.",
+      "status": "open",
+      "checked_on": "2026-10-17"
     },
     {
       "id": "G09",
@@ -1417,13 +1898,1422 @@
       "period": "FY 2026-27",
       "review_status": "pending_independent_review",
       "commercial_use": false
+    },
+    {
+      "variant_id": "lt-1",
+      "tariff_code": "LT I(A)",
+      "name": "Residential BPL",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Residential BPL",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 35,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 1.48,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": null,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 1.48,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 35,
+        "energy": 1.48,
+        "wheeling": null,
+        "total_variable": 1.48
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-2",
+      "tariff_code": "LT I(B)",
+      "name": "Residential: slabs and phase",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "1-100 units",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 130,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 3.96,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 5.56,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 130,
+        "energy": 3.96,
+        "wheeling": 1.6,
+        "total_variable": 5.56
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-3",
+      "tariff_code": "LT I(B)",
+      "name": "Residential: slabs and phase",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "101-300 units",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 130,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 10.8,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 12.4,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 130,
+        "energy": 10.8,
+        "wheeling": 1.6,
+        "total_variable": 12.4
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-4",
+      "tariff_code": "LT I(B)",
+      "name": "Residential: slabs and phase",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "301-500 units",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 130,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 15.03,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 16.64,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 130,
+        "energy": 15.03,
+        "wheeling": 1.6,
+        "total_variable": 16.64
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-5",
+      "tariff_code": "LT I(B)",
+      "name": "Residential: slabs and phase",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Above 500 units",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 130,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 17.53,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 19.13,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 130,
+        "energy": 17.53,
+        "wheeling": 1.6,
+        "total_variable": 19.13
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-6",
+      "tariff_code": "LT I(B)",
+      "name": "Residential: slabs and phase",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Three-phase charges",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 435,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": null,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": null,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": null,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 435,
+        "energy": null,
+        "wheeling": null,
+        "total_variable": null
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The phase-specific fixed charge is a separate printed row. Do not add 130 and 435 without confirming the detailed phase condition."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-7",
+      "tariff_code": "LT II",
+      "name": "Non-residential: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "A: 0-20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 540,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 8.51,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 10.11,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 540,
+        "energy": 8.51,
+        "wheeling": 1.6,
+        "total_variable": 10.11
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-8",
+      "tariff_code": "LT II",
+      "name": "Non-residential: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "B: >20 to <=50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 550,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 12.4,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 13.92,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 550,
+        "energy": 12.4,
+        "wheeling": 1.52,
+        "total_variable": 13.92
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-9",
+      "tariff_code": "LT II",
+      "name": "Non-residential: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "C: >50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 550,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 14.89,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 16.42,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 550,
+        "energy": 14.89,
+        "wheeling": 1.52,
+        "total_variable": 16.42
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-10",
+      "tariff_code": "LT III",
+      "name": "Public water works: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "A: 0-20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 170,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 3.89,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 5.5,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 170,
+        "energy": 3.89,
+        "wheeling": 1.6,
+        "total_variable": 5.5
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-11",
+      "tariff_code": "LT III",
+      "name": "Public water works: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "B: >20 to <=40 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 210,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 5.84,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 7.36,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 210,
+        "energy": 5.84,
+        "wheeling": 1.52,
+        "total_variable": 7.36
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-12",
+      "tariff_code": "LT III",
+      "name": "Public water works: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "C: >40 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 250,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 7.79,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 9.32,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 250,
+        "energy": 7.79,
+        "wheeling": 1.52,
+        "total_variable": 9.32
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-13",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 1: 0-5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 416,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 416,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-14",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 1: >5-7.5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 457,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 457,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-15",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 1: >7.5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 512,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 512,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-16",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 2: 0-5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 333,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 333,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-17",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 2: >5-7.5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 366,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 366,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-18",
+      "tariff_code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Zone 2: >7.5 HP",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 424,
+          "unit": "INR/HP/month"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 424,
+        "energy": null,
+        "wheeling": 161,
+        "total_variable": 161
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero.",
+        "The unmetered row prints wheeling/total cells of 161 but the summary does not establish their separate unit clearly. These raw cells are retained in the export, not treated as per-kWh rates. Detailed agriculture schedule reconciliation remains open."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-19",
+      "tariff_code": "LT IV(B)",
+      "name": "Agriculture metered pumpsets",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Metered agriculture pumpsets",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 70,
+          "unit": "INR/HP/month"
+        },
+        {
+          "name": "Energy",
+          "value": 2.42,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 4.02,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 70,
+        "energy": 2.42,
+        "wheeling": 1.6,
+        "total_variable": 4.02
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-20",
+      "tariff_code": "LT IV(C)",
+      "name": "Agriculture metered other",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Metered agriculture other",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 157,
+          "unit": "INR/HP/month"
+        },
+        {
+          "name": "Energy",
+          "value": 5.61,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 7.21,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 157,
+        "energy": 5.61,
+        "wheeling": 1.6,
+        "total_variable": 7.21
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-21",
+      "tariff_code": "LT V",
+      "name": "Industry: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "A: 0-20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 650,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 6.26,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 7.86,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 650,
+        "energy": 6.26,
+        "wheeling": 1.6,
+        "total_variable": 7.86
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-22",
+      "tariff_code": "LT V",
+      "name": "Industry: load bands",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "B: >20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 420,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 7.66,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 9.19,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 420,
+        "energy": 7.66,
+        "wheeling": 1.52,
+        "total_variable": 9.19
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-23",
+      "tariff_code": "LT VI",
+      "name": "Street lighting: authority types",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Gram panchayat / A, B, C municipal council",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 160,
+          "unit": "INR/kW/month"
+        },
+        {
+          "name": "Energy",
+          "value": 6.82,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 8.42,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 160,
+        "energy": 6.82,
+        "wheeling": 1.6,
+        "total_variable": 8.42
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-24",
+      "tariff_code": "LT VI",
+      "name": "Street lighting: authority types",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "Municipal corporation",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 160,
+          "unit": "INR/kW/month"
+        },
+        {
+          "name": "Energy",
+          "value": 8.39,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 9.99,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 160,
+        "energy": 8.39,
+        "wheeling": 1.6,
+        "total_variable": 9.99
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-25",
+      "tariff_code": "LT VII(A)",
+      "name": "Public services government",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "A: <=20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 455,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 2.73,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 4.33,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 455,
+        "energy": 2.73,
+        "wheeling": 1.6,
+        "total_variable": 4.33
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-26",
+      "tariff_code": "LT VII(A)",
+      "name": "Public services government",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "B: >20 to <=50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 455,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 5.95,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 7.48,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 455,
+        "energy": 5.95,
+        "wheeling": 1.52,
+        "total_variable": 7.48
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-27",
+      "tariff_code": "LT VII(A)",
+      "name": "Public services government",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "C: >50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 455,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 6.76,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 8.28,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 455,
+        "energy": 6.76,
+        "wheeling": 1.52,
+        "total_variable": 8.28
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-28",
+      "tariff_code": "LT VII(B)",
+      "name": "Public services other",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "A: <=20 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 525,
+          "unit": "INR/connection/month"
+        },
+        {
+          "name": "Energy",
+          "value": 5.51,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.6,
+          "unit": "INR/kWh / INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 7.11,
+          "unit": "INR/kWh / INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 525,
+        "energy": 5.51,
+        "wheeling": 1.6,
+        "total_variable": 7.11
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-29",
+      "tariff_code": "LT VII(B)",
+      "name": "Public services other",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "B: >20 to <=50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 525,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 9.37,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 10.89,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 525,
+        "energy": 9.37,
+        "wheeling": 1.52,
+        "total_variable": 10.89
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-30",
+      "tariff_code": "LT VII(B)",
+      "name": "Public services other",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "C: >50 kW",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": 525,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 9.63,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 11.16,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": 525,
+        "energy": 9.63,
+        "wheeling": 1.52,
+        "total_variable": 11.16
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "variant_id": "lt-31",
+      "tariff_code": "LT VIII",
+      "name": "EV charging",
+      "voltage_class_as_printed": "LT",
+      "band_as_printed": "EV charging: all load bands",
+      "charges": [
+        {
+          "name": "Fixed / demand",
+          "value": null,
+          "unit": "INR/kVA/month"
+        },
+        {
+          "name": "Energy",
+          "value": 7.73,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Wheeling",
+          "value": 1.52,
+          "unit": "INR/kVAh"
+        },
+        {
+          "name": "Printed variable total",
+          "value": 9.26,
+          "unit": "INR/kVAh"
+        }
+      ],
+      "raw_source_cells": {
+        "fixed_demand": null,
+        "energy": 7.73,
+        "wheeling": 1.52,
+        "total_variable": 9.26
+      },
+      "conditions": [
+        "Page 95: energy and wheeling charges for load 20 kW and above are in INR/kVAh; below 20 kW in INR/kWh. EV is in INR/kVAh for all loads. The printed 0-20 kW band overlaps the unit boundary at exactly 20 kW; review the actual load and detailed schedule. No power-factor conversion is made.",
+        "Printed variable total is retained as published, including rounding differences. It excludes demand/fixed charges, FAC, ToD, taxes and other conditions. A dash is unassessed, not zero."
+      ],
+      "source_id": "msedcl-march-2026",
+      "page": 95,
+      "clause": "FY 2026-27 LT tariff table and footnote",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
     }
   ],
   "connection_dimensions": [
     {
       "id": "voltage_class",
       "name": "Voltage class",
-      "examples": ["LT", "HT", "EHV/EHT: preserve source wording"],
+      "examples": [
+        "LT",
+        "HT",
+        "EHV/EHT: preserve source wording"
+      ],
       "status": "design_requirement_not_eligibility"
     },
     {
@@ -1442,13 +3332,20 @@
     {
       "id": "supply_duration",
       "name": "Supply duration",
-      "examples": ["permanent", "temporary", "seasonal where defined"],
+      "examples": [
+        "permanent",
+        "temporary",
+        "seasonal where defined"
+      ],
       "status": "design_requirement_not_eligibility"
     },
     {
       "id": "phase",
       "name": "Phase",
-      "examples": ["single-phase", "three-phase"],
+      "examples": [
+        "single-phase",
+        "three-phase"
+      ],
       "status": "design_requirement_not_eligibility"
     },
     {
@@ -1511,5 +3408,6 @@
     "subsidies by beneficiary and period",
     "connection fees/deposits/service charges",
     "minimum bill/excess demand/PF/harmonics/rebates/late payment"
-  ]
+  ],
+  "updated_on": "2026-10-17"
 }

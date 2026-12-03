@@ -43,6 +43,12 @@ export default function RegulatoryReview() {
           Export findings
         </button>
       </div>
+      {data.updated_on && (
+        <p>
+          National snapshot {data.as_of} · selected official-source and tariff
+          updates {data.updated_on}.
+        </p>
+      )}
       <Notice>
         Review incomplete. {data.summary.absent_from_example_catalogue} of{" "}
         {data.summary.total_jurisdictions} jurisdictions are absent from the
@@ -147,21 +153,23 @@ export default function RegulatoryReview() {
               </tr>
             </thead>
             <tbody>
-              {data.tariff_extracts.map((r) => (
-                <tr key={`${r.voltage_class_as_printed}-${r.tariff_code}`}>
-                  <td>{r.tariff_code}</td>
-                  <td>{r.voltage_class_as_printed}</td>
-                  <td className="numeric">
-                    {r.demand_charge ?? "Dash in source"}
-                  </td>
-                  <td className="numeric">{r.energy_charge.toFixed(2)}</td>
-                  <td className="numeric">
-                    {r.wheeling_charge === null
-                      ? "Dash in source"
-                      : r.wheeling_charge.toFixed(2)}
-                  </td>
-                </tr>
-              ))}
+              {data.tariff_extracts
+                .filter((r) => r.voltage_class_as_printed !== "LT")
+                .map((r) => (
+                  <tr key={`${r.voltage_class_as_printed}-${r.tariff_code}`}>
+                    <td>{r.tariff_code}</td>
+                    <td>{r.voltage_class_as_printed}</td>
+                    <td className="numeric">
+                      {r.demand_charge ?? "Dash in source"}
+                    </td>
+                    <td className="numeric">{r.energy_charge.toFixed(2)}</td>
+                    <td className="numeric">
+                      {r.wheeling_charge === null
+                        ? "Dash in source"
+                        : r.wheeling_charge.toFixed(2)}
+                    </td>
+                  </tr>
+                ))}
             </tbody>
           </table>
         </div>

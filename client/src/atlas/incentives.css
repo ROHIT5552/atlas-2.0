@@ -1,0 +1,164 @@
+.atlas-benefit-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--atlas-line);
+  margin: 24px 0 30px;
+  padding: 18px 0;
+  gap: 24px;
+}
+.atlas-benefit-guide strong,
+.atlas-benefit-guide span {
+  display: block;
+}
+.atlas-benefit-guide strong {
+  color: #84ded0;
+  margin-bottom: 8px;
+}
+.atlas-benefit-guide span {
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+.atlas-benefit-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.atlas-benefit-more {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--atlas-line);
+}
+.atlas-benefit-more summary,
+.atlas-benefit-detail summary {
+  cursor: pointer;
+  padding: 12px 0;
+  color: #c5dfed;
+  line-height: 1.5;
+}
+.atlas-benefit-more summary:hover,
+.atlas-benefit-detail summary:hover {
+  color: #8de4d5;
+}
+.atlas-benefit-results {
+  scroll-margin-top: 24px;
+}
+.atlas-benefit-results > .atlas-section-heading {
+  margin-top: 28px;
+}
+.atlas-benefit-review-note {
+  font-size: 13px;
+}
+.atlas-benefit-record {
+  padding: 24px 0;
+  border-top: 1px solid var(--atlas-line);
+}
+.atlas-benefit-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.atlas-benefit-heading h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+.atlas-benefit-heading p {
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+.atlas-benefit-amount {
+  color: #84ded0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.atlas-benefit-record .atlas-benefit-basis {
+  margin-bottom: 12px;
+}
+.atlas-benefit-record .atlas-benefit-validity {
+  font-size: 13px;
+  color: #e3c77f;
+  margin-bottom: 6px;
+}
+.atlas-benefit-record .proposal {
+  color: #ffbdb0;
+}
+.atlas-benefit-validity small {
+  margin-top: 4px;
+}
+.atlas-benefit-detail h4 {
+  margin: 24px 0 8px;
+}
+.atlas-benefit-detail li {
+  margin: 8px 0;
+  line-height: 1.6;
+  max-width: 75ch;
+}
+.atlas-benefit-detail a {
+  overflow-wrap: anywhere;
+}
+.atlas-benefit-detail a svg {
+  vertical-align: middle;
+}
+.atlas-benefit-sources {
+  padding-left: 20px;
+}
+.atlas-benefit-sources li {
+  margin-bottom: 14px;
+}
+.atlas-benefit-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 14px 0;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-benefit-slots span {
+  color: #84ded0;
+}
+.atlas-benefit-slots strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #eff3f8;
+  font-size: 13px;
+}
+.atlas-benefit-coverage {
+  margin-top: 40px;
+  padding-top: 12px;
+  border-top: 1px solid var(--atlas-line);
+}
+.atlas-benefit-coverage h3 {
+  font-size: 20px;
+}
+@media (max-width: 820px) {
+  .atlas-benefit-guide {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .atlas-benefit-guide > div {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.7fr) 1fr;
+    gap: 4px 14px;
+  }
+  .atlas-benefit-guide strong {
+    grid-row: span 2;
+  }
+  .atlas-benefit-filters,
+  .atlas-benefit-heading {
+    grid-template-columns: 1fr;
+  }
+  .atlas-benefit-heading {
+    gap: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-benefit-detail[open] > :not(summary) {
+    animation: atlas-benefit-reveal 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes atlas-benefit-reveal {
+    from {
+      clip-path: inset(0 0 12% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

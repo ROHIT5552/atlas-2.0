@@ -78,30 +78,130 @@ function createCatalogue(store) {
         },
       };
     },
-    search(raw) {
+    search(raw, includeExamples = false) {
       const q = scalar(raw, "Search").toLowerCase();
       if (q.length < 2) return { results: [] };
+      const normalize = (s) =>
+        String(s || "")
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
+      const needle = normalize(q),
+        terms = needle.split(/\s+/).filter(Boolean);
+      if (!terms.length) return { results: [] };
+      const census = require("../reference/regulatory-review-2026-10-10.json");
+      const entities = require("./directory").directory(store.library());
       const results = [
-        ["states", "State"],
-        ["discoms", "DISCOM"],
-        ["tariffs", "Tariff"],
-        ["regulatoryDocuments", "Regulation"],
-      ].flatMap(([kind, type]) =>
-        this.page(kind, { q, limit: "6" }).records.map((row) => ({
-          type,
-          id: row.id,
-          state_id: row.state_id || (type === "State" ? row.id : null),
-          discom_id: row.discom_id || (type === "DISCOM" ? row.id : null),
-          title:
-            row.name ||
-            row.tariff_category_name ||
-            row.title ||
-            row.document_title ||
-            row.id,
-          record: row,
+        ...entities.states.map((r) => ({
+          type: "State",
+          id: r.id,
+          state_id: r.id,
+          title: r.name,
+          status: "Directory",
+          record: r,
         })),
-      );
-      return { results };
+        ...entities.discoms.map((r) => ({
+          type: "DISCOM",
+          id: r.id,
+          state_id: r.state_id,
+          discom_id: r.id,
+          title: r.name || r.id,
+          status: "Directory",
+          record: r,
+        })),
+        ...store.sources().map((s) => ({
+          type: "Source",
+          id: s.id,
+          state_id: s.jurisdiction === "central" ? null : s.jurisdiction,
+          title: s.title,
+          status:
+            s.review_status === "reviewed"
+              ? "Reviewed source"
+              : "Pending source review",
+          legal_status: s.legal_status,
+          source_id: s.id,
+          record: s,
+        })),
+        ...census.category_candidates.map((r) => ({
+          type: "Tariff reference",
+          id: `research:${r.source_id}:${r.period}:${r.tariff_code}`,
+          state_id: r.jurisdiction,
+          discom_id: r.licensee_id,
+          title: `${r.tariff_code} · ${r.name}`,
+          status: "Pending review",
+          period_id: `research:${r.source_id}:${r.period}`,
+          category_id: r.tariff_code,
+          record: r,
+        })),
+      ];
+      for (const p of store
+        .packages()
+        .filter((p) => p.publication_status === "published")) {
+        try {
+          require("./resolver").validatePackage(p, store);
+        } catch (error) {
+          if (error instanceof AtlasError) continue;
+          throw error;
+        }
+        results.push({
+          type: "Published tariff",
+          id: p.atlas_version,
+          state_id: p.context.state_id,
+          discom_id: p.context.discom_id,
+          title: `${p.rules.tariff_category?.code || ""} ${p.rules.tariff_category?.name || p.context.consumer_category_id}`,
+          status: "Published",
+          period_id: `published:${p.effective_from}:${p.effective_until}`,
+          category_id: p.context.consumer_category_id,
+          record: p,
+        });
+      }
+      if (includeExamples)
+        for (const [kind, type] of [
+          ["tariffs", "Tariff"],
+          ["regulatoryDocuments", "Regulation"],
+        ]) {
+          for (const row of store.records(kind))
+            results.push({
+              type,
+              id: row.id,
+              state_id: row.state_id,
+              discom_id: row.discom_id,
+              title:
+                row.name ||
+                row.tariff_category_name ||
+                row.document_title ||
+                row.id,
+              status:
+                row.review_status === "example"
+                  ? "Generated example"
+                  : "Pending record",
+              record: row,
+            });
+        }
+      const matched = results
+        .map((r) => {
+          const title = normalize(r.title),
+            hay = normalize(
+              `${r.title} ${r.state_id || ""} ${r.discom_id || ""} ${r.record.excerpt || ""} ${r.record.notes || ""}`,
+            );
+          const match = terms.every((t) => hay.includes(t));
+          const rank =
+            (r.status === "Published"
+              ? 100
+              : r.type === "Tariff reference"
+                ? 60
+                : r.type === "Source"
+                  ? 45
+                  : 20) +
+            (title === needle ? 100 : title.includes(needle) ? 40 : 0) -
+            (r.status === "Generated example" ? 100 : 0);
+          return { ...r, match, rank };
+        })
+        .filter((r) => r.match)
+        .sort((a, b) => b.rank - a.rank || a.title.localeCompare(b.title))
+        .slice(0, 24)
+        .map(({ match, rank, ...r }) => r);
+      return { results: matched };
     },
   };
 }

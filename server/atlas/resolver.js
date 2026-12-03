@@ -18,6 +18,7 @@ const MONEY_UNITS = [
   "INR/unit",
   "%",
 ];
+const { directory } = require("./directory");
 const component = (component_id, value, unit, basis, source) => ({
   component_id,
   value,
@@ -41,7 +42,8 @@ const fyMatch = (r, fy) => {
 };
 function resolve(store, input = {}) {
   const library = store.library(),
-    c = context(input, library);
+    entities = directory(library),
+    c = context(input, entities);
   const missing = [
     "state_id",
     "discom_id",
@@ -49,8 +51,8 @@ function resolve(store, input = {}) {
     "voltage_level",
     "assessment_date",
   ].filter((k) => !c[k]);
-  const state = library.states.find((s) => same(s.id, c.state_id));
-  const discom = library.discoms.find((d) => same(d.id, c.discom_id));
+  const state = entities.states.find((s) => same(s.id, c.state_id));
+  const discom = entities.discoms.find((d) => same(d.id, c.discom_id));
   const result = {
     status: "requires_verification",
     requested_context: input,
@@ -59,7 +61,7 @@ function resolve(store, input = {}) {
     conflicts: [],
     warnings: [],
     atlas_version: null,
-    calculation_version: "2.0.0",
+    calculation_version: "2.2.0",
     components: [],
     rules: {},
     source_references: [],
@@ -73,7 +75,7 @@ function resolve(store, input = {}) {
     result.missing_fields.push("supported_connection_type");
   if (
     c.generator_state_id &&
-    !library.states.some((t) => same(t.id, c.generator_state_id))
+    !entities.states.some((t) => same(t.id, c.generator_state_id))
   )
     result.missing_fields.push("supported_injection_state");
   if (
@@ -137,7 +139,7 @@ function resolve(store, input = {}) {
           "This package was withdrawn. Historical replay must be explicitly requested.",
         ],
       };
-    return resolved(result, pinned);
+    return resolved(result, pinned, store);
   }
   if (c.mode === "published") {
     const matchesFound = store
@@ -152,7 +154,7 @@ function resolve(store, input = {}) {
         ],
       };
     return matchesFound.length
-      ? resolved(result, matchesFound[0])
+      ? resolved(result, matchesFound[0], store)
       : {
           ...result,
           missing_fields: ["published_package"],
@@ -210,9 +212,10 @@ function resolve(store, input = {}) {
   const tod = pick(
     library.todProfiles.filter(
       (t) =>
+        same(t.state_id, c.state_id) &&
         same(t.discom_id, c.discom_id) &&
-        (!t.tariff_category_code ||
-          t.tariff_category_code === tariff.tariff_category_code) &&
+        t.tariff_category_code === tariff.tariff_category_code &&
+        t.voltage_level === c.voltage_level &&
         active(t, c.assessment_date),
     ),
     "TOD",
@@ -221,6 +224,7 @@ function resolve(store, input = {}) {
     library.lossRules.filter(
       (l) =>
         same(l.state_id, c.state_id) &&
+        (!l.discom_id || same(l.discom_id, c.discom_id)) &&
         voltageMatches(l.voltage_level, c.voltage_level) &&
         active(l, c.assessment_date),
     ),
@@ -237,7 +241,9 @@ function resolve(store, input = {}) {
       (o) =>
         same(o.state_id, c.state_id) &&
         same(o.discom_id, c.discom_id) &&
-        o.oa_type === routeLabels[c.procurement_type] &&
+        (o.procurement_type
+          ? o.procurement_type === c.procurement_type
+          : o.oa_type === routeLabels[c.procurement_type]) &&
         voltageMatches(o.voltage_level, c.voltage_level) &&
         active(o, c.assessment_date),
     ),
@@ -391,7 +397,19 @@ function matches(p, c) {
     p.effective_until >= c.assessment_date
   );
 }
-function resolved(base, p) {
+function resolved(base, p, store) {
+  try {
+    validatePackage(p, store);
+  } catch (error) {
+    if (!(error instanceof AtlasError)) throw error;
+    return {
+      ...base,
+      missing_fields: ["published_evidence_integrity"],
+      warnings: [
+        "The saved package failed its evidence or formula checks. Independent correction is required before calculation.",
+      ],
+    };
+  }
   return {
     ...base,
     ...p,
@@ -427,7 +445,7 @@ function validatePackage(p, store) {
     throw new AtlasError("A package needs a context");
   const c = context(
     { ...p.context, assessment_date: p.effective_from },
-    store.library(),
+    directory(store.library()),
   );
   const lookup = resolve(store, { ...c, mode: "example" });
   if (!c.connection_type) c.connection_type = lookup.context.connection_type;
@@ -483,12 +501,26 @@ function validatePackage(p, store) {
     )
       number(comp.value, comp.component_id, undefined, { max: 99.999999 });
     if (
+      comp.component_id.startsWith("loss.") &&
+      (comp.unit !== "%" ||
+        ![
+          "injected_energy",
+          "stage_input",
+          "stage_output",
+          "post_transmission_energy",
+        ].includes(comp.basis))
+    )
+      throw new AtlasError(
+        "Loss components require a percentage and a supported energy basis",
+      );
+    if (
       ![...MONEY_UNITS, "kW", "kVA", "MW", "minutes"].includes(comp.unit) ||
       !comp.basis
     )
       throw new AtlasError(
         `Specify the unit and basis for ${comp.component_id}`,
       );
+    require("./component-schema").validateComponent(comp);
     if (
       !Array.isArray(comp.source_references) ||
       !comp.source_references.length
@@ -506,6 +538,16 @@ function validatePackage(p, store) {
         );
       if (source.review_status !== "reviewed")
         throw new AtlasError("Source evidence must be independently reviewed");
+      if (
+        !require("./source-applicability").sourceApplies(
+          source,
+          c.state_id,
+          c.discom_id,
+        )
+      )
+        throw new AtlasError(
+          "Source applicability does not cover the package state and DISCOM",
+        );
       if (source.effective_from && source.effective_from > p.effective_from)
         throw new AtlasError(
           "A component is effective before its governing source",
@@ -528,6 +570,7 @@ function validatePackage(p, store) {
           "bill",
           "settlement",
           "dispatch",
+          "losses",
           "connect",
           "guard",
         ].includes(s),
@@ -540,7 +583,19 @@ function validatePackage(p, store) {
         throw new AtlasError(`Scope requires component ${key}`);
   };
   if (scope.includes("tariff")) need(["tariff.energy"]);
-  if (scope.includes("dispatch")) need(["loss.transmission", "loss.wheeling"]);
+  if (
+    scope.includes("dispatch") ||
+    scope.includes("settlement") ||
+    scope.includes("losses") ||
+    rules.network_losses
+  ) {
+    require("./network-losses").lossStages({
+      ...p,
+      context: c,
+      rules,
+      status: "resolved",
+    });
+  }
   if (scope.includes("bill")) {
     need([
       "tariff.energy",
@@ -597,8 +652,6 @@ function validatePackage(p, store) {
   }
   if (scope.includes("settlement")) {
     need([
-      "loss.transmission",
-      "loss.wheeling",
       "oa.wheeling",
       "oa.transmission",
       "oa.css",
@@ -628,15 +681,66 @@ function validatePackage(p, store) {
   if (
     scope.includes("dispatch") ||
     rules.billing?.tod_required ||
+    rules.tod_slots?.length ||
     rules.banking_policy
-  )
-    require("./calculations").dispatch({
-      ...p,
-      status: "resolved",
-      context: c,
-      rules,
-      warnings: [],
-    });
+  ) {
+    // ToD amounts and explicit zero bands need evidence of their own.
+    if (!Array.isArray(rules.tod_slots))
+      throw new AtlasError("ToD slots must be an array");
+    for (const slot of rules.tod_slots || []) {
+      if (!slot || typeof slot !== "object")
+        throw new AtlasError("Each ToD slot must be an object");
+      if (
+        !Array.isArray(slot.source_references) ||
+        !slot.source_references.length
+      )
+        throw new AtlasError("Attach source references to every ToD slot");
+      for (const ref of slot.source_references) {
+        const source = sources.find((s) => s.id === ref.source_id);
+        if (
+          !source ||
+          !ref.page ||
+          !ref.clause ||
+          source.review_status !== "reviewed" ||
+          !["notified", "effective"].includes(source.legal_status) ||
+          !require("./source-applicability").sourceApplies(
+            source,
+            c.state_id,
+            c.discom_id,
+          ) ||
+          (source.effective_from && source.effective_from > p.effective_from) ||
+          (source.effective_until &&
+            source.effective_until < p.effective_until) ||
+          slot.review_status === "example" ||
+          slot.data_origin === "generated-template" ||
+          ref.review_status === "example"
+        )
+          throw new AtlasError(
+            "ToD slots require independently reviewed, in-period source evidence",
+          );
+      }
+    }
+    const days = require("./tod-pricing").validationDates(
+      rules.tod_slots,
+      p.effective_from,
+      p.effective_until,
+    );
+    for (const day of days) {
+      require("./tod-pricing").daySlots(rules.tod_slots, day);
+      if (
+        compById["tariff.energy"] ||
+        scope.includes("dispatch") ||
+        rules.billing?.tod_required
+      )
+        require("./calculations").dispatch({
+          ...p,
+          status: "resolved",
+          context: { ...c, assessment_date: day },
+          rules,
+          warnings: [],
+        });
+    }
+  }
   if (scope.includes("connect") && !rules.approval_requirements?.length)
     throw new AtlasError("Connect scope needs reviewed approval requirements");
   if (scope.includes("guard") && !rules.guard_conditions?.length)
@@ -650,9 +754,13 @@ function validatePackage(p, store) {
     scope,
     source_references: [
       ...new Set(
-        p.components.flatMap((x) =>
-          x.source_references.map((r) => r.source_id),
-        ),
+        p.components
+          .flatMap((x) => x.source_references.map((r) => r.source_id))
+          .concat(
+            (rules.tod_slots || []).flatMap((s) =>
+              (s.source_references || []).map((ref) => ref.source_id),
+            ),
+          ),
       ),
     ],
     interpretation_notes: p.interpretation_notes || "",

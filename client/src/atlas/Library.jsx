@@ -1,8 +1,14 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { request, query, download } from "../services/atlas";
 import { Badge, Empty, Field, Notice, Loading } from "./Common";
 import TariffLibrary from "./TariffLibrary";
+import OpenAccess from "./OpenAccess";
+import TimeOfDay from "./TimeOfDay";
+import CentralLaws from "./CentralLaws";
+import Incentives from "./Incentives";
+import { label } from "./format";
+const BrainMap = lazy(() => import("./BrainMap"));
 
 const COLLECTIONS = {
   tariffs: "Tariffs",
@@ -19,39 +25,179 @@ const COLLECTIONS = {
   discoms: "DISCOMs",
 };
 
-export default function Library({ context, bootstrap, navigate, user }) {
+export default function Library({
+  section = "tariffs",
+  context,
+  bootstrap,
+  navigate,
+  user,
+  onContextChange,
+}) {
+  const states = bootstrap.coverage.state_coverage;
+  const defaultDiscom =
+    context.discom_id ||
+    bootstrap.discoms.find((discom) => discom.state_id === context.state_id)
+      ?.id ||
+    "";
   const [selection, setSelection] = useState(() => {
     const params = new URLSearchParams(location.search);
     return Object.fromEntries(
       ["state_id", "discom_id", "period_id", "category_id"].map((key) => [
         key,
-        params.get(`tariff_${key}`) || context[key] || "",
+        params.get(`tariff_${key}`) ||
+          (key === "discom_id" ? defaultDiscom : context[key]) ||
+          "",
       ]),
     );
   });
+  const tariffLocationKey = [
+    "state_id",
+    "discom_id",
+    "period_id",
+    "category_id",
+  ]
+    .map(
+      (key) => new URLSearchParams(location.search).get(`tariff_${key}`) || "",
+    )
+    .join("|");
+  useEffect(() => {
+    const sync = () => {
+      const params = new URLSearchParams(location.search);
+      const matches =
+        params.get("tariff_state_id") === context.state_id &&
+        params.get("tariff_discom_id") === defaultDiscom;
+      setSelection({
+        state_id: context.state_id,
+        discom_id: defaultDiscom,
+        period_id: matches ? params.get("tariff_period_id") || "" : "",
+        category_id: matches ? params.get("tariff_category_id") || "" : "",
+      });
+    };
+    sync();
+    addEventListener("popstate", sync);
+    return () => removeEventListener("popstate", sync);
+  }, [context.state_id, defaultDiscom, tariffLocationKey]);
+  function selectTariff(update) {
+    const next = typeof update === "function" ? update(selection) : update;
+    setSelection(next);
+    const url = new URL(location.href);
+    for (const key of ["state_id", "discom_id", "period_id", "category_id"]) {
+      if (next[key]) url.searchParams.set(`tariff_${key}`, next[key]);
+      else url.searchParams.delete(`tariff_${key}`);
+    }
+    history.replaceState({}, "", url);
+    onContextChange?.({ state_id: next.state_id, discom_id: next.discom_id });
+  }
   return (
     <>
-      <TariffLibrary
-        bootstrap={bootstrap}
-        context={context}
-        navigate={navigate}
-        user={user}
-        selection={selection}
-        setSelection={setSelection}
-      />
-      <details className="atlas-details">
-        <summary>Browse regulations and other library records</summary>
-        <RecordCatalogue
-          key={`${selection.state_id}:${selection.discom_id}`}
-          context={{ ...context, ...selection }}
+      {section === "brain-map" ? (
+        <BrainMap
+          context={context}
+          bootstrap={bootstrap}
+          onContextChange={onContextChange}
+          navigate={navigate}
         />
-      </details>
+      ) : section === "tod" ? (
+        <TimeOfDay context={context} onContextChange={onContextChange} />
+      ) : section === "incentives" ? (
+        <Incentives
+          context={context}
+          onContextChange={onContextChange}
+          navigate={navigate}
+        />
+      ) : ["open-access", "settlement", "losses"].includes(section) ? (
+        <OpenAccess
+          key={section}
+          context={context}
+          section={section}
+          navigate={navigate}
+          onContextChange={onContextChange}
+        />
+      ) : section === "central-laws" ? (
+        <CentralLaws
+          assessmentDate={context.assessment_date}
+          onDateChange={(day) => onContextChange({ assessment_date: day })}
+        />
+      ) : section === "regulations" ? (
+        <>
+          <div className="atlas-form-grid atlas-record-scope">
+            <Field name="Regulation state / UT">
+              <select
+                value={context.state_id}
+                onChange={(e) => onContextChange({ state_id: e.target.value })}
+              >
+                {states.map((state) => (
+                  <option key={state.id} value={state.id}>
+                    {state.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field name="Regulation DISCOM">
+              <select
+                value={context.discom_id}
+                onChange={(e) => onContextChange({ discom_id: e.target.value })}
+              >
+                <option value="">All DISCOMs in this state</option>
+                {bootstrap.discoms
+                  .filter((discom) => discom.state_id === context.state_id)
+                  .map((discom) => (
+                    <option key={discom.id} value={discom.id}>
+                      {discom.name || discom.short_name || discom.id}
+                    </option>
+                  ))}
+              </select>
+            </Field>
+          </div>
+          <RecordCatalogue
+            key={`${context.state_id}:${context.discom_id}`}
+            context={context}
+          />
+        </>
+      ) : !bootstrap.discoms.some((d) => d.state_id === context.state_id) ? (
+        <section className="atlas-section" aria-label="Tariff catalogue gap">
+          <h2>Tariff references still needed</h2>
+          <Field name="State">
+            <select
+              value={context.state_id}
+              onChange={(event) =>
+                onContextChange({ state_id: event.target.value })
+              }
+            >
+              {states.map((state) => (
+                <option key={state.id} value={state.id}>
+                  {state.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Empty>
+            No utility tariff catalogue is recorded yet for{" "}
+            {states.find((state) => state.id === context.state_id)?.name ||
+              label(context.state_id)}
+            . Rates and connection categories remain unavailable until its
+            tariff schedule is added.
+          </Empty>
+          <button onClick={() => navigate("open-access")}>
+            Browse this state’s open-access references
+          </button>
+        </section>
+      ) : (
+        <TariffLibrary
+          bootstrap={{ ...bootstrap, states }}
+          context={context}
+          navigate={navigate}
+          user={user}
+          selection={selection}
+          setSelection={selectTariff}
+        />
+      )}
     </>
   );
 }
 
 function RecordCatalogue({ context }) {
-  const [kind, setKind] = useState("tariffs");
+  const [kind, setKind] = useState("regulatoryDocuments");
   const [filter, setFilter] = useState("");
   const [scope, setScope] = useState("context");
   const [offset, setOffset] = useState(0);

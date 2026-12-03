@@ -243,7 +243,8 @@ let todIdCounter = 1;
 
 // Generate structured tariffs across all DISCOMs and Consumer Categories
 discoms.forEach(discom => {
-  const stateMeta = stateTariffMatrix[discom.state_id] || stateTariffMatrix['maharashtra'];
+  const stateMeta = stateTariffMatrix[discom.state_id];
+  if (!stateMeta) throw new Error(`No synthetic tariff template for ${discom.state_id}`);
   
   const categoriesList = [
     { catId: 'ht-industrial-cont', code: 'HT-IND', name: 'HT Industrial Continuous', conn: 'HT', volt: '33 kV', energyAdj: 0.0, demandAdj: 0 },
@@ -280,7 +281,7 @@ discoms.forEach(discom => {
         demand_charge_unit: 'Rs/kVA/month',
         fixed_charge: 0,
         fixed_charge_unit: 'Rs/month',
-        tod_applicable: true,
+        tod_applicable: cat.code === 'HT-IND' && fyItem.from === '2025-04-01' ? true : null,
         power_factor_incentive: stateMeta.pfIncentive,
         power_factor_penalty: stateMeta.pfPenalty,
         fac_fppas: stateMeta.fac,
@@ -305,10 +306,13 @@ discoms.forEach(discom => {
     state_id: discom.state_id,
     discom_id: discom.id,
     tariff_category_code: 'HT-IND',
+    voltage_level: '33 kV',
     season: 'Annual / All Seasons',
     effective_from: '2025-04-01',
     effective_until: '2026-03-31',
-    slots: stateMeta.todSlots.map((slot, idx) => ({
+    slots: [...stateMeta.todSlots,
+      ...(discom.state_id === 'tamil-nadu' ? [{ name: 'Synthetic transition', start: '21:00', end: '22:00', delta: 0, type: 'normal', color: '#64748b' }] : [])
+    ].map((slot, idx) => ({
       slot_index: idx + 1,
       slot_name: slot.name,
       start_time: slot.start,
@@ -316,11 +320,14 @@ discoms.forEach(discom => {
       tariff_addition: slot.delta > 0 ? slot.delta : 0.0,
       tariff_rebate: slot.delta < 0 ? Math.abs(slot.delta) : 0.0,
       rate_delta: slot.delta,
-      unit: 'Rs/kWh',
+      unit: 'Rs/kVAh',
+      adjustment_type: 'fixed',
+      basis: 'energy_charge',
       type: slot.type,
       color: slot.color
     })),
-    source: discom.tariff_order_ref,
+    source: 'Synthetic unverified ToD template; no regulatory source',
+    notes: 'Example arithmetic only at 33 kV. These amounts, hours and zero bands do not establish a state tariff. Unrecorded categories / periods have no inferred ToD applicability.',
     verification_status: 'Example data'
   });
 });

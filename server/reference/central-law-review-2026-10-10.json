@@ -1,0 +1,951 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-10",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "nationwide_complete": false,
+  "scope_note": "Selected Electricity Act, Central Government, CEA and CERC references. Legal status describes the retrieved instrument; it is not independent approval or a complete consolidation of all electricity law. Drafts, reference compilations and known commencement dates remain distinct. No record supplies a calculation approval.",
+  "topics": [
+    "act",
+    "open_access",
+    "settlement",
+    "network_losses",
+    "captive",
+    "consumer_rights",
+    "metering",
+    "tariff",
+    "renewable_attributes"
+  ],
+  "records": [
+    {
+      "id": "electricity-act-2003",
+      "title": "Electricity Act, 2003 — Act 36 of 2003",
+      "topic": "act",
+      "instrument_type": "act",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "indexed_text_checked",
+      "notification_date": "2003-05-26",
+      "effective_from": "2003-06-10",
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "The statutory framework for generation, networks, open access, supply, tariffs and regulatory powers. Read the current India Code text with the 2019 territorial amendment and the 2026 Jan Vishwas changes.",
+      "sources": [
+        {
+          "title": "Electricity Act, 2003 — Act 36 of 2003",
+          "url": "https://upload.indiacode.nic.in/view-casepdf?id=AC_CEN_19_22_00001_200336_1517807317930&type=act",
+          "page": null,
+          "clause": "Sections 2(47), 9, 38–43, 50, 55–56, 61–64, 79, 86, 176–181"
+        }
+      ],
+      "remaining_checks": "Current consolidated PDF indexed but direct download failed. Older CERC copies retain historical territorial language and pre-2026 penalties; they cannot supply a complete current text. Section 121 had separate commencement. No automated eligibility or penalty determination.",
+      "sections": [
+        {
+          "clause": "2(47)",
+          "title": "Meaning of open access",
+          "summary": "Non-discriminatory use of transmission or distribution systems and associated facilities under the appropriate regulations."
+        },
+        {
+          "clause": "9",
+          "title": "Captive generation",
+          "summary": "Captive generation and carriage rights must be read with current Electricity Rules, including substituted Rule 3 in 2026."
+        },
+        {
+          "clause": "38–40",
+          "title": "Transmission access",
+          "summary": "CTU, STU and transmission-licensee duties; an inter-state approval does not establish distribution-network permission."
+        },
+        {
+          "clause": "42",
+          "title": "Distribution open access",
+          "summary": "State Commission conditions, wheeling, cross-subsidy surcharge and additional surcharge are distinct questions. The captive CSS proviso needs actual captive qualification."
+        },
+        {
+          "clause": "43 and 50",
+          "title": "Supply and supply code",
+          "summary": "Connection obligations and state supply-code conditions. Check current consumer-rights rules and the licensee procedure."
+        },
+        {
+          "clause": "55–56",
+          "title": "Meters and disconnection",
+          "summary": "Metering standards and disconnection procedure; new CEA low-voltage OA metering provisions require separate assessment."
+        },
+        {
+          "clause": "61–64",
+          "title": "Tariff determination",
+          "summary": "Tariff principles, determinations, bidding and publication. Source tariff codes determine the connection/category mapping."
+        },
+        {
+          "clause": "79 and 86",
+          "title": "Central and state jurisdiction",
+          "summary": "CERC and SERC functions have different scopes; inter-state DSM is not automatically the intrastate settlement rule."
+        },
+        {
+          "clause": "176–181",
+          "title": "Rule-making powers",
+          "summary": "Distinguish Central Government rules, CEA/CERC regulations and state regulations from amendments to the Act itself."
+        }
+      ]
+    },
+    {
+      "id": "jk-reorganisation-2019",
+      "title": "Jammu and Kashmir Reorganisation Act, 2019 — Electricity Act territorial amendment",
+      "topic": "act",
+      "instrument_type": "act_amendment",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "indexed_text_checked",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "electricity-act-2003",
+      "summary": "Fifth Schedule removes the old Jammu and Kashmir exclusion from Electricity Act section 1(2). Older Act reproductions must be read with this amendment.",
+      "sources": [
+        {
+          "title": "Jammu and Kashmir Reorganisation Act, 2019 — Electricity Act territorial amendment",
+          "url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_3_20_00071_201934_1568889824041&filename=a2019-34.pdf&type=actfile",
+          "page": null,
+          "clause": "Fifth Schedule, Electricity Act entry"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "jan-vishwas-2026",
+      "title": "Jan Vishwas (Amendment of Provisions) Act, 2026 — Electricity Act entry",
+      "topic": "act",
+      "instrument_type": "act_amendment",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-04-08",
+      "effective_from": "2026-06-01",
+      "effective_until": null,
+      "parent_id": "electricity-act-2003",
+      "summary": "Act 8 of 2026 received assent on 7 April and was published on 8 April. Schedule entry 58 amends Electricity Act sections 139, 140, 141, 142, 146 and 152; S.O. 2552(E) commences those changes on 1 June 2026.",
+      "sources": [
+        {
+          "title": "Jan Vishwas (Amendment of Provisions) Act, 2026 — final Gazette",
+          "url": "https://egazette.gov.in/WriteReadData/2026/271642.pdf",
+          "page": "123–125",
+          "clause": "Section 2 and Schedule entry 58",
+          "document_hash": "d38327aac56a1dd06d44caed79eba8c328c82d981f9060edb6f8232176fb3ea6"
+        },
+        {
+          "title": "Electricity Act amendment commencement",
+          "url": "https://egazette.gov.in/WriteReadData/2026/272680.pdf",
+          "page": "2",
+          "clause": "S.O. 2552(E)",
+          "document_hash": "da209282f263c946246890fa091c1e8f6b79dc91f70f3c2fc9cea2109764617c"
+        }
+      ],
+      "remaining_checks": "Read the full consolidated Act, enforcement procedure, state compounding notifications and any later court directions. This changes enforcement provisions; it does not itself change tariff rates or establish open-access exemptions.",
+      "sections": [
+        {
+          "clause": "139",
+          "title": "Negligent damage",
+          "summary": "Replaces the provision with an administrative penalty and a separate treatment for repeat offences."
+        },
+        {
+          "clause": "140",
+          "title": "Intentional damage",
+          "summary": "Revises the statutory fine range."
+        },
+        {
+          "clause": "141",
+          "title": "Public lamps",
+          "summary": "Omits the former section."
+        },
+        {
+          "clause": "142",
+          "title": "Commission compliance",
+          "summary": "Revises the heading, order/direction wording and penalty ranges, including continuing failures."
+        },
+        {
+          "clause": "146",
+          "title": "Non-compliance offences",
+          "summary": "Changes imprisonment/fine wording to specified fines, with a revised continuing-offence range."
+        },
+        {
+          "clause": "152",
+          "title": "Compounding",
+          "summary": "Substitutes compounding coverage and its table, and updates the procedural-code reference. State notifications may amend the table rates."
+        }
+      ]
+    },
+    {
+      "id": "jan-vishwas-commencement-2026",
+      "title": "S.O. 2552(E), 18 May 2026 — Electricity Act amendment commencement",
+      "topic": "act",
+      "instrument_type": "commencement_notification",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-05-18",
+      "effective_from": "2026-06-01",
+      "effective_until": null,
+      "parent_id": "jan-vishwas-2026",
+      "summary": "Appoints 1 June 2026 for the Electricity Act entries at serial 58 of the Jan Vishwas Act Schedule.",
+      "sources": [
+        {
+          "title": "S.O. 2552(E), 18 May 2026 — Electricity Act amendment commencement",
+          "url": "https://egazette.gov.in/WriteReadData/2026/272680.pdf",
+          "page": "2",
+          "clause": "S.O. 2552(E)",
+          "document_hash": "da209282f263c946246890fa091c1e8f6b79dc91f70f3c2fc9cea2109764617c",
+          "document_pages": 2
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "electricity-bill-draft-2025",
+      "title": "Draft Electricity (Amendment) Bill, 2025",
+      "topic": "act",
+      "instrument_type": "draft_bill",
+      "legal_status": "draft",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "document_read",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Consultation proposals for distribution and tariff reform. The retrieved document is a draft; it supplies no effective amendment or exemption.",
+      "sources": [
+        {
+          "title": "Draft Electricity (Amendment) Bill, 2025",
+          "url": "https://www.powermin.gov.in/static/uploads/2026/06/d6dd3cd2d63edd4ad58130c5512af4ee.pdf",
+          "page": null,
+          "clause": "Draft Bill",
+          "document_hash": "450bce46d0cd58c7afa2841a681d02ea6d1a03c8b37f2ce97702cbf8224bf655",
+          "document_pages": 57
+        }
+      ],
+      "remaining_checks": "Enactment and Gazette commencement of these proposals have not been established. Never enable calculations from proposed provisions."
+    },
+    {
+      "id": "captive-rules-2026",
+      "title": "Electricity (Amendment) Rules, 2026, G.S.R. 186(E)",
+      "topic": "captive",
+      "instrument_type": "rule_amendment",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-03-13",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Replaces Rule 3. General commencement on publication; Rule 3(2)(d)(ii), (iii) and (4) commence 1 April 2026. Group entities, storage, weighted ownership, individual consumption caps and nodal verification require more than a 26%/51% check.",
+      "sources": [
+        {
+          "title": "Electricity (Amendment) Rules, 2026, G.S.R. 186(E)",
+          "url": "https://egazette.gov.in/WriteReadData/2026/270954.pdf",
+          "page": "6-9",
+          "clause": "Commencement; Rule 3; Schedule III",
+          "document_hash": "7729fed7267f6bf5c9e4cd6ac5aacaf37662de865fab4cce03df8ad121abb1cc",
+          "document_pages": 9
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date.",
+      "commencement_exceptions": [
+        {
+          "clauses": [
+            "3(2)(d)(ii)",
+            "3(2)(d)(iii)",
+            "3(4)"
+          ],
+          "effective_from": "2026-04-01"
+        }
+      ],
+      "commencement_rule": "On publication; printed issue dated 13 March 2026, electronic identifier dated 14 March 2026. Exact publication timestamp remains for reviewer confirmation."
+    },
+    {
+      "id": "cerc-dsm-2026",
+      "title": "CERC DSM Third Amendment Regulations, 2026",
+      "topic": "settlement",
+      "instrument_type": "regulation_amendment",
+      "legal_status": "effective",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-08-25",
+      "effective_from": "2026-08-31",
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Regulation 1.2 specifies 31 August 2026 commencement. CERC jurisdiction must be distinguished from intrastate DSM and state adoption. Document date is recorded separately; exact publication date has not been independently confirmed.",
+      "sources": [
+        {
+          "title": "CERC DSM Third Amendment Regulations, 2026",
+          "url": "https://cercind.gov.in/regulations/208-notification.pdf",
+          "page": "1-4",
+          "clause": "1.2",
+          "document_hash": "fd94954d82d9772b02fb9ec1a6aa936473a6dd67af0bb548308ec192d3df6aa6",
+          "document_pages": 4
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "cerc-rec-2026",
+      "title": "CERC REC First Amendment Regulations, 2026",
+      "topic": "renewable_attributes",
+      "instrument_type": "regulation_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-03-24",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Notification dated 24 March; commencement is Gazette publication, listed as 1 April 2026 in the current register. Gazette copy and complete procedure chain still require review. Document date is recorded separately; exact publication date has not been independently confirmed.",
+      "sources": [
+        {
+          "title": "CERC REC First Amendment Regulations, 2026",
+          "url": "https://cercind.gov.in/regulations/207-Noti.pdf",
+          "page": "1-7",
+          "clause": "1.2",
+          "document_hash": "e07f9b660d2a3bfb42c2727f4a2779b5d64bc847f6f999f0d782945130eac6dd",
+          "document_pages": 7
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "green-oa-aggregation",
+      "title": "Green OA aggregation clarification with 2023 amendment",
+      "topic": "open_access",
+      "instrument_type": "clarification",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2024-02-12",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Central rule permits 100 kW aggregation across connections in the same electricity division of one licensee; captive consumers have no load limit. It does not establish a universal 11 kV minimum or automatic state approvals. Document date is recorded separately; exact publication date has not been independently confirmed.",
+      "sources": [
+        {
+          "title": "Green OA aggregation clarification with 2023 amendment",
+          "url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+          "page": "1",
+          "clause": "Rule 2(1)(b) and 5(2), as amended in 2023",
+          "previous_url": "https://powermin.gov.in/sites/default/files/Alignment_with_Open_Access_Regulations_GEOA_12022024.pdf",
+          "checked_on": "2026-10-17"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "geoa-rules-2022",
+      "title": "Green Energy Open Access Rules, 2022",
+      "topic": "open_access",
+      "instrument_type": "rules",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2022-06-06",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Base green-access framework. Rules 5–9 cover eligibility, nodal processing, banking and charges. Read with both 2023 amendments; the base list of charges is no longer the complete amended list.",
+      "sources": [
+        {
+          "title": "Green Energy Open Access Rules, 2022",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2023/10/20231005595469737.pdf",
+          "page": "1–4",
+          "clause": "Rules 5–9",
+          "document_hash": "919e656f2328405769dc2ffd29b543ab0091ab25d96def26d94e0771206d9d07",
+          "document_pages": 4
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "geoa-first-2023",
+      "title": "Green Energy Open Access Amendment Rules, 2023 — G.S.R. 59(E)",
+      "topic": "open_access",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2023-01-27",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "geoa-rules-2022",
+      "summary": "Changes bank-credit expiry to the banking cycle, provides for lapsed energy/REC treatment and expands the charge list to banking, load-despatch, scheduling and deviation charges.",
+      "sources": [
+        {
+          "title": "Green Energy Open Access Amendment Rules, 2023 — G.S.R. 59(E)",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2023/10/202310052144833558.pdf",
+          "page": "3–4",
+          "clause": "Rules 8 and 9",
+          "document_hash": "dafcb09e569acee567f275dab0fc4aa7611b18169a8a15ba0146b78e55a9ee5a",
+          "document_pages": 4
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "geoa-second-2023",
+      "title": "Green Energy Open Access Second Amendment Rules, 2023 — G.S.R. 381(E)",
+      "topic": "open_access",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2023-05-23",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "geoa-rules-2022",
+      "summary": "100 kW eligibility may aggregate connections in the same electricity division of one distribution licensee; captive consumers have no load limit. Revises the offshore-wind additional-surcharge proviso.",
+      "sources": [
+        {
+          "title": "Green Energy Open Access Second Amendment Rules, 2023 — G.S.R. 381(E)",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2023/10/202310051512518835.pdf",
+          "page": "2–3",
+          "clause": "Rules 2(1)(b), 5(2), 9(2)",
+          "document_hash": "93b2088d0d7e400a0aef2562eacd15646d61020597755d9f3bcd4bfd91863b7f",
+          "document_pages": 3
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "electricity-rules-first-2024",
+      "title": "Electricity (Amendment) Rules, 2024 — G.S.R. 36(E)",
+      "topic": "open_access",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "indexed_text_checked",
+      "notification_date": "2024-01-10",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Introduces dedicated-line and open-access charge provisions in Rules 21–23. Rule 22 wheeling methodology must be read with the amendment of 17 January 2024.",
+      "sources": [
+        {
+          "title": "Electricity (Amendment) Rules, 2024 — G.S.R. 36(E)",
+          "url": "https://powermin.gov.in/sites/default/files/Electricity_Amendment_Rules_first_amendment_of_2024.pdf",
+          "page": null,
+          "clause": "Rules 21–23"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "electricity-rules-second-2024",
+      "title": "Electricity (Second Amendment) Rules, 2024 — G.S.R. 45(E)",
+      "topic": "open_access",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2024-01-17",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "electricity-rules-first-2024",
+      "summary": "Substitutes Rule 22(1): wheeling ARR divided by energy wheeled; the Commission may determine separate voltage-level charges. This is a methodology, not a licensee rate.",
+      "sources": [
+        {
+          "title": "Electricity (Second Amendment) Rules, 2024 — G.S.R. 45(E)",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/03/Electricity_Second_Amendment_Rules_2024.pdf",
+          "page": "1",
+          "clause": "Rule 22(1)",
+          "document_hash": "c90211301c0b42849af76ce33901e990716d1234df32158fd6490017192b7bad",
+          "document_pages": 1
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "consumer-rights-2020",
+      "title": "Electricity (Rights of Consumers) Rules, 2020 and amendment chain",
+      "topic": "consumer_rights",
+      "instrument_type": "rules",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2020-12-31",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Consumer service, metering, billing, reliability and prosumer provisions. The official register also links the 2022 amendment; reconcile the 2021, 2022, 2023 and 2024 texts for a complete assessment.",
+      "sources": [
+        {
+          "title": "Electricity (Rights of Consumers) Rules, 2020 and amendment chain",
+          "url": "https://mnre.gov.in/en/centre-rules/",
+          "page": null,
+          "clause": "Consumer-rights rules"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "consumer-tod-2023",
+      "title": "Electricity (Rights of Consumers) Amendment Rules, 2023 — ToD framework",
+      "topic": "consumer_rights",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "indexed_text_checked",
+      "notification_date": "2023-06-14",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "consumer-rights-2020",
+      "summary": "Official parliamentary answer confirms the 14 June 2023 ToD amendment and rollout dates. Actual hours, category rates and metering applicability still come from the state tariff and implementation instruments.",
+      "sources": [
+        {
+          "title": "Electricity (Rights of Consumers) Amendment Rules, 2023 — ToD framework",
+          "url": "https://powermin.gov.in/sites/default/files/uploads/LS27072023_Hindi.pdf",
+          "page": "1–2",
+          "clause": "Answer to Lok Sabha question 1203"
+        }
+      ],
+      "remaining_checks": "This reference is an official explanatory answer, not the amending Gazette. Obtain the Gazette and state implementation before deriving an enforceable tariff."
+    },
+    {
+      "id": "consumer-rights-2024",
+      "title": "Electricity (Rights of Consumers) Amendment Rules, 2024",
+      "topic": "consumer_rights",
+      "instrument_type": "rule_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "indexed_text_checked",
+      "notification_date": "2024-02-22",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "consumer-rights-2020",
+      "summary": "Consumer connection and metering service changes. Direct Gazette retrieval failed; official Ministry material confirms the notified rules. State supply-code and network-extension conditions require reconciliation.",
+      "sources": [
+        {
+          "title": "Electricity (Rights of Consumers) Amendment Rules, 2024",
+          "url": "https://powermin.gov.in/sites/default/files/webform/notices/Electricity_Rights_of_Consumers_Amendment_Rules_2024.pdf",
+          "page": null,
+          "clause": "G.S.R. 125(E)"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "consumer-rights-draft-2026",
+      "title": "Draft Electricity (Rights of Consumers) Amendment Rules, 2026",
+      "topic": "consumer_rights",
+      "instrument_type": "draft_rules",
+      "legal_status": "draft",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "consumer-rights-2020",
+      "summary": "Consultation proposes 1 October 2026 commencement. A proposed date does not make a draft operative. Later final notification was not established in this review.",
+      "sources": [
+        {
+          "title": "Draft Electricity (Rights of Consumers) Amendment Rules, 2026",
+          "url": "https://powermin.gov.in/static/uploads/2026/04/7cec279f2d03dd673b6c2185c6cfb8ee.pdf",
+          "page": "1-4",
+          "clause": "Cover letter 23/05/2020-R&R-I (Part-1) Vol II; proposed rules 1 and 8A",
+          "previous_url": "https://powermin.gov.in/sites/default/files/webform/notices/Seeking_comments_on_Draft_Electricity_Rights_of_Consumers_Amendment_Rules_2026.pdf",
+          "checked_on": "2026-10-17",
+          "document_hash": "e508848e66521143121182a3452636ad2afc40ae84e74145e87d5e91d139f7f8",
+          "local_evidence": "mop-consumer-rights-draft-2026",
+          "document_pages": 13
+        }
+      ],
+      "remaining_checks": "A proposed 1 October 2026 commencement does not establish notification. No later final Gazette was established in this review.",
+      "checked_on": "2026-10-17",
+      "circulation_date": "2026-03-12"
+    },
+    {
+      "id": "iegc",
+      "title": "Indian Electricity Grid Code, 2023, and First Amendment, 2024",
+      "topic": "settlement",
+      "instrument_type": "regulations",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Scheduling, metering and energy accounting require the Grid Code and its notified amendments. The current register lists the 2024 First Amendment; intrastate adoption and state codes remain separate.",
+      "sources": [
+        {
+          "title": "Indian Electricity Grid Code, 2023, and First Amendment, 2024",
+          "url": "https://cercind.gov.in/current_reg.html",
+          "page": null,
+          "clause": "IEGC current register entries 193 and principal 2023"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "gna-consolidated",
+      "title": "Connectivity and General Network Access Regulations, 2022 — consolidated through 2025 Third Amendment",
+      "topic": "open_access",
+      "instrument_type": "consolidated_reference",
+      "legal_status": "reference",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "CERC reference consolidation includes the 4 November 2025 corrigendum. GNA, T-GNA, GNARE and nodal agencies have distinct definitions; individual clauses have separate commencement instruments.",
+      "sources": [
+        {
+          "title": "Connectivity and General Network Access Regulations, 2022 — consolidated through 2025 Third Amendment",
+          "url": "https://cercind.gov.in/regulations/201-consolidated.pdf",
+          "page": "1–4",
+          "clause": "Regulations 1–2; amendment chain",
+          "document_hash": "68e8e619496dea37094efe35c3c915a996d2fb1d79230ae03eb57a8e0bc11623",
+          "document_pages": 90
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "gna-metering-procedure-2026",
+      "title": "GNA metering, accounting and scheduling procedure, 4 May 2026",
+      "topic": "settlement",
+      "instrument_type": "procedure",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2026-05-04",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Current CERC register links this procedure. Read its operative metering and accounting requirements for regional and intrastate entities; direct local retrieval failed.",
+      "sources": [
+        {
+          "title": "GNA metering, accounting and scheduling procedure, 4 May 2026",
+          "url": "https://cercind.gov.in/regulations/DP-L_1_261_2021_04052026.pdf",
+          "page": null,
+          "clause": "GNA detailed procedure"
+        }
+      ],
+      "remaining_checks": "Procedure located and web text available; full clause applicability and effective provisions require review."
+    },
+    {
+      "id": "gna-solar-hours-procedure",
+      "title": "GNA procedure for state-wise solar and non-solar hours",
+      "topic": "settlement",
+      "instrument_type": "procedure",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "gna-consolidated",
+      "summary": "Solar/non-solar hours used in GNA procedures need their own state-wise declarations. Retail tariff ToD bands cannot be substituted automatically.",
+      "sources": [
+        {
+          "title": "GNA procedure for state-wise solar and non-solar hours",
+          "url": "https://cercind.gov.in/regulations/201N.pdf",
+          "page": null,
+          "clause": "Procedure linked to GNA Third Amendment"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "ists-sharing-fourth-2025",
+      "title": "Sharing of Inter-State Transmission Charges and Losses — Fourth Amendment, 2025",
+      "topic": "network_losses",
+      "instrument_type": "regulation_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2025-07-02",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Read with the 2020 principal regulations, earlier amendments, the 14 January 2026 addendum and errata. Charge waivers do not by themselves establish a loss waiver.",
+      "sources": [
+        {
+          "title": "Sharing of Inter-State Transmission Charges and Losses — Fourth Amendment, 2025",
+          "url": "https://cercind.gov.in/regulations/200-GAZ.pdf",
+          "page": null,
+          "clause": "Current register entry 200"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "ists-addendum-2026",
+      "title": "ISTS Sharing implementation addendum, 14 January 2026",
+      "topic": "network_losses",
+      "instrument_type": "implementation_order",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2026-01-14",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": "ists-sharing-fourth-2025",
+      "summary": "Addendum to the 30 July 2025 implementation order is part of the sharing-rule chain. Reconcile provisions before assigning the applicable period.",
+      "sources": [
+        {
+          "title": "ISTS Sharing implementation addendum, 14 January 2026",
+          "url": "https://cercind.gov.in/regulations/Addendum-14012026.pdf",
+          "page": "1",
+          "clause": "Addendum"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "dsm-chain",
+      "title": "CERC Deviation Settlement Mechanism Regulations, 2024 — amendment and commencement chain",
+      "topic": "settlement",
+      "instrument_type": "regulations",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Read the 2024 principal, errata, staged commencements, First Amendment 2024, Second Amendment 2025 and Third Amendment 2026. The 31 March 2026 wind/solar X-value order is also listed.",
+      "sources": [
+        {
+          "title": "CERC Deviation Settlement Mechanism Regulations, 2024 — amendment and commencement chain",
+          "url": "https://cercind.gov.in/current_reg.html",
+          "page": null,
+          "clause": "Current register entries 192, 194, 199, 208"
+        }
+      ],
+      "remaining_checks": "DSM requires scheduled versus actual energy, entity type and applicable rates; banking surplus is not a deviation price. State DSM must be assessed separately."
+    },
+    {
+      "id": "cerc-tariff-second-2026",
+      "title": "CERC Terms and Conditions of Tariff — Second Amendment, 2026",
+      "topic": "tariff",
+      "instrument_type": "regulation_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2026-03-20",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Current register lists the 2026 amendment to the 2024 principal tariff regulations. Check clause-specific commencement, including retrospective provisions; this is not a retail DISCOM tariff schedule.",
+      "sources": [
+        {
+          "title": "CERC Terms and Conditions of Tariff — Second Amendment, 2026",
+          "url": "https://cercind.gov.in/regulations/206-GAZ.pdf",
+          "page": null,
+          "clause": "Current register entry 206"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "cerc-carbon-2026",
+      "title": "CERC Purchase and Sale of Carbon Credit Certificates Regulations, 2026",
+      "topic": "renewable_attributes",
+      "instrument_type": "regulations",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2026-04-27",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Current register lists the notified carbon-certificate instrument. Carbon certificates, RECs and electricity delivery have distinct accounting and eligibility.",
+      "sources": [
+        {
+          "title": "CERC Purchase and Sale of Carbon Credit Certificates Regulations, 2026",
+          "url": "https://cercind.gov.in/regulations/GZ-205.pdf",
+          "page": null,
+          "clause": "Current register entry 205"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "vppa-2026",
+      "title": "CERC Guidelines for Virtual Power Purchase Agreements, 2026",
+      "topic": "renewable_attributes",
+      "instrument_type": "guidelines",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": "2026-01-28",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Current register lists the 28 January 2026 VPPA guidelines. A financial VPPA is not physical open-access delivery or banking authority.",
+      "sources": [
+        {
+          "title": "CERC Guidelines for Virtual Power Purchase Agreements, 2026",
+          "url": "https://cercind.gov.in/regulations/Gazette-VPPA.pdf",
+          "page": null,
+          "clause": "Current register entry 203"
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "cea-meter-2026",
+      "title": "CEA Installation and Operation of Meters Amendment Regulations, 2026",
+      "topic": "metering",
+      "instrument_type": "regulation_amendment",
+      "legal_status": "notified",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "selected_clauses_read",
+      "notification_date": "2026-04-01",
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Adds smart-meter interface provisions for permitted OA consumers at voltages not exceeding 650 V; distinguishes meter arrangements above and at/below 650 V. Meter compliance alone does not grant OA eligibility.",
+      "sources": [
+        {
+          "title": "CEA Installation and Operation of Meters Amendment Regulations, 2026",
+          "url": "https://egazette.gov.in/WriteReadData/2026/271483.pdf",
+          "page": "3–4",
+          "clause": "Regulations 2–3 amending 4(1)(b) and 7(1)(a)",
+          "document_hash": "3d4cad9e8d70a85132d05392b1c531f118fd3ebbaadaa6d5dfa5cea5a4a30c8b",
+          "document_pages": 4
+        }
+      ],
+      "remaining_checks": "Reconcile commencement, later amendments, corrigenda, procedures and court directions for the actual transaction date."
+    },
+    {
+      "id": "draft-iegc-2026",
+      "title": "Draft IEGC Second Amendment, 2026",
+      "topic": "settlement",
+      "instrument_type": "draft_regulations",
+      "legal_status": "draft",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Listed on the CERC draft register. No final notification was established for this proposal in the current-register check.",
+      "sources": [
+        {
+          "title": "Draft IEGC Second Amendment, 2026",
+          "url": "https://cercind.gov.in/Draft_reg_hin.html",
+          "page": null,
+          "clause": "2026 draft register"
+        }
+      ],
+      "remaining_checks": "Keep draft proposals outside current applicability and commercial resolution. Draft archives can also retain proposals that were subsequently notified under another final title."
+    },
+    {
+      "id": "draft-sharing-2026",
+      "title": "Draft ISTS Sharing Fifth Amendment, 2026",
+      "topic": "network_losses",
+      "instrument_type": "draft_regulations",
+      "legal_status": "draft",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Listed on the CERC draft register. No final notification was established for this proposal in the current-register check.",
+      "sources": [
+        {
+          "title": "Draft ISTS Sharing Fifth Amendment, 2026",
+          "url": "https://cercind.gov.in/Draft_reg_hin.html",
+          "page": null,
+          "clause": "2026 draft register"
+        }
+      ],
+      "remaining_checks": "Keep draft proposals outside current applicability and commercial resolution. Draft archives can also retain proposals that were subsequently notified under another final title."
+    },
+    {
+      "id": "draft-gna-2026",
+      "title": "Draft GNA Fourth Amendment, 2026",
+      "topic": "open_access",
+      "instrument_type": "draft_regulations",
+      "legal_status": "draft",
+      "jurisdiction": "central",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "evidence_level": "register_screened",
+      "notification_date": null,
+      "effective_from": null,
+      "effective_until": null,
+      "parent_id": null,
+      "summary": "Listed on the CERC draft register. No final notification was established for this proposal in the current-register check.",
+      "sources": [
+        {
+          "title": "Draft GNA Fourth Amendment, 2026",
+          "url": "https://cercind.gov.in/Draft_reg_hin.html",
+          "page": null,
+          "clause": "2026 draft register"
+        }
+      ],
+      "remaining_checks": "Keep draft proposals outside current applicability and commercial resolution. Draft archives can also retain proposals that were subsequently notified under another final title."
+    }
+  ],
+  "updated_on": "2026-10-17"
+}

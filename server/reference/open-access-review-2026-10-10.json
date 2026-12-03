@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-10",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Primary-source screening of all 28 states and 8 Union Territories, with selected operative-clause checks. Register entries identify instruments to reconcile; they do not certify all current clauses, stays, licensee charges or network loss rates. No nationwide rate or eligibility is inferred from a common template.",
+  "central_sources": [
+    {
+      "title": "MoP clarification on alignment with GEOA Rules, 12 February 2024",
+      "url": "https://powermin.gov.in/static/uploads/2025/07/dae2ed5cdecc48652266d21a3d7980f5.pdf",
+      "notes": "Central reference: 100 kW sanctioned load/contract demand, including aggregation within the same electricity division of one licensee; captive consumers have no load limit. Check the operative state framework and court orders before determining eligibility.",
+      "previous_url": "https://powermin.gov.in/sites/default/files/Alignment_with_Open_Access_Regulations_GEOA_12022024.pdf",
+      "checked_on": "2026-10-17"
+    },
+    {
+      "title": "CERC current regulations: GNA, sharing of ISTS charges and losses, IEGC and DSM",
+      "url": "https://cercind.gov.in/current_reg.html",
+      "notes": "GNA Third Amendment 2025 includes a 4 November 2025 corrigendum and 2026 procedures. Sharing Fourth Amendment 2025 has a January 2026 addendum and errata. A charge waiver does not establish a loss waiver. Use the applicable published loss period and accounting procedure."
+    },
+    {
+      "title": "Electricity (Amendment) Rules, 2026: substituted captive Rule 3",
+      "url": "https://egazette.gov.in/WriteReadData/2026/270954.pdf",
+      "notes": "Review the full substituted Rule 3, commencement provisions and nodal verification. A numerical 26%/51% result alone does not authorize surcharge exemptions."
+    }
+  ],
+  "logic_checks": [
+    {
+      "id": "eligibility",
+      "name": "Eligibility and aggregation",
+      "detail": "Conventional and green pathways; sanctioned load versus contract demand and their units; same-division aggregation; captive, voltage, no-dues and connectivity conditions."
+    },
+    {
+      "id": "procedure",
+      "name": "Permission and duration",
+      "detail": "State nodal agency, short/medium/long-term definitions, portal, application and revision timelines, network capacity and curtailment. Do not apply the GEOA 15-day framework to every OA application."
+    },
+    {
+      "id": "charges",
+      "name": "Charges and exemptions",
+      "detail": "Licensee, tariff category, voltage, capacity/energy basis and effective date for transmission, wheeling, CSS, additional surcharge, standby, reactive energy, SLDC, scheduling and taxes. Evidence every exemption separately."
+    },
+    {
+      "id": "losses",
+      "name": "Network losses",
+      "detail": "Identify the networks actually used at injection and delivery, ISTS where applicable, percentage basis and valid loss period. Use approved OA energy-accounting losses, not AT&C performance targets. Explicit zero requires evidence."
+    },
+    {
+      "id": "banking",
+      "name": "Banking and time of day",
+      "detail": "Banking eligibility, monthly/billing-cycle/yearly period, cap and denominator, permitted TOD transfers, charge in kind versus money, deduction on deposit versus withdrawal, expiry and surplus/REC treatment."
+    },
+    {
+      "id": "settlement",
+      "name": "Metering and settlement",
+      "detail": "Meter requirements, accounting interval, scheduling changes, deviation rules, retained contract demand and reconciliation. Check current grid code and SLDC procedure."
+    },
+    {
+      "id": "legal",
+      "name": "Effective instruments",
+      "detail": "Reconcile base regulation, amendments, corrigenda, tariff and surcharge orders, practice directions, grandfathering and court stays for the transaction date. A draft or petition is not an operative rule."
+    }
+  ],
+  "loss_guidance": [
+    "For sequential stage-input losses, delivered energy = injection × product of (1 − loss/100). The effective loss is not the sum of those percentages.",
+    "Where an order specifies a different energy denominator, record that basis explicitly. Atlas supports stage-input and original-injection bases; other methods need an assessed implementation.",
+    "Inter-state paths require an explicit ISTS assessment as well as the applicable originating and receiving state networks. Avoid double-counting the same network.",
+    "Keep banking deductions, deviation settlement, monetary wheeling charges and AT&C losses separate from physical/settlement network losses.",
+    "Numeric rates are intentionally unresolved until an applicable order or SLDC loss statement, voltage, licensee, network path, period and independent source review are available."
+  ],
+  "jurisdictions": [
+    {
+      "id": "andhra-pradesh",
+      "authority": "APERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-state OA framework and applicable amendments require consolidation",
+      "green_framework": "GEOA Charges and Banking Regulation 3 of 2024",
+      "latest_change": "Official latest-regulations list includes Second Amendment, Regulation 2 of 2026.",
+      "notes": "Reconcile both amendments and their commencement before applying banking or surcharges. Retail orders and APTRANSCO/SLDC losses are separate from the GEOA charges methodology.",
+      "sources": [
+        {
+          "title": "APERC latest regulations",
+          "url": "https://www.aperc.gov.in/index.php",
+          "document_status": "official_register"
+        },
+        {
+          "title": "APERC tariff orders",
+          "url": "https://aperc.gov.in/page/Tariff_Orders",
+          "document_status": "order_register"
+        }
+      ]
+    },
+    {
+      "id": "arunachal-pradesh",
+      "authority": "APSERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Intra-State Open Access Regulations, 2026",
+      "green_framework": "GEOA and Methodology of Charges Regulations, 2024, amended April 2024",
+      "latest_change": "Conventional OA notified 15 July 2026; Gazette 213 of 28 July 2026. GEOA expressly remains under the separate 2024 framework.",
+      "notes": "2026 regulations 1–3 separate conventional OA from GEOA. Regulation 31 requires CERC-apportioned ISTS losses, annual tariff-order intra-state losses and voltage-specific distribution losses, in kind. This is a methodology, not a numeric loss schedule.",
+      "sources": [
+        {
+          "title": "APSERC current regulations",
+          "url": "https://apserc.nic.in/current-regulation.html",
+          "document_status": "official_register"
+        },
+        {
+          "title": "APSERC OA Gazette, 28 July 2026; regulations 1–3 and 31, PDF pages 1–2 and 23",
+          "url": "https://apserc.nic.in/pdf/Regulations/2026/APSERC%20(Terms%20and%20Conditions%20for%20Intra-State%20Open%20Access)%20Regulations,%202026.pdf",
+          "document_status": "notified_document"
+        }
+      ]
+    },
+    {
+      "id": "assam",
+      "authority": "AERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Terms and Conditions for Open Access Regulations, 2024",
+      "green_framework": "GEOA provisions within the 2024 OA framework",
+      "latest_change": "AEGCL preserves the Assam Gazette of 4 December 2024. The older consolidated regulator page still lists OA 2018.",
+      "notes": "Regulation 9.1 distinguishes the central GEOA portal from the state nodal agency and names Assam SLDC for short-term OA. Use the 2024 instrument and current procedures; do not treat the older 2018 register entry as a complete current consolidation.",
+      "sources": [
+        {
+          "title": "AEGCL official OA regulations, 2024",
+          "url": "https://www.aegcl.co.in/wp-content/uploads/2025/05/Open-access-regulation-2024.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "AEGCL detailed procedures",
+          "url": "https://www.aegcl.co.in/detail-procedure/",
+          "document_status": "procedure_register"
+        }
+      ]
+    },
+    {
+      "id": "bihar",
+      "authority": "BERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-State Open Access Regulations, 2018",
+      "green_framework": "Green Energy Open Access Regulations, 2024",
+      "latest_change": "Consolidated register lists GEOA Gazette BERC-SMP 16/2024-05 dated 23 December 2024.",
+      "notes": "The 2005 OA rules and 2012 amendment are listed as repealed. Check SBPDCL/NBPDCL wheeling orders, BSPTCL transmission and SLDC accounting separately; do not reuse a single state-wide DISCOM loss assumption.",
+      "sources": [
+        {
+          "title": "BERC consolidated regulations",
+          "url": "https://berc.co.in/rules-requlations/regulations/consolidated-regulations",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "chhattisgarh",
+      "authority": "CSERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Intra-State Open Access framework; amendments require consolidation",
+      "green_framework": "OA and renewable-energy provisions plus applicable tariff concessions",
+      "latest_change": "FY 2026–27 tariff schedule takes effect 1 July 2026; a January 2026 OA amendment notice also requires final-status reconciliation.",
+      "notes": "Current tariff text distinguishes concessions by project COD and duration. Transmission charge concessions must not be translated into physical loss exemptions. Reconcile CSPDCL, transmission and SLDC orders for the route and date.",
+      "sources": [
+        {
+          "title": "CSPDCL tariff order, operative summary and commencement",
+          "url": "https://cserc.gov.in/upload/order/O-118-2025_6360-1782301739-.pdf",
+          "document_status": "effective_order"
+        },
+        {
+          "title": "CSERC notices and regulation changes",
+          "url": "https://cserc.gov.in/Welcome/show_news",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "goa",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Connectivity and OA in Intra-State Transmission and Distribution Regulations, 2017, as amended",
+      "green_framework": "GEOA introduced by Third Amendment, 2024",
+      "latest_change": "2025 petition 135 addresses scheduling and applicability of transmission charges/losses; assess the operative disposition for the actual network.",
+      "notes": "Shared JERC framework does not create shared loss rates across territories. The 2024 banking provisions use billing/monthly limits, TOD restrictions and an in-kind withdrawal charge; the existing deposit-deduction scenario cannot represent every such regime.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "JERC order in petition 135 of 2025",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2025/07/Order-Pt.-No.-135-of-2025.pdf",
+          "document_status": "order_document"
+        }
+      ]
+    },
+    {
+      "id": "gujarat",
+      "authority": "GERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Intra-state OA framework; applicable base and amendments require consolidation",
+      "green_framework": "GEOA Regulations, 2024, with amendments through 2026",
+      "latest_change": "Final Sixth Amendment published 19 August 2026 with 24 September errata; selected banking provisions read.",
+      "notes": "The final Gazette and errata were retrieved. INR 1.00/unit banking is recorded for 1 September 2026–31 March 2027, with later determination provisions. The principal and other amendments, current loss schedules and complete licensee settlement procedure still require reconciliation.",
+      "sources": [
+        {
+          "title": "GERC renewable regulations register",
+          "url": "https://www.gercin.org/regulations/re_regulations",
+          "document_status": "official_register_indexed"
+        },
+        {
+          "title": "GERC final Sixth Amendment announcement and documents",
+          "url": "https://gercin.org/category/eyJpdiI6ImNiV1hwVnh6akY1Tjl0MWNWcTI4dUE9PSIsInZhbHVlIjoieU9uYW4wMnZQVWFQdEpXalVHWkJSUT09IiwibWFjIjoiNDA4MWY0OGNiYjk4Y2VhM2ZkM2IyMjAxNWJjZTBmNmMyMGUwMjU4NzhkYWRiYTgwZTMxMWNhYTEwM2I5OTY1NiIsInRhZyI6IiJ9",
+          "document_status": "announcement_register"
+        },
+        {
+          "title": "Final Sixth Amendment Gazette, 19 August 2026",
+          "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc4NzMwMzE0NV83MjA5",
+          "document_status": "notified_amendment"
+        },
+        {
+          "title": "Errata, 24 September 2026",
+          "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc5MDMzODMwN184Mjkx",
+          "document_status": "notified_errata"
+        }
+      ]
+    },
+    {
+      "id": "haryana",
+      "authority": "HERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Connectivity and OA for intra-state transmission/distribution Regulations, 2012, as amended",
+      "green_framework": "Green Energy Open Access Regulations, 2023",
+      "latest_change": "HERC order register lists the GEOA First Amendment matter, petition 4 of 2025, final order 25 February 2025.",
+      "notes": "Do not infer final amendment wording from its consultation paper. Review operative amendment, banking restrictions and current DHBVN/UHBVN and HVPNL loss orders. Pending scheduling disputes are not general permissions.",
+      "sources": [
+        {
+          "title": "HERC final orders, including GEOA amendment matter",
+          "url": "https://herc.gov.in/CurrentYearOrders/1.aspx?format=PrintM%2Fs",
+          "document_status": "order_register"
+        },
+        {
+          "title": "FY 2026–27 UHBVNL/DHBVNL tariff order",
+          "url": "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf",
+          "document_status": "order_document"
+        }
+      ]
+    },
+    {
+      "id": "himachal-pradesh",
+      "authority": "HPERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Connectivity, long/medium-term OA and short-term OA instruments require separate assessment",
+      "green_framework": "Terms and Conditions for Green Energy Open Access and Banking Regulations, 2024",
+      "latest_change": "Current register lists GEOA finalisation on 17 December 2024 and the 2026 state grid code.",
+      "notes": "Apply the correct pathway, current SLDC procedure and transmission/distribution losses. A national green threshold does not determine network capacity, approvals or banking slots.",
+      "sources": [
+        {
+          "title": "HPERC current regulations",
+          "url": "https://hperc.org/rule_regulationtype/current/",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "jharkhand",
+      "authority": "JSERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-State OA Regulations, 2016; First Amendment, 2021",
+      "green_framework": "Terms and Conditions for Green Energy Open-access Regulations, 2024",
+      "latest_change": "Notified register lists GEOA Gazette 256 dated 9 May 2024; separate captive-verification regulations are also listed for 2024.",
+      "notes": "Use licensee-specific JBVNL/other licensee schedules and JUSNL/SLDC loss statements. Current captive rules must be reconciled with substituted central Rule 3 in 2026.",
+      "sources": [
+        {
+          "title": "JSERC notified OA regulations",
+          "url": "https://jserc.org/open-access-regulations.aspx",
+          "document_status": "official_register"
+        },
+        {
+          "title": "JSERC renewable and captive regulations",
+          "url": "https://www.jserc.org/re-regulations.aspx",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "karnataka",
+      "authority": "KERC",
+      "evidence_level": "retrieval_gap",
+      "conventional_framework": "Current OA consolidation not established from a retrievable primary document",
+      "green_framework": "Current state framework and effect of litigation require verification",
+      "latest_change": "Primary KERC site could not be retrieved. Secondary references to replacement OA Regulations, 2025 and litigation are leads only, not accepted applicability evidence.",
+      "notes": "Do not apply the 2022 GEOA or a universal 100 kW rule automatically. Obtain the current KERC Gazette, court/appellate position and KPTCL/ESCOM loss orders before enabling commercial calculations.",
+      "sources": [
+        {
+          "title": "KERC official website — retrieval unsuccessful",
+          "url": "https://kerc.karnataka.gov.in/",
+          "document_status": "retrieval_failed"
+        }
+      ]
+    },
+    {
+      "id": "kerala",
+      "authority": "KSERC",
+      "evidence_level": "partial_primary_evidence",
+      "conventional_framework": "Connectivity and Intra-State Open Access Regulations, 2013; current amendments require reconciliation",
+      "green_framework": "Separate operative GEOA adoption not established by this check",
+      "latest_change": "Regulator site requires JavaScript; its official register indexes the 2013 OA instrument. RE/net-metering revisions must not be assumed to replace OA rules.",
+      "notes": "A green retail tariff or net-metering option is distinct from green open access. Reconcile current KSERC OA, RE and KSEBL loss/settlement instruments before applying a threshold or banking regime.",
+      "sources": [
+        {
+          "title": "KSERC regulations register",
+          "url": "https://erckerala.org/regulationspage",
+          "document_status": "dynamic_register"
+        },
+        {
+          "title": "Official regulator register indexing 2013 OA",
+          "url": "https://malayalam.erckerala.org/regulationspage",
+          "document_status": "official_register_indexed"
+        }
+      ]
+    },
+    {
+      "id": "madhya-pradesh",
+      "authority": "MPERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-State OA framework, current consolidated version to assess",
+      "green_framework": "GEOA Charges and Banking Charges Regulations G-46 of 2023",
+      "latest_change": "Current register lists First Amendment July 2023 and Second Amendment May 2024.",
+      "notes": "The GEOA methodology is separate from general OA procedures. Assess MPPTCL/SLDC losses and each DISCOM/SEZ wheeling schedule; a clarification petition is not itself an amendment.",
+      "sources": [
+        {
+          "title": "MPERC current regulations, OA section",
+          "url": "https://mperc.in/regulation?type=current",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "authority": "MERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Distribution OA and Transmission OA Regulations, 2016; respective 2019 amendments",
+      "green_framework": "Distribution OA Second Amendment, 2023, alongside central GEOA references",
+      "latest_change": "Current OA register lists 2023 DOA amendment. A draft 2026 DOA instrument requires final-notification checking; do not substitute the draft.",
+      "notes": "MSEDCL, AEML, Tata Power, BEST and SEZ licensees need separate schedules. Reconcile MSETCL/SLDC transmission loss periods, voltage-specific wheeling losses, distribution-network use, banking litigation and current surcharge orders.",
+      "sources": [
+        {
+          "title": "MERC current OA regulations and practice directions",
+          "url": "https://new.merc.gov.in/regulation_type/current-regulations-open-access/",
+          "document_status": "official_register"
+        },
+        {
+          "title": "MERC draft register — draft status only",
+          "url": "https://new.merc.gov.in/regulation_type/draft-regulations/",
+          "document_status": "draft_register"
+        },
+        {
+          "title": "MSEDCL post-remand tariff order, 25 March 2026",
+          "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+          "document_status": "order_document"
+        }
+      ]
+    },
+    {
+      "id": "manipur",
+      "authority": "MnERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Adopted OA Regulations, 2010; adoption and subsequent changes to reconcile",
+      "green_framework": "Methodology for determination of GEOA Charges, 2024",
+      "latest_change": "Independent MnERC established in July 2024. Current register lists 2024 GEOA methodology and separate 2026 technical regulations.",
+      "notes": "The historical joint Manipur/Mizoram regulator must not be treated as the current authority for both states. Confirm adoption, MSPCL/MSPDCL loss rates and the state SLDC procedure.",
+      "sources": [
+        {
+          "title": "MnERC current regulations",
+          "url": "https://mnerc.mn.gov.in/regulations/",
+          "document_status": "official_register"
+        },
+        {
+          "title": "MnERC establishment and jurisdiction",
+          "url": "https://mnerc.mn.gov.in/",
+          "document_status": "official_authority_page"
+        }
+      ]
+    },
+    {
+      "id": "meghalaya",
+      "authority": "MSERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Terms and Conditions of OA Regulations, 2012",
+      "green_framework": "Terms and Conditions of GEOA Regulations, 2023; register notification 9 May 2024",
+      "latest_change": "GEOA medium/long-term connectivity procedures listed 10 August 2026. Draft replacement OA Regulations, 2026 published for consultation 5 October 2026.",
+      "notes": "The October 2026 OA instrument is a draft. Reconcile existing 2012 and notified GEOA rules, 2026 procedures and MePTCL/MePDCL losses; publication year in the title is not the commencement date.",
+      "sources": [
+        {
+          "title": "MSERC current regulations and procedures",
+          "url": "https://mserc.gov.in/current_reg.html",
+          "document_status": "official_register"
+        },
+        {
+          "title": "MSERC draft OA register, October 2026",
+          "url": "https://mserc.gov.in/draft_reg.html",
+          "document_status": "draft_register"
+        }
+      ]
+    },
+    {
+      "id": "mizoram",
+      "authority": "MzERC",
+      "evidence_level": "partial_primary_evidence",
+      "conventional_framework": "Adopted historical JERC instruments require current adoption check",
+      "green_framework": "Operative GEOA instrument not established in retrieved primary material",
+      "latest_change": "Official FY 2025–26 order confirms separate Mizoram commission functioning from 23 July 2024. Notified regulations register returned HTTP 403.",
+      "notes": "Do not reuse Manipur's new methodology without Mizoram adoption evidence. Obtain current OA regulations, P&ED loss/voltage schedule and scheduling procedures; access restrictions remain an evidence gap.",
+      "sources": [
+        {
+          "title": "MzERC notified regulations — access restricted",
+          "url": "https://mzerc.mizoram.gov.in/page/notified-regulations",
+          "document_status": "retrieval_failed"
+        },
+        {
+          "title": "Official tariff order documenting current commission",
+          "url": "https://mzerc.mizoram.gov.in/uploads/attachments/2025/03/a21c46a514ffc7d65615157672df6588/ped-trf-order-fy-25-26.pdf",
+          "document_status": "historical_order"
+        }
+      ]
+    },
+    {
+      "id": "nagaland",
+      "authority": "NERC",
+      "evidence_level": "retrieval_gap",
+      "conventional_framework": "Current operative OA regulations not established",
+      "green_framework": "Current operative GEOA regulations not established",
+      "latest_change": "NERC domain and state tariff notices located; the primary regulations register could not be retrieved.",
+      "notes": "Neither national summaries nor old renewable tariff provisions establish current state OA permissions. Obtain NERC regulations, DOP loss order and SLDC connectivity/settlement procedure. The 2026–27 tariff petition is not an approved order.",
+      "sources": [
+        {
+          "title": "NERC official website — retrieval unsuccessful",
+          "url": "https://nerc.org.in/",
+          "document_status": "retrieval_failed"
+        },
+        {
+          "title": "Nagaland government tariff petition notice",
+          "url": "https://ipr.nagaland.gov.in/index.php/department-of-power-issues-public-notice-in-respect-of-petition-for-approval-of-arr-tariff-proposal-for-the-fy-2026-27",
+          "document_status": "petition_notice"
+        }
+      ]
+    },
+    {
+      "id": "odisha",
+      "authority": "OERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-state OA framework and current amendments to consolidate",
+      "green_framework": "Promotion of Renewable Energy through GEOA Regulations, 2023",
+      "latest_change": "2025 cases 84 and 87 address LT consumer wheeling losses/charges; current FY 2026–27 orders must be checked.",
+      "notes": "LT OA losses cannot be inferred from HT values. Verify each of TPCODL, TPNODL, TPSODL and TPWODL, OPTCL losses, the operative LT orders and annual revisions.",
+      "sources": [
+        {
+          "title": "OERC renewable regulations register",
+          "url": "https://orierc.org/RenewableEnergy.aspx",
+          "document_status": "official_register"
+        },
+        {
+          "title": "OERC LT OA charges and losses case 84/2025",
+          "url": "https://www.orierc.org/Info_With_CaseNo.aspx?caseno=84%2F2025",
+          "document_status": "case_register"
+        }
+      ]
+    },
+    {
+      "id": "punjab",
+      "authority": "PSERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Terms and Conditions for Intra-State OA Regulations, 2011, amended through 2026",
+      "green_framework": "GEOA provisions in OA amendments, including the Tenth Amendment, 2023",
+      "latest_change": "Thirteenth Amendment published 13 May 2026 changes carry-forward settlement period to 1 June–31 May; current tariff seasonal restrictions still require reconciliation.",
+      "notes": "Use the full amendment chain rather than only the GEOA introduction. Reconcile PSPCL/PSTCL loss schedules, banking procedure, retained-demand terms and substituted central captive rules.",
+      "sources": [
+        {
+          "title": "PSERC current regulations: OA and captive amendment chains",
+          "url": "https://pserc.punjab.gov.in/pages/regulations-current.html",
+          "document_status": "official_register"
+        },
+        {
+          "title": "OA Thirteenth Amendment Gazette, 13 May 2026",
+          "url": "https://pserc.punjab.gov.in/pages/Notification-no-204.pdf",
+          "document_status": "notified_amendment"
+        }
+      ]
+    },
+    {
+      "id": "rajasthan",
+      "authority": "RERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "General OA framework with applicable amendments to consolidate",
+      "green_framework": "Terms and Conditions for GEOA Regulations, 2025, Regulation 158",
+      "latest_change": "Current register lists GEOA 17 July 2025 and BESS Regulations 164 dated 13 May 2026.",
+      "notes": "Assess storage/COD-dependent concessions, approved GEOA procedure, RVPN losses and separate JVVNL/AVVNL/JdVVNL wheeling schedules. The consultation draft is not a final procedure.",
+      "sources": [
+        {
+          "title": "RERC current regulations",
+          "url": "https://rerc.rajasthan.gov.in/rerc-user-files/regulations",
+          "document_status": "official_register"
+        },
+        {
+          "title": "RERC orders, GEOA procedure proceedings",
+          "url": "https://rerc.rajasthan.gov.in/rerc-user-files/office-orders",
+          "document_status": "order_register"
+        }
+      ]
+    },
+    {
+      "id": "sikkim",
+      "authority": "SSERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Terms and Conditions of Intra-State OA Regulations, 2012; amendments to verify",
+      "green_framework": "Terms and Conditions for GEOA Regulations, 2023",
+      "latest_change": "GEOA notification 11 May 2023, Gazette 200 of 17 May 2023; commencement is Gazette publication.",
+      "notes": "GEOA scope includes state transmission/distribution used with ISTS. Confirm current DOP voltage losses and accounting; a proposed tariff schedule or old wheeling charge does not establish the current approved loss rate.",
+      "sources": [
+        {
+          "title": "SSERC GEOA Gazette, 2023, regulation 1",
+          "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "SSERC current orders and regulations",
+          "url": "https://sserc.org/",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "tamil-nadu",
+      "authority": "TNERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Intra-State OA framework with current amendments to consolidate",
+      "green_framework": "Terms and Conditions for GEOA Regulations, 2025",
+      "latest_change": "Tamil Nadu Gazette issue 5 dated 4 February 2026 lists TNERC/GEOA/25-1/2025, notification dated 18 September 2025.",
+      "notes": "Notification date, Gazette date and any special commencement must be recorded separately. Verify current TNPDCL/TANTRANSCO losses, category, voltage, banking and SLDC settlement rules; a 2025 title does not imply a 2025 effective date.",
+      "sources": [
+        {
+          "title": "Tamil Nadu Gazette listing, Part VI Section 2, 4 February 2026",
+          "url": "https://stationeryprinting.tn.gov.in/gazette_list_details.php?date=MjAyNi0wMi0wNA%3D%3D&id=NQ%3D%3D",
+          "document_status": "gazette_register"
+        }
+      ]
+    },
+    {
+      "id": "telangana",
+      "authority": "TGERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "Terms and Conditions of OA Regulation 1 of 2024",
+      "green_framework": "GEOA provisions in Regulation 1 of 2024",
+      "latest_change": "First Amendment Regulation 2 of 2026 notified 24 January 2026; final register lists Gazette publication 3 February 2026.",
+      "notes": "2026 amendment addresses REC treatment of unutilised banked energy. Preserve generator/consumer distinction. Check TGSPDCL/TGNPDCL losses, TGTRANSCO/SLDC and the correct half-year additional-surcharge order.",
+      "sources": [
+        {
+          "title": "TGERC First OA Amendment, 2026",
+          "url": "https://tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2026/1st%20Amend%20to%20Reg%201%20of%202024%20-%20Final%2024012026.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "TGERC final regulations register",
+          "url": "https://tgerc.telangana.gov.in/final.php/file_upload/uploads/Regulations/Final/tserc/2018/4of2018.pdf",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "tripura",
+      "authority": "TERC",
+      "evidence_level": "partial_primary_evidence",
+      "conventional_framework": "OA Regulations notified 15 July 2011; current consolidation to verify",
+      "green_framework": "Separate current GEOA notification not established",
+      "latest_change": "TERC current site lists FY 2026–27 tariff and recent supply-code amendments. Current OA adoption/amendment text remains unestablished.",
+      "notes": "The FOR primary report documents historical OA rules, not their current consolidation. Obtain TERC/TSECL approved losses and SLDC procedures before enabling a green or conventional OA calculation.",
+      "sources": [
+        {
+          "title": "TERC current official website",
+          "url": "https://terc.tripura.gov.in/",
+          "document_status": "official_register"
+        },
+        {
+          "title": "Forum of Regulators North Eastern power-sector report, Tripura regulations table",
+          "url": "https://www.forumofregulators.gov.in/Data/Reports/FOR%20Report%20for%20North%20Eastern%20Power%20Sector.pdf",
+          "document_status": "historical_authority_report"
+        }
+      ]
+    },
+    {
+      "id": "uttar-pradesh",
+      "authority": "UPERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Terms and Conditions for OA Regulations; current amendments and ROD orders to reconcile",
+      "green_framework": "OA and Captive/Renewable Energy Generating Plants framework",
+      "latest_change": "Notified register lists OA Removal of Difficulty First Order, 2026, and repeal of captive-verification regulations in 2026.",
+      "notes": "Do not apply the 2024 draft OA amendment as law. Read the new ROD/repeal texts and current CRE provisions, UPPTCL losses and each distribution licensee's wheeling loss schedule.",
+      "sources": [
+        {
+          "title": "UPERC notified current regulations",
+          "url": "https://www.uperc.org/Notified_User.aspx",
+          "document_status": "official_register"
+        },
+        {
+          "title": "UPERC draft OA amendments — draft status only",
+          "url": "https://www.uperc.org/Draft_Regulation_Users.aspx",
+          "document_status": "draft_register"
+        }
+      ]
+    },
+    {
+      "id": "uttarakhand",
+      "authority": "UERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Terms and Conditions of Intra-State OA Regulations, 2015, consolidated reference",
+      "green_framework": "Current GEOA implementation and specific orders require assessment",
+      "latest_change": "Current consolidated register lists OA 2015; 2026 OA proceedings continue to cite it. This does not prove absence of other amendments.",
+      "notes": "Obtain current UERC directions, UPCL voltage-specific wheeling losses, PTCUL transmission losses and SLDC procedure. Do not assume the state shares another jurisdiction's green banking period.",
+      "sources": [
+        {
+          "title": "UERC consolidated regulations",
+          "url": "https://uerc.uk.gov.in/document-category/consolidated-regulations/",
+          "document_status": "official_register"
+        },
+        {
+          "title": "UERC recent documents and OA proceedings",
+          "url": "https://uerc.uk.gov.in/documents/",
+          "document_status": "order_register"
+        }
+      ]
+    },
+    {
+      "id": "west-bengal",
+      "authority": "WBERC",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Open Access Regulations, 2022, 75/WBERC",
+      "green_framework": "Current notified GEOA/OA amendment status requires assessment",
+      "latest_change": "Current regulations list OA 2022. The 2024 First Amendment remains on the draft register; final status must be independently established.",
+      "notes": "Do not use the superseded 2007 OA text or a draft as current law. Assess WBSETCL loss periods, each licensee's wheeling losses, balancing/settlement code and court directions.",
+      "sources": [
+        {
+          "title": "WBERC current notified regulations",
+          "url": "https://wberc.gov.in/regulations-under-the-electricity-act-2003",
+          "document_status": "official_register"
+        },
+        {
+          "title": "WBERC draft regulations",
+          "url": "https://wberc.gov.in/draft-regulation",
+          "document_status": "draft_register"
+        }
+      ]
+    },
+    {
+      "id": "andaman-nicobar",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "shared_framework_screened",
+      "conventional_framework": "JERC Connectivity and OA Regulations, 2017, as amended",
+      "green_framework": "JERC Third Amendment, 2024",
+      "latest_change": "Shared regulatory framework located; island-specific operational applicability remains unresolved.",
+      "notes": "Identify the actual island grid and connectivity. Do not assume an ISTS path or import mainland transmission/distribution loss rates. Obtain Electricity Department loss order and operational OA procedure.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        }
+      ]
+    },
+    {
+      "id": "chandigarh",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "shared_framework_screened",
+      "conventional_framework": "JERC Connectivity and OA Regulations, 2017, as amended",
+      "green_framework": "JERC Third Amendment, 2024",
+      "latest_change": "Shared JERC framework located; current licensee and approved loss schedule require transaction-date assessment.",
+      "notes": "Check the current distribution licensee, transfer/transition orders, voltage losses, transmission-network use and SLDC agreement. Shared JERC rules do not imply Goa's numeric losses.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "JERC current orders and notices",
+          "url": "https://jercuts.gov.in/whats-new/",
+          "document_status": "official_register"
+        }
+      ]
+    },
+    {
+      "id": "dadra-nagar-haveli-daman-diu",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "JERC Connectivity and OA Regulations, 2017, as amended",
+      "green_framework": "JERC Third Amendment, 2024",
+      "latest_change": "JERC order of 8 July 2025 in petition 135/2025 clarifies consumer scheduling, DSM and network-specific losses. Later instruments still need reconciliation.",
+      "notes": "Paragraphs 7–8 distinguish consumer schedule changes from generator revisions. Regulation 6.2 uses SLDC fortnightly transmission losses with previous 52-week averages published; voltage-wise distribution losses come from the applicable annual tariff. DNH and DD use separate transmission networks, so a merged territory must not receive one assumed rate. This review does not establish current numeric losses.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "JERC petition 135/2025 order",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2025/07/Order-Pt.-No.-135-of-2025.pdf",
+          "document_status": "order_document"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "authority": "DERC",
+      "evidence_level": "selected_clauses_read",
+      "conventional_framework": "OA Regulations, 2005; Second Amendment and Gazette corrigendum, 2026",
+      "green_framework": "GEOA Regulations, 2024; First Amendment, 2026",
+      "latest_change": "Current register lists GEOA First Amendment 17 June 2026 and general OA Second Amendment 19 March 2026, with May Gazette/corrigendum.",
+      "notes": "Base GEOA regulation 6 uses short-term up to eleven months and medium-term above eleven months to five years, unlike the former universal one-month template. Reconcile 2026 amendment before applying current durations. Meter provisions distinguish below/above 1 MW. Licensee losses remain unresolved.",
+      "sources": [
+        {
+          "title": "DERC current regulations",
+          "url": "https://derc.gov.in/regulations/derc-Regulations",
+          "document_status": "official_register"
+        },
+        {
+          "title": "DERC GEOA base regulations, sections 5–7",
+          "url": "https://derc.gov.in/sites/default/files/Green%20Energy%20Open%20Access%20Regulations%202024.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "DERC GEOA First Amendment, 2026",
+          "url": "https://www.derc.gov.in/regulations/delhi-electricity-regulatory-commission-terms-and-conditions-green-energy-open-access-0",
+          "document_status": "amendment_register"
+        }
+      ]
+    },
+    {
+      "id": "jammu-kashmir",
+      "authority": "JERC (J&K and Ladakh)",
+      "evidence_level": "partial_primary_evidence",
+      "conventional_framework": "Connectivity and OA in Intra-State Transmission and Distribution Regulations, 2024",
+      "green_framework": "Green Energy Open Access Regulations, 2024",
+      "latest_change": "Parliament's official bulletin records notifications 04/2024 and 02/2024 dated 28 February 2024. Current commission website retrieval unsuccessful.",
+      "notes": "The parliamentary record establishes instruments, not their complete current clauses. Obtain subsequent amendments, JPDCL/KPDCL-specific losses, JKPTCL/SLDC statements and approved GEOA procedures.",
+      "sources": [
+        {
+          "title": "Lok Sabha bulletin recording JERC J&K/Ladakh regulations",
+          "url": "https://eparlib.sansad.in/bitstream/123456789/2977130/1/625-658_ls_b2_18_02082024.pdf",
+          "document_status": "official_parliamentary_record"
+        },
+        {
+          "title": "JERC J&K/Ladakh website — retrieval unsuccessful",
+          "url": "https://jercjkl.nic.in/",
+          "document_status": "retrieval_failed"
+        }
+      ]
+    },
+    {
+      "id": "ladakh",
+      "authority": "JERC (J&K and Ladakh)",
+      "evidence_level": "partial_primary_evidence",
+      "conventional_framework": "Connectivity and OA in Intra-State Transmission and Distribution Regulations, 2024",
+      "green_framework": "Green Energy Open Access Regulations, 2024",
+      "latest_change": "Separate JERC J&K/Ladakh instruments recorded in the official parliamentary bulletin, February 2024 notifications.",
+      "notes": "Shared commission does not establish identical J&K and Ladakh losses. Verify delivery-grid connectivity, LPDD loss orders, transmission path and SLDC arrangements before treating a transaction as feasible.",
+      "sources": [
+        {
+          "title": "Lok Sabha bulletin recording JERC J&K/Ladakh regulations",
+          "url": "https://eparlib.sansad.in/bitstream/123456789/2977130/1/625-658_ls_b2_18_02082024.pdf",
+          "document_status": "official_parliamentary_record"
+        }
+      ]
+    },
+    {
+      "id": "lakshadweep",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "shared_framework_screened",
+      "conventional_framework": "JERC Connectivity and OA Regulations, 2017, as amended",
+      "green_framework": "JERC Third Amendment, 2024",
+      "latest_change": "Shared legal framework located; island-grid implementation and loss schedules unestablished.",
+      "notes": "Check each isolated grid and Electricity Department procedure. Do not assume mainland interstate connectivity, an ISTS loss stage or another territory's tariff/loss values.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        }
+      ]
+    },
+    {
+      "id": "puducherry",
+      "authority": "JERC (Goa and UTs)",
+      "evidence_level": "shared_framework_screened",
+      "conventional_framework": "JERC Connectivity and OA Regulations, 2017, as amended",
+      "green_framework": "JERC Third Amendment, 2024",
+      "latest_change": "Shared JERC framework located; current ED loss and network-use orders require detailed extraction.",
+      "notes": "Puducherry, Karaikal, Mahe and Yanam have different adjoining networks. Match the actual regional injection/delivery path, voltage and loss order rather than a single UT percentage.",
+      "sources": [
+        {
+          "title": "JERC Third Amendment Gazette, 2024",
+          "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+          "document_status": "notified_document"
+        },
+        {
+          "title": "JERC current notices and orders",
+          "url": "https://jercuts.gov.in/whats-new/",
+          "document_status": "official_register"
+        }
+      ]
+    }
+  ],
+  "updated_on": "2026-10-17"
+}

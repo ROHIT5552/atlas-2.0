@@ -45,6 +45,7 @@ function openapi(version) {
   for (const name of [
     "bootstrap",
     "coverage",
+    "data-quality",
     "regulatory-review",
     "sources",
     "packages",
@@ -55,6 +56,181 @@ function openapi(version) {
   ])
     add(`/${name}`, "get", `Read ${name}`);
   add("/session", "get", "Read current account");
+  add(
+    "/review-packet/msedcl",
+    "get",
+    "Read the fixed 17 October 2026 Maharashtra/MSEDCL independent review handoff and unapproved tariff candidate; performs no review or publication",
+  );
+  add(
+    "/regulatory-overview",
+    "get",
+    "Read regulatory evidence KPIs, review backlog, research availability and recorded publication activity; never establishes nationwide completeness",
+    {
+      parameters: [
+        { ...param("state_id"), required: true },
+        param("discom_id"),
+        {
+          ...param("assessment_date", "query", {
+            type: "string",
+            format: "date",
+          }),
+          required: true,
+        },
+      ],
+    },
+  );
+  add(
+    "/brain-map",
+    "get",
+    "Explore source-linked research topics and national evidence coverage; graph relationships never establish legal applicability",
+    {
+      parameters: [
+        { ...param("state_id"), required: true },
+        param("discom_id"),
+        {
+          ...param("assessment_date", "query", {
+            type: "string",
+            format: "date",
+          }),
+          required: true,
+        },
+      ],
+    },
+  );
+  add(
+    "/incentives",
+    "get",
+    "Browse source-linked state, DISCOM and central benefit references; does not establish eligibility or approve bill deductions",
+    {
+      parameters: [
+        ...["state_id", "discom_id", "q", "tariff_category_code"].map((name) =>
+          param(name),
+        ),
+        param("assessment_date", "query", { type: "string", format: "date" }),
+        param("kind", "query", {
+          type: "string",
+          enum: Object.keys(require("../atlas/incentives").KINDS),
+        }),
+        param("beneficiary", "query", {
+          type: "string",
+          enum: Object.keys(require("../atlas/incentives").BENEFICIARIES),
+        }),
+        param("period", "query", {
+          type: "string",
+          enum: require("../atlas/incentives").PERIODS,
+        }),
+        param("offset", "query", {
+          type: "integer",
+          minimum: 0,
+          maximum: 100000,
+          default: 0,
+        }),
+        param("limit", "query", {
+          type: "integer",
+          minimum: 1,
+          maximum: 100,
+          default: 25,
+        }),
+      ],
+    },
+  );
+  add(
+    "/tod",
+    "get",
+    "Read national ToD coverage and signed category / seasonal price extracts; never approves commercial tariffs",
+    {
+      parameters: [
+        "state_id",
+        "discom_id",
+        "tariff_category_code",
+        "assessment_date",
+      ].map((name) =>
+        param(
+          name,
+          "query",
+          name === "assessment_date"
+            ? { type: "string", format: "date" }
+            : { type: "string" },
+        ),
+      ),
+    },
+  );
+  add(
+    "/tod/illustrate",
+    "post",
+    "Illustrate energy-only ToD cost from an exact research profile and explicit metered readings",
+    {
+      body: {
+        type: "object",
+        required: [
+          "profile_id",
+          "state_id",
+          "discom_id",
+          "tariff_category_code",
+          "assessment_date",
+          "energy_unit",
+          "base_energy_rate",
+          "tod_units",
+          "conditions_acknowledged",
+        ],
+        properties: {
+          profile_id: { type: "string" },
+          state_id: { type: "string" },
+          discom_id: { type: "string" },
+          tariff_category_code: { type: "string" },
+          assessment_date: { type: "string", format: "date" },
+          energy_unit: { type: "string", enum: ["INR/kWh", "INR/kVAh"] },
+          base_energy_rate: { type: "number", minimum: 0 },
+          conditions_acknowledged: { type: "boolean", const: true },
+          tod_units: {
+            type: "array",
+            minItems: 1,
+            items: {
+              type: "object",
+              required: ["slot", "units"],
+              properties: {
+                slot: { type: "string" },
+                units: { type: "number", minimum: 0 },
+              },
+            },
+          },
+        },
+      },
+    },
+  );
+  add(
+    "/open-access",
+    "get",
+    "Read dated OA source checks for all 36 states and UTs; research is not approved applicability",
+    {
+      parameters: [
+        param("state_id"),
+        param("discom_id"),
+        param("assessment_date", "query", { type: "string", format: "date" }),
+      ],
+    },
+  );
+  add(
+    "/settlement-rules",
+    "get",
+    "Combine clause-backed settlement decisions for an exact context; incomplete or unreviewed plans cannot calculate",
+    {
+      parameters: [
+        "state_id",
+        "discom_id",
+        "assessment_date",
+        "power_type",
+        "procurement_type",
+        "technology",
+        "route",
+        "installation",
+        "capacity_pct",
+        "commissioned_on",
+        "oa_granted_on",
+        "banking_commenced_on",
+      ].map((name) => param(name)),
+    },
+  );
   add(
     "/tariff-library",
     "get",
@@ -71,6 +247,137 @@ function openapi(version) {
         ...param(name),
         required: ["state_id", "discom_id"].includes(name),
       })),
+    },
+  );
+  add(
+    "/central-laws",
+    "get",
+    "Read central legal research with drafts and recorded commencement separated; no approved consolidation",
+    {
+      parameters: [
+        param("q", "query", { type: "string", maxLength: 300 }),
+        param("topic"),
+        param("legal_status", "query", {
+          type: "string",
+          enum: ["effective", "notified", "draft", "reference", "historical"],
+        }),
+        param("assessment_date", "query", { type: "string", format: "date" }),
+      ],
+    },
+  );
+  add(
+    "/calculate/settlement-scenario",
+    "post",
+    "Trace chronological energy adjustment from explicit assumptions; never selects or approves a state settlement policy",
+    {
+      body: {
+        type: "object",
+        required: [
+          "state_id",
+          "assessment_date",
+          "billing_month",
+          "assumptions_acknowledged",
+          "mode",
+          "blocks",
+        ],
+        properties: {
+          state_id: { type: "string" },
+          assessment_date: { type: "string", format: "date" },
+          billing_month: { type: "string", pattern: "^\\d{4}-\\d{2}$" },
+          assumptions_acknowledged: { type: "boolean", const: true },
+          mode: { type: "string", enum: ["no-banking", "banking"] },
+          close_period: { type: "boolean", default: false },
+          banking: {
+            type: "object",
+            required: [
+              "period",
+              "carry_forward",
+              "bands",
+              "transfer_pairs",
+              "withdrawal_order",
+              "charge",
+              "cap",
+            ],
+            properties: {
+              period: { type: "string", const: "calendar-month" },
+              carry_forward: { type: "boolean", const: false },
+              bands: {
+                type: "array",
+                minItems: 1,
+                maxItems: 12,
+                uniqueItems: true,
+                items: { type: "string", minLength: 1, maxLength: 60 },
+              },
+              transfer_pairs: {
+                type: "array",
+                minItems: 1,
+                maxItems: 144,
+                items: {
+                  type: "object",
+                  required: ["from", "to"],
+                  properties: {
+                    from: { type: "string" },
+                    to: { type: "string" },
+                  },
+                },
+              },
+              withdrawal_order: {
+                type: "array",
+                minItems: 1,
+                maxItems: 12,
+                uniqueItems: true,
+                items: { type: "string" },
+              },
+              charge: {
+                type: "object",
+                required: ["type", "basis", "rate_pct"],
+                properties: {
+                  type: { type: "string", const: "in_kind" },
+                  basis: {
+                    type: "string",
+                    enum: ["deposit", "withdrawal_gross", "withdrawal_net"],
+                  },
+                  rate_pct: { type: "number", minimum: 0, maximum: 99.999999 },
+                },
+              },
+              cap: {
+                oneOf: [
+                  {
+                    type: "object",
+                    required: ["type"],
+                    properties: { type: { type: "string", const: "none" } },
+                  },
+                  {
+                    type: "object",
+                    required: ["type", "value"],
+                    properties: {
+                      type: { type: "string", const: "gross_deposit_kwh" },
+                      value: { type: "number", minimum: 0 },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+          blocks: {
+            type: "array",
+            minItems: 1,
+            maxItems: 3000,
+            items: {
+              type: "object",
+              required: ["timestamp", "delivered_kwh", "load_kwh"],
+              properties: {
+                timestamp: { type: "string", format: "date-time" },
+                band: { type: "string" },
+                delivered_kwh: { type: "number", minimum: 0, maximum: 1e12 },
+                load_kwh: { type: "number", minimum: 0, maximum: 1e12 },
+              },
+            },
+          },
+        },
+        description:
+          "Banking mode requires banking and a declared band on every block; no-banking rejects a banking policy. Zero opening bank. Consecutive 15-minute blocks in the selected Indian calendar month, after network losses. Only month-end closure expires the bank. Cap measures cumulative gross deposits, not simultaneous bank balance. Other settlement regimes, DSM and monetary billing remain outside scope.",
+      },
     },
   );
   add("/session", "post", "Sign in; returns an HttpOnly session cookie", {
@@ -131,6 +438,8 @@ function openapi(version) {
             "captive",
             "dispatch",
             "change",
+            "losses",
+            "loss-scenario",
           ],
         }),
       ],
@@ -346,6 +655,39 @@ function openapi(version) {
         bearer: { type: "http", scheme: "bearer" },
       },
       schemas: {
+        LossScenario: {
+          type: "object",
+          description:
+            "Assumption-only arithmetic. Does not establish a complete route or an approved regulatory rate. POST to /calculate/loss-scenario.",
+          required: ["assessment_date", "injection_kwh", "stages"],
+          properties: {
+            assessment_date: { type: "string", format: "date" },
+            injection_kwh: { type: "number", minimum: 0 },
+            stages: {
+              type: "array",
+              minItems: 1,
+              maxItems: 12,
+              items: {
+                type: "object",
+                required: ["network", "loss_pct", "basis"],
+                properties: {
+                  network: {
+                    type: "string",
+                    enum: require("../atlas/network-losses").NETWORKS,
+                  },
+                  loss_pct: { type: "number", minimum: 0, maximum: 99.999999 },
+                  basis: {
+                    type: "string",
+                    enum: ["stage_input", "stage_output", "injected_energy"],
+                  },
+                  name: { type: "string", maxLength: 160 },
+                  effective_from: { type: "string", format: "date" },
+                  effective_until: { type: "string", format: "date" },
+                },
+              },
+            },
+          },
+        },
         Context: {
           type: "object",
           required: [
@@ -364,6 +706,8 @@ function openapi(version) {
               "financial_year",
               "atlas_version",
               "procurement_type",
+              "generator_state_id",
+              "generator_voltage",
             ]
               .map((k) => [k, { type: "string" }])
               .concat([

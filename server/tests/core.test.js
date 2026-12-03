@@ -228,8 +228,13 @@ storeTest(
     const p = packageFixture(s);
     p.components.find((c) => c.component_id === "tariff.energy").unit =
       "INR/kVAh";
+    p.rules.tod_slots.forEach((s) => {
+      s.unit = "INR/kVAh";
+    });
     p.components.find((c) => c.component_id === "tariff.duty").unit =
       "INR/unit";
+    p.components.find((c) => c.component_id === "tariff.duty").basis =
+      "metered_kwh";
     publish(s, p);
     const r = resolve(s, context);
     const inputs = {
@@ -369,12 +374,14 @@ storeTest(
     const p = packageFixture(s);
     p.rules.tod_slots = [
       {
+        ...p.rules.tod_slots[0],
         slot_name: "Night",
         start_time: "22:30",
         end_time: "06:15",
         rate_delta: -1,
       },
       {
+        ...p.rules.tod_slots[0],
         slot_name: "Day",
         start_time: "06:15",
         end_time: "22:30",

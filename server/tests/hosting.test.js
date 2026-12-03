@@ -58,8 +58,19 @@ test("hosting package includes verified public evidence and excludes operational
   const directory = temporary(t),
     output = path.join(directory, "package");
   const result = packageHosting(output);
-  assert.equal(result.reference_sources, 17);
-  assert.equal(result.preserved_pdfs, 4);
+  assert.equal(result.reference_sources, 34);
+  const bundled = [
+    ...require("../reference/regulatory-review-2026-10-10.json").sources,
+    ...require("../reference/settlement-rulebook-review-2026-10-19.json")
+      .sources,
+  ].filter((s) => s.local_evidence);
+  assert.equal(
+    result.preserved_pdfs,
+    new Set(bundled.map((s) => s.local_evidence)).size,
+  );
+  assert.ok(
+    result.files.some((f) => f.path.endsWith("/settlement-tn-geoa-2025.pdf")),
+  );
   assert.equal(result.operational_database_included, false);
   assert.equal(result.accounts_and_sessions_included, false);
   assert.equal(result.model_credentials_included, false);
@@ -173,7 +184,7 @@ test(
     assert.equal(knowledge.configured, false);
     assert.equal(knowledge.generation_enabled, false);
     const before = await (await fetch(`${base}/sources`)).json();
-    assert.equal(before.sources.length, 17);
+    assert.equal(before.sources.length, 34);
     assert.ok(
       before.sources.every((source) => source.review_status === "extracted"),
     );
@@ -225,7 +236,7 @@ test(
     await stop();
     await launch();
     const after = await (await fetch(`${base}/sources`)).json();
-    assert.equal(after.sources.length, 18);
+    assert.equal(after.sources.length, 35);
     assert.ok(after.sources.some((source) => source.id === savedId));
     assert.ok(
       before.sources.every((source) =>
@@ -238,7 +249,7 @@ test(
     );
     assert.equal(
       fs.readdirSync(path.join(directory, "volume/evidence")).length,
-      4,
+      21,
     );
     await stop();
     // A damaged packaged PDF must stop bootstrap without registering partial research.

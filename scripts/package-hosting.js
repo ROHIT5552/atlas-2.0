@@ -65,10 +65,16 @@ function packageHosting(destination) {
   }
   INCLUDED.forEach(collect);
   const snapshot = require("../server/reference/regulatory-review-2026-10-10.json");
+  const settlement = require("../server/reference/settlement-rulebook-review-2026-10-19.json");
+  const evidenceSources = [
+    ...new Map(
+      [...snapshot.sources, ...settlement.sources]
+        .filter((s) => s.local_evidence)
+        .map((s) => [s.local_evidence, s]),
+    ).values(),
+  ];
   // Only these public documents are taken from local storage, after hash verification.
-  for (const item of snapshot.sources.filter(
-    (source) => source.local_evidence,
-  )) {
+  for (const item of evidenceSources) {
     if (
       !/^[a-z0-9-]+$/i.test(item.local_evidence) ||
       !/^[a-z0-9-]+$/i.test(item.id)
@@ -115,8 +121,9 @@ function packageHosting(destination) {
     created_at: new Date().toISOString(),
     research_as_of: snapshot.as_of,
     reference_sources: snapshot.sources.length,
-    preserved_pdfs: snapshot.sources.filter((source) => source.local_evidence)
-      .length,
+    settlement_research_as_of: settlement.as_of,
+    settlement_reference_sources: settlement.sources.length,
+    preserved_pdfs: evidenceSources.length,
     operational_database_included: false,
     accounts_and_sessions_included: false,
     model_credentials_included: false,

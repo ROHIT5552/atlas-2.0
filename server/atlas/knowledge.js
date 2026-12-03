@@ -4,7 +4,7 @@ const { createHash, randomUUID } = require("node:crypto");
 const { AtlasError, text, same, date } = require("./validation");
 const { tariffLibrary } = require("./tariff-library");
 const { createWeKnora } = require("./weknora");
-const research = require("../reference/regulatory-review-2026-10-10.json");
+const { sourceApplicability } = require("./source-applicability");
 const topics = ["rates", "tod", "conditions", "search"];
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const hashEqual = (a, b) =>
@@ -48,14 +48,22 @@ function createKnowledge(store, options = {}) {
       )
       .run(binding.source_id, JSON.stringify(binding));
   function sourceScope(source) {
-    const ref = research.sources.find((s) => s.url === source.url);
-    const candidate = research.category_candidates.find(
-      (c) => c.source_id === ref?.id,
+    const scope = sourceApplicability(source);
+    if (scope.applicability_scope !== "unassessed") return scope;
+    const binding = documents().find(
+      (b) =>
+        b.source_id === source.id &&
+        b.origin === remote.config.origin &&
+        hashEqual(b.document_hash, source.document_hash),
     );
-    return {
-      state_id: source.jurisdiction === "central" ? null : source.jurisdiction,
-      discom_id: candidate?.licensee_id || null,
-    };
+    return binding?.applicability_scope
+      ? {
+          ...scope,
+          applicability_scope: binding.applicability_scope,
+          discom_id: binding.discom_id,
+          discom_ids: binding.discom_id ? [binding.discom_id] : [],
+        }
+      : scope;
   }
   function selection(input) {
     const topic = input.topic || "search";
@@ -66,7 +74,12 @@ function createKnowledge(store, options = {}) {
       throw new AtlasError("Unknown evidence mode");
     const data = tariffLibrary(store, input);
     const period = data.periods.find((p) => p.id === data.selected_period_id);
-    const today = new Date().toISOString().slice(0, 10);
+    const today = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
     const defaultDay =
       period?.effective_until && today > period.effective_until
         ? period.effective_until
@@ -88,8 +101,10 @@ function createKnowledge(store, options = {}) {
     const sources = store.sources().filter((s) => {
       const scope = sourceScope(s);
       return (
+        scope.applicability_scope !== "unassessed" &&
         (!scope.state_id || same(scope.state_id, data.state.id)) &&
-        (!scope.discom_id || same(scope.discom_id, data.discom.id)) &&
+        (scope.applicability_scope !== "discom" ||
+          scope.discom_ids.includes(data.discom.id)) &&
         (!s.effective_from || s.effective_from <= day) &&
         (!s.effective_until || s.effective_until >= day) &&
         (!s.publication_date || s.publication_date <= day) &&
@@ -141,6 +156,7 @@ function createKnowledge(store, options = {}) {
         [
           ...(c?.sources || []),
           ...(c?.rates.flatMap((r) => r.source_references) || []),
+          ...(c?.tod.flatMap((t) => t.source_references || []) || []),
         ].map((ref) => [`${ref.url || ref.title}:${ref.page}`, ref]),
       ).values(),
     ].map((ref) => ({ ...ref, review_status: c.review_status }));
@@ -307,6 +323,18 @@ function createKnowledge(store, options = {}) {
           "The registered source needs its document SHA-256 before indexing.",
         );
       const scope = sourceScope(source);
+      if (scope.applicability_scope === "discom" && input.state_wide === true)
+        throw new AtlasError(
+          "A licensee-specific source cannot be indexed as state-wide",
+        );
+      if (
+        scope.applicability_scope === "discom" &&
+        input.discom_id &&
+        !scope.discom_ids.includes(input.discom_id)
+      )
+        throw new AtlasError(
+          "The indexing DISCOM is outside the source applicability",
+        );
       if (scope.state_id && !scope.discom_id) {
         if (input.discom_id) {
           const discom = store
@@ -320,10 +348,24 @@ function createKnowledge(store, options = {}) {
               "Choose a DISCOM belonging to this source's state.",
             );
           scope.discom_id = discom.id;
+          if (
+            scope.applicability_scope === "discom" &&
+            !scope.discom_ids.includes(discom.id)
+          )
+            throw new AtlasError(
+              "The indexing DISCOM is outside the source applicability",
+            );
+          scope.applicability_scope = "discom";
+          scope.discom_ids = [discom.id];
         } else if (input.state_wide !== true)
           throw new AtlasError(
             "Confirm state-wide scope or select the source's DISCOM before indexing.",
           );
+        else if (scope.applicability_scope === "discom")
+          throw new AtlasError(
+            "A licensee-specific source cannot be indexed as state-wide",
+          );
+        else scope.applicability_scope = "state";
       }
       const existing = documents().find(
         (b) =>
@@ -475,6 +517,8 @@ function createKnowledge(store, options = {}) {
             r.charges.map((v) => ({
               ...v,
               voltage: r.voltage,
+              band: r.band || null,
+              conditions: r.conditions,
               review_status: r.review_status,
             })),
           );
@@ -486,11 +530,16 @@ function createKnowledge(store, options = {}) {
             t.slots.map((slot) => ({
               ...slot,
               voltage: t.voltage,
+              voltage_scope: t.voltage_scope,
+              conditions: t.conditions,
+              normal_energy_rate: t.normal_energy_rate,
+              effective_from: slot.effective_from || t.effective_from,
+              effective_until: slot.effective_until || t.effective_until,
               review_status: t.review_status,
             })),
           );
           result.answer = result.facts.length
-            ? "Recorded time-of-day slots for this category and period."
+            ? "Recorded time-of-day slots for this category and period. Check seasonal dates, meter and load conditions; research extracts await independent review."
             : "No ToD schedule is linked to this category and period. This does not establish a zero ToD charge.";
         } else {
           result.facts = [

@@ -242,7 +242,7 @@ test("health reports real dependencies and publisher-only operations; headers pr
   assert.equal(operations.status, 200);
   const data = await operations.json();
   assert.ok(data.runtime.requests > 0);
-  assert.equal(data.database.schema_version, 3);
+  assert.equal(data.database.schema_version, 5);
   const page = await fetch(base);
   assert.match(
     page.headers.get("Content-Security-Policy"),

@@ -8,6 +8,7 @@ export default function Search({ onSelect }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [status, setStatus] = useState("");
+  const [includeExamples, setIncludeExamples] = useState(false);
   const input = useRef(null),
     list = useRef(null),
     id = useId();
@@ -28,9 +29,12 @@ export default function Search({ onSelect }) {
     const abort = new AbortController();
     const timer = setTimeout(
       () =>
-        request(`/search?q=${encodeURIComponent(value.trim())}`, {
-          signal: abort.signal,
-        })
+        request(
+          `/search?q=${encodeURIComponent(value.trim())}&include_examples=${includeExamples}`,
+          {
+            signal: abort.signal,
+          },
+        )
           .then((r) => {
             setResults(r.results);
             setStatus(
@@ -48,7 +52,7 @@ export default function Search({ onSelect }) {
       clearTimeout(timer);
       abort.abort();
     };
-  }, [value]);
+  }, [value, includeExamples]);
   useEffect(() => {
     list.current?.children[active]?.scrollIntoView({ block: "nearest" });
   }, [active]);
@@ -71,7 +75,7 @@ export default function Search({ onSelect }) {
         ref={input}
         type="search"
         role="combobox"
-        aria-label="Search states, DISCOMs and tariffs"
+        aria-label="Search states, DISCOMs, tariffs and sources"
         aria-autocomplete="list"
         aria-controls={`${id}-results`}
         aria-expanded={expanded}
@@ -116,6 +120,19 @@ export default function Search({ onSelect }) {
       </kbd>
       {expanded && (
         <div className="atlas-search-results">
+          <label className="atlas-check">
+            <input
+              type="checkbox"
+              checked={includeExamples}
+              onChange={(e) => {
+                setIncludeExamples(e.target.checked);
+                setResults([]);
+                setActive(-1);
+                setStatus("Searching…");
+              }}
+            />
+            Include generated examples
+          </label>
           <p className="atlas-search-status" role="status">
             {status}
           </p>
@@ -136,7 +153,10 @@ export default function Search({ onSelect }) {
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => select(item)}
               >
-                <small>{item.type}</small>
+                <small>
+                  {item.type} · {item.status}
+                  {item.legal_status === "draft" ? " · Draft" : ""}
+                </small>
                 <span>{item.title}</span>
               </button>
             ))}

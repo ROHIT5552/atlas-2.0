@@ -29,7 +29,13 @@ test("source category codes are licensee/period scoped and research stays outsid
         (r) => r.commercial_use === false && r.context === null,
       ),
     );
-    assert.equal(industry.detail.tod.length, 0);
+    assert.equal(industry.detail.tod.length, 1);
+    assert.equal(industry.detail.tod[0].commercial_use, false);
+    assert.ok(
+      industry.detail.tod[0].slots.some(
+        (s) => s.rate_delta === 20 && s.unit === "%",
+      ),
+    );
     assert.equal(tariffLibrary(store, gj).categories.length, 6);
     assert.ok(
       !tariffLibrary(store, gj).categories.some((c) => c.code === "HT I(A)"),

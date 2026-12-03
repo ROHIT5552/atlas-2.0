@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { request, download, knowledgeError } from "../services/atlas";
 import { Field, Notice, Loading, Badge } from "./Common";
-import { label, fmt } from "./format";
+import { label, fmt, todAdjustment, researchDate } from "./format";
 
-export default function AskAtlas({ scope, period, category, user, navigate }) {
-  const today = new Date().toISOString().slice(0, 10);
-  const initialDate =
-    period.effective_until && today > period.effective_until
-      ? period.effective_until
-      : today;
-  const [day, setDay] = useState(
-    period.effective_from > initialDate ? period.effective_from : initialDate,
-  );
+export default function AskAtlas({
+  scope,
+  period,
+  category,
+  user,
+  navigate,
+  assessmentDate,
+}) {
+  const [day, setDay] = useState(() => researchDate(period, assessmentDate));
   const [mode, setMode] = useState("research");
   const [question, setQuestion] = useState("");
   const [status, setStatus] = useState(null);
@@ -305,20 +305,24 @@ function Facts({ facts }) {
                 {tod
                   ? `${f.slot_name} · ${f.start_time}–${f.end_time}`
                   : label(f.name)}
+                {tod && f.months && (
+                  <small>Months: {f.months.join(", ")}</small>
+                )}
               </th>
               <td className="numeric">
                 {tod
-                  ? fmt(f.rate_delta)
+                  ? todAdjustment(f, f.normal_energy_rate)
                   : f.value === null
                     ? "Not assessed / dash in source"
                     : fmt(f.value)}{" "}
                 <small>
-                  {f.unit}
-                  {f.basis ? ` · ${label(f.basis)}` : ""}
+                  {!tod && f.unit}
+                  {!tod && f.basis ? ` · ${label(f.basis)}` : ""}
                 </small>
               </td>
               <td>
-                {f.voltage || "Not recorded"}
+                {f.voltage || f.voltage_scope || "Not recorded"}
+                {f.band && <small>{f.band}</small>}
                 <small>{label(f.review_status)}</small>
               </td>
             </tr>

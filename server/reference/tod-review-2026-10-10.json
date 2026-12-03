@@ -1,0 +1,3555 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-10",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "National ToD research register for all 36 states / UTs, with selected primary-source extracts. Coverage remains incomplete by licensee and tariff category. Extracts are for reading and explicit energy-only illustrations; they never approve a tariff or feed commercial resolution.",
+  "central_reference": {
+    "title": "MoP / PIB: Time of Day tariff framework",
+    "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1945236&lang=2&reg=48",
+    "note": "Central implementation framework is a reference. State / licensee operative tariff orders determine recorded prices and conditions; no common national rate is assigned."
+  },
+  "page_convention": "Physical PDF page unless an additional printed page is stated.",
+  "sources": [
+    {
+      "id": "msedcl-march-2026",
+      "title": "MSEDCL post-remand order, 25 March 2026",
+      "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+      "page": "76–77",
+      "clause": "18.13–18.15, Table 8",
+      "document_hash": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-17",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "msedcl-myt-2025",
+      "title": "MSEDCL MYT order, Case 217/2024, 28 March 2025",
+      "url": "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/08/MSEDCL-MYT-Order_Case_no_217-of-2024.pdf",
+      "page": "728–733, 743–751, 755–762, 771–772",
+      "clause": "Category applicability only; ToD prices replaced by Case 75/2025",
+      "document_hash": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-17",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "cspdcl-2026",
+      "title": "CSERC final retail tariff order, 24 June 2026, Petition 118/2025",
+      "url": "https://cserc.gov.in/upload/order/O-118-2025_6360-1782301739-.pdf",
+      "page": "184, 192–193, 207",
+      "clause": "6.18; 7.1.9; 7.2.12",
+      "document_hash": "5cbdbfcae3119a614e56b96eef42edbc27b18d53c839b76a13b33c90ea68e1c3",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "pspcl-2026",
+      "title": "PSERC / PSPCL FY 2026-27 tariff order",
+      "url": "https://docs.pspcl.in/docs/cecommercial2620260316164758214.pdf",
+      "page": "PDF 243 / printed 246",
+      "clause": "General conditions 15: Time of Day tariff",
+      "document_hash": "85fcad544f21ba1a1097da2025c48bf890c214b98afbfa798986dde9f3628061",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "bihar-2026",
+      "title": "BERC NBPDCL / SBPDCL FY 2026-27 tariff schedule",
+      "url": "https://www.sbpdcl.co.in/Tariff_Regulation_PDF/388/K.%204420/TARIFF%20SCHEDULE.PDF",
+      "page": "PDF 55–56, 61–62, 68–71, 90 / printed pages one lower",
+      "clause": "9.3.5; approved category schedule; HT general conditions 12",
+      "document_hash": "93ba47966888627db60700a57861e9484f615acb1a9dd0b82910aa7404cc81a6",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "odisha-2026",
+      "title": "OERC four DISCOMs FY 2026-27 retail tariff order",
+      "url": "https://orierc.org/CuteSoft_Client/writereaddata/upload/DISCOM_TARIFF_ORDER_FY_2026-27.pdf",
+      "page": "229, 240–241",
+      "clause": "509–510; Annexure B note (ix), effective 1 July 2026",
+      "document_hash": "d58d281787d4dd34e7b895add2e7cb37dbf3b9e8d5f1a1ea208dc57ceffde0ab",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "goa-myt-2025",
+      "title": "JERC Goa MYT 2025–30 retail tariff order, effective 1 October 2025",
+      "url": "https://goaelectricity.gov.in/Regulations/TARIFF%20ORDER%20w.e.f%201st%20October%202025.pdf",
+      "page": "232–245, 247",
+      "clause": "LT conditions 7; HT/EHT conditions 6; FY 2026-27 column",
+      "document_hash": "8c2b13e3b240a0d46c88a6bbf4567d40e028c08da5a91294c970bde2966b2293",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "upcl-2026",
+      "title": "UERC UPCL tariff order, 30 March 2026",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3cf05968255451bdefe3c5bc64d550517/uploads/2026/03/202603311394829151.pdf",
+      "page": "390–391 / printed 372–373",
+      "clause": "Annexure 1, RTS-5 clauses 2–3",
+      "document_hash": "1a9299178035d9e9460733256419710b2c3d5d7cc98b3703be60130aea99eb91",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "upcl-corrigendum-2026",
+      "title": "UERC corrigendum, 6 April 2026",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3cf05968255451bdefe3c5bc64d550517/uploads/2026/04/2026040716801548.pdf",
+      "page": "1–2",
+      "clause": "Corrects RTS-2 and miscellaneous tax note; RTS-5 ToD unchanged",
+      "document_hash": null,
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "dvc-2026",
+      "title": "JSERC DVC FY 2026-27 tariff order",
+      "url": "https://jserc.org/pdf/tariff_order/dvc-2026.pdf",
+      "page": "254, 260–263, 271",
+      "clause": "HTS / HT Institutional; Terms and Conditions VII",
+      "document_hash": "7eb07982496fa81dd16da2fb4eecc54b5b672536b8370cdfc01006cdcb8330cb",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "tsuisl-2026",
+      "title": "JSERC TSUISL FY 2026-27 tariff order",
+      "url": "https://jserc.org/pdf/tariff_order/tsuisl-2026.pdf",
+      "page": "224–226, 230",
+      "clause": "HTS / HT Institutional; Terms and Conditions VII",
+      "document_hash": "df11a07d7d93f1c3197ac5b0233250ec5fbdfe679a6e49fefdf690f7f7bbc162",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "hrecs-myt-2025",
+      "title": "KERC HRECS tariff order, 27 March 2025: FY 2026-27 schedule",
+      "url": "https://hrecs.co.in/app/documents/TariffRates2026-27-28.pdf",
+      "page": "PDF 1, 6, 19, 21, 28–31 / printed 96, 101, 114, 116, 123–126",
+      "clause": "Annexure 2, general condition 26 and category-specific ToD tables",
+      "document_hash": "dd716420592b62cb4e7725eb2a511625a4fff716aec28667110a810f03011ace",
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-10-10",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "andhra-pradesh",
+      "name": "Andhra Pradesh",
+      "authority": "APERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://aperc.gov.in/page/Tariff_Orders"
+        }
+      ]
+    },
+    {
+      "id": "arunachal-pradesh",
+      "name": "Arunachal Pradesh",
+      "authority": "APSERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://apserc.nic.in/orders.html"
+        }
+      ]
+    },
+    {
+      "id": "assam",
+      "name": "Assam",
+      "authority": "AERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://www.apdcl.org/website/TariffOrder"
+        }
+      ]
+    },
+    {
+      "id": "bihar",
+      "name": "Bihar",
+      "authority": "BERC",
+      "status": "partial_extraction",
+      "note": "Selected LT and HT categories for NBPDCL and SBPDCL. NDS-II has different kWh / kVAh load bands; other connections and later changes still require review.",
+      "references": []
+    },
+    {
+      "id": "chhattisgarh",
+      "name": "Chhattisgarh",
+      "authority": "CSERC",
+      "status": "partial_extraction",
+      "note": "CSPDCL listed LV / HV categories only; smart-meter commencement and penal-energy exceptions require connection-level checks.",
+      "references": []
+    },
+    {
+      "id": "goa",
+      "name": "Goa",
+      "authority": "JERC (Goa and UTs)",
+      "status": "partial_extraction",
+      "note": "Selected NDS / HT / EHT categories only; other LT categories and subsequent instruments still need reconciliation.",
+      "references": []
+    },
+    {
+      "id": "gujarat",
+      "name": "Gujarat",
+      "authority": "GERC",
+      "status": "not_extracted",
+      "note": "2026 licensee-specific schedules indexed in the current GERC register. Retrieval failures prevent reliable complete category / unit extraction; no prices inferred across licensees.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://gercin.org/tariff_schedule"
+        }
+      ]
+    },
+    {
+      "id": "haryana",
+      "name": "Haryana",
+      "authority": "HERC",
+      "status": "not_extracted",
+      "note": "FY 2026-27 final order identified; operative Chapter 10 tables not yet reliably extracted.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://herc.gov.in/WriteReadData/Orders/O2026250325.pdf"
+        }
+      ]
+    },
+    {
+      "id": "himachal-pradesh",
+      "name": "Himachal Pradesh",
+      "authority": "HPERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://hperc.org/order_type/distribution/"
+        }
+      ]
+    },
+    {
+      "id": "jharkhand",
+      "name": "Jharkhand",
+      "authority": "JSERC",
+      "status": "partial_extraction",
+      "note": "DVC and TSUISL optional HT ToD only. JBVNL and other licensees / categories remain outstanding.",
+      "references": []
+    },
+    {
+      "id": "karnataka",
+      "name": "Karnataka",
+      "authority": "KERC",
+      "status": "partial_extraction",
+      "note": "HRECS selected LT / HT categories only. Five major ESCOM schedules and later changes have not been reconciled; no HRECS rate is propagated to BESCOM or other licensees.",
+      "references": [
+        {
+          "title": "HRECS official category schedule",
+          "url": "https://hrecs.co.in/app/documents/TariffRates2026-27-28.pdf"
+        }
+      ]
+    },
+    {
+      "id": "kerala",
+      "name": "Kerala",
+      "authority": "KSERC",
+      "status": "not_extracted",
+      "note": "2024 retail order runs into March 2027. Reconcile that operative schedule and later amendments; a 2026 draft is not the current tariff.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://erckerala.org/?id=1"
+        }
+      ]
+    },
+    {
+      "id": "madhya-pradesh",
+      "name": "Madhya Pradesh",
+      "authority": "MPERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://mperc.in/notices"
+        }
+      ]
+    },
+    {
+      "id": "maharashtra",
+      "name": "Maharashtra",
+      "authority": "MERC",
+      "status": "partial_extraction",
+      "note": "MSEDCL selected categories only. Remaining category families, load-band discrepancies and other licensees await extraction / review.",
+      "references": []
+    },
+    {
+      "id": "manipur",
+      "name": "Manipur",
+      "authority": "MnERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "MnERC MSPDCL FY 2026-27 tariff order and corrigendum register",
+          "url": "https://mnerc.mn.gov.in/tariff-order-mspdcl/"
+        }
+      ]
+    },
+    {
+      "id": "meghalaya",
+      "name": "Meghalaya",
+      "authority": "MSERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://www.mserc.gov.in/tarifforders.html"
+        }
+      ]
+    },
+    {
+      "id": "mizoram",
+      "name": "Mizoram",
+      "authority": "MZERC",
+      "status": "not_extracted",
+      "note": "Current authority is MZERC. FY 2025-26 source found; current-period schedule not established.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://mzerc.mizoram.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "nagaland",
+      "name": "Nagaland",
+      "authority": "NERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": []
+    },
+    {
+      "id": "odisha",
+      "name": "Odisha",
+      "authority": "OERC",
+      "status": "partial_extraction",
+      "note": "Selected LT category families across four DISCOMs. HT / EHT category extraction, special arrangements and extra rebates remain outstanding. Revised ToD commences 1 July 2026.",
+      "references": []
+    },
+    {
+      "id": "punjab",
+      "name": "Punjab",
+      "authority": "PSERC",
+      "status": "partial_extraction",
+      "note": "Selected PSPCL NRS / BS / LS / MS categories, with seasonal dates and rebate floors. Exclusive-night and other rebate interactions remain unresolved.",
+      "references": []
+    },
+    {
+      "id": "rajasthan",
+      "name": "Rajasthan",
+      "authority": "RERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://rerc.rajasthan.gov.in/TariffOrders"
+        }
+      ]
+    },
+    {
+      "id": "sikkim",
+      "name": "Sikkim",
+      "authority": "SSERC",
+      "status": "not_extracted",
+      "note": "FY 2026-27 retail order dated 30 June 2026 identified; later rebate circulars require reconciliation.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://sserc.org/order?type=1"
+        }
+      ]
+    },
+    {
+      "id": "tamil-nadu",
+      "name": "Tamil Nadu",
+      "authority": "TNERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": []
+    },
+    {
+      "id": "telangana",
+      "name": "Telangana",
+      "authority": "TGERC",
+      "status": "not_extracted",
+      "note": "Official FY 2026-27 TGSPDCL schedule indexed; full retrieval and metering-unit / category reconciliation remain unresolved. Petition rates are not final rates.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://tgsouthernpower.org/resources/PDF/Tariffs/69tarifffile.pdf"
+        }
+      ]
+    },
+    {
+      "id": "tripura",
+      "name": "Tripura",
+      "authority": "TERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": []
+    },
+    {
+      "id": "uttar-pradesh",
+      "name": "Uttar Pradesh",
+      "authority": "UPERC",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://www.uperc.org/Order_Users.aspx"
+        }
+      ]
+    },
+    {
+      "id": "uttarakhand",
+      "name": "Uttarakhand",
+      "authority": "UERC",
+      "status": "partial_extraction",
+      "note": "UPCL RTS-5 industry with source absolute rates and load-factor variants. Other tariff categories not yet extracted.",
+      "references": []
+    },
+    {
+      "id": "west-bengal",
+      "name": "West Bengal",
+      "authority": "WBERC",
+      "status": "not_extracted",
+      "note": "FY 2025-26 source located; current-period schedules, absolute ToD rates and subsidy treatment not established.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://wberc.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "andaman-nicobar",
+      "name": "Andaman and Nicobar Islands",
+      "authority": "JERC (Goa and UTs)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://jercuts.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "chandigarh",
+      "name": "Chandigarh",
+      "authority": "JERC (Goa and UTs)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://jercuts.gov.in/order_category/chandigarh/"
+        }
+      ]
+    },
+    {
+      "id": "dadra-nagar-haveli-daman-diu",
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "authority": "JERC (Goa and UTs)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://jercuts.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "authority": "DERC",
+      "status": "not_extracted",
+      "note": "Tariff regulations / consultations do not establish licensee-specific retail ToD prices; operative schedules remain to be extracted.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://www.derc.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "jammu-kashmir",
+      "name": "Jammu Kashmir",
+      "authority": "JERC (J&K and Ladakh)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": []
+    },
+    {
+      "id": "ladakh",
+      "name": "Ladakh",
+      "authority": "JERC (J&K and Ladakh)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": []
+    },
+    {
+      "id": "lakshadweep",
+      "name": "Lakshadweep",
+      "authority": "JERC (Goa and UTs)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://jercuts.gov.in/"
+        }
+      ]
+    },
+    {
+      "id": "puducherry",
+      "name": "Puducherry",
+      "authority": "JERC (Goa and UTs)",
+      "status": "not_extracted",
+      "note": "Current retail ToD schedule, licensees, exact connection categories and amendments still require extraction and independent review. No zero charge or exemption is inferred.",
+      "references": [
+        {
+          "title": "Official tariff order / register for follow-up",
+          "url": "https://jercuts.gov.in/order_category/puducherry/"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "mh-industry-commercial",
+      "state_id": "maharashtra",
+      "licensees": [
+        {
+          "id": "msedcl",
+          "name": "Maharashtra State Electricity Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HT I(A)",
+          "name": "Industry"
+        },
+        {
+          "code": "HT I(B)",
+          "name": "Seasonal industry"
+        },
+        {
+          "code": "HT II",
+          "name": "Commercial"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night normal",
+          "start_time": "00:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning normal",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -15,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -25,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "msedcl-march-2026",
+        "msedcl-myt-2025"
+      ],
+      "conditions": [
+        "ToD-capable meter and category eligibility must be checked against the tariff. Percentages apply to energy charges, not the entire bill.",
+        "Use the post-remand rates: the earlier MYT peak percentage and night rebate have been replaced.",
+        "Rechecked against the live post-remand order on 17 October 2026. Rates unchanged in the examined table; source check does not certify later litigation or every connection's eligibility."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HT / EHV as specified by each source category",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-lt-ci",
+      "state_id": "maharashtra",
+      "licensees": [
+        {
+          "id": "msedcl",
+          "name": "Maharashtra State Electricity Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "LT II",
+          "name": "Non-residential"
+        },
+        {
+          "code": "LT V",
+          "name": "Industry"
+        },
+        {
+          "code": "LT VII(A)",
+          "name": "Public services: government"
+        },
+        {
+          "code": "LT VII(B)",
+          "name": "Public services: other"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night normal",
+          "start_time": "00:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning normal",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -15,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -25,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "msedcl-march-2026",
+        "msedcl-myt-2025"
+      ],
+      "conditions": [
+        "This is a category-family extract, not an automatic applicability decision. Select the exact load band and ToD meter in the tariff before use.",
+        "LT II notes distinguish mandatory above 10 kW from optional smaller connections. LT V / LT VII printed notes use 10 kW while their tariff bands use 20 kW; that discrepancy requires review.",
+        "Rechecked against the live post-remand order on 17 October 2026. Rates unchanged in the examined table; source check does not certify later litigation or every connection's eligibility."
+      ],
+      "energy_units": [
+        "INR/kWh",
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT; energy unit follows the selected load band",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-lt-residential",
+      "state_id": "maharashtra",
+      "licensees": [
+        {
+          "id": "msedcl",
+          "name": "Maharashtra State Electricity Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "LT I(B)",
+          "name": "Residential (non-BPL)"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night normal",
+          "start_time": "00:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning normal",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -0.85,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Evening normal",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "msedcl-march-2026",
+        "msedcl-myt-2025"
+      ],
+      "conditions": [
+        "FY 2026-27 residential rebate is ₹0.85 per metered unit during solar hours; meter applicability and the exact tariff subcategory require review.",
+        "The source specifies zero ToD adjustment in the other listed bands. BPL is not inferred from the general residential label.",
+        "Rechecked against the live post-remand order on 17 October 2026. Rates unchanged in the examined table; source check does not certify later litigation or every connection's eligibility."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "mh-group-housing",
+      "state_id": "maharashtra",
+      "licensees": [
+        {
+          "id": "msedcl",
+          "name": "Maharashtra State Electricity Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HT VI",
+          "name": "Group housing residential"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night normal",
+          "start_time": "00:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning normal",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -0.85,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Evening normal",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "msedcl-march-2026",
+        "msedcl-myt-2025"
+      ],
+      "conditions": [
+        "FY 2026-27 residential rebate is ₹0.85 per metered unit during solar hours; meter applicability and the exact tariff subcategory require review.",
+        "The source specifies zero ToD adjustment in the other listed bands. BPL is not inferred from the general residential label.",
+        "Rechecked against the live post-remand order on 17 October 2026. Rates unchanged in the examined table; source check does not certify later litigation or every connection's eligibility."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-10-17"
+    },
+    {
+      "id": "cg-hv",
+      "state_id": "chhattisgarh",
+      "licensees": [
+        {
+          "id": "cspdcl",
+          "name": "Chhattisgarh State Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HV-2",
+          "name": "Mines"
+        },
+        {
+          "code": "HV-3",
+          "name": "Other industrial and general purpose non-industrial"
+        },
+        {
+          "code": "HV-4",
+          "name": "Steel industries"
+        },
+        {
+          "code": "HV-5",
+          "name": "Irrigation, agriculture allied and public water works"
+        },
+        {
+          "code": "HV-6",
+          "name": "Residential"
+        },
+        {
+          "code": "HV-8",
+          "name": "Industries manufacturing equipment for renewable power generation"
+        },
+        {
+          "code": "HV-9",
+          "name": "IT and export oriented textile"
+        },
+        {
+          "code": "HV-11",
+          "name": "EV charging and auxiliary solar plants"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "cspdcl-2026"
+      ],
+      "conditions": [
+        "Only the HV categories explicitly listed in clause 7.2.12, with ToD/smart meter. Do not extend this rule to HV-1, HV-7 or temporary supply.",
+        "Penal energy corresponding to excess demand is outside this illustration."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HV supply at the voltage permitted by each category",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "cg-lv-percent",
+      "state_id": "chhattisgarh",
+      "licensees": [
+        {
+          "id": "cspdcl",
+          "name": "Chhattisgarh State Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "LV-2.2(B)",
+          "name": "Non-domestic"
+        },
+        {
+          "code": "LV-2.3",
+          "name": "Electric vehicle charging and auxiliary solar plants"
+        },
+        {
+          "code": "LV-5",
+          "name": "Industry"
+        },
+        {
+          "code": "LV-6",
+          "name": "Public utilities"
+        },
+        {
+          "code": "LV-7",
+          "name": "Information technology and export oriented textile industries"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -5,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 5,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "cspdcl-2026"
+      ],
+      "conditions": [
+        "Sanctioned load above 10 kW and smart meter; applies from the next billing cycle after meter installation. Temporary connections excluded.",
+        "Excess-demand penalties and associated penal energy are outside this illustration."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LV",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "cg-lv-rebate",
+      "state_id": "chhattisgarh",
+      "licensees": [
+        {
+          "id": "cspdcl",
+          "name": "Chhattisgarh State Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "LV-1",
+          "name": "Domestic"
+        },
+        {
+          "code": "LV-2.1",
+          "name": "Non-domestic"
+        },
+        {
+          "code": "LV-2.2(A)",
+          "name": "Non-domestic"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal before solar",
+          "start_time": "00:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -0.2,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Normal after solar",
+          "start_time": "17:00",
+          "end_time": "24:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "cspdcl-2026"
+      ],
+      "conditions": [
+        "Sanctioned load above 10 kW and smart meter; next billing cycle after installation; temporary connections excluded.",
+        "Clause 7.1.9 gives only a solar rebate for these categories. Other hours are represented at the normal energy rate, with no extra ToD adjustment."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LV",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "pb-general",
+      "state_id": "punjab",
+      "licensees": [
+        {
+          "id": "pspcl",
+          "name": "Punjab State Power Corporation Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "NRS",
+          "name": "Non-residential supply"
+        },
+        {
+          "code": "BS",
+          "name": "Bulk supply"
+        },
+        {
+          "code": "LS",
+          "name": "Large supply"
+        },
+        {
+          "code": "MS",
+          "name": "Medium supply"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -0.5,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 2,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.5
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -1,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.5
+        }
+      ],
+      "source_ids": [
+        "pspcl-2026"
+      ],
+      "conditions": [
+        "NRS / BS require sanctioned contract demand above 100 kVA; all LS / MS covered.",
+        "ToD rebate floor ₹5.50/kVAh. Water supply and municipal compost/solid-waste schemes have a separate ₹5.30 floor; use that variant. Cumulative interaction with exclusive-night and other rebates requires full billing review."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "See tariff category and supply-voltage conditions",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "pb-water-waste",
+      "state_id": "punjab",
+      "licensees": [
+        {
+          "id": "pspcl",
+          "name": "Punjab State Power Corporation Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "MS",
+          "name": "Medium supply: eligible water / municipal compost / solid-waste schemes"
+        },
+        {
+          "code": "LS",
+          "name": "Large supply: eligible water / municipal compost / solid-waste schemes"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -0.5,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-04-01",
+          "effective_until": "2026-06-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 2,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-06-16",
+          "effective_until": "2026-10-15",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Day",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Evening",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.3
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -1,
+          "unit": "INR/kVAh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "effective_from": "2026-10-16",
+          "effective_until": "2027-03-31",
+          "minimum_energy_rate": 5.3
+        }
+      ],
+      "source_ids": [
+        "pspcl-2026"
+      ],
+      "conditions": [
+        "Only the water supply / municipal compost / solid-waste schemes identified in General Condition 15.",
+        "₹5.30/kVAh cumulative rebate floor. This illustration applies the ToD rebate alone; exclusive-night and other rebates must be reconciled separately."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "See tariff category and supply-voltage conditions",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-lt-ci",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "NDS-I",
+          "name": "Non-domestic I"
+        },
+        {
+          "code": "LTIS-I",
+          "name": "LT industry I"
+        },
+        {
+          "code": "LTIS-II",
+          "name": "LT industry II"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory for non-agriculture consumers with contract demand above 10 kW OR a smart meter irrespective of load, effective 1 April 2026.",
+        "Energy component only; demand charges remain at the normal rate. Use the energy unit in the exact category schedule.",
+        "NDS-I, LTIS-I and LTIS-II source rates use kVAh, not kWh."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-lt-other",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "DS-I",
+          "name": "Domestic I"
+        },
+        {
+          "code": "DS-II",
+          "name": "Domestic II"
+        },
+        {
+          "code": "DS-III",
+          "name": "Domestic III"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 10,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory for non-agriculture consumers with contract demand above 10 kW OR a smart meter irrespective of load, effective 1 April 2026.",
+        "Energy component only; demand charges remain at the normal rate. Use the energy unit in the exact category schedule."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "od-category-families",
+      "state_id": "odisha",
+      "licensees": [
+        {
+          "id": "tpcodl",
+          "name": "TP Central Odisha Distribution Limited"
+        },
+        {
+          "id": "tpnodl",
+          "name": "TP Northern Odisha Distribution Limited"
+        },
+        {
+          "id": "tpwodl",
+          "name": "TP Western Odisha Distribution Limited"
+        },
+        {
+          "id": "tpsodl",
+          "name": "TP Southern Odisha Distribution Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "General Purpose",
+          "name": "General purpose"
+        },
+        {
+          "code": "LT Industrial (S)",
+          "name": "LT industrial small"
+        },
+        {
+          "code": "LT Industrial (M)",
+          "name": "LT industrial medium"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night normal",
+          "start_time": "00:00",
+          "end_time": "08:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "08:00",
+          "end_time": "16:00",
+          "rate_delta": -10,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Afternoon normal",
+          "start_time": "16:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "18:00",
+          "end_time": "24:00",
+          "rate_delta": 10,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "odisha-2026"
+      ],
+      "conditions": [
+        "Smart / AMR-compliant meter AND contract demand above 10 kW. Irrigation, pumping and agriculture excluded.",
+        "Revised ToD begins 1 July 2026, not the 1 April base-tariff date. Additional industrial rebates and special CGP arrangements are outside this illustration."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT; tariff classification controls the energy unit",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "goa-lt-nds",
+      "state_id": "goa",
+      "licensees": [
+        {
+          "id": "goa-electricity",
+          "name": "Electricity Department, Goa"
+        }
+      ],
+      "categories": [
+        {
+          "code": "NDS-I",
+          "name": "Non-domestic I"
+        },
+        {
+          "code": "NDS-II",
+          "name": "Non-domestic II"
+        },
+        {
+          "code": "NDS-III",
+          "name": "Non-domestic III"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "01:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "01:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "goa-myt-2025"
+      ],
+      "conditions": [
+        "All non-agricultural LT consumers from smart-meter installation. Exact NDS category load limits still apply.",
+        "The source also discusses recording maximum demand by band. This view illustrates energy charges only; it does not price demand charges."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT: contracted load up to 85 kW / 100 kVA",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "goa-ht",
+      "state_id": "goa",
+      "licensees": [
+        {
+          "id": "goa-electricity",
+          "name": "Electricity Department, Goa"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HTS-I",
+          "name": "Domestic"
+        },
+        {
+          "code": "HTS-II",
+          "name": "Non-domestic"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "01:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "01:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "goa-myt-2025"
+      ],
+      "conditions": [
+        "Mandatory HT ToD except agriculture, consumers with captive plants, or consumers taking wheeled supply from other sources. Standby generating plants remain eligible.",
+        "Energy-only illustration. Demand and excess-demand charges require separate review."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "11 / 33 kV; contract demand above 100 and up to 5000 kVA",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "goa-eht",
+      "state_id": "goa",
+      "licensees": [
+        {
+          "id": "goa-electricity",
+          "name": "Electricity Department, Goa"
+        }
+      ],
+      "categories": [
+        {
+          "code": "EHTS-I",
+          "name": "Non-domestic"
+        },
+        {
+          "code": "EHTS-II",
+          "name": "Industrial"
+        },
+        {
+          "code": "EHTS-III",
+          "name": "Public utilities"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "01:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "01:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "goa-myt-2025"
+      ],
+      "conditions": [
+        "EHT exclusions: agriculture, captive plants and supply through wheeling from other sources; standby generation eligible.",
+        "Energy-only illustration. Demand and excess-demand charges require separate review."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "66 kV and above; contract demand above 5000 kVA",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "uk-lt",
+      "state_id": "uttarakhand",
+      "licensees": [
+        {
+          "id": "upcl",
+          "name": "Uttarakhand Power Corporation Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "RTS-5",
+          "name": "LT industry above 25 kW"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal night",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.75,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 4.46,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.75,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "23:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 7.48,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.75,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 7.48,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 4.46,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.75,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 7.48,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source_ids": [
+        "upcl-2026",
+        "upcl-corrigendum-2026"
+      ],
+      "conditions": [
+        "Source publishes absolute ToD energy rates, with different summer and winter peak hours. Signed adjustments are derived from the source normal rate, retaining its rounding.",
+        "LT applicability: contracted load above 25 kW and up to 75 kW; HT applicability: above 88 kVA / 75 kW. Select the correct load-factor variant. MRI / ToD meter and feeder conditions apply.",
+        "HT load factor excludes open-access energy and uses the source maximum-demand rule. April corrigendum affects RTS-2, not these RTS-5 rates."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "normal_energy_rate": 5.75
+    },
+    {
+      "id": "uk-ht-low-lf",
+      "state_id": "uttarakhand",
+      "licensees": [
+        {
+          "id": "upcl",
+          "name": "Uttarakhand Power Corporation Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "RTS-5",
+          "name": "HT industry: load factor up to 50%"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal night",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.85,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.31,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.85,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "23:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.91,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.85,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.91,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.31,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.85,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.91,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source_ids": [
+        "upcl-2026",
+        "upcl-corrigendum-2026"
+      ],
+      "conditions": [
+        "Source publishes absolute ToD energy rates, with different summer and winter peak hours. Signed adjustments are derived from the source normal rate, retaining its rounding.",
+        "LT applicability: contracted load above 25 kW and up to 75 kW; HT applicability: above 88 kVA / 75 kW. Select the correct load-factor variant. MRI / ToD meter and feeder conditions apply.",
+        "HT load factor excludes open-access energy and uses the source maximum-demand rule. April corrigendum affects RTS-2, not these RTS-5 rates."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HT; supply and dedicated-feeder conditions in RTS-5",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "normal_energy_rate": 6.85
+    },
+    {
+      "id": "uk-ht-high-lf",
+      "state_id": "uttarakhand",
+      "licensees": [
+        {
+          "id": "upcl",
+          "name": "Uttarakhand Power Corporation Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "RTS-5",
+          "name": "HT industry: load factor above 50%"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal night",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.6,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.12,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.6,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "23:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.58,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "slot_name": "Normal night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.6,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.58,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 5.12,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Normal afternoon",
+          "start_time": "17:00",
+          "end_time": "18:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 6.6,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "adjustment_type": "absolute",
+          "energy_rate": 8.58,
+          "unit": "INR/kVAh",
+          "basis": "energy_charge",
+          "months": [
+            10,
+            11,
+            12,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "source_ids": [
+        "upcl-2026",
+        "upcl-corrigendum-2026"
+      ],
+      "conditions": [
+        "Source publishes absolute ToD energy rates, with different summer and winter peak hours. Signed adjustments are derived from the source normal rate, retaining its rounding.",
+        "LT applicability: contracted load above 25 kW and up to 75 kW; HT applicability: above 88 kVA / 75 kW. Select the correct load-factor variant. MRI / ToD meter and feeder conditions apply.",
+        "HT load factor excludes open-access energy and uses the source maximum-demand rule. April corrigendum affects RTS-2, not these RTS-5 rates."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HT; supply and dedicated-feeder conditions in RTS-5",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "normal_energy_rate": 6.6
+    },
+    {
+      "id": "jh-dvc",
+      "state_id": "jharkhand",
+      "licensees": [
+        {
+          "id": "dvc-jharkhand",
+          "name": "Damodar Valley Corporation (Jharkhand)"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HTS",
+          "name": "High tension service"
+        },
+        {
+          "code": "HT Institutional Service",
+          "name": "HT institutional service"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night off-peak",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -15,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "10:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "10:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "dvc-2026"
+      ],
+      "conditions": [
+        "Optional ToD for HTS and HT institutional consumers under clause VII. Requires the consumer to opt in and ToD metering.",
+        "Domestic HT is not inferred to be eligible. This licensee order is not a JBVNL statewide tariff. Other voltage, load-factor and prompt-payment rebates are separate."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HTS at 6.6 kV and above; institutional supply per its category conditions",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "jh-tsuisl",
+      "state_id": "jharkhand",
+      "licensees": [
+        {
+          "id": "tsuil-jamshedpur",
+          "name": "Tata Steel Utilities and Infrastructure Services Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HTS",
+          "name": "High tension service"
+        },
+        {
+          "code": "HT Institutional Service",
+          "name": "HT institutional service"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Night off-peak",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -15,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "10:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "10:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "tsuisl-2026"
+      ],
+      "conditions": [
+        "Optional ToD for HTS and HT institutional consumers under clause VII. Requires the consumer to opt in and ToD metering.",
+        "Domestic HT is not inferred to be eligible. This licensee order is not a JBVNL statewide tariff. Other voltage, load-factor and prompt-payment rebates are separate."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HTS at 6.6 kV and above; institutional supply per its category conditions",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-nds-ii",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "NDS-II",
+          "name": "Non-domestic II: source load bands"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory for non-agriculture consumers with contract demand above 10 kW OR a smart meter irrespective of load, effective 1 April 2026.",
+        "Energy component only; demand charges remain at the normal rate. Use the energy unit in the exact category schedule.",
+        "NDS-II up to 0.5 kW uses kWh; demand-based supply above 0.5 kW and up to 70 kW uses kVAh. Select the exact source band and smart-meter applicability."
+      ],
+      "energy_units": [
+        "INR/kWh",
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-pww",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "PWW",
+          "name": "Public water works: demand based"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 10,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory for non-agriculture consumers with contract demand above 10 kW OR a smart meter irrespective of load, effective 1 April 2026.",
+        "Energy component only; demand charges remain at the normal rate. Use the energy unit in the exact category schedule.",
+        "Demand-based PWW uses kVAh. Har Ghar Nal is a separate connection category and is not inferred here."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-ht",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "HTS-I",
+          "name": "HT general supply (11 kV)"
+        },
+        {
+          "code": "HTS-II",
+          "name": "HT general supply (33 kV)"
+        },
+        {
+          "code": "HTS-III",
+          "name": "HT general supply (132 kV)"
+        },
+        {
+          "code": "HTS-IV",
+          "name": "HT general supply (220 kV)"
+        },
+        {
+          "code": "HTS-V",
+          "name": "HT general supply (400 kV)"
+        },
+        {
+          "code": "HTIS-I",
+          "name": "HT industrial supply (11 kV)"
+        },
+        {
+          "code": "HTIS-II",
+          "name": "HT industrial supply (33 kV)"
+        },
+        {
+          "code": "HTIS-III",
+          "name": "HT industrial supply (132 kV)"
+        },
+        {
+          "code": "HTIS-IV",
+          "name": "HT industrial supply (220 kV)"
+        },
+        {
+          "code": "HTIS-V",
+          "name": "HT industrial supply (400 kV)"
+        },
+        {
+          "code": "HT cold storage",
+          "name": "HT cold storage (11 kV)"
+        },
+        {
+          "code": "HTSS",
+          "name": "HT special supply: source voltage bands"
+        },
+        {
+          "code": "RTS",
+          "name": "Railway traction"
+        },
+        {
+          "code": "HT Electrical Vehicle charging stations",
+          "name": "HT electric vehicle charging stations"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory ToD for all HT consumers. Source category tables use kVAh.",
+        "Select the exact tariff voltage and category band; demand charges remain at the normal rate. Other load-factor and voltage rebates require separate review."
+      ],
+      "energy_units": [
+        "INR/kVAh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "HT; exact supply voltage follows the source tariff category",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "id": "br-street-light",
+      "state_id": "bihar",
+      "licensees": [
+        {
+          "id": "nbpdcl",
+          "name": "North Bihar Power Distribution Company Limited"
+        },
+        {
+          "id": "sbpdcl",
+          "name": "South Bihar Power Distribution Company Limited"
+        }
+      ],
+      "categories": [
+        {
+          "code": "SS-Metered",
+          "name": "Street light services: metered"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Normal",
+          "start_time": "23:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Solar",
+          "start_time": "09:00",
+          "end_time": "17:00",
+          "rate_delta": -20,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "17:00",
+          "end_time": "23:00",
+          "rate_delta": 10,
+          "unit": "%",
+          "adjustment_type": "percent",
+          "basis": "energy_charge"
+        }
+      ],
+      "source_ids": [
+        "bihar-2026"
+      ],
+      "conditions": [
+        "Mandatory for non-agriculture consumers with contract demand above 10 kW OR a smart meter irrespective of load, effective 1 April 2026.",
+        "Energy component only; demand charges remain at the normal rate. Use the energy unit in the exact category schedule.",
+        "Only metered street lighting. Do not apply these energy-unit illustrations to unmetered fixed-charge supply."
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "LT",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    },
+    {
+      "state_id": "karnataka",
+      "licensees": [
+        {
+          "id": "hrecs",
+          "name": "Hukeri Rural Electric Co-operative Society Limited"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "source_ids": [
+        "hrecs-myt-2025"
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "id": "ka-hrecs-ht2",
+      "categories": [
+        {
+          "code": "HT-2(a)",
+          "name": "Industrial: excluding BMRCL and railway traction"
+        },
+        {
+          "code": "HT-2(b)",
+          "name": "Commercial"
+        },
+        {
+          "code": "HT-2(c)(i)",
+          "name": "Government / charitable hospitals and educational institutions"
+        },
+        {
+          "code": "HT-2(c)(ii)",
+          "name": "Other hospitals and educational institutions"
+        }
+      ],
+      "voltage_scope": "HT",
+      "conditions": [
+        "HT-2 ToD is mandatory at contract demand 500 kVA and above; optional below 500 kVA. BMRCL and railway traction excluded.",
+        "July–November adjustments are explicitly zero; December–June uses ±100 paise/kWh, recorded as ±₹1/kWh.",
+        "FY rate starts with the first meter reading on or after 1 April 2026. HRECS only; other Karnataka licensees and later amendments remain unresolved."
+      ]
+    },
+    {
+      "state_id": "karnataka",
+      "licensees": [
+        {
+          "id": "hrecs",
+          "name": "Hukeri Rural Electric Co-operative Society Limited"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "source_ids": [
+        "hrecs-myt-2025"
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "id": "ka-hrecs-optional",
+      "categories": [
+        {
+          "code": "LT-5",
+          "name": "Industrial"
+        },
+        {
+          "code": "HT-1",
+          "name": "Water supply and sewerage"
+        }
+      ],
+      "voltage_scope": "LT-5 / HT-1 per source supply conditions",
+      "conditions": [
+        "Optional ToD for LT-5 and HT-1; consumer opt-in and ToD-capable metering required.",
+        "July–November adjustments are explicitly zero; December–June uses ±100 paise/kWh, recorded as ±₹1/kWh.",
+        "FY rate starts with the first meter reading on or after 1 April 2026. HRECS only; other Karnataka licensees and later amendments remain unresolved."
+      ]
+    },
+    {
+      "state_id": "karnataka",
+      "licensees": [
+        {
+          "id": "hrecs",
+          "name": "Hukeri Rural Electric Co-operative Society Limited"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "slot_name": "Morning peak",
+          "start_time": "06:00",
+          "end_time": "09:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "09:00",
+          "end_time": "18:00",
+          "rate_delta": 0,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Evening peak",
+          "start_time": "18:00",
+          "end_time": "22:00",
+          "rate_delta": 1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "slot_name": "Night",
+          "start_time": "22:00",
+          "end_time": "06:00",
+          "rate_delta": -1,
+          "unit": "INR/kWh",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "source_ids": [
+        "hrecs-myt-2025"
+      ],
+      "energy_units": [
+        "INR/kWh"
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "id": "ka-hrecs-ev",
+      "categories": [
+        {
+          "code": "LT-6(c)/HT",
+          "name": "HT supply to eligible public-transport depot EV charging"
+        }
+      ],
+      "voltage_scope": "HT depot supply",
+      "conditions": [
+        "Optional only for HT power used for EV charging at BMTC / KSRTC / NEKRTC / NWKRTC depots; do not extend this depot provision to all EV consumers.",
+        "July–November adjustments are explicitly zero; December–June uses ±100 paise/kWh, recorded as ±₹1/kWh.",
+        "FY rate starts with the first meter reading on or after 1 April 2026. HRECS only; other Karnataka licensees and later amendments remain unresolved."
+      ]
+    }
+  ],
+  "unextracted_categories": [
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT I(A)",
+      "name": "Residential BPL",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT III",
+      "name": "Public water works: load bands",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT IV(A)",
+      "name": "Agriculture unmetered: zone/HP bands",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT IV(B)",
+      "name": "Agriculture metered pumpsets",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT IV(C)",
+      "name": "Agriculture metered other",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT VI",
+      "name": "Street lighting: authority types",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "LT VIII",
+      "name": "EV charging",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT III",
+      "name": "Railway/metro/monorail traction",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT IV",
+      "name": "Public water works",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT V(A)",
+      "name": "Agriculture pumpsets",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT V(B)",
+      "name": "Agriculture other",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT VIII",
+      "name": "Public services government (code as printed)",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT VIII(B)",
+      "name": "Public services other",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    },
+    {
+      "state_id": "maharashtra",
+      "discom_id": "msedcl",
+      "code": "HT IX",
+      "name": "EV charging",
+      "status": "not_extracted",
+      "note": "Category identified in the tariff; ToD applicability / schedule not extracted."
+    }
+  ],
+  "updated_on": "2026-10-17"
+}

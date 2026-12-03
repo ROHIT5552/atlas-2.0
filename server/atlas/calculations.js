@@ -1,5 +1,16 @@
 const { number, absent, round, AtlasError } = require("./validation");
 const { values, requireResolution } = require("./resolver");
+const {
+  assessTod,
+  daySlots,
+  priceSlot,
+  selectSlots,
+} = require("./tod-pricing");
+const {
+  lossStages,
+  energyLedger,
+  deliveryFactor,
+} = require("./network-losses");
 function rate(r, key, unit) {
   const c = values(requireResolution(r))[key];
   if (!c)
@@ -20,11 +31,8 @@ function rate(r, key, unit) {
   });
 }
 function lossFactor(r) {
-  const tx = rate(r, "loss.transmission", "%"),
-    wh = rate(r, "loss.wheeling", "%");
-  if (tx >= 100 || wh >= 100)
-    throw new AtlasError("Each loss must be below 100%");
-  return (1 - tx / 100) * (1 - wh / 100);
+  requireResolution(r);
+  return deliveryFactor(lossStages(r));
 }
 function cost(component, basis) {
   if (!component)
@@ -99,7 +107,7 @@ function settlement(r, input) {
       422,
       "unsupported_policy",
     );
-  const timeSlots = mode === "slot-banking" ? dispatch(r).blocks : [];
+  const timeSlots = new Map();
   const duration = number(input.block_minutes, "block_minutes", 15, {
     min: 1,
     max: 1440,
@@ -159,14 +167,17 @@ function settlement(r, input) {
       throw new AtlasError(
         "settlement_period must match the block calendar month in Asia/Kolkata",
       );
-    if (
-      mode === "slot-banking" &&
-      timeSlots[
-        Number(local.slice(11, 13)) * 4 +
-          Math.floor(Number(local.slice(14, 16)) / 15)
-      ].slot_name !== b.slot
-    )
-      throw new AtlasError("The block slot does not match its TOD time");
+    if (mode === "slot-banking") {
+      if (!timeSlots.has(day))
+        timeSlots.set(day, daySlots(r.rules.tod_slots, day));
+      if (
+        timeSlots.get(day)[
+          Number(local.slice(11, 13)) * 4 +
+            Math.floor(Number(local.slice(14, 16)) / 15)
+        ].slot_name !== b.slot
+      )
+        throw new AtlasError("The block slot does not match its TOD time");
+    }
     if (
       mode === "slot-banking" &&
       previousPeriod &&
@@ -303,8 +314,9 @@ function settlement(r, input) {
     status: r.status,
     atlas_version: r.atlas_version,
     example_snapshot: r.example_snapshot,
-    calculation_version: "2.0.0",
+    calculation_version: "2.2.0",
     settlement_mode: mode,
+    network_losses: energyLedger(lossStages(r), totals.gross_kwh),
     warnings: [
       ...r.warnings,
       "Energy scenario only: utility block energy and the listed OA charges are included. Utility demand, taxes, standby and reactive charges require their own assessed definitions.",
@@ -368,7 +380,8 @@ function bill(r, input) {
     energyUnits = number(input.billed_units_kvah, "billed_units_kvah");
   else if (comp["tariff.energy"].unit !== "INR/kWh")
     throw new AtlasError("Unsupported metered energy unit");
-  let energy = energyUnits * rate(r, "tariff.energy");
+  let energy = energyUnits * rate(r, "tariff.energy"),
+    tod = null;
   if (rules.tod_required) {
     if (rules.tod_energy_unit !== comp["tariff.energy"].unit)
       throw new AtlasError(
@@ -383,30 +396,18 @@ function bill(r, input) {
         "missing_input",
         ["tod_units"],
       );
-    const sum = input.tod_units.reduce(
-      (s, b) => s + number(b.units, "TOD units"),
-      0,
+    tod = assessTod(
+      r.rules.tod_slots,
+      {
+        base_energy_rate: rate(r, "tariff.energy"),
+        energy_unit: rules.tod_energy_unit,
+        tod_units: input.tod_units,
+      },
+      r.context.assessment_date,
     );
-    if (Math.abs(sum - energyUnits) > 0.001)
+    if (Math.abs(tod.metered_units - energyUnits) > 0.001)
       throw new AtlasError("TOD units do not sum to metered energy");
-    energy += input.tod_units.reduce((s, b) => {
-      const slot = r.rules.tod_slots.find((t) => t.slot_name === b.slot);
-      if (!slot) throw new AtlasError("Unrecognised TOD slot");
-      if (
-        slot.unit &&
-        slot.unit.replace("Rs/", "INR/") !== rules.tod_energy_unit
-      )
-        throw new AtlasError(
-          "TOD slot unit does not match the metered energy unit",
-          422,
-          "unit_mismatch",
-        );
-      return (
-        s +
-        number(b.units, "TOD units") *
-          number(slot.rate_delta, "TOD delta", undefined, { min: -10000 })
-      );
-    }, 0);
+    energy = tod.energy_inr;
   }
   if (r.status === "resolved" && !absent(input.fac_rate))
     throw new AtlasError(
@@ -484,10 +485,11 @@ function bill(r, input) {
     status: r.status,
     atlas_version: r.atlas_version,
     example_snapshot: r.example_snapshot,
-    calculation_version: "2.0.0",
+    calculation_version: "2.3.0",
     warnings: r.warnings,
     billing_demand_kva: demand,
     overdraw_kva: excess,
+    tod,
     lines,
     total_inr: total,
     billed_inr: billed,
@@ -605,37 +607,19 @@ function captive(input) {
 }
 function dispatch(r) {
   requireResolution(r);
-  const slots = r.rules.tod_slots;
-  if (!slots?.length)
-    throw new AtlasError(
-      "No TOD definition for this period",
-      422,
-      "requires_verification",
-    );
-  const minutes = (s) => {
-    if (!/^\d{2}:\d{2}$/.test(s)) throw new AtlasError("Invalid TOD time");
-    const [h, m] = s.split(":").map(Number);
-    if (h > 24 || m > 59 || (h === 24 && m !== 0))
-      throw new AtlasError("Invalid TOD time");
-    return h * 60 + m;
-  };
+  const slots = daySlots(r.rules.tod_slots, r.context.assessment_date);
+  const energyTariff = values(r)["tariff.energy"];
+  const prices = new Map(
+    selectSlots(r.rules.tod_slots, r.context.assessment_date).map((s) => [
+      s.slot_name,
+      priceSlot(s, energyTariff?.value, energyTariff?.unit),
+    ]),
+  );
   const blocks = Array.from({ length: 96 }, (_, i) => {
     const start = i * 15,
       end = start + 15;
-    const matches = slots.filter((s) => {
-      const a = minutes(s.start_time),
-        b = minutes(s.end_time);
-      return a < b
-        ? start >= a && end <= b
-        : (start >= a && end <= 1440) || (start >= 0 && end <= b);
-    });
-    if (matches.length !== 1)
-      throw new AtlasError(
-        `TOD definitions overlap or leave a gap at block ${i + 1}`,
-        422,
-        "conflict",
-      );
-    const slot = matches[0],
+    const slot = slots[i],
+      pricing = prices.get(slot.slot_name),
       fmt = (n) =>
         `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
     return {
@@ -644,13 +628,20 @@ function dispatch(r) {
       time_end: fmt(end),
       slot_name: slot.slot_name,
       slot_type: slot.type,
-      tod_rate_delta_rs_kwh: slot.rate_delta,
+      tod_rate_delta_rs_kwh:
+        pricing.unit === "INR/kWh" ? pricing.delta_per_unit : null,
+      tod_rate_delta: pricing.delta_per_unit,
+      tod_energy_unit: pricing.unit,
+      effective_energy_rate: pricing.effective_rate,
+      tod_adjustment_type: pricing.adjustment_type,
+      tod_declared_delta: pricing.declared_delta,
       banking_drawal_allowed: slot.banking_drawal_allowed ?? null,
       dsm_tolerance_band_pct: r.rules.dsm?.numeric_tolerance_pct ?? null,
-      loss_multiplier:
-        values(r)["loss.transmission"] && values(r)["loss.wheeling"]
-          ? 1 / lossFactor(r)
-          : null,
+      loss_multiplier: r.components.some((c) =>
+        c.component_id.startsWith("loss."),
+      )
+        ? 1 / lossFactor(r)
+        : null,
     };
   });
   return {

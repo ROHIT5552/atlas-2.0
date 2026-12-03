@@ -1,0 +1,1196 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-10",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "nationwide_complete": false,
+  "scope_note": "Selected primary clauses; no state has a fully reconciled and independently approved settlement regime. Shared JERC text does not establish island feasibility, current licensee, rates or network applicability.",
+  "fields": [
+    {
+      "id": "distribution_access",
+      "name": "Distribution open access",
+      "check": "Conventional/green pathway, load and units, voltage, aggregation, network capacity and current licensee."
+    },
+    {
+      "id": "procedure",
+      "name": "Permissions and agreements",
+      "check": "Nodal agency, portal, timelines, connectivity, wheeling agreement and effective commencement."
+    },
+    {
+      "id": "metering",
+      "name": "Meters and accounting interval",
+      "check": "Interface/main/check meter, CT/PT ratio, current CEA standards, block duration and meter-data approval."
+    },
+    {
+      "id": "setoff",
+      "name": "Direct energy adjustment",
+      "check": "Scheduled versus actual supply, block or ToD/monthly netting, priority of sources and injection/drawal boundary."
+    },
+    {
+      "id": "banking_cycle",
+      "name": "Banking cycle",
+      "check": "Calendar month, billing cycle or other regime; opening balance, closure and carry-forward."
+    },
+    {
+      "id": "banking_charge",
+      "name": "Banking charge and denominator",
+      "check": "Percentage or money; deposit or drawal; gross bank debit versus usable withdrawal. Quote the actual source basis."
+    },
+    {
+      "id": "banking_cap",
+      "name": "Banking cap",
+      "check": "Value and inequality, gross/net deposit, generation/consumer/licensee consumption denominator; circular bill dependencies."
+    },
+    {
+      "id": "tod_transfers",
+      "name": "Permitted ToD adjustment",
+      "check": "Directional source-band to drawal-band permissions; approved times, seasons and allocation priority."
+    },
+    {
+      "id": "expiry_surplus",
+      "name": "Unused energy and REC treatment",
+      "check": "Expiry, lapse, authorized purchase, compensation, generator/consumer ownership and REC eligibility."
+    },
+    {
+      "id": "settlement",
+      "name": "Deviation and utility settlement",
+      "check": "Approved schedules, actual injection/drawal, state DSM, deficit utility energy, standby, reactive energy and billing."
+    },
+    {
+      "id": "effective_instruments",
+      "name": "Operative amendment chain",
+      "check": "Commencement, amendments, corrigenda, tariff orders, court directions and transition/grandfathering."
+    }
+  ],
+  "provisions": {
+    "maharashtra": [
+      {
+        "topic": "distribution_access",
+        "finding": "2019 conventional DOA text uses contract demand of 1 MVA. The 2023 green route uses 100 kW contract demand/sanctioned load, with captive exception; do not convert kW and kVA thresholds implicitly.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+            "page": "15, 22–25",
+            "clause": "Amendments to regulations 3.2, 18, 19, 20",
+            "sha256": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+            "pages": 26
+          },
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "page": "7–9",
+            "clause": "Regulations 3.3, 17.1, 20.4–20.5",
+            "sha256": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "pages": 9
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "aggregation",
+        "finding": "2023 state text uses the same electricity circle for MSEDCL and entire licence area for other licensees; the central 2023 rule uses the same electricity division. This discrepancy requires explicit legal reconciliation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "page": "7–9",
+            "clause": "Regulations 3.3, 17.1, 20.4–20.5",
+            "sha256": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "pages": 9
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "procedure",
+        "finding": "2023 amendment identifies MSLDC for short-term GEOA and STU for medium/long-term GEOA; source green attributes and multiple-connection allocation must also be assessed.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "page": "7–9",
+            "clause": "Regulations 3.3, 17.1, 20.4–20.5",
+            "sha256": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "pages": 9
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "2019 amendment replaces financial-year banking with monthly banking and no carry-forward. 2023 changes the in-kind charge to 8% of energy banked and replaces deemed purchase with lapse/REC provisions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+            "page": "15, 22–25",
+            "clause": "Amendments to regulations 3.2, 18, 19, 20",
+            "sha256": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+            "pages": 26
+          },
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "page": "7–9",
+            "clause": "Regulations 3.3, 17.1, 20.4–20.5",
+            "sha256": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "pages": 9
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "MSEDCL post-remand paragraph 18.21: normal may be drawn in the same normal band and solar; solar only in solar; peak in peak, normal or solar. Normal/solar cannot be drawn in peak. Do not reuse the 2019 illustrative clock hours as current tariff bands.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+            "page": "79, 89–90",
+            "clause": "18.21–18.22; 26.5–26.10; operative order",
+            "sha256": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3"
+          }
+        ],
+        "checked_on": "2026-10-17",
+        "discom_ids": [
+          "msedcl"
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "2019 regulation 19 makes deviation accounting subject to the Maharashtra DSM commencement framework. Metered drawal, OA schedule, distribution supply and bank adjustments require separate accounts.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+            "page": "15, 22–25",
+            "clause": "Amendments to regulations 3.2, 18, 19, 20",
+            "sha256": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+            "pages": 26
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "2023 rule treats unused banked surplus as lapsed at the end of the banking cycle, with REC entitlement assigned to the renewable generating station; later procedure and current REC eligibility remain to assess.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "page": "7–9",
+            "clause": "Regulations 3.3, 17.1, 20.4–20.5",
+            "sha256": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "pages": 9
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "effective_instruments",
+        "finding": "The 25 March 2026 MSEDCL order states its revised tariff and banking provisions apply from 1 July 2025. It records earlier court/interim history. Later court directions and licensee-specific orders remain unchecked; do not propagate this MSEDCL ruling to other licensees.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://www.mahadiscom.in/wp-content/uploads/2026/07/Tariff-Order_Case-No.-75-of-2025-dated-25th-March-2026.pdf",
+            "page": "79, 89–90",
+            "clause": "18.21–18.22; 26.5–26.10; operative order",
+            "sha256": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3"
+          }
+        ],
+        "checked_on": "2026-10-17",
+        "discom_ids": [
+          "msedcl"
+        ]
+      },
+      {
+        "id": "mh-bank-8percent",
+        "topic": "banking_charge",
+        "title": "Monthly banking with 8% energy charge",
+        "finding": "Monthly banking under amended Regulation 20.3 has no inter-month carry-forward. Regulation 20.4 charges 8% of the energy banked in kind; this is not 8% of all generation or of a money bill. Unused banked surplus lapses at cycle end under 20.5. Generator REC eligibility remains subject to the current CERC framework.",
+        "state_id": "maharashtra",
+        "discom_ids": [],
+        "effective_from": "2023-11-10",
+        "effective_until": null,
+        "source_references": [
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2022/07/DOA-Regulations-2019First-Amendment.pdf",
+            "title": "MERC DOA First Amendment Regulations, 2019",
+            "page": "24-25",
+            "clause": "20.3",
+            "document_hash": "165f7bfeb6ccc5776373f2232af3a34128be26b69c50c4ef230a8fd76901c5a7",
+            "checked_on": "2026-10-17"
+          },
+          {
+            "url": "https://merc.gov.in/wp-content/uploads/2023/11/Gazette_DOA_second-amendment-Regulations-2023.pdf",
+            "title": "MERC DOA Second Amendment Regulations, 2023",
+            "page": 9,
+            "clause": "20.4-20.5",
+            "document_hash": "be8219f1ecbc91d509e21bad87cabb80829852a21e9613132c53af0af37ce92a",
+            "checked_on": "2026-10-17"
+          }
+        ],
+        "review_status": "pending_independent_review",
+        "commercial_use": false,
+        "checked_on": "2026-10-17",
+        "evidence_level": "selected_clauses_read"
+      },
+      {
+        "id": "msedcl-smart-meter-oct2026",
+        "topic": "metering",
+        "title": "OA smart-meter directions of 13 October 2026",
+        "finding": "Circular 355 directs smart meters for existing HT OA and upcoming OA connections, NABL testing before commissioning and recovery of main/check meter, testing and installation costs under the approved Schedule of Charges. It states no single flat fee. The circular also cites a 60-day licensee SEM testing/installation period under DOA 17.4.",
+        "state_id": "maharashtra",
+        "discom_ids": [
+          "msedcl"
+        ],
+        "effective_from": "2026-10-13",
+        "effective_until": null,
+        "source_references": [
+          {
+            "url": "https://www.mahadiscom.in/wp-content/uploads/2026/10/Smart-Meter-Circular-355-1.pdf",
+            "title": "MSEDCL Commercial Circular 355: OA smart meters, 13 October 2026",
+            "page": 1,
+            "clause": "Directions 1-4; cited DOA 8.6, 17.3-17.4",
+            "document_hash": "ba21664a1966e3c1a40bc7304e8f96aec8e27a2753e3d622fbd29618e5e99389",
+            "checked_on": "2026-10-17"
+          }
+        ],
+        "review_status": "pending_independent_review",
+        "commercial_use": false,
+        "checked_on": "2026-10-17",
+        "evidence_level": "selected_clauses_read"
+      }
+    ],
+    "goa": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "andaman-nicobar": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "chandigarh": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "dadra-nagar-haveli-daman-diu": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "lakshadweep": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "puducherry": [
+      {
+        "topic": "distribution_access",
+        "finding": "Shared JERC Third Amendment applies to Goa and the listed UTs. 100 kW aggregation is in the same electricity division of one licensee, with a captive exception and operational conditions.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "1–3",
+            "clause": "Amended definitions and eligibility",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Banking is monthly/billing-cycle, subject to scheduling and agreements; no credit carry-forward to subsequent months/next cycle.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Chapter 7A.1(4) states an 8% in-kind banking charge, applied at drawal. It describes the denominator as banked energy; the operational accounting procedure must establish the precise withdrawal calculation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Chapter 7A.1(5) states a maximum 30% of total monthly electricity consumption from the distribution licensee. Central Rule 8 states at least 30%; preserve this wording discrepancy for legal review. Do not use total facility consumption or generation as the denominator.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may be drawn in peak or off-peak; off-peak bank only in off-peak. Current licensee ToD hours require the tariff order.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Unused surplus lapses at cycle end without compensation under 7A.2; the renewable generating station has stated REC entitlement, subject to current eligibility/procedures.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The licensee must separately show injected and withdrawn energy and the net payable quantum each billing period. Deficit supply is invoiced at the applicable tariff/charges after banking charges. Net-metered plants are excluded from this banking chapter.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://jercuts.gov.in/wp-content/uploads/2024/05/3rd-Amendment_COAISTandD_Eng.pdf",
+            "page": "12–13",
+            "clause": "Amendment 43; substituted Chapter 7A.1–7A.2",
+            "sha256": "7d3f4618ef7e43b70fc6294cafc24560efce16a640d2b7101a20a0fab00062c1",
+            "pages": 26
+          }
+        ]
+      }
+    ],
+    "sikkim": [
+      {
+        "topic": "banking_cycle",
+        "finding": "Schedule II 5 provides calendar-month banking with no carry-forward, subject to scheduling.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+            "page": "17–18",
+            "clause": "Schedule II 5",
+            "sha256": "598ecd6ad9d83f41863e93f1e768ce58542d84b28f0825290b538c30797a84a7",
+            "pages": 18
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Schedule II 5(c) states an 8% in-kind charge on energy banked; exact deduction timing needs the operative accounting procedure.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+            "page": "17",
+            "clause": "Schedule II 5(c)",
+            "sha256": "598ecd6ad9d83f41863e93f1e768ce58542d84b28f0825290b538c30797a84a7",
+            "pages": 18
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "Peak bank may serve peak and off-peak; off-peak bank only off-peak. Use Commission-approved tariff bands.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+            "page": "17–18",
+            "clause": "Schedule II 5(d)",
+            "sha256": "598ecd6ad9d83f41863e93f1e768ce58542d84b28f0825290b538c30797a84a7",
+            "pages": 18
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Schedule II 5(e) provides lapse/REC treatment, while body regulation 13 describes payment at 75% of generic tariff subject to a 30% consumption limit. These provisions conflict on the face of the retrieved document and require clarification before any surplus credit.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+            "page": "7, 17–18",
+            "clause": "Regulation 13 and Schedule II 5(e)",
+            "sha256": "598ecd6ad9d83f41863e93f1e768ce58542d84b28f0825290b538c30797a84a7",
+            "pages": 18
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "Schedule II separately lists SLDC, scheduling and RE-DSM charges. An energy balance does not calculate these charges.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://sserc.org/pdf/others/665fb6857ae41848310020.pdf",
+            "page": "18",
+            "clause": "Schedule II 6",
+            "sha256": "598ecd6ad9d83f41863e93f1e768ce58542d84b28f0825290b538c30797a84a7",
+            "pages": 18
+          }
+        ]
+      }
+    ],
+    "telangana": [
+      {
+        "topic": "effective_instruments",
+        "finding": "The 2026 First Amendment changes both clauses 14.11 and 33.5; notification is dated 24 January 2026 and commencement is Telangana Gazette publication. The existing final-register check records 3 February 2026; full publication evidence remains for review.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2026/1st%20Amend%20to%20Reg%201%20of%202024%20-%20Final%2024012026.pdf",
+            "page": "2",
+            "clause": "Regulation 1(d), 2 and 3",
+            "sha256": "14001742fa92f9a4d4c420a93c437b4b00b9a8f88f4ed6fe89053a50204bc270",
+            "pages": 2
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "Amended clause 14.11: injection between grant of GEOA and submission of the wheeling agreement is inadvertent power without entitlement to energy-charge payment. Grant date alone is insufficient for payable settlement.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2026/1st%20Amend%20to%20Reg%201%20of%202024%20-%20Final%2024012026.pdf",
+            "page": "2",
+            "clause": "Substituted 14.11",
+            "sha256": "14001742fa92f9a4d4c420a93c437b4b00b9a8f88f4ed6fe89053a50204bc270",
+            "pages": 2
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "Amended 33.5 assigns REC entitlement to the renewable generating station. The base banking cycle, cap, ToD restrictions and current REC procedure still require extraction.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://tgerc.telangana.gov.in/file_upload/uploads/Regulations/Final/tserc/2026/1st%20Amend%20to%20Reg%201%20of%202024%20-%20Final%2024012026.pdf",
+            "page": "2",
+            "clause": "Amended 33.5 proviso",
+            "sha256": "14001742fa92f9a4d4c420a93c437b4b00b9a8f88f4ed6fe89053a50204bc270",
+            "pages": 2
+          }
+        ]
+      }
+    ],
+    "delhi": [
+      {
+        "topic": "distribution_access",
+        "finding": "The 2024 base eligibility included 11 kV. The retrieved DERC notification dated 17 June 2026 deletes that voltage wording from definitions and Regulation 8(a), retaining the 100 kW same-licensee aggregation and captive exception. Its commencement requires Gazette publication; exact publication date remains unconfirmed, so neither historical voltage restriction nor new LT eligibility is automatically applied.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://derc.gov.in/sites/default/files/Green%20Energy%20Open%20Access%20Regulations%202024.pdf",
+            "page": "2–3",
+            "clause": "Definitions 2(l), 2(p), 2(x)"
+          },
+          {
+            "url": "https://www.derc.gov.in/sites/default/files/First%20Amendment%20GEOA.pdf",
+            "title": "DERC GEOA First Amendment Regulations, 2026 - notification dated 17 June 2026",
+            "page": "1-2",
+            "clause": "Clauses 1-4",
+            "document_hash": "e4e249a3bd2369b8a1d139c68adabb3a108b5bf169c7d758c158a9b6b45239e4",
+            "checked_on": "2026-10-17"
+          }
+        ],
+        "checked_on": "2026-10-17"
+      },
+      {
+        "topic": "procedure",
+        "finding": "The base text distinguishes SLDC short-term, STU medium/long-term and distribution-only applications coordinated with the state nodal agency. The 2026 amendment and current licensee procedure remain to reconcile.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://derc.gov.in/sites/default/files/Green%20Energy%20Open%20Access%20Regulations%202024.pdf",
+            "page": "2–3",
+            "clause": "Definitions 2(l), 2(p), 2(x)"
+          }
+        ]
+      }
+    ],
+    "punjab": [
+      {
+        "topic": "distribution_access",
+        "finding": "The 2023 Tenth Amendment uses 100 kVA sanctioned contract demand for GEOA, with no captive load/demand limit. This is not the same unit as the central 100 kW formulation. Current eligibility and all amendments must be reconciled without implicit conversion.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Regulation%20No.%20177.pdf",
+            "page": "2",
+            "clause": "Definitions and regulation 10(3)",
+            "sha256": "91b02790de164e2823330d40e89818e392799d3ec4b779dae2f9ad2ff8ac8b97",
+            "pages": 7
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "The Thirteenth Amendment, published 13 May 2026, substitutes regulation 28(6)(iii): month-to-month carry-forward runs until the end of a settlement period from 1 June to 31 May of the following calendar year. This supersedes the prior financial-year wording. It also expressly includes captive users sourcing renewable CGPs connected to the licensee network.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Notification-no-204.pdf",
+            "page": "1",
+            "clause": "Regulation 1(2), 2(a)–(b); 28(6)(iii)",
+            "sha256": "ff114e18b14ca87c14d7a084746212d156f78805bd729f70bbc09a79b2157d17",
+            "pages": 2
+          }
+        ]
+      },
+      {
+        "topic": "tod_transfers",
+        "finding": "The Twelfth Amendment replaces the seasonal restriction wording with peak seasonal periods and peak load hours approved by the Commission in the relevant tariff order or otherwise. The earlier fixed June–September dates must not be assumed to establish the current restriction.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/notification-195.pdf",
+            "page": "2",
+            "clause": "Regulation 4; substituted proviso to 28(6)(i)",
+            "sha256": "fbbaaf65fc8849888808bf934460965211df77dc17777904ab60c40c9057cbc8",
+            "pages": 3
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "The approved 19 April 2023 captive banking procedure states a 10% in-kind charge on banked power; clause 11.6 deducts it when deriving banked energy. This is a source-specific captive procedure, not a verified universal current GEOA rate; reconcile subsequent orders and 2026 amendments before use. Do not import the 15% stakeholder proposal from the consultation discussion.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Banking-Procedure-19.04.23.pdf",
+            "page": "11, 16",
+            "clause": "Clauses 8.10 and 11.6",
+            "sha256": "a78b16d231a54de5f5801e39d45787014434b4d03d95c409658d26fd4fed691f",
+            "pages": 54
+          }
+        ]
+      },
+      {
+        "topic": "banking_cap",
+        "finding": "Tenth Amendment 28(6)(ii) states up to 30% of total monthly electricity consumption from the area distribution licensee. Captive procedure 8.2 describes the amount carried forward to the next month. These are not interchangeable with a gross-deposit cap; reconcile the current denominator and operation with central Rule 8.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Regulation%20No.%20177.pdf",
+            "page": "6",
+            "clause": "Regulation 28(6)(ii)",
+            "sha256": "91b02790de164e2823330d40e89818e392799d3ec4b779dae2f9ad2ff8ac8b97",
+            "pages": 7
+          },
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Banking-Procedure-19.04.23.pdf",
+            "page": "9",
+            "clause": "Clause 8.2",
+            "sha256": "a78b16d231a54de5f5801e39d45787014434b4d03d95c409658d26fd4fed691f",
+            "pages": 54
+          }
+        ]
+      },
+      {
+        "topic": "expiry_surplus",
+        "finding": "The 2026 substituted clause lapses unused bank energy at settlement-year end without compensation, subject to the stated central 2023 surplus-power proviso. REC ownership and operative captive procedures still require reconciliation.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Notification-no-204.pdf",
+            "page": "1",
+            "clause": "Substituted 28(6)(iii)",
+            "sha256": "ff114e18b14ca87c14d7a084746212d156f78805bd729f70bbc09a79b2157d17",
+            "pages": 2
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "The Twelfth Amendment separately adds 125% transmission/wheeling deviation-charge provisions for specified excess-capacity use. The Tenth Amendment points imbalance accounting to state DSM, rather than substituting CERC prices. Bank balances do not replace demand or deviation accounting.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://pserc.punjab.gov.in/pages/notification-195.pdf",
+            "page": "1–2",
+            "clause": "23(2)(f), 25(9)",
+            "sha256": "fbbaaf65fc8849888808bf934460965211df77dc17777904ab60c40c9057cbc8",
+            "pages": 3
+          },
+          {
+            "url": "https://pserc.punjab.gov.in/pages/Regulation%20No.%20177.pdf",
+            "page": "6",
+            "clause": "Regulation 31 amendments",
+            "sha256": "91b02790de164e2823330d40e89818e392799d3ec4b779dae2f9ad2ff8ac8b97",
+            "pages": 7
+          }
+        ]
+      }
+    ],
+    "gujarat": [
+      {
+        "topic": "effective_instruments",
+        "finding": "The final Sixth Amendment was published on 19 August 2026; September 24 errata corrects its English Annexure-I terminology and formulas with the same effective date. The June consultation draft remains on the draft register and is not the operative source. Reconcile the principal and all earlier amendments.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc4NzMwMzE0NV83MjA5",
+            "page": "1–3",
+            "clause": "Regulations 1–3",
+            "sha256": "599b09a828809efac06a0a2c2262ffbf32f9d852ceb94a0da0618ad1c85e4e83",
+            "pages": 10
+          },
+          {
+            "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc5MDMzODMwN184Mjkx",
+            "page": "1–2",
+            "clause": "Corrections 1–8 and commencement",
+            "sha256": "01a0bae10883cf5bb9655a5f223616db1f8be137121de3f2ebe7e8ccdc04ac05",
+            "pages": 2
+          }
+        ]
+      },
+      {
+        "topic": "banking_charge",
+        "finding": "Substituted regulation 1(4) sets INR 1.00 per unit from 1 September 2026 through 31 March 2027, with later determination/continuation provisions. This is monetary, not an 8% in-kind deduction. Licensee-specific future determinations and data-compliance provisions require review.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc4NzMwMzE0NV83MjA5",
+            "page": "2–3",
+            "clause": "Regulation 1(4), 17.6(viii)",
+            "sha256": "599b09a828809efac06a0a2c2262ffbf32f9d852ceb94a0da0618ad1c85e4e83",
+            "pages": 10
+          }
+        ]
+      },
+      {
+        "topic": "banking_cycle",
+        "finding": "Final Annexure-I describes a one-calendar-month billing/banking cycle with no credit carry-forward, using actual 15-minute injection and consumption data. The full principal regime, eligibility, permissions and utility procedure remain to reconcile.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc4NzMwMzE0NV83MjA5",
+            "page": "3",
+            "clause": "Annexure-I introductory methodology",
+            "sha256": "599b09a828809efac06a0a2c2262ffbf32f9d852ceb94a0da0618ad1c85e4e83",
+            "pages": 10
+          }
+        ]
+      },
+      {
+        "topic": "settlement",
+        "finding": "September errata corrects the charge-computation numerator to aggregate net banking cost divided by total banked energy. This is the regulator methodology for determining charges, not a consumer-specific utility bill or a replacement for state deviation settlement.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://gercin.org/viewdocument/cmVndWxhdGlvbl9lbmdfMTc5MDMzODMwN184Mjkx",
+            "page": "1–2",
+            "clause": "Corrections 1–8",
+            "sha256": "01a0bae10883cf5bb9655a5f223616db1f8be137121de3f2ebe7e8ccdc04ac05",
+            "pages": 2
+          }
+        ]
+      }
+    ]
+  },
+  "updated_on": "2026-10-17"
+}

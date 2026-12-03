@@ -2,6 +2,7 @@ import { label, fmt } from "./format";
 import React, { useState, useRef, useEffect } from "react";
 import { request, download } from "../services/atlas";
 import { Field, Notice, Empty, Badge, Components, Json } from "./Common";
+import { LossLedger } from "./NetworkLosses";
 export default function Scenarios({ context, resolution }) {
   const [kind, setKind] = useState("bill"),
     [result, setResult] = useState(null),
@@ -172,8 +173,8 @@ export default function Scenarios({ context, resolution }) {
       <section className="atlas-section">
         <h2>Calculation inputs</h2>
         <p>
-          Results use the same calculation service as the versioned API. Enter
-          actual meter units and explicit commercial terms.
+          Calculations apply supported rule definitions to explicit inputs.
+          Results remain limited to the assessed scope and supplied assumptions.
         </p>
         <Field name="Calculation">
           <select
@@ -187,12 +188,11 @@ export default function Scenarios({ context, resolution }) {
           >
             {[
               ["bill", "Bill audit"],
-              ["settlement", "Settlement and landed cost"],
+              ["settlement", "Settlement and charge illustration"],
               ["settlement-compare", "Compare settlement regimes"],
               ["captive", "Captive numeric assessment"],
               ["dispatch", "96-block TOD and dispatch"],
               ["routes", "Network route components"],
-              ["change", "Commercial change scenario"],
             ].map(([key, name]) => (
               <option key={key} value={key}>
                 {name}
@@ -511,6 +511,14 @@ export default function Scenarios({ context, resolution }) {
                 Billing demand {fmt(result.billing_demand_kva)} kVA · Excess{" "}
                 {fmt(result.overdraw_kva)} kVA
               </p>
+              {result.tod && (
+                <p>
+                  ToD included in energy: surcharge INR{" "}
+                  {fmt(result.tod.surcharge_inr, 2)}, rebate INR{" "}
+                  {fmt(result.tod.rebate_inr, 2)}, net adjustment INR{" "}
+                  {fmt(result.tod.net_adjustment_inr, 2)}.
+                </p>
+              )}
             </>
           )}
           {kind === "settlement" && <SettlementResult result={result} />}
@@ -533,7 +541,8 @@ export default function Scenarios({ context, resolution }) {
                     <th>Block</th>
                     <th>Time</th>
                     <th>TOD slot</th>
-                    <th>Delta · INR/kWh</th>
+                    <th>Signed adjustment</th>
+                    <th>Effective energy rate</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -545,7 +554,11 @@ export default function Scenarios({ context, resolution }) {
                       </td>
                       <td>{b.slot_name}</td>
                       <td className="numeric">
-                        {fmt(b.tod_rate_delta_rs_kwh)}
+                        {b.tod_rate_delta > 0 ? "+" : ""}
+                        {fmt(b.tod_rate_delta)} {b.tod_energy_unit}
+                      </td>
+                      <td className="numeric">
+                        {fmt(b.effective_energy_rate)} {b.tod_energy_unit}
                       </td>
                     </tr>
                   ))}
@@ -563,6 +576,19 @@ export default function Scenarios({ context, resolution }) {
                 {s.components && <Components components={s.components} />}
               </div>
             ))}
+          {kind === "routes" && result.network_loss_stages?.length > 0 && (
+            <section>
+              <h3>Losses in network order</h3>
+              <Components
+                components={result.network_loss_stages.map((s) => ({
+                  ...s,
+                  description: label(s.network),
+                  value: s.loss_pct,
+                  unit: "%",
+                }))}
+              />
+            </section>
+          )}
           {kind === "captive" && (
             <>
               <p>{label(result.compliance_verdict.status)}</p>
@@ -612,6 +638,12 @@ export default function Scenarios({ context, resolution }) {
 function SettlementResult({ result }) {
   return (
     <>
+      {result.network_losses && (
+        <details className="atlas-details">
+          <summary>Network losses at each stage</summary>
+          <LossLedger result={result.network_losses} />
+        </details>
+      )}
       <div className="atlas-metrics">
         <div>
           <span>Delivered energy</span>

@@ -26,6 +26,8 @@ function reviewCoverage(library, published) {
     states: jurisdictions.map((s) => ({
       id: s.id,
       name: s.name,
+      authority: s.authority,
+      checked_on: s.checked_on || snapshot.as_of,
       in_example_catalogue: catalogue.has(s.id),
       example_tariffs: library.tariffs.filter(
         (t) => t.state_id === s.id && t.review_status === "example",

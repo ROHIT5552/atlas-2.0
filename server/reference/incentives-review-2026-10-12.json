@@ -1,0 +1,2887 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-10-12",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "A growing source library, not a complete nationwide entitlement register. State frameworks are discovery references and do not confirm coverage for every DISCOM. Missing extracts mean unknown, never zero benefit.",
+  "sources": [
+    {
+      "id": "pmsg-cfa",
+      "title": "MNRE parliamentary reply: residential rooftop CFA",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2042620&lang=2&reg=48",
+      "clause": "Annexure I, PM Surya Ghar CFA table",
+      "evidence_level": "ministerial_reply",
+      "checked_on": "2026-10-12",
+      "document_date": "2024-08-07"
+    },
+    {
+      "id": "pmsg-2026",
+      "title": "PM Surya Ghar implementation update, June 2026",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jun/doc2026615893301.pdf",
+      "clause": "Scheme implementation update",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mh-digital",
+      "title": "MSEDCL online payment FAQs",
+      "url": "https://dev.mahadiscom.in/online-payment-faqs/",
+      "clause": "Online payment discount",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mh-ppd",
+      "title": "MSEDCL payment help",
+      "url": "https://wssebill.mahadiscom.in/wss/images/WssHelp/Making_a_Payment.htm",
+      "clause": "Prompt-payment amount shown on bill",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mh-agri",
+      "title": "Maharashtra Energy Department: Baliraja free electricity scheme",
+      "url": "https://energy.maharashtra.gov.in/en/scheme/mukhyamantri-baliraja-mofat-veej-yojana-2024/",
+      "clause": "Scheme description; commencement 1 April 2024",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mh-pump",
+      "title": "MSEDCL solar pump beneficiary criteria",
+      "url": "https://www.mahadiscom.in/solar/beneficiary-selection-criteria.html",
+      "clause": "Beneficiary contribution and selection criteria",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "pb-2026",
+      "title": "PSPCL Commercial Circular 09/2026, 10 March 2026",
+      "url": "https://docs.pspcl.in/docs/cecommercial2620260310162642809.pdf",
+      "clause": "Annexure VIII, Government letter 13/01/2023-EV2/442, 4 March 2026; printed pp. 403–404 (PDF pp. 5–6)",
+      "evidence_level": "operative_circular_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-03-10"
+    },
+    {
+      "id": "br-125",
+      "title": "BSPHCL: Mukhyamantri Vidyut Upbhokta Sahayata Yojana FAQ",
+      "url": "https://www.bsphcl.co.in/Downloads/MYVSY2025.pdf",
+      "clause": "PDF p. 1, questions 1–3",
+      "evidence_level": "official_faq_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "ts-gruha",
+      "title": "Telangana Government: Gruha Jyothi",
+      "url": "https://mulugu.telangana.gov.in/scheme/gruha-jyothi/",
+      "clause": "Eligibility and consumption threshold",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "ka-gruha",
+      "title": "Karnataka Government: Gruha Jyothi scheme report",
+      "url": "https://fpibengaluru.karnataka.gov.in/uploads/media_to_upload1762775086.pdf",
+      "clause": "Chapter 6, Gruha Jyothi",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "jh-200",
+      "title": "Jharkhand Chief Minister: electricity review, 29 July 2026",
+      "url": "https://cm.jharkhand.gov.in/node/16058",
+      "clause": "200-unit domestic benefit",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-07-29"
+    },
+    {
+      "id": "mp-atal",
+      "title": "Madhya Pradesh CM Helpline: Atal Griha Jyoti",
+      "url": "https://cmhelpline.mp.gov.in/Schmedetail.aspx?Schemeid=597",
+      "clause": "Scheme eligibility; updated 21 January 2025",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "hp-domestic",
+      "title": "HPSEBL: computerized billing and domestic subsidy",
+      "url": "https://www.hpseb.in/irj/go/km/docs/internet/New_Website/Pages/computerizedbilling.html",
+      "clause": "Domestic consumption below 125 units",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "hp-ration",
+      "title": "HPSEBL consumer portal",
+      "url": "https://cportal.hpseb.in/",
+      "clause": "Ration-card subsidy update service",
+      "evidence_level": "official_service_portal",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "wb-hasir",
+      "title": "WBERC Hasir Alo order, 31 March 2020",
+      "url": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/pdf/Tariff_Volumn/WBSEDCL_Hasir_Alo_Order_dated_31.03.2020.pdf",
+      "clause": "Lifeline domestic connected load and consumption criteria",
+      "evidence_level": "operative_order_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2020-03-31"
+    },
+    {
+      "id": "wb-budget",
+      "title": "West Bengal Budget Speech 2026–27",
+      "url": "https://finance.wb.gov.in/writereaddata/Budget_Speech/2026-2027_English_I.pdf",
+      "clause": "Power Department: Hasir Alo subsidy disbursement",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "tn-topup",
+      "title": "Tamil Nadu Solar Homes portal",
+      "url": "https://www.tnebltd.gov.in/usrp/",
+      "clause": "Subsidy table; Government Order placeholder pending issue",
+      "evidence_level": "official_portal_proposal",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "tn-ltpt",
+      "title": "Tamil Nadu MSME guidelines, G.O. 37",
+      "url": "https://www.msmeonline.tn.gov.in/incentives/pdf/GO37.pdf",
+      "clause": "Chapter 10, pp. 33 onward: LTPT subsidy",
+      "evidence_level": "operative_guidelines_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "gj-textile",
+      "title": "Government of India myScheme: Gujarat Textile Policy power tariff subsidy",
+      "url": "https://www.myscheme.gov.in/hi/schemes/gtppts",
+      "clause": "Benefits, eligible activities and exclusions",
+      "evidence_level": "official_scheme_summary",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "gj-connection-draft",
+      "title": "Gujarat Industries Commissionerate: draft power-connection guidelines",
+      "url": "https://ic.gujarat.gov.in/documents/commondoc/2023/Draft%20Power%20connection%20charges%20Scheme%20guideline.pdf",
+      "clause": "Draft guidance under GR MIS-102022-1271(1)-I(CH), 5 October 2022",
+      "evidence_level": "draft_guidelines",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "od-2026",
+      "title": "OERC retail tariff notification FY 2026–27",
+      "url": "https://www.orierc.org/CuteSoft_Client/writereaddata/upload/DISCOMs_Tariff_Notification_FY_2026-27.PDF",
+      "clause": "Special rebates, notes (xxv)–(xxviii)",
+      "evidence_level": "operative_notification_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-03-24"
+    },
+    {
+      "id": "delhi-2024",
+      "title": "Delhi Planning Department: annual plan 2024–25",
+      "url": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/write_up_2024-25_voli.pdf",
+      "clause": "Power: domestic electricity subsidy",
+      "evidence_level": "historical_official_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "rj-150",
+      "title": "Rajasthan Economic Review 2025–26",
+      "url": "https://finance.rajasthan.gov.in/docs/budget/statebudget/2026-2027/Economicreviewe.pdf",
+      "clause": "Energy: 150-unit Nishulk Bijli portal launch",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "goa-it",
+      "title": "Goa IT Department: power subsidy schemes",
+      "url": "https://dit.goa.gov.in/schemes_policies.html",
+      "clause": "Power Subsidy Scheme; eligible IT policy units",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "goa-gazette",
+      "title": "Goa Gazette, 23 August 2018",
+      "url": "https://www.goa.gov.in/wp-content/uploads/2019/10/target-schemes.pdf",
+      "clause": "Power Subsidy Scheme, eligibility and quantum, printed p. 1237",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "goa-duty",
+      "title": "Goa MSME portal: cold-chain electricity duty support",
+      "url": "https://msme.goa.gov.in/home/Scheme-Details/Subsidy-on-Electricity-Duty-%28Logistics-and-Warehousing-Scheme%29",
+      "clause": "HT cold-chain duty, eligibility and exclusions",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "goa-rooftop",
+      "title": "Goa DIP: Goem Vinamulya Veej Yevjan launch",
+      "url": "https://dip.goa.gov.in/cm-launches-goem-vinamulya-veej-yevjan/",
+      "clause": "26 July 2024 launch; eligibility, ownership and charge waiver",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "as-power",
+      "title": "Assam Ethanol Production Promotion Policy 2021",
+      "url": "https://industries.assam.gov.in/sites/default/files/swf_utility_folder/departments/industries_com_oid_4/portlet/level_2/assam_ethanol_production_promotion_policy_2021.pdf",
+      "clause": "Incentive package: dovetailing with Industrial and Investment Policy 2019",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "nl-power",
+      "title": "Nagaland Industrial Policy: incentive scheme",
+      "url": "https://webtest.nagaland.gov.in/nidc/wp-content/uploads/2017/11/Industrial-Policy-of-Nagaland.pdf",
+      "clause": "Chapter VII, power tariff and line-drawal subsidy",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "nl-2025",
+      "title": "Nagaland Basic Facts 2025",
+      "url": "https://ipr.nagaland.gov.in/sites/default/files/2025-08/Nagaland%20Basic%20Facts%202025%20Design.pdf",
+      "clause": "Industries: State Industrial Policy incentive schemes",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mz-power",
+      "title": "Mizoram Economic Survey 2024–25",
+      "url": "https://planning.mizoram.gov.in/uploads/attachments/2025/03/552594ba7d05c4e881d830b8fe5522c9/economic-survey-2024-2025.pdf",
+      "clause": "Industries: power subsidy for micro-enterprises",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "sk-prepaid",
+      "title": "Sikkim Power Department: prepaid-meter benefits",
+      "url": "https://power.sikkim.gov.in/visitor/prepaidmeter",
+      "clause": "Free installation and meter-rent waiver",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "py-power",
+      "title": "Puducherry Industrial Policy 2016",
+      "url": "https://industry.py.gov.in/sites/default/files/industrial-policy-2016.pdf",
+      "clause": "Power subsidy, printed p. 38",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "py-charter",
+      "title": "Puducherry Industries citizen charter",
+      "url": "https://industry.py.gov.in/citizen-charter",
+      "clause": "Listing of power subsidy and other incentives",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "tr-policy",
+      "title": "Tripura revised industrial policy report, 2022",
+      "url": "https://industries.tripura.gov.in/sites/default/files/Revised%20Industrial%20Policy%20Report%20-%2027102022.pdf",
+      "clause": "Special incentives for industrial enterprises after five years of operation",
+      "evidence_level": "official_policy_reference",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "ap-weavers",
+      "title": "Andhra Pradesh Handlooms & Textiles: free power scheme",
+      "url": "https://handlooms.ap.gov.in/stateschemes.html",
+      "clause": "State schemes item 1; G.O.Ms.44 dated 26 March 2025; implementation from 1 April 2026",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "ap-scst",
+      "title": "Konaseema District: APEPDCL scheme register",
+      "url": "https://konaseema.ap.gov.in/apepdcl/",
+      "clause": "State schemes; Babu Jagajeevan Ram Jeevana Jyothi; page last updated 19 April 2022",
+      "evidence_level": "official_historical_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "hr-solar",
+      "title": "Haryana Government: residential solar top-up, 10 May 2026",
+      "url": "https://prms.prharyana.gov.in/press-release/1428",
+      "clause": "Income, annual consumption and 2 kW grant limits",
+      "evidence_level": "official_press_release",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-05-10"
+    },
+    {
+      "id": "uk-payment",
+      "title": "UPCL consumer self-service: early-payment rebates",
+      "url": "https://wss.upcl.org/wss/home",
+      "clause": "Payment notice: 10 days, online/offline rates, exclusions and LT/HT caps",
+      "evidence_level": "official_utility_notice",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "kl-tariff",
+      "title": "KSERC gazetted retail tariff, 5 December 2024 to 31 March 2027",
+      "url": "https://dev.erckerala.org/api/storage/orders/vnp1XnN5z47r0dCh18rj3s2e1q2utii3T8AtwUMm.pdf",
+      "clause": "LT-I, PDF pp. 5–6, notes 1, 2 and 7",
+      "evidence_level": "operative_tariff_schedule_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2024-12-05"
+    },
+    {
+      "id": "ml-miipp",
+      "title": "Meghalaya Industrial and Investment Promotion Policy 2024",
+      "url": "https://www.investmeghalaya.gov.in/resources/homePage/17/megeodb/policies/mipp2024.pdf",
+      "clause": "Clauses 2.5, 3.1 and 3.4.7; PDF pp. 16–19 and 23",
+      "evidence_level": "operative_policy_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "ml-amendment",
+      "title": "Meghalaya Industrial and Investment Promotion Policy Amendment 2025",
+      "url": "https://invest.meghalaya.gov.in/PdfFile.ashx?filePath=D73EBA1DD352AD11C9E7DB6C3B7B664FB13118EBC0A9543E2B8751BDA91B3D6BFA0D51AD1A73BC7CC97C55A9A3EF6A717D99D6A7FC79826C61EC46A714D156A38CD7CC6F6993022CA9E4B10183318AC675B45BE09BE4807FAA876E76271E467A",
+      "clause": "Scanned PDF pp. 2–4: MSME classification, micro minimum investment, generating sets and overlap",
+      "evidence_level": "operative_amendment_visually_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-12-09"
+    },
+    {
+      "id": "ar-industry",
+      "title": "Arunachal Pradesh Gazette: Industrial Development and Investment Policy 2025",
+      "url": "https://www.printing.arunachal.gov.in/uploads/68a6b7e86fb65.pdf",
+      "clause": "Notification, clauses 5.1–5.7, 7.5.1 and 7.6; PDF pp. 1, 4–5 and 8",
+      "evidence_level": "operative_policy_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-04-09"
+    },
+    {
+      "id": "up-solar",
+      "title": "UPNEDA residential rooftop solar FAQ",
+      "url": "https://solarcitiesportal.upneda.org.in/images/FAQs-for-Residential-Consumer-English.pdf",
+      "clause": "Questions 2.3–2.4: state grant and DBT",
+      "evidence_level": "official_faq_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "up-power-2025",
+      "title": "UPERC: state DISCOM tariff order FY 2025-26",
+      "url": "https://uppcl.org/site/writereaddata/siteContent/202511241749025833UPPCL%20Tariff%20Order%20FY%202025%2026.pdf",
+      "clause": "Table 6-156; Government subsidy letter dated 5 August 2025; printed p. 404",
+      "evidence_level": "operative_tariff_order_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "jk-subsidy",
+      "title": "KPDCL: government electricity subsidy FY 2025-26",
+      "url": "https://kpdcl.jk.gov.in/page/NUQ2eVIwNDlEWXpqM2tkU0pPWnhHdz09",
+      "clause": "Domestic metered tariff and subsidy; explicitly FY 2025-26",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "la-topup",
+      "title": "Ladakh Administration approves PM Surya Ghar top-up",
+      "url": "https://ladakh.gov.in/ut-administration-approves-top-up-subsidy-on-the-pm-surya-ghar-muft-bijli-yojana-2/",
+      "clause": "Residential first 2 kWp and next 1 kWp; no grant beyond 3 kWp",
+      "evidence_level": "official_approval_release",
+      "checked_on": "2026-10-12",
+      "document_date": "2024-06-27"
+    },
+    {
+      "id": "la-tourism",
+      "title": "Ladakh Lok Niwas: industry status and electricity concession for tourism",
+      "url": "https://lokniwas.ladakh.gov.in/press-details/269",
+      "clause": "Eligible tourism establishments; industrial electricity tariff from 1 June 2026",
+      "evidence_level": "official_approval_release",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "dl-topup",
+      "title": "Economic Survey of Delhi 2025-26: solar capital subsidy",
+      "url": "https://delhiplanning.delhi.gov.in/sites/default/files/2026-03/economic_survey_english_0.pdf",
+      "clause": "PDF pp. 234–235 (printed pp. 221–222); amendment dated 10 July 2025",
+      "evidence_level": "official_progress_report",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "cg-rebates",
+      "title": "CSERC FY 2026-27 retail tariff schedule",
+      "url": "https://cserc.gov.in/upload/upload_news/15-06-2026_17815346191.pdf",
+      "clause": "Effective 1 July 2026; LV general clause 4 (p. 13); HV-4 load-factor rebate (pp. 18–19)",
+      "evidence_level": "operative_tariff_schedule_read",
+      "checked_on": "2026-10-12"
+    },
+    {
+      "id": "mh-smart",
+      "title": "Maharashtra Government Resolution: SMART residential rooftop solar",
+      "url": "https://gr.maharashtra.gov.in/Site/Upload/Government%20Resolutions/English/202510061736312910.pdf",
+      "clause": "Clauses 4 and 7–9, PDF pp. 3–4; subsidy shares, selection, March 2027 duration and 1 kW installation",
+      "evidence_level": "operative_government_resolution_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-10-06"
+    },
+    {
+      "id": "an-topup",
+      "title": "A&N Administration: additional UT rooftop subsidy notification",
+      "url": "https://vidyut.andamannicobar.gov.in/doc/23-01-2025_172Notification%20For%20Additional%20UT%20Subsidy.pdf",
+      "clause": "Notification M-17/4/2024-O/o SPV-ELE-ELE_AN-Part(1), pp. 1–2; dated 23 October 2024, signed 24 October",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2024-10-23"
+    },
+    {
+      "id": "lak-myt",
+      "title": "JERC Lakshadweep MYT tariff order, 143/2025",
+      "url": "https://jercuts.gov.in/wp-content/uploads/2025/09/Lakshadweep-MYT-order.pdf",
+      "clause": "PDF pp. 73, 87, 91, 94: commencement, advance payment and HT/EHT voltage rebate",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-09-19"
+    },
+    {
+      "id": "chd-myt",
+      "title": "JERC Chandigarh MYT tariff order, 150/2025",
+      "url": "https://jercuts.gov.in/wp-content/uploads/2025/10/Chandigarh-MYT-order-Final.pdf",
+      "clause": "PDF pp. 116, 161, 166, 169: commencement, advance payment and HT/EHT voltage rebate",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-10-30"
+    },
+    {
+      "id": "dnh-myt",
+      "title": "JERC DNHDDPDCL approved MYT tariff order",
+      "url": "https://jercuts.gov.in/wp-content/uploads/2025/09/dnhddpdcl-ready-to-upload-order-1.pdf",
+      "clause": "Order pp. 13, 231 and 237: commencement and approved advance-payment / HT voltage terms; excludes stakeholder proposals",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2025-09-25"
+    },
+    {
+      "id": "mn-tariff",
+      "title": "MnERC MSPDCL tariff order FY 2026-27",
+      "url": "https://mnerc.mn.gov.in/wp-content/uploads/2026/05/MSPDCL-Tariff-Order-FY-2026-27_compressed.pdf",
+      "clause": "Order p. 6; clauses 12.1.1, 12.1.2 and 12.1.9, printed pp. 143–144",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-05-14"
+    },
+    {
+      "id": "mn-corrigendum",
+      "title": "MnERC corrigendum to MSPDCL tariff order FY 2026-27",
+      "url": "https://mnerc.mn.gov.in/wp-content/uploads/2026/06/Corrigendum_TariffOrderFY26-27.pdf",
+      "clause": "Clauses 2–3: correction to pole/tower usage charges; other terms unchanged",
+      "evidence_level": "operative_instrument_read",
+      "checked_on": "2026-10-12",
+      "document_date": "2026-06-17"
+    }
+  ],
+  "licensees": [
+    {
+      "id": "nbpdcl",
+      "state_id": "bihar",
+      "name": "North Bihar Power Distribution Company Limited"
+    },
+    {
+      "id": "sbpdcl",
+      "state_id": "bihar",
+      "name": "South Bihar Power Distribution Company Limited"
+    },
+    {
+      "id": "hpsebl",
+      "state_id": "himachal-pradesh",
+      "name": "Himachal Pradesh State Electricity Board Limited"
+    },
+    {
+      "id": "ipcl",
+      "state_id": "west-bengal",
+      "name": "India Power Corporation Limited"
+    },
+    {
+      "id": "kseb",
+      "state_id": "kerala",
+      "name": "Kerala State Electricity Board Limited"
+    },
+    {
+      "id": "jpdcl",
+      "state_id": "jammu-kashmir",
+      "name": "Jammu Power Distribution Corporation Limited"
+    },
+    {
+      "id": "kpdcl",
+      "state_id": "jammu-kashmir",
+      "name": "Kashmir Power Distribution Corporation Limited"
+    },
+    {
+      "id": "lpdd",
+      "state_id": "ladakh",
+      "name": "Ladakh Power Development Department"
+    },
+    {
+      "id": "arunachal-power",
+      "state_id": "arunachal-pradesh",
+      "name": "Department of Power, Arunachal Pradesh"
+    },
+    {
+      "id": "an-electricity",
+      "state_id": "andaman-nicobar",
+      "name": "Electricity Department, Andaman and Nicobar Administration"
+    },
+    {
+      "id": "led",
+      "state_id": "lakshadweep",
+      "name": "Lakshadweep Electricity Department"
+    },
+    {
+      "id": "cpdl",
+      "state_id": "chandigarh",
+      "name": "Chandigarh Power Distribution Limited"
+    },
+    {
+      "id": "dnhddpdcl",
+      "state_id": "dadra-nagar-haveli-daman-diu",
+      "name": "DNH and DD Power Distribution Corporation Limited"
+    },
+    {
+      "id": "mspdcl",
+      "state_id": "manipur",
+      "name": "Manipur State Power Distribution Company Limited"
+    }
+  ],
+  "records": [
+    {
+      "id": "pmsg-household",
+      "title": "PM Surya Ghar: household rooftop solar",
+      "state_id": null,
+      "scope": "central",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "pmsg-cfa",
+        "pmsg-2026"
+      ],
+      "benefit": {
+        "headline": "Standard CFA up to ₹78,000",
+        "basis": "Installation grant, not a monthly grid-bill waiver.",
+        "description": "₹30,000/kWp for the first 2 kWp, then ₹18,000/kWp for the next 1 kWp. No additional CFA beyond 3 kWp. The special-category schedule is ₹33,000 and ₹19,800/kWp (maximum ₹85,800); confirm the applicable geography."
+      },
+      "eligibility": [
+        "Residential electricity connection; compliant installation and DISCOM commissioning."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-02-13",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Apply through the national portal; commissioning and claim verification precede disbursement.",
+        "url": "https://pmsuryaghar.gov.in/"
+      }
+    },
+    {
+      "id": "pmsg-rwa",
+      "title": "PM Surya Ghar: housing society common facilities",
+      "state_id": null,
+      "scope": "central",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "pmsg-cfa"
+      ],
+      "benefit": {
+        "headline": "₹18,000/kWp standard CFA",
+        "basis": "Common-facility installation grant.",
+        "description": "Special-category rate ₹19,800/kWp. Capacity limit 500 kWp, subject to 3 kWp per dwelling; includes common EV charging."
+      },
+      "eligibility": [
+        "Eligible GHS/RWA common facilities; check combined capacity and household-allocation rules."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-02-13",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Use the national scheme portal and confirm common-facility eligibility.",
+        "url": "https://pmsuryaghar.gov.in/"
+      }
+    },
+    {
+      "id": "mh-digital",
+      "title": "MSEDCL digital-payment discount",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "kind": "digital_payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "mh-digital"
+      ],
+      "benefit": {
+        "headline": "0.25%, capped at ₹500",
+        "basis": "Eligible online bill payment.",
+        "description": "FAQ describes credit in the subsequent bill. The current tariff's exact eligible bill components still need reconciliation."
+      },
+      "eligibility": [
+        "Eligible MSEDCL service and payment channel."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "mh-ppd",
+      "title": "MSEDCL prompt-payment discount",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "kind": "payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "mh-ppd"
+      ],
+      "benefit": {
+        "headline": "Use the discount printed on your bill",
+        "basis": "Payment by the bill's prompt-payment date.",
+        "description": "A universal percentage has not been established from the current tariff in this extract."
+      },
+      "eligibility": [
+        "Pay the stated eligible amount by the prompt-payment deadline."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "mh-baliraja",
+      "title": "Mukhyamantri Baliraja Mofat Veej Yojana",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "kind": "agriculture_subsidy",
+      "beneficiaries": [
+        "agriculture"
+      ],
+      "source_ids": [
+        "mh-agri"
+      ],
+      "benefit": {
+        "headline": "Free electricity for eligible agricultural pumps",
+        "basis": "State-funded electricity bills.",
+        "description": "The Energy Department identifies MSEDCL agricultural pumps up to 7.5 HP."
+      },
+      "eligibility": [
+        "MSEDCL agricultural-pump consumer; approved pump capacity up to 7.5 HP."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-04-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "mh-solar-pump",
+      "title": "MSEDCL subsidised solar agricultural pumps",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "kind": "solar_pump",
+      "beneficiaries": [
+        "agriculture"
+      ],
+      "source_ids": [
+        "mh-pump"
+      ],
+      "benefit": {
+        "headline": "Beneficiary contribution: 10%; SC/ST: 5%",
+        "basis": "Contribution to the approved pump cost, not a bill rebate.",
+        "description": "Pump size depends on landholding and water availability; use the current sanctioned cost."
+      },
+      "eligibility": [
+        "Assured water source and the scheme's landholding criteria.",
+        "Source criteria concern farmers without a conventional electricity connection; 7.5 HP pumps have additional water-source restrictions."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Check the current scheme intake and beneficiary selection with MSEDCL.",
+        "url": "https://www.mahadiscom.in/solar/beneficiary-selection-criteria.html"
+      }
+    },
+    {
+      "id": "pb-domestic-general",
+      "title": "Punjab domestic subsidy: general consumers",
+      "state_id": "punjab",
+      "scope": "discom",
+      "discom_ids": [
+        "pspcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "pb-2026"
+      ],
+      "benefit": {
+        "headline": "Up to 300 units/month; 600 bimonthly",
+        "basis": "Residential bill subsidy, including fixed charges, rental and levies."
+      },
+      "eligibility": [
+        "Residential use only.",
+        "Above the threshold, this group pays for the entire consumption and full charges."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Recorded FY 2026–27 subsidy circular; check subsequent amendments.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "pb-domestic-special",
+      "title": "Punjab domestic subsidy: specified beneficiary groups",
+      "state_id": "punjab",
+      "scope": "discom",
+      "discom_ids": [
+        "pspcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "pb-2026"
+      ],
+      "benefit": {
+        "headline": "300 units/month; excess-consumption concession",
+        "basis": "SC, non-SC BPL, BC and freedom-fighter groups."
+      },
+      "eligibility": [
+        "Above 300 monthly / 600 bimonthly, pay only excess energy plus full fixed charges, rental and levies."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Recorded FY 2026–27 subsidy circular; check subsequent amendments.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "pb-agri",
+      "title": "Punjab agricultural free power",
+      "state_id": "punjab",
+      "scope": "discom",
+      "discom_ids": [
+        "pspcl"
+      ],
+      "kind": "agriculture_subsidy",
+      "beneficiaries": [
+        "agriculture"
+      ],
+      "source_ids": [
+        "pb-2026"
+      ],
+      "benefit": {
+        "headline": "Free power for agricultural consumers",
+        "basis": "State subsidy under Annexure VIII."
+      },
+      "eligibility": [
+        "Service must be recorded in the eligible agricultural category."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Recorded FY 2026–27 subsidy circular; check subsequent amendments.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "pb-industrial",
+      "title": "Punjab industrial energy and fixed-charge subsidy",
+      "state_id": "punjab",
+      "scope": "discom",
+      "discom_ids": [
+        "pspcl"
+      ],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial"
+      ],
+      "source_ids": [
+        "pb-2026"
+      ],
+      "benefit": {
+        "headline": "Subsidised energy tariff ₹5.835/kVAh",
+        "basis": "Manufacturing and specified eligible activities."
+      },
+      "eligibility": [
+        "SP fixed charges waived; MS fixed charges reduced 50%.",
+        "Specified IT/ITES and tourism projects have location/registration conditions."
+      ],
+      "exclusions": [
+        "Government/PSU offices and government water-supply industrial connections excluded as listed in the circular."
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Recorded FY 2026–27 subsidy circular; check subsequent amendments.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "br-125",
+      "title": "Bihar: Mukhyamantri Vidyut Upbhokta Sahayata Yojana",
+      "state_id": "bihar",
+      "scope": "discom",
+      "discom_ids": [
+        "nbpdcl",
+        "sbpdcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "br-125"
+      ],
+      "benefit": {
+        "headline": "First 125 units/month subsidised",
+        "basis": "30-day prorated entitlement.",
+        "description": "At or below the allowance, energy, fixed charges and duty are covered. Above it, excess energy/duty and full-period fixed charges apply; fixed-charge load is the higher of actual load or 75% of sanctioned load."
+      },
+      "eligibility": [
+        "Domestic NBPDCL/SBPDCL consumers.",
+        "Allowance is 125 × billing days / 30; this is not a whole-bill waiver above 125 units."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "ts-gruha",
+      "title": "Telangana: Gruha Jyothi",
+      "state_id": "telangana",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "ts-gruha"
+      ],
+      "benefit": {
+        "headline": "Zero bill at up to 200 units/month",
+        "basis": "Threshold-based domestic support."
+      },
+      "eligibility": [
+        "Eligible household with Food Security Card, Aadhaar and required registration.",
+        "Above 200 units, the source describes regular tariff billing."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Check household registration and service linkage with the local DISCOM.",
+        "url": "https://mulugu.telangana.gov.in/scheme/gruha-jyothi/"
+      }
+    },
+    {
+      "id": "ka-gruha",
+      "title": "Karnataka: Gruha Jyothi",
+      "state_id": "karnataka",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "ka-gruha"
+      ],
+      "benefit": {
+        "headline": "Household entitlement capped at 200 units",
+        "basis": "Consumption-history entitlement; not 200 units for every household.",
+        "description": "Report describes FY 2022–23 average plus an allowance, with revised low-consumption and new-connection provisions."
+      },
+      "eligibility": [
+        "Domestic connection, Aadhaar linkage and Seva Sindhu enrolment.",
+        "Confirm the household's recorded entitlement and current low-consumption rules."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Register or check entitlement through Seva Sindhu.",
+        "url": "https://sevasindhugs.karnataka.gov.in/"
+      }
+    },
+    {
+      "id": "jh-200",
+      "title": "Jharkhand domestic electricity support",
+      "state_id": "jharkhand",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "jh-200"
+      ],
+      "benefit": {
+        "headline": "200-unit free-electricity programme",
+        "basis": "Programme confirmed in the July 2026 government review.",
+        "description": "The review does not establish excess-consumption billing, all exclusions or claim rules."
+      },
+      "eligibility": [
+        "Obtain the current operational circular and confirm the eligible service category."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "mp-atal",
+      "title": "Madhya Pradesh: Atal Griha Jyoti",
+      "state_id": "madhya-pradesh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "mp-atal"
+      ],
+      "benefit": {
+        "headline": "Automatic domestic bill assistance",
+        "basis": "Exact amount not extracted from this source.",
+        "description": "CM Helpline lists assistance for permanent metered urban and rural domestic consumers; no separate application."
+      },
+      "eligibility": [
+        "Eligible permanent metered domestic service.",
+        "Verify the current consumption limit and bill amount from the operative subsidy order."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "hp-domestic",
+      "title": "Himachal Pradesh domestic subsidy",
+      "state_id": "himachal-pradesh",
+      "scope": "discom",
+      "discom_ids": [
+        "hpsebl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "hp-domestic",
+        "hp-ration"
+      ],
+      "benefit": {
+        "headline": "Below-125-unit support described by HPSEBL",
+        "basis": "Current household eligibility needs reconciliation.",
+        "description": "HPSEBL also operates a ration-card subsidy update service. The billing page alone does not establish current eligibility for every account."
+      },
+      "eligibility": [
+        "Confirm household/ration-card linkage and the latest subsidy order before relying on the threshold."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Check or update ration-card subsidy information on the consumer portal.",
+        "url": "https://cportal.hpseb.in/"
+      }
+    },
+    {
+      "id": "wb-hasir",
+      "title": "West Bengal: Hasir Alo lifeline subsidy",
+      "state_id": "west-bengal",
+      "scope": "discom",
+      "discom_ids": [
+        "wbsedcl",
+        "cesc-kolkata",
+        "ipcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "wb-hasir",
+        "wb-budget"
+      ],
+      "benefit": {
+        "headline": "Lifeline electricity charges and meter rent covered",
+        "basis": "Load up to 0.3 kW; up to 75 units/quarter or 25/month.",
+        "description": "The order names WBSEDCL, CESC and IPCL. Pre-April-2020 arrears are excluded; the 2026–27 budget reports ongoing disbursement."
+      },
+      "eligibility": [
+        "Recorded lifeline domestic category and qualifying connected load/consumption."
+      ],
+      "exclusions": [],
+      "effective_from": "2020-04-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Order continues until further order; latest amendments and account eligibility need review.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "tn-topup",
+      "title": "Tamil Nadu rooftop solar top-up: proposed portal schedule",
+      "state_id": "tamil-nadu",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "tn-topup"
+      ],
+      "benefit": {
+        "headline": "Proposed state component: up to ₹22,000",
+        "basis": "₹5,000 at 1 kW; ₹10,000 at 2 kW; ₹22,000 at 3 kW or more.",
+        "description": "Portal describes eligible residential installations up to 10 kW after central CFA payment."
+      },
+      "eligibility": [
+        "Installation, net metering, commissioning and scheme eligibility.",
+        "Portal's Government Order link is marked pending issue; obtain the operative sanction first."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "proposed",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Portal's ₹1 lakh combined figure already includes central CFA up to ₹78,000. Do not add central CFA again.",
+      "application": {
+        "method": "Confirm issuance of the Government Order and current availability before making a claim.",
+        "url": "https://www.tnebltd.gov.in/usrp/"
+      }
+    },
+    {
+      "id": "tn-ltpt",
+      "title": "Tamil Nadu: Low Tension Power Tariff subsidy",
+      "state_id": "tamil-nadu",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "tn-ltpt"
+      ],
+      "benefit": {
+        "headline": "20% of eligible power charges for 36 months",
+        "basis": "Micro manufacturing enterprises using source tariff III B."
+      },
+      "eligibility": [
+        "Eligible new micro manufacturing units or qualifying expansion/diversification.",
+        "Benefit starts at production or power connection, whichever is later.",
+        "Eligibility-certificate deadlines: 3 months for new projects, 6 for expansion; half-yearly claims."
+      ],
+      "exclusions": [
+        "Service enterprises, small/medium enterprises and listed excluded manufacturing activities under Chapter 10."
+      ],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Current operative dates, amendments and individual eligibility require confirmation.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Apply for the eligibility certificate and periodic claims through the MSME Department.",
+        "url": "https://www.msmeonline.tn.gov.in/"
+      },
+      "tariff_category_codes": [
+        "III B"
+      ]
+    },
+    {
+      "id": "gj-textile",
+      "title": "Gujarat Textile Policy: power tariff subsidy",
+      "state_id": "gujarat",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "gj-textile"
+      ],
+      "benefit": {
+        "headline": "₹1/kWh for eligible textile activities",
+        "basis": "Five years from commercial production.",
+        "description": "DISCOM supply or renewable power through open access; captive renewable plants excluded."
+      },
+      "eligibility": [
+        "Eligible new/expansion/diversification/modernisation units in the specified textile activities.",
+        "Bills in the unit's name; apply within one year of commercial production. Expansion benefit is on incremental consumption."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-10-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "The official summary gives conflicting 29/30 September 2029 end dates. Obtain the governing resolution to resolve the exact endpoint.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm sector classification, operative policy and claim process.",
+        "url": "https://www.myscheme.gov.in/hi/schemes/gtppts"
+      }
+    },
+    {
+      "id": "gj-connection",
+      "title": "Gujarat MSME power-connection assistance: draft guidance",
+      "state_id": "gujarat",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "connection_assistance",
+      "beneficiaries": [
+        "msme"
+      ],
+      "source_ids": [
+        "gj-connection-draft"
+      ],
+      "benefit": {
+        "headline": "Draft: 35% reimbursement, cap ₹5 lakh",
+        "basis": "Eligible LT/HT service-line expenditure, excluding refundable deposit."
+      },
+      "eligibility": [
+        "Draft concerns manufacturing MSMEs outside GIDC/approved industrial parks.",
+        "Draft allows up to three claims within the aggregate cap; payment and filing conditions apply."
+      ],
+      "exclusions": [
+        "Draft excludes service/trading and cash payments."
+      ],
+      "effective_from": "2022-10-05",
+      "effective_until": "2027-10-04",
+      "policy_status": "draft",
+      "validity_note": "Dates are the referenced scheme period. This draft is not proof of a final entitlement.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "od-digital",
+      "title": "Odisha digital-payment rebate",
+      "state_id": "odisha",
+      "scope": "discom",
+      "discom_ids": [
+        "tpcodl",
+        "tpnodl",
+        "tpwodl",
+        "tpsodl"
+      ],
+      "kind": "digital_payment_rebate",
+      "beneficiaries": [
+        "residential",
+        "category_specific"
+      ],
+      "source_ids": [
+        "od-2026"
+      ],
+      "benefit": {
+        "headline": "4% rebate",
+        "basis": "LT domestic and single-phase general-purpose bill."
+      },
+      "eligibility": [
+        "Pay the entire bill digitally before the due date."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026–27 tariff notification; subject to later orders.",
+      "stacking_note": "Notification permits this over other rebates.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "od-prepaid",
+      "title": "Odisha prepaid rebate",
+      "state_id": "odisha",
+      "scope": "discom",
+      "discom_ids": [
+        "tpcodl",
+        "tpnodl",
+        "tpwodl",
+        "tpsodl"
+      ],
+      "kind": "prepaid_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "od-2026"
+      ],
+      "benefit": {
+        "headline": "4% of prepaid amount",
+        "basis": "Prepaid electricity credit."
+      },
+      "eligibility": [
+        "Prepaid consumer; confirm the metering/payment arrangement."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026–27 tariff notification; subject to later orders.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "od-ebill",
+      "title": "Odisha e-bill discount",
+      "state_id": "odisha",
+      "scope": "discom",
+      "discom_ids": [
+        "tpcodl",
+        "tpnodl",
+        "tpwodl",
+        "tpsodl"
+      ],
+      "kind": "ebill_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "od-2026"
+      ],
+      "benefit": {
+        "headline": "₹10 per bill",
+        "basis": "Opting for electronic bills."
+      },
+      "eligibility": [
+        "Consumer opts for e-billing."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026–27 tariff notification; subject to later orders.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "od-rural",
+      "title": "Odisha rural LT domestic rebate",
+      "state_id": "odisha",
+      "scope": "discom",
+      "discom_ids": [
+        "tpcodl",
+        "tpnodl",
+        "tpwodl",
+        "tpsodl"
+      ],
+      "kind": "consumption_rebate",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "od-2026"
+      ],
+      "benefit": {
+        "headline": "₹0.10 per unit",
+        "basis": "Rural LT domestic consumption through a correct meter."
+      },
+      "eligibility": [
+        "Bill paid in time."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026–27 tariff notification; subject to later orders.",
+      "stacking_note": "Additional to the eligible prompt-payment rebate.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "delhi-domestic-2024",
+      "title": "Delhi domestic electricity subsidy: 2024–25 reference",
+      "state_id": "delhi",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "delhi-2024"
+      ],
+      "benefit": {
+        "headline": "Up to 200 units free; 201–400 up to ₹800",
+        "basis": "Recorded annual-plan period only."
+      },
+      "eligibility": [
+        "Domestic beneficiary and scheme opt-in/eligibility conditions.",
+        "Current-year continuation has not been established by this source."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-04-01",
+      "effective_until": "2025-03-31",
+      "policy_status": "historical",
+      "validity_note": "Historical FY 2024–25 reference; do not use as a verified FY 2026–27 entitlement.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "rj-150",
+      "title": "Rajasthan: 150-unit Nishulk Bijli programme reference",
+      "state_id": "rajasthan",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "rj-150"
+      ],
+      "benefit": {
+        "headline": "150-unit programme; eligibility not fully extracted",
+        "basis": "Economic Review records portal launch on 13 October 2025."
+      },
+      "eligibility": [
+        "Registration required; obtain the operative order to confirm solar linkage, qualifying connections and billing treatment."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Portal launch is not an entitlement commencement date. No universal 150-unit bill waiver is inferred.",
+      "stacking_note": "Do not add this to other benefits without checking the applicable combination rules.",
+      "application": {
+        "method": "Confirm eligibility and the claim process with the issuing authority."
+      }
+    },
+    {
+      "id": "goa-it-power",
+      "title": "Goa IT-policy power subsidy",
+      "state_id": "goa",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "goa-it",
+        "goa-gazette"
+      ],
+      "benefit": {
+        "headline": "20% of eligible power charges; cap ₹5 lakh/year",
+        "basis": "IT-policy units; duties and taxes excluded.",
+        "description": "Gazette describes three years from operations or policy notification, whichever is later."
+      },
+      "eligibility": [
+        "Eligible new/existing IT unit operating in Goa; annual eligibility evaluation.",
+        "Only qualifying policy-period expenditure."
+      ],
+      "exclusions": [
+        "Units availing the policy's solar subsidy or similar Goa financial incentives are excluded."
+      ],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "The policy's power-bill and solar subsidies are mutually exclusive.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "goa-coldchain-duty",
+      "title": "Goa cold-chain electricity duty reimbursement",
+      "state_id": "goa",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "duty_exemption",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "goa-duty"
+      ],
+      "benefit": {
+        "headline": "Eligible electricity duty reimbursement",
+        "basis": "HT cold-chain connections; exact rate/cap not extracted.",
+        "description": ""
+      },
+      "eligibility": [
+        "Qualifying new or expanded cold-chain unit.",
+        "Duty paid in preceding 12 consecutive months; eligible policy-period bills."
+      ],
+      "exclusions": [
+        "Residential, colony and open-access power duty; other power-charge components."
+      ],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "goa-rooftop",
+      "title": "Goem Vinamulya Veej Yevjan",
+      "state_id": "goa",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "goa-rooftop"
+      ],
+      "benefit": {
+        "headline": "Residential solar installation and specified charge waivers",
+        "basis": "Launch describes systems up to 5 kW and ten-year charge waivers.",
+        "description": "GEDA retains equipment ownership; this is not a cash grant equal to the system cost."
+      },
+      "eligibility": [
+        "Residential PM Surya Ghar beneficiary; preceding-year consumption test of 400 units or less.",
+        "No default and adequate roof area; confirm the operative consumption-period test."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "as-ethanol-power",
+      "title": "Assam ethanol-policy power incentive",
+      "state_id": "assam",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial"
+      ],
+      "source_ids": [
+        "as-power"
+      ],
+      "benefit": {
+        "headline": "₹2/unit for five years; cap ₹50 lakh/year",
+        "basis": "Eligible production under the ethanol-policy incentive package.",
+        "description": ""
+      },
+      "eligibility": [
+        "Qualifying ethanol unit and sanctioned industrial-policy eligibility.",
+        "Dovetailing and aggregate conditions apply; not a universal industrial tariff."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "nl-power",
+      "title": "Nagaland industrial power subsidy",
+      "state_id": "nagaland",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "nl-power",
+        "nl-2025"
+      ],
+      "benefit": {
+        "headline": "30% / 25% power tariff reimbursement",
+        "basis": "Up to 1 MW / above 1 MW; five years from production.",
+        "description": "Policy ceiling ₹2 lakh annually; substantiate actual manufacturing-process consumption."
+      },
+      "eligibility": [
+        "Eligible industrial unit with approvals.",
+        "2025 government publication lists the scheme; current claims and amendments need confirmation."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "nl-line",
+      "title": "Nagaland industrial power-line assistance",
+      "state_id": "nagaland",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "connection_assistance",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "nl-power"
+      ],
+      "benefit": {
+        "headline": "One-time line-cost reimbursement; cap ₹2 lakh",
+        "basis": "Approved 33/11 kV line for an eligible industrial unit.",
+        "description": ""
+      },
+      "eligibility": [
+        "Unit outside notified developed infrastructure; government approval required."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "mz-micro-power",
+      "title": "Mizoram micro-enterprise power subsidy reference",
+      "state_id": "mizoram",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "msme"
+      ],
+      "source_ids": [
+        "mz-power"
+      ],
+      "benefit": {
+        "headline": "Survey reports up to 60% for micro-enterprises",
+        "basis": "Current slab, cap and duration not extracted.",
+        "description": ""
+      },
+      "eligibility": [
+        "Obtain the operative industrial scheme and sanction.",
+        "Economic Survey confirms a programme, not every account's entitlement."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "sk-prepaid-meter",
+      "title": "Sikkim prepaid-meter installation and rent relief",
+      "state_id": "sikkim",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "metering_assistance",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "sk-prepaid"
+      ],
+      "benefit": {
+        "headline": "Free replacement/installation and waived meter rent",
+        "basis": "Government prepaid-meter programme.",
+        "description": ""
+      },
+      "eligibility": [
+        "Participating prepaid service and authorised meter replacement.",
+        "Confirm present implementation and tariff treatment with the Power Department."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "py-industrial-power",
+      "title": "Puducherry industrial power-cost subsidy",
+      "state_id": "puducherry",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "py-power",
+        "py-charter"
+      ],
+      "benefit": {
+        "headline": "₹0.50/unit reimbursement",
+        "basis": "Five years in Puducherry/Karaikal, seven in Mahe/Yanam.",
+        "description": ""
+      },
+      "eligibility": [
+        "Eligible industrial unit and approved policy-period claims.",
+        "Later sector policies may differ; reconcile the governing policy before claiming."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "tr-industrial-power",
+      "title": "Tripura industrial power-charge incentive reference",
+      "state_id": "tripura",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "tr-policy"
+      ],
+      "benefit": {
+        "headline": "Power-charge support after five years of operation",
+        "basis": "Report distinguishes load above and up to 20 HP.",
+        "description": "Report describes ₹5/unit supply for the higher-load group and 25% partial reimbursement for up to 20 HP. Exact sanction and annual ceiling need reconciliation with operative guidelines."
+      },
+      "eligibility": [
+        "Qualifying industrial enterprise meeting continued-operation requirements."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Scheme reference; new applications are not confirmed open. Check operative amendments, sanction and claim deadlines.",
+      "stacking_note": "Confirm combination rules and aggregate incentive ceilings; no automatic bill deduction is applied.",
+      "application": {
+        "method": "Confirm the eligibility certificate and claim procedure with the issuing state department."
+      }
+    },
+    {
+      "id": "ap-handloom",
+      "title": "Andhra Pradesh free power for handloom households",
+      "state_id": "andhra-pradesh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "ap-weavers"
+      ],
+      "benefit": {
+        "headline": "Up to 200 units/month",
+        "basis": "Electricity support for eligible handloom weaver households."
+      },
+      "eligibility": [
+        "Handloom weaver household certified under the scheme.",
+        "DISCOM mapping, SOP, fixed charges and excess-consumption treatment need confirmation."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "ap-powerloom",
+      "title": "Andhra Pradesh free power for powerloom units",
+      "state_id": "andhra-pradesh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ap-weavers"
+      ],
+      "benefit": {
+        "headline": "Up to 500 units/month",
+        "basis": "Electricity support for eligible powerloom units."
+      },
+      "eligibility": [
+        "Eligible powerloom unit; approval under the scheme.",
+        "Confirm source tariff category and implementing SOP."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-04-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "ap-scst",
+      "title": "APEPDCL SC/ST domestic support: older district reference",
+      "state_id": "andhra-pradesh",
+      "scope": "discom",
+      "discom_ids": [
+        "apepdcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "ap-scst"
+      ],
+      "benefit": {
+        "headline": "Up to 200 units/month in the source",
+        "basis": "Babu Jagajeevan Ram Jeevana Jyothi scheme reference."
+      },
+      "eligibility": [
+        "SC/ST household in the source utility service area.",
+        "Present eligibility, benefits above the threshold and continuation not established."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "historical",
+      "validity_note": "District page is last updated in April 2022; retained as historical, not evidence of current 2026 entitlement.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "hr-topup",
+      "title": "Haryana residential solar top-up",
+      "state_id": "haryana",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "hr-solar"
+      ],
+      "benefit": {
+        "headline": "State support: ₹50,000 or ₹20,000",
+        "basis": "Additional state installation grant for eligible systems up to 2 kW."
+      },
+      "eligibility": [
+        "Antyodaya family income below ₹1.80 lakh/year and annual electricity use up to 2,400 units: state ₹50,000.",
+        "Families with income up to ₹3 lakh/year and annual use up to 2,400 units: state ₹20,000; confirm band and certification.",
+        "National solar scheme, utility and installation eligibility also apply."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "The published totals ₹1.10 lakh and ₹80,000 already include ₹60,000 central CFA; do not add central CFA twice.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "uk-digital",
+      "title": "UPCL online early-payment rebate",
+      "state_id": "uttarakhand",
+      "scope": "discom",
+      "discom_ids": [
+        "upcl"
+      ],
+      "kind": "digital_payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "uk-payment"
+      ],
+      "benefit": {
+        "headline": "1.5% rebate",
+        "basis": "Current bill excluding taxes; stated caps ₹10,000 LT / ₹1 lakh HT."
+      },
+      "eligibility": [
+        "Online payment within 10 days of the bill date.",
+        "Confirm eligible current bill and monthly cap with UPCL."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Utility portal notice checked; operative tariff clause and present bill eligibility still require reconciliation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Pay using the bill and approved channel; rebate is credited in the subsequent bill.",
+        "url": "https://wss.upcl.org/wss/home"
+      }
+    },
+    {
+      "id": "uk-offline",
+      "title": "UPCL offline early-payment rebate",
+      "state_id": "uttarakhand",
+      "scope": "discom",
+      "discom_ids": [
+        "upcl"
+      ],
+      "kind": "payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "uk-payment"
+      ],
+      "benefit": {
+        "headline": "1% rebate",
+        "basis": "Current bill excluding taxes; stated caps ₹10,000 LT / ₹1 lakh HT."
+      },
+      "eligibility": [
+        "Offline payment within 10 days of the bill date.",
+        "Confirm eligible current bill and monthly cap with UPCL."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Utility portal notice checked; operative tariff clause and present bill eligibility still require reconciliation.",
+      "stacking_note": "Alternative payment channel rate; do not add the 1% offline and 1.5% online rebates.",
+      "application": {
+        "method": "Pay using the bill and approved channel; rebate is credited in the subsequent bill.",
+        "url": "https://wss.upcl.org/wss/home"
+      }
+    },
+    {
+      "id": "kl-bpl",
+      "title": "Kerala BPL domestic tariff concession",
+      "state_id": "kerala",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "kl-tariff"
+      ],
+      "benefit": {
+        "headline": "₹1.50/unit; no fixed charge",
+        "basis": "Concessional tariff, not an extra rebate on the billed rate."
+      },
+      "eligibility": [
+        "BPL household; connected load ≤1,000 W; monthly use ≤40 units."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-12-05",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Gazetted schedule window; individual eligibility and subsequent amendments still need confirmation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      },
+      "tariff_category_codes": [
+        "LT-I"
+      ]
+    },
+    {
+      "id": "kl-medical",
+      "title": "Kerala BPL cancer / disability tariff concession",
+      "state_id": "kerala",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "kl-tariff"
+      ],
+      "benefit": {
+        "headline": "First 100 units at ₹1.50/unit",
+        "basis": "Excess consumption at normal tariff."
+      },
+      "eligibility": [
+        "BPL family with cancer patient or permanent disability ≥40%; load ≤2,000 W."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-12-05",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Gazetted schedule window; individual eligibility and subsequent amendments still need confirmation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      },
+      "tariff_category_codes": [
+        "LT-I"
+      ]
+    },
+    {
+      "id": "kl-endosulfan",
+      "title": "Kerala endosulfan-victim domestic concession",
+      "state_id": "kerala",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "kl-tariff"
+      ],
+      "benefit": {
+        "headline": "Up to 150 units at ₹1.50/unit",
+        "basis": "Excess up to 250 units follows the relevant ordinary slab."
+      },
+      "eligibility": [
+        "Certified affected family in Hosdurg or Kasaragod taluks.",
+        "No concession above 250 monthly units."
+      ],
+      "exclusions": [],
+      "effective_from": "2024-12-05",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "Gazetted schedule window; individual eligibility and subsequent amendments still need confirmation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      },
+      "tariff_category_codes": [
+        "LT-I"
+      ]
+    },
+    {
+      "id": "ml-generation",
+      "title": "Meghalaya captive generating-system assistance",
+      "state_id": "meghalaya",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "generation_assistance",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ml-miipp",
+        "ml-amendment"
+      ],
+      "benefit": {
+        "headline": "Renewable 75%; conventional 50%",
+        "basis": "Amended eligible capital-cost subsidy."
+      },
+      "eligibility": [
+        "Micro/small caps: renewable ₹50 lakh, conventional ₹10 lakh; medium/large: ₹2 crore / ₹50 lakh.",
+        "One claim for either system; captive use, renewable net-metering proof and policy eligibility.",
+        "MSME classification is fixed as at 14 March 2024; micro minimum investment ₹10 lakh."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-12-09",
+      "effective_until": "2034-12-20",
+      "policy_status": "operative_reference",
+      "validity_note": "Policy window differs from registration: applications normally closed 31 March 2026. Confirm extensions and sanction for the registered unit.",
+      "stacking_note": "Only the difference over overlapping UNNATI/other Government of India incentives is eligible; approval required.",
+      "application": {
+        "method": "Confirm registration and sanction with Invest Meghalaya; registration alone is not entitlement.",
+        "url": "https://www.investmeghalaya.gov.in/"
+      }
+    },
+    {
+      "id": "ml-line",
+      "title": "Meghalaya power-line cost reimbursement",
+      "state_id": "meghalaya",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "connection_assistance",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ml-miipp",
+        "ml-amendment"
+      ],
+      "benefit": {
+        "headline": "100%, capped at ₹10 lakh",
+        "basis": "Eligible line drawal and transformer expenditure."
+      },
+      "eligibility": [
+        "Eligible micro/small unit; 11 kV or above."
+      ],
+      "exclusions": [],
+      "effective_from": "2022-12-21",
+      "effective_until": "2034-12-20",
+      "policy_status": "operative_reference",
+      "validity_note": "Policy window differs from registration: applications normally closed 31 March 2026. Confirm extensions and sanction for the registered unit.",
+      "stacking_note": "Only the difference over overlapping UNNATI/other Government of India incentives is eligible; approval required.",
+      "application": {
+        "method": "Confirm registration and sanction with Invest Meghalaya; registration alone is not entitlement.",
+        "url": "https://www.investmeghalaya.gov.in/"
+      }
+    },
+    {
+      "id": "ml-connection",
+      "title": "Meghalaya power service-connection subsidy",
+      "state_id": "meghalaya",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "connection_assistance",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ml-miipp",
+        "ml-amendment"
+      ],
+      "benefit": {
+        "headline": "50%, capped at ₹2 lakh",
+        "basis": "Eligible service-connection cost; internal wiring excluded."
+      },
+      "eligibility": [
+        "Eligible micro/small unit."
+      ],
+      "exclusions": [],
+      "effective_from": "2022-12-21",
+      "effective_until": "2034-12-20",
+      "policy_status": "operative_reference",
+      "validity_note": "Policy window differs from registration: applications normally closed 31 March 2026. Confirm extensions and sanction for the registered unit.",
+      "stacking_note": "Only the difference over overlapping UNNATI/other Government of India incentives is eligible; approval required.",
+      "application": {
+        "method": "Confirm registration and sanction with Invest Meghalaya; registration alone is not entitlement.",
+        "url": "https://www.investmeghalaya.gov.in/"
+      }
+    },
+    {
+      "id": "ar-power",
+      "title": "Arunachal Pradesh manufacturing power subsidy",
+      "state_id": "arunachal-pradesh",
+      "scope": "discom",
+      "discom_ids": [
+        "arunachal-power"
+      ],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ar-industry"
+      ],
+      "benefit": {
+        "headline": "₹2/unit MSME; ₹1/unit bulk industry",
+        "basis": "Eligible consumption, excluding security, interest and taxes."
+      },
+      "eligibility": [
+        "New/substantially expanding manufacturing: five years from production; total cap 100% of plant/machinery investment.",
+        "MSME: 11/33 kV, annual cap ₹75 lakh; bulk: ≥132 kV.",
+        "Department of Power supply; timely bills and policy registration."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-04-01",
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Policy until further orders; three-year registration window from notification. Verify operational guidelines, registration and later amendments.",
+      "stacking_note": "Similar incentives under other central/state schemes cannot be claimed again; 2020-policy beneficiaries remain on their existing entitlement.",
+      "application": {
+        "method": "Register and obtain sanction through Industries Department / District Industries Centre."
+      }
+    },
+    {
+      "id": "ar-green",
+      "title": "Arunachal Pradesh industrial renewable installation subsidy",
+      "state_id": "arunachal-pradesh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "generation_assistance",
+      "beneficiaries": [
+        "industrial",
+        "msme"
+      ],
+      "source_ids": [
+        "ar-industry"
+      ],
+      "benefit": {
+        "headline": "50%, capped at ₹25 lakh",
+        "basis": "Verified purchase and installation cost."
+      },
+      "eligibility": [
+        "Eligible industrial unit; 10–2,000 kW.",
+        "Existing units must replace a DG set.",
+        "Instalments: 40% after six months, 40% after one year, 20% after two years of operation."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-04-01",
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Policy until further orders; three-year registration window from notification. Verify operational guidelines, registration and later amendments.",
+      "stacking_note": "Similar incentives under other central/state schemes cannot be claimed again; 2020-policy beneficiaries remain on their existing entitlement.",
+      "application": {
+        "method": "Register and obtain sanction through Industries Department / District Industries Centre."
+      }
+    },
+    {
+      "id": "up-topup",
+      "title": "Uttar Pradesh residential rooftop top-up",
+      "state_id": "uttar-pradesh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "up-solar"
+      ],
+      "benefit": {
+        "headline": "₹15,000/kW; maximum ₹30,000",
+        "basis": "State installation subsidy through DBT."
+      },
+      "eligibility": [
+        "Eligible private residential grid-connected rooftop system; complete utility and UPNEDA checks."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "State grant is additional to central CFA; count each grant once.",
+      "application": {
+        "method": "Complete UPNEDA and national portal process; subsidy paid after verification.",
+        "url": "https://www.upnedasolarrooftopportal.com/FAQ"
+      }
+    },
+    {
+      "id": "up-domestic-2025",
+      "title": "Uttar Pradesh domestic subsidy FY 2025-26",
+      "state_id": "uttar-pradesh",
+      "scope": "discom",
+      "discom_ids": [
+        "pvvnl",
+        "dvvnl",
+        "mvvnl",
+        "puvvnl",
+        "kesco"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "up-power-2025"
+      ],
+      "benefit": {
+        "headline": "Lifeline ₹3.50/kWh; rural slab support",
+        "basis": "Recorded subsidy: rural 0–100 ₹3.30/kWh; 101–150 ₹3.00/kWh."
+      },
+      "eligibility": [
+        "Exact LMV-1 source classification; source-period government subsidy and bill reconciliation."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-04-01",
+      "effective_until": "2026-03-31",
+      "policy_status": "historical",
+      "validity_note": "FY 2025-26 evidence only; no automatic FY 2026-27 continuation.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      },
+      "tariff_category_codes": [
+        "LMV-1"
+      ]
+    },
+    {
+      "id": "jk-domestic-2025",
+      "title": "J&K metered domestic subsidy FY 2025-26",
+      "state_id": "jammu-kashmir",
+      "scope": "discom",
+      "discom_ids": [
+        "jpdcl",
+        "kpdcl"
+      ],
+      "kind": "domestic_subsidy",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "jk-subsidy"
+      ],
+      "benefit": {
+        "headline": "Slab-specific subsidised energy and fixed charges",
+        "basis": "First 200-unit slab: source lists ₹2.30/kWh against ₹7.00 full-cost tariff."
+      },
+      "eligibility": [
+        "Source explicitly covers JPDCL and KPDCL metered domestic consumers.",
+        "Higher slabs and BPL/unmetered groups have different rules; use source table."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-04-01",
+      "effective_until": "2026-03-31",
+      "policy_status": "historical",
+      "validity_note": "Utility page expressly labels FY 2025-26; current 2026-27 entitlement not established.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "la-topup",
+      "title": "Ladakh residential solar top-up",
+      "state_id": "ladakh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "la-topup"
+      ],
+      "benefit": {
+        "headline": "UT support up to ₹50,000",
+        "basis": "₹20,000/kWp first 2 kWp, ₹10,000/kWp next 1; no additional grant beyond 3 kWp."
+      },
+      "eligibility": [
+        "Eligible residential solar installation under PM Surya Ghar; LPDD approval and technical checks."
+      ],
+      "exclusions": [],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "UT cap ₹50,000 is additional to special-category central CFA ₹85,800; combined ₹1,35,800 already contains both grants.",
+      "application": {
+        "method": "Register on the national portal and confirm sanction with LPDD.",
+        "url": "https://www.pmsuryaghar.gov.in/"
+      }
+    },
+    {
+      "id": "la-tourism",
+      "title": "Ladakh tourism industry electricity-tariff concession",
+      "state_id": "ladakh",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "industrial_incentive",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "la-tourism"
+      ],
+      "benefit": {
+        "headline": "Eligible tourism units can use industrial tariff",
+        "basis": "Source contrasts ₹4.10/unit industrial with ₹5.49/unit commercial."
+      },
+      "eligibility": [
+        "Eligible hotel, guest house, resort or homestay; industry-status certification and utility tariff migration required."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-06-01",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "Alternative tariff classification, not a second deduction from the industrial rate.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "dl-topup",
+      "title": "Delhi residential rooftop solar top-up",
+      "state_id": "delhi",
+      "scope": "state",
+      "discom_ids": [],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "dl-topup"
+      ],
+      "benefit": {
+        "headline": "₹10,000/kW, capped at ₹30,000",
+        "basis": "Amended state capital grant paid through DBT."
+      },
+      "eligibility": [
+        "Residential rooftop installation; verified consumer details on Delhi Solar Portal."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-07-10",
+      "effective_until": null,
+      "policy_status": "scheme_reference",
+      "validity_note": "Official reference checked on 12 October 2026; current sanction, eligibility and later amendments require confirmation.",
+      "stacking_note": "State top-up is additional to PM Surya Ghar CFA; do not duplicate either grant.",
+      "application": {
+        "method": "Register and verify details with the Delhi Solar Portal / EE&REM Centre.",
+        "url": "https://solar.delhi.gov.in/"
+      }
+    },
+    {
+      "id": "cg-prepaid",
+      "title": "CSPDCL LV prepaid smart-meter rebate",
+      "state_id": "chhattisgarh",
+      "scope": "discom",
+      "discom_ids": [
+        "cspdcl"
+      ],
+      "kind": "prepaid_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "cg-rebates"
+      ],
+      "benefit": {
+        "headline": "1% of energy charges",
+        "basis": "FPPAS excluded."
+      },
+      "eligibility": [
+        "LV supply with smart meter, billed in prepaid mode."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026-27 schedule applies from 1 July 2026; exact billing eligibility and later amendments still require review.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      }
+    },
+    {
+      "id": "cg-loadfactor",
+      "title": "CSPDCL HV-4 load-factor rebate",
+      "state_id": "chhattisgarh",
+      "scope": "discom",
+      "discom_ids": [
+        "cspdcl"
+      ],
+      "kind": "load_factor_rebate",
+      "beneficiaries": [
+        "industrial",
+        "category_specific"
+      ],
+      "source_ids": [
+        "cg-rebates"
+      ],
+      "benefit": {
+        "headline": "1%–25% of eligible billed energy charges",
+        "basis": "Floor monthly load factor to integer; 51% gives 1%, ≥75% gives 25%."
+      },
+      "eligibility": [
+        "HV-4 category; no rebate at ≤50.99% load factor; flat 30 monthly non-supply hours in calculation.",
+        "FPPAS and excess-demand corresponding energy excluded."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-07-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "FY 2026-27 schedule applies from 1 July 2026; exact billing eligibility and later amendments still require review.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Confirm the operative scheme and claim procedure with the relevant department and electricity utility."
+      },
+      "tariff_category_codes": [
+        "HV-4"
+      ]
+    },
+    {
+      "id": "mh-smart",
+      "title": "MSEDCL SMART residential rooftop solar top-up",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": [
+        "msedcl"
+      ],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "mh-smart"
+      ],
+      "benefit": {
+        "headline": "State share: BPL 35%; general 20%; SC/ST 30%",
+        "basis": "1 kW installation; GR illustration at ₹50,000 benchmark: state ₹17,500 / ₹10,000 / ₹15,000."
+      },
+      "eligibility": [
+        "Eligible single-phase BPL/economically weaker household; no monthly use above 100 units in Oct 2024–Sep 2025.",
+        "Valid connection, no arrears or previous rooftop grant; national registration and technical feasibility.",
+        "BPL priority; other eligible households first come, first served; scheme quotas apply."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-10-06",
+      "effective_until": "2027-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "GR dated 6 October 2025; duration through March 2027. Confirm quota availability, tender cost and later amendments.",
+      "stacking_note": "GR pairs state share with central ₹30,000 for 1 kW; illustrated customer balance ₹2,500 / ₹10,000 / ₹5,000. Do not add central support twice.",
+      "application": {
+        "method": "National solar registration and MSEDCL selection / technical verification.",
+        "url": "https://portal.mahadiscom.in/ismart/index_mr.php"
+      }
+    },
+    {
+      "id": "an-topup",
+      "title": "Andaman & Nicobar residential solar top-up",
+      "state_id": "andaman-nicobar",
+      "scope": "discom",
+      "discom_ids": [
+        "an-electricity"
+      ],
+      "kind": "rooftop_solar",
+      "beneficiaries": [
+        "residential"
+      ],
+      "source_ids": [
+        "an-topup"
+      ],
+      "benefit": {
+        "headline": "UT subsidy up to ₹1,17,000 for 3 kWp",
+        "basis": "Up to ₹45,000/kWp first 2 kWp; up to ₹27,000/kWp next 1. Actual UT share depends on vendor cost."
+      },
+      "eligibility": [
+        "Residential PM Surya Ghar installation and successful commissioning.",
+        "Minimum consumer share ₹20,000/kWp first 2 kWp and ₹27,000/kWp next 1; consumer also pays cost beyond subsidy caps.",
+        "For fractional capacity, grant follows admissible proportional UT share."
+      ],
+      "exclusions": [
+        "No additional UT subsidy for capacity above 3 kWp."
+      ],
+      "effective_from": null,
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Notification covers projects implemented under the scheme; operative cut-off and later amendments require confirmation.",
+      "stacking_note": "UT contribution is calculated after central CFA and minimum consumer contribution. Combined headline support is not a fixed payout; do not duplicate central CFA.",
+      "application": {
+        "method": "Apply through the national portal; assistance transfers to the applicant bank account after commissioning. NRSE Division is the nodal office.",
+        "url": "https://www.pmsuryaghar.gov.in/"
+      }
+    },
+    {
+      "id": "lak-advance",
+      "title": "Lakshadweep advance-payment credit",
+      "state_id": "lakshadweep",
+      "scope": "discom",
+      "discom_ids": [
+        "led"
+      ],
+      "kind": "advance_payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "lak-myt"
+      ],
+      "benefit": {
+        "headline": "1% per month on eligible remaining advance",
+        "basis": "Reducing month-end balance, excluding security deposit."
+      },
+      "eligibility": [
+        "Advance against future electricity bills; credit in subsequent monthly bills."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-10-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Interest on eligible advance, not a 1% deduction from every bill or a prepaid-meter rebate.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "lak-voltage",
+      "title": "Lakshadweep HT voltage rebate",
+      "state_id": "lakshadweep",
+      "scope": "discom",
+      "discom_ids": [
+        "led"
+      ],
+      "kind": "voltage_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "lak-myt"
+      ],
+      "benefit": {
+        "headline": "3% of energy charges",
+        "basis": "Eligible source voltage and contracted demand."
+      },
+      "eligibility": [
+        "HT service above 100 kVA at 33 kV; EHT above 5,000 kVA at 220 kV."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-10-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "chd-advance",
+      "title": "Chandigarh CPDL advance-payment credit",
+      "state_id": "chandigarh",
+      "scope": "discom",
+      "discom_ids": [
+        "cpdl"
+      ],
+      "kind": "advance_payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "chd-myt"
+      ],
+      "benefit": {
+        "headline": "1% per month on eligible remaining advance",
+        "basis": "Reducing month-end balance, excluding security deposit."
+      },
+      "eligibility": [
+        "Advance against future electricity bills; credit in subsequent monthly bills."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-11-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Interest on eligible advance, not a 1% deduction from every bill or a prepaid-meter rebate.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "chd-voltage",
+      "title": "Chandigarh CPDL HT voltage rebate",
+      "state_id": "chandigarh",
+      "scope": "discom",
+      "discom_ids": [
+        "cpdl"
+      ],
+      "kind": "voltage_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "chd-myt"
+      ],
+      "benefit": {
+        "headline": "3% of energy charges",
+        "basis": "Eligible source voltage and contracted demand."
+      },
+      "eligibility": [
+        "HT service above 100 kVA at 33 kV; EHT above 5,000 kVA at 220 kV."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-11-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "dnh-advance",
+      "title": "DNH & DD advance-payment credit",
+      "state_id": "dadra-nagar-haveli-daman-diu",
+      "scope": "discom",
+      "discom_ids": [
+        "dnhddpdcl"
+      ],
+      "kind": "advance_payment_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "dnh-myt"
+      ],
+      "benefit": {
+        "headline": "1% per month on eligible remaining advance",
+        "basis": "Reducing month-end balance, excluding security deposit."
+      },
+      "eligibility": [
+        "Advance against future electricity bills; credit in subsequent monthly bills."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-10-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Interest on eligible advance, not a 1% deduction from every bill or a prepaid-meter rebate.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "dnh-voltage",
+      "title": "DNH & DD HT voltage rebate",
+      "state_id": "dadra-nagar-haveli-daman-diu",
+      "scope": "discom",
+      "discom_ids": [
+        "dnhddpdcl"
+      ],
+      "kind": "voltage_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "dnh-myt"
+      ],
+      "benefit": {
+        "headline": "3% of energy charges",
+        "basis": "Eligible source voltage and contracted demand."
+      },
+      "eligibility": [
+        "HT service above 100 kVA, supplied at 33 kV."
+      ],
+      "exclusions": [],
+      "effective_from": "2025-10-01",
+      "effective_until": "2030-03-31",
+      "policy_status": "operative_reference",
+      "validity_note": "MYT control period through FY 2029-30; check subsequent orders and utility bill treatment.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "mn-prepaid",
+      "title": "MSPDCL prepaid advance-payment rebate",
+      "state_id": "manipur",
+      "scope": "discom",
+      "discom_ids": [
+        "mspdcl"
+      ],
+      "kind": "prepaid_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "mn-tariff",
+        "mn-corrigendum"
+      ],
+      "benefit": {
+        "headline": "1% on applicable tariff rate",
+        "basis": "Advance energy-bill payment."
+      },
+      "eligibility": [
+        "Prepaid energy meter required."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-05-01",
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Effective until the next tariff order; recheck later amendments.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "mn-voltage",
+      "title": "MSPDCL higher-voltage rebate",
+      "state_id": "manipur",
+      "scope": "discom",
+      "discom_ids": [
+        "mspdcl"
+      ],
+      "kind": "voltage_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "mn-tariff",
+        "mn-corrigendum"
+      ],
+      "benefit": {
+        "headline": "5% on energy and fixed-charge rates",
+        "basis": "Higher supply voltage against the load-based base voltage."
+      },
+      "eligibility": [
+        "Contracted load ≤50 kW, supplied at HV/EHV; verify Supply Code base voltage."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-05-01",
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Effective until the next tariff order; recheck later amendments.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    },
+    {
+      "id": "mn-powerfactor",
+      "title": "MSPDCL power-factor incentive",
+      "state_id": "manipur",
+      "scope": "discom",
+      "discom_ids": [
+        "mspdcl"
+      ],
+      "kind": "power_factor_rebate",
+      "beneficiaries": [
+        "category_specific"
+      ],
+      "source_ids": [
+        "mn-tariff",
+        "mn-corrigendum"
+      ],
+      "benefit": {
+        "headline": "1% of energy charges per percentage point above 95%",
+        "basis": "Monthly average power factor, up to unity."
+      },
+      "eligibility": [
+        "Recorded monthly average power factor >95%; utility confirmation required."
+      ],
+      "exclusions": [],
+      "effective_from": "2026-05-01",
+      "effective_until": null,
+      "policy_status": "operative_reference",
+      "validity_note": "Effective until the next tariff order; recheck later amendments.",
+      "stacking_note": "Do not combine benefits unless the operative orders permit it.",
+      "application": {
+        "method": "Ask the electricity utility to verify the eligible bill component and credit."
+      }
+    }
+  ],
+  "updated_on": "2026-10-17"
+}

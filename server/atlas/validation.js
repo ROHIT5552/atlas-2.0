@@ -174,8 +174,10 @@ const digest = (value) =>
   createHash("sha256")
     .update(JSON.stringify(stable(value)))
     .digest("hex");
-const round = (n, digits = 2) =>
-  Math.round((n + Number.EPSILON) * 10 ** digits) / 10 ** digits;
+const round = (n, digits = 2) => {
+  const result = Math.round((n + Number.EPSILON) * 10 ** digits) / 10 ** digits;
+  return Object.is(result, -0) ? 0 : result;
+};
 function text(value, name, max = 500) {
   if (typeof value !== "string" || !value.trim() || value.length > max)
     throw new AtlasError(
