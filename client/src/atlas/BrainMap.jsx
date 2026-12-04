@@ -15,11 +15,15 @@ import {
   Files,
   GitBranch,
   ListTree,
+  MapPin,
+  Maximize2,
+  RotateCcw,
+  ShieldCheck,
 } from "lucide-react";
 import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
 import { Empty, Field, Loading, Notice } from "./Common";
-import { label } from "./format";
+import { fmt, label } from "./format";
 import { pageHref } from "./routes";
 import {
   MAP_POSITIONS,
@@ -40,6 +44,15 @@ const ICONS = {
   "open-access": Cable,
   settlement: ArrowLeftRight,
   losses: Network,
+};
+
+const COVERAGE_VISUALS = {
+  tariff_category_families: { Icon: BookOpen, tone: "blue" },
+  tod_profiles: { Icon: Clock3, tone: "aqua" },
+  benefit_references: { Icon: BadgePercent, tone: "gold" },
+  settlement_provisions: { Icon: ArrowLeftRight, tone: "lavender" },
+  numeric_loss_rates: { Icon: Network, tone: "blue" },
+  active_published_packages: { Icon: ShieldCheck, tone: "green" },
 };
 function readView() {
   const p = new URLSearchParams(location.search);
@@ -86,12 +99,12 @@ function TopicButton({ node, selected, matches, onSelect }) {
         <strong>{node.title}</strong>
       </span>
       <span className="atlas-brain-node-count">
-        <b>{node.count || "—"}</b>{" "}
+        <b>{node.count ? fmt(node.count) : "—"}</b>{" "}
         {node.count ? node.metric : "Extract missing"}
       </span>
       <small>
         {node.published_package_count
-          ? `${node.published_package_count} published context(s)`
+          ? `${fmt(node.published_package_count)} published context(s)`
           : node.count
             ? "Research · review pending"
             : "Source review needed"}
@@ -114,7 +127,13 @@ function CoverageMatrix({ data, selectedState, choose }) {
     >
       <div className="atlas-section-heading">
         <h2>Evidence across India</h2>
-        <span>{data.coverage.length} states & Union Territories</span>
+        <span className="atlas-inline-stat" data-tone="blue">
+          <MapPin size={15} className="atlas-tone-icon" aria-hidden="true" />
+          <span>
+            <strong>{fmt(data.coverage.length)}</strong> states &amp; Union
+            Territories
+          </span>
+        </span>
       </div>
       <p>
         See where Atlas has recorded evidence. Counts describe extraction, not
@@ -124,24 +143,36 @@ function CoverageMatrix({ data, selectedState, choose }) {
         className="atlas-brain-bars"
         aria-label="Jurisdictions with recorded evidence by topic"
       >
-        <figcaption>
-          Jurisdictions with recorded evidence · out of {data.coverage.length}
-        </figcaption>
-        {coverageSummary(data.coverage).map((item) => (
-          <div className="atlas-brain-bar-row" key={item.key}>
-            <span>{item.title}</span>
-            <span className="atlas-brain-bar-track" aria-hidden="true">
-              <i
-                style={{
-                  width: `${item.total ? (item.jurisdictions / item.total) * 100 : 0}%`,
-                }}
-              />
-            </span>
-            <strong>
-              {item.jurisdictions} / {item.total}
-            </strong>
-          </div>
-        ))}
+        <figcaption>Jurisdictions with recorded evidence</figcaption>
+        {coverageSummary(data.coverage).map((item) => {
+          const { Icon, tone } = COVERAGE_VISUALS[item.key];
+          return (
+            <div
+              className="atlas-brain-bar-row"
+              key={item.key}
+              data-tone={tone}
+            >
+              <span className="atlas-brain-bar-label">
+                <Icon
+                  size={15}
+                  className="atlas-tone-icon"
+                  aria-hidden="true"
+                />
+                {item.title}
+              </span>
+              <span className="atlas-brain-bar-track" aria-hidden="true">
+                <i
+                  style={{
+                    width: `${item.total ? (item.jurisdictions / item.total) * 100 : 0}%`,
+                  }}
+                />
+              </span>
+              <strong>
+                {fmt(item.jurisdictions)} / {fmt(item.total)}
+              </strong>
+            </div>
+          );
+        })}
       </figure>
       <div className="atlas-brain-matrix-controls">
         <Field name="Find a state or regulator in the matrix">
@@ -199,7 +230,7 @@ function CoverageMatrix({ data, selectedState, choose }) {
                         title={cell.text}
                         aria-label={`${row.name}, ${column.title}: ${cell.text}. Explore this topic.`}
                       >
-                        {cell.count > 0 ? cell.count : "—"}
+                        {cell.count > 0 ? fmt(cell.count) : "—"}
                       </button>
                     </td>
                   );
@@ -340,16 +371,6 @@ export default function BrainMap({
               ))}
           </select>
         </Field>
-        <Field name="Map assessment date">
-          <input
-            type="date"
-            required
-            value={context.assessment_date}
-            onChange={(e) =>
-              onContextChange({ assessment_date: e.target.value })
-            }
-          />
-        </Field>
       </div>
       <div className="atlas-brain-toolbar">
         <div
@@ -368,10 +389,12 @@ export default function BrainMap({
             aria-pressed={view.panel === "coverage"}
             onClick={() => updateView({ panel: "coverage" })}
           >
+            <MapPin size={16} aria-hidden="true" />
             State coverage
           </button>
         </div>
         <button
+          className="atlas-button-action atlas-button-light"
           disabled={!data || busy || !!error}
           onClick={() =>
             download(
@@ -387,7 +410,12 @@ export default function BrainMap({
       {error ? (
         <>
           <Notice error>{error}</Notice>
-          <button onClick={retry}>Retry map</button>
+          <button
+            className="atlas-button-action atlas-button-light"
+            onClick={retry}
+          >
+            <RotateCcw size={15} aria-hidden="true" /> Retry map
+          </button>
         </>
       ) : busy ? (
         <div className="atlas-brain-loading">
@@ -444,7 +472,10 @@ export default function BrainMap({
                         <ListTree size={15} aria-hidden="true" />
                         Outline
                       </button>
-                      <button onClick={showMap}>View whole map</button>
+                      <button onClick={showMap}>
+                        <Maximize2 size={15} aria-hidden="true" /> View whole
+                        map
+                      </button>
                     </div>
                   </div>
                   <div className="atlas-brain-search">
@@ -463,8 +494,8 @@ export default function BrainMap({
                     />
                     <span role="status">
                       {search
-                        ? `${matches.length} matching topics`
-                        : "8 connected topics"}
+                        ? `${fmt(matches.length)} matching topics`
+                        : `${fmt(data.nodes.length)} connected topics`}
                     </span>
                   </div>
                   <div
@@ -502,7 +533,7 @@ export default function BrainMap({
                           "All recorded utilities"}
                       </span>
                       <small>
-                        {data.summary.active_published_packages} published
+                        {fmt(data.summary.active_published_packages)} published
                         contexts
                       </small>
                     </div>
@@ -539,7 +570,10 @@ export default function BrainMap({
                         <h2 id="atlas-brain-topic-title">{node.title}</h2>
                         <p>{node.summary}</p>
                       </div>
-                      <button className="link" onClick={showMap}>
+                      <button
+                        className="atlas-button-action atlas-button-light"
+                        onClick={showMap}
+                      >
                         <ArrowUp size={15} aria-hidden="true" />
                         Back to map
                       </button>
@@ -547,7 +581,7 @@ export default function BrainMap({
                     <div className="atlas-brain-inspector-meta">
                       <strong>
                         {node.count
-                          ? `${node.count} ${node.metric}`
+                          ? `${fmt(node.count)} ${node.metric}`
                           : "Extract not available"}
                       </strong>
                       <span>{node.scope}</span>
@@ -566,13 +600,13 @@ export default function BrainMap({
                         </ul>
                         {node.published_package_count > 0 && (
                           <Notice>
-                            {node.published_package_count} published context(s)
-                            exist. Confirm the exact category, voltage, route
-                            and scope in the workspace.
+                            {fmt(node.published_package_count)} published
+                            context(s) exist. Confirm the exact category,
+                            voltage, route and scope in the workspace.
                           </Notice>
                         )}
                         <a
-                          className="atlas-brain-open"
+                          className="atlas-brain-open primary atlas-button-action"
                           href={pageHref(node.id, context, location.search)}
                           onClick={(e) => goToTopic(e, node.id)}
                         >
@@ -622,13 +656,13 @@ export default function BrainMap({
                         )}
                         {node.count > node.records.length && (
                           <p className="atlas-coverage-note">
-                            Showing {node.records.length} preview records. Open
-                            the library for the full selection.
+                            Showing {fmt(node.records.length)} preview records.
+                            Open the library for the full selection.
                           </p>
                         )}
                         <details className="atlas-details">
                           <summary>
-                            {node.sources.length} linked official sources
+                            {fmt(node.sources.length)} linked official sources
                           </summary>
                           {node.sources.length ? (
                             <ul className="atlas-brain-sources">

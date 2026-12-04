@@ -7,7 +7,8 @@
 }
 
 .atlas-law-results-bar,
-.atlas-law-actions {
+.atlas-law-actions,
+.atlas-law-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -18,9 +19,10 @@
   justify-content: space-between;
 }
 
-.atlas-app .atlas-law-results-bar p,
+.atlas-law-summary,
 .atlas-app .atlas-law-note {
   margin-block: 0;
+  color: var(--atlas-muted);
   font-size: 13px;
 }
 

@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Download,
+  FileCheck2,
+  Files,
+  Network,
+  RotateCw,
+  Waypoints,
+} from "lucide-react";
 import { request, download, query } from "../services/atlas";
 import { Field, Notice, Badge, Loading } from "./Common";
-import { label } from "./format";
+import { fmt, label } from "./format";
+import MetricCards from "./MetricCards";
 import NetworkLosses from "./NetworkLosses";
 import EnergySettlement from "./EnergySettlement";
 import SettlementRulebook from "./SettlementRulebook";
@@ -124,12 +134,19 @@ export default function OpenAccess({
             <Notice error>{error}</Notice>
             {day && (
               <button
+                className="atlas-button-action"
+                data-tone="blue"
                 type="button"
                 onClick={() => {
                   setReply((previous) => ({ directory: previous?.directory }));
                   setAttempt((value) => value + 1);
                 }}
               >
+                <RotateCw
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
                 Retry findings
               </button>
             )}
@@ -192,6 +209,8 @@ function SettlementResearch({ state, data, context, onContextChange }) {
             combined rulebook includes newer extracts and conditional branches.
           </p>
           <button
+            className="atlas-button-action"
+            data-tone="aqua"
             type="button"
             onClick={() =>
               download(
@@ -206,6 +225,11 @@ function SettlementResearch({ state, data, context, onContextChange }) {
               )
             }
           >
+            <Download
+              className="atlas-tone-icon"
+              size={16}
+              aria-hidden="true"
+            />
             Export clause inventory
           </button>
           <SettlementFindings state={state} />
@@ -231,13 +255,27 @@ function NetworkLossCoverage({ state, data }) {
       />
       <section className="atlas-card" aria-label="State network loss coverage">
         <h2>Loss allowances in {state.name}</h2>
-        <p>
-          {count
-            ? `${count} ${count === 1 ? "allowance extracted" : "allowances extracted"} from official orders. Independent route review is pending.`
-            : "Numeric loss allowances still need to be extracted."}{" "}
-          {state.published_network_packages} reviewed network packages apply on{" "}
-          {data.assessment_date}.
-        </p>
+        <MetricCards
+          label="Network loss evidence"
+          metrics={[
+            {
+              label: "Loss allowances from official orders",
+              value: fmt(count),
+              detail: count
+                ? "Independent route review pending"
+                : "Numeric allowances still need extraction",
+              icon: Waypoints,
+              tone: "gold",
+            },
+            {
+              label: "Reviewed network packages",
+              value: fmt(state.published_network_packages),
+              detail: `Applicable on ${data.assessment_date}`,
+              icon: Network,
+              tone: "aqua",
+            },
+          ]}
+        />
         <LossFindings rows={state.official_recheck.loss_schedules} />
       </section>
       <NetworkLosses
@@ -296,11 +334,18 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
               Official sources
             </h2>
             <button
+              className="atlas-button-action"
+              data-tone="aqua"
               type="button"
               onClick={() =>
                 download(`atlas-open-access-review-${data.as_of}.json`, data)
               }
             >
+              <Download
+                className="atlas-tone-icon"
+                size={16}
+                aria-hidden="true"
+              />
               Export review
             </button>
           </div>
@@ -309,6 +354,23 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
             {rechecked.length > 0 &&
               ` Clauses rechecked ${state.official_recheck.checked_on}.`}
           </p>
+          <MetricCards
+            label="Official open-access evidence"
+            metrics={[
+              {
+                label: "Source references",
+                value: fmt(state.sources.length),
+                icon: Files,
+                tone: "blue",
+              },
+              {
+                label: "Rechecked access findings",
+                value: fmt(rechecked.length),
+                icon: FileCheck2,
+                tone: "lavender",
+              },
+            ]}
+          />
           <ul className="atlas-oa-sources">
             {state.sources.map((source) => (
               <li key={source.url}>
@@ -403,11 +465,18 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
                     </td>
                     <td>
                       <button
+                        className="atlas-button-action"
+                        data-tone="aqua"
                         type="button"
                         onClick={() => showState(entry.id)}
                         aria-label={`Show open-access findings for ${entry.name}`}
                       >
                         View findings
+                        <ArrowUpRight
+                          className="atlas-tone-icon"
+                          size={14}
+                          aria-hidden="true"
+                        />
                       </button>
                     </td>
                   </tr>

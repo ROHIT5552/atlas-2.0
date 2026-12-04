@@ -114,10 +114,7 @@ export default function Library({
           onContextChange={onContextChange}
         />
       ) : section === "central-laws" ? (
-        <CentralLaws
-          assessmentDate={context.assessment_date}
-          onDateChange={(day) => onContextChange({ assessment_date: day })}
-        />
+        <CentralLaws assessmentDate={context.assessment_date} />
       ) : section === "regulations" ? (
         <section
           className="atlas-card atlas-record-catalogue"

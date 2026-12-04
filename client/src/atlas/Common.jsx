@@ -1,4 +1,11 @@
 import React from "react";
+import {
+  CheckCircle2,
+  CircleDashed,
+  FileClock,
+  FlaskConical,
+  ShieldAlert,
+} from "lucide-react";
 import { label, fmt } from "./format";
 export function Notice({ children, error = false }) {
   return children ? (
@@ -23,11 +30,28 @@ export function Field({ name, children, hint }) {
     </div>
   );
 }
+const BADGE_STYLES = {
+  resolved: [CheckCircle2, "green"],
+  published: [CheckCircle2, "green"],
+  reviewed: [CheckCircle2, "green"],
+  evidence_found: [FileClock, "blue"],
+  extracted: [FileClock, "blue"],
+  pending: [FileClock, "gold"],
+  pending_review: [FileClock, "gold"],
+  pending_independent_review: [FileClock, "gold"],
+  draft: [FileClock, "gold"],
+  example: [FlaskConical, "lavender"],
+  unverified: [ShieldAlert, "gold"],
+  withheld: [ShieldAlert, "gold"],
+};
+
 export function Badge({ status }) {
+  const [Icon, tone] = Object.hasOwn(BADGE_STYLES, status)
+    ? BADGE_STYLES[status]
+    : [CircleDashed, "muted"];
   return (
-    <span
-      className={`atlas-badge ${["resolved", "published", "reviewed", "evidence_found"].includes(status) ? "approved" : ""}`}
-    >
+    <span className="atlas-badge" data-tone={tone}>
+      <Icon size={13} aria-hidden="true" />
       {label(status || "unassessed")}
     </span>
   );

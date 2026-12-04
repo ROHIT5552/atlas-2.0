@@ -24,6 +24,7 @@ import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
 import { Empty, Field, Notice } from "./Common";
 import AtlasMap from "./AtlasMap";
+import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
 import { coverageSummary } from "./brain-map-data";
 import { pageHref } from "./routes";
@@ -402,28 +403,16 @@ function LibraryMetrics({ bootstrap, overview, loading }) {
     },
   ];
   return (
-    <section
+    <MetricCards
       className="atlas-library-metrics"
-      aria-label="Library at a glance"
-      aria-busy={loading}
-    >
-      <dl>
-        {metrics.map(({ label, value, detail, Icon, tone }) => (
-          <div className="atlas-library-metric" data-tone={tone} key={label}>
-            <dt>
-              {label}
-              <Icon size={16} aria-hidden="true" />
-            </dt>
-            <dd>
-              <strong>
-                {typeof value === "number" ? fmt(value) : (value ?? "—")}
-              </strong>
-              <small>{detail}</small>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+      label="Library at a glance"
+      busy={loading}
+      metrics={metrics.map(({ Icon: icon, value, ...item }) => ({
+        ...item,
+        icon,
+        value: typeof value === "number" ? fmt(value) : value,
+      }))}
+    />
   );
 }
 
@@ -439,7 +428,7 @@ function OverviewMetric({
 }) {
   return (
     <button
-      className="atlas-reg-metric"
+      className="atlas-reg-metric atlas-metric-card"
       data-tone={tone}
       onClick={onClick}
       disabled={disabled}
@@ -541,7 +530,7 @@ export default function RegulatoryOverview({
             page="workspace"
             context={context}
             navigate={navigate}
-            className="atlas-overview-pill is-primary"
+            className="atlas-button-action primary"
           >
             <Compass size={17} aria-hidden="true" /> Regulatory Explorer
           </JumpLink>
@@ -549,7 +538,7 @@ export default function RegulatoryOverview({
             page="settlement"
             context={context}
             navigate={navigate}
-            className="atlas-overview-pill is-light"
+            className="atlas-button-action atlas-button-action-light"
           >
             <ArrowLeftRight size={17} aria-hidden="true" /> Energy Settlement
           </JumpLink>
@@ -558,7 +547,7 @@ export default function RegulatoryOverview({
             context={context}
             navigate={navigate}
             viewParams={{ map_panel: "coverage" }}
-            className="atlas-overview-pill"
+            className="atlas-button-action"
           >
             <GitCompareArrows size={16} aria-hidden="true" /> Compare
             Jurisdictions
@@ -809,7 +798,7 @@ export default function RegulatoryOverview({
                 value={registry.pending_sources}
                 detail="Pending independent review"
                 icon={FileSearch}
-                tone="amber"
+                tone="gold"
                 disabled={busy}
                 onClick={() => showSources("pending")}
               />

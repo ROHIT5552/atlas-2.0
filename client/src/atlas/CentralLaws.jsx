@@ -1,9 +1,15 @@
 import { useState } from "react";
-import { ChevronRight, Download } from "lucide-react";
+import {
+  ChevronRight,
+  Download,
+  FileClock,
+  Files,
+  RotateCcw,
+} from "lucide-react";
 import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
 import { Badge, Empty, Field, Loading, Notice } from "./Common";
-import { label } from "./format";
+import { fmt, label } from "./format";
 import "./central-laws.css";
 
 const INITIAL_FILTERS = { q: "", topic: "", legal_status: "" };
@@ -32,7 +38,7 @@ const DATE_LABELS = {
     "Historical instrument; current applicability is not established",
 };
 
-export default function CentralLaws({ assessmentDate, onDateChange }) {
+export default function CentralLaws({ assessmentDate }) {
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const { data, error, busy, retry } = useReference("/central-laws", {
     ...filters,
@@ -88,32 +94,41 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
             )}
           </select>
         </Field>
-        <Field name="Assessment date">
-          <input
-            type="date"
-            required
-            value={assessmentDate}
-            onChange={(e) => onDateChange(e.target.value)}
-          />
-        </Field>
       </div>
       <div className="atlas-law-results-bar">
         {data && !busy && !error && (
-          <p role="status">
-            {data.summary.matching_references} of{" "}
-            {data.summary.total_references} references · {data.summary.drafts}{" "}
-            drafts in the register · complete consolidation pending
-          </p>
+          <div className="atlas-law-summary" role="status">
+            <span className="atlas-inline-stat" data-tone="blue">
+              <Files className="atlas-tone-icon" size={15} aria-hidden="true" />
+              <span>
+                <strong>{fmt(data.summary.matching_references)}</strong> of{" "}
+                {fmt(data.summary.total_references)} references
+              </span>
+            </span>
+            <span className="atlas-inline-stat" data-tone="gold">
+              <FileClock
+                className="atlas-tone-icon"
+                size={15}
+                aria-hidden="true"
+              />
+              <span>
+                <strong>{fmt(data.summary.drafts)}</strong> drafts in the
+                register
+              </span>
+            </span>
+            <span>Complete consolidation pending</span>
+          </div>
         )}
         <div className="atlas-law-actions">
           <button
-            className="link"
+            className="atlas-button-action atlas-button-light"
             disabled={!Object.values(filters).some(Boolean)}
             onClick={() => setFilters(INITIAL_FILTERS)}
           >
-            Clear filters
+            <RotateCcw size={15} aria-hidden="true" /> Clear filters
           </button>
           <button
+            className="atlas-button-action atlas-button-light"
             disabled={busy || !!error || !data}
             onClick={() => download("atlas-central-law-references.json", data)}
           >
@@ -122,7 +137,14 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
         </div>
       </div>
       <Notice error>{error}</Notice>
-      {error && <button onClick={retry}>Retry legal references</button>}
+      {error && (
+        <button
+          className="atlas-button-action atlas-button-light"
+          onClick={retry}
+        >
+          <RotateCcw size={15} aria-hidden="true" /> Retry legal references
+        </button>
+      )}
       <div aria-busy={busy}>
         <h2 className="atlas-sr-only">Instrument references</h2>
         <p className="atlas-law-note">

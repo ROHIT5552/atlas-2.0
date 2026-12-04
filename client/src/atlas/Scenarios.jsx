@@ -1,4 +1,14 @@
+import {
+  Calculator,
+  Download,
+  IndianRupee,
+  Power,
+  ReceiptText,
+  Scale,
+  Zap,
+} from "lucide-react";
 import { label, fmt } from "./format";
+import MetricCards from "./MetricCards";
 import React, { useState, useRef, useEffect } from "react";
 import { request, download } from "../services/atlas";
 import { Field, Notice, Empty, Badge, Components, Json } from "./Common";
@@ -467,6 +477,7 @@ export default function Scenarios({ context, resolution }) {
           )}
           <div className="atlas-actions">
             <button className="primary" disabled={busy || !canCalculate}>
+              <Calculator size={16} aria-hidden="true" />
               {busy ? "Calculating…" : "Calculate"}
             </button>
           </div>
@@ -488,9 +499,15 @@ export default function Scenarios({ context, resolution }) {
           </h2>
           {result && (
             <button
+              className="atlas-button-action"
               type="button"
               onClick={() => download(`atlas-${kind}-result.json`, result)}
             >
+              <Download
+                size={16}
+                className="atlas-tone-icon"
+                aria-hidden="true"
+              />{" "}
               Export result
             </button>
           )}
@@ -504,10 +521,25 @@ export default function Scenarios({ context, resolution }) {
             ))}
             {kind === "bill" && (
               <>
-                <p>
-                  Calculated total <strong>INR {fmt(result.total_inr)}</strong>{" "}
-                  · Bill difference INR {fmt(result.difference_inr)}
-                </p>
+                <MetricCards
+                  label="Bill calculation totals"
+                  metrics={[
+                    {
+                      label: "Calculated total",
+                      value: fmt(result.total_inr),
+                      detail: "INR",
+                      icon: ReceiptText,
+                      tone: "blue",
+                    },
+                    {
+                      label: "Bill difference",
+                      value: fmt(result.difference_inr),
+                      detail: "INR",
+                      icon: Scale,
+                      tone: "lavender",
+                    },
+                  ]}
+                />
                 <div className="atlas-table-wrap">
                   <table>
                     <thead>
@@ -676,25 +708,32 @@ function SettlementResult({ result }) {
           <LossLedger result={result.network_losses} />
         </details>
       )}
-      <div className="atlas-metrics">
-        <div>
-          <span>Delivered energy</span>
-          <strong>{fmt(result.totals.delivered_kwh)}</strong>
-          <small>kWh after network losses</small>
-        </div>
-        <div>
-          <span>Utility energy</span>
-          <strong>{fmt(result.totals.grid_kwh)}</strong>
-          <small>kWh across all blocks</small>
-        </div>
-        <div>
-          <span>Total assessed cost</span>
-          <strong>{fmt(result.commercial.total_inr)}</strong>
-          <small>
-            INR · {fmt(result.commercial.effective_inr_kwh)} per kWh
-          </small>
-        </div>
-      </div>
+      <MetricCards
+        label="Settlement totals"
+        metrics={[
+          {
+            label: "Delivered energy",
+            value: fmt(result.totals.delivered_kwh),
+            detail: "kWh after network losses",
+            icon: Zap,
+            tone: "aqua",
+          },
+          {
+            label: "Utility energy",
+            value: fmt(result.totals.grid_kwh),
+            detail: "kWh across all blocks",
+            icon: Power,
+            tone: "blue",
+          },
+          {
+            label: "Total assessed cost",
+            value: fmt(result.commercial.total_inr),
+            detail: `INR · ${fmt(result.commercial.effective_inr_kwh)} per kWh`,
+            icon: IndianRupee,
+            tone: "gold",
+          },
+        ]}
+      />
       <p>
         Load reconciliation error: {result.reconciliation_error_kwh} kWh.
         Closing bank: {fmt(result.totals.closing_bank_kwh)} kWh.

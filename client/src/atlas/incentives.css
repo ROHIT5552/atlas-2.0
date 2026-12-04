@@ -92,7 +92,7 @@
   font-size: 13px;
 }
 .atlas-benefit-amount {
-  color: #84ded0;
+  color: var(--atlas-accent);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.45;
@@ -102,7 +102,7 @@
 }
 .atlas-benefit-record .atlas-benefit-validity {
   font-size: 13px;
-  color: #e3c77f;
+  color: var(--atlas-warning, #e3c77f);
   margin-block: 3px;
 }
 .atlas-benefit-record .proposal {
@@ -139,7 +139,7 @@
   font-variant-numeric: tabular-nums;
 }
 .atlas-benefit-slots span {
-  color: #84ded0;
+  color: var(--atlas-accent);
 }
 .atlas-benefit-slots strong {
   display: block;

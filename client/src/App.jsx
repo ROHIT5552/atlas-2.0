@@ -1,6 +1,19 @@
 import { label, fmt } from "./atlas/format";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, LogOut, Download, LockKeyhole } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Boxes,
+  Calculator,
+  Download,
+  FileSearch,
+  Files,
+  GitCompareArrows,
+  LockKeyhole,
+  LogIn,
+  LogOut,
+  PackageCheck,
+} from "lucide-react";
 import { request, query, download } from "./services/atlas";
 import {
   Field,
@@ -40,6 +53,8 @@ const ChangeRegister = lazy(() =>
 );
 import "./atlas/atlas.css";
 import "./atlas/workbench.css";
+import "./atlas/visual-system.css";
+import MetricCards from "./atlas/MetricCards";
 
 const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
@@ -50,13 +65,27 @@ const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
 const today = () => assessmentDateFormat.format(new Date());
 
 const ASSESSMENT_PAGES = ["workspace", "scenarios"];
-const SHARED_DATE_PAGES = ["open-access", "settlement", "losses", "coverage"];
+const SHARED_DATE_PAGES = [
+  "open-access",
+  "settlement",
+  "losses",
+  "coverage",
+  "tod",
+  "incentives",
+  "central-laws",
+  "brain-map",
+];
 
 const WORKSPACE_TOOLS = [
-  { id: "saved", label: "Saved assessments" },
-  { id: "timeline", label: "Tariff timeline" },
-  { id: "evidence", label: "Find evidence" },
-  { id: "contracts", label: "App contracts" },
+  { id: "saved", label: "Saved assessments", Icon: Files, tone: "blue" },
+  { id: "timeline", label: "Tariff timeline", Icon: BookOpen, tone: "gold" },
+  { id: "evidence", label: "Find evidence", Icon: FileSearch, tone: "aqua" },
+  {
+    id: "contracts",
+    label: "App contracts",
+    Icon: PackageCheck,
+    tone: "lavender",
+  },
 ];
 
 const INITIAL = {
@@ -178,6 +207,10 @@ function App() {
     )
       delete next.connection_type;
     navigate(loc.page, next);
+  }
+  function changeAssessmentDate(assessment_date) {
+    const update = needsResolution ? changeContext : changeBrowseContext;
+    update({ assessment_date });
   }
   useEffect(() => {
     if (new URLSearchParams(location.search).get("view") === "library") {
@@ -361,7 +394,13 @@ function App() {
             <LogOut size={17} />
           </button>
         ) : (
-          <button onClick={() => navigate("review")}>Sign in</button>
+          <button
+            className="atlas-button-action"
+            onClick={() => navigate("review")}
+          >
+            <LogIn size={16} className="atlas-tone-icon" aria-hidden="true" />{" "}
+            Sign in
+          </button>
         )}
       </header>
       <div className="atlas-layout">
@@ -395,7 +434,8 @@ function App() {
                         navigate={navigate}
                       />
                     )}
-                    {SHARED_DATE_PAGES.includes(loc.page) && (
+                    {(needsResolution ||
+                      SHARED_DATE_PAGES.includes(loc.page)) && (
                       <div className="atlas-assessment-date">
                         <Field name="Assessment date">
                           <input
@@ -403,18 +443,14 @@ function App() {
                             required
                             value={context.assessment_date}
                             onChange={(event) =>
-                              changeBrowseContext({
-                                assessment_date: event.target.value,
-                              })
+                              changeAssessmentDate(event.target.value)
                             }
                           />
                         </Field>
                         <button
                           className="link"
                           type="button"
-                          onClick={() =>
-                            changeBrowseContext({ assessment_date: today() })
-                          }
+                          onClick={() => changeAssessmentDate(today())}
                         >
                           Today
                         </button>
@@ -497,15 +533,6 @@ function App() {
                         <option key={v.id}>{v.code}</option>
                       ))}
                     </select>
-                  </Field>
-                  <Field name="Assessment date">
-                    <input
-                      type="date"
-                      value={context.assessment_date}
-                      onChange={(e) =>
-                        changeContext({ assessment_date: e.target.value })
-                      }
-                    />
                   </Field>
                   <Field name="Procurement route">
                     <select
@@ -675,7 +702,10 @@ function Coverage({ data, navigate, context, revision }) {
       <section className="atlas-card">
         <div className="atlas-section-heading">
           <h2>Research and examples</h2>
-          <button className="link" onClick={() => navigate("brain-map")}>
+          <button
+            className="atlas-button-action"
+            onClick={() => navigate("brain-map")}
+          >
             Open brain map <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
@@ -790,6 +820,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
           <h2>Applicable definitions</h2>
           {resolution && (
             <button
+              className="atlas-button-action"
               onClick={() => download("atlas-resolution.json", resolution)}
             >
               <Download size={15} />
@@ -813,8 +844,8 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
               <Json value={resolution.rules} />
             </details>
             <div className="atlas-actions">
-              <button onClick={() => navigate("scenarios")}>
-                Use in calculations <ArrowRight size={15} />
+              <button className="primary" onClick={() => navigate("scenarios")}>
+                <Calculator size={15} aria-hidden="true" /> Use in calculations
               </button>
             </div>
           </>
@@ -833,7 +864,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
           role="group"
           aria-label="Assessment tools"
         >
-          {WORKSPACE_TOOLS.map(({ id, label }) => (
+          {WORKSPACE_TOOLS.map(({ id, label, Icon, tone }) => (
             <button
               key={id}
               type="button"
@@ -841,6 +872,12 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
               aria-controls={`atlas-workspace-${id}`}
               onClick={() => setTool(id)}
             >
+              <Icon
+                size={15}
+                className="atlas-tone-icon"
+                data-tone={tone}
+                aria-hidden="true"
+              />
               {label}
             </button>
           ))}
@@ -1045,7 +1082,9 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
               onChange={(e) => setQuestion(e.target.value)}
               placeholder="For example: What is the wheeling charge?"
             />
-            <button disabled={busy || !question.trim()}>Find evidence</button>
+            <button className="primary" disabled={busy || !question.trim()}>
+              <FileSearch size={15} aria-hidden="true" /> Find evidence
+            </button>
           </form>
           {answer?.key === key && (
             <>
@@ -1145,6 +1184,7 @@ function Changes({ refresh }) {
             ))}
           </div>
           <button
+            className="primary"
             disabled={!before || !after}
             onClick={async () => {
               try {
@@ -1156,17 +1196,35 @@ function Changes({ refresh }) {
               }
             }}
           >
-            Compare versions
+            <GitCompareArrows size={16} aria-hidden="true" /> Compare versions
           </button>
         </>
       )}
       {result && (
         <>
-          <p>
-            {result.changes.length} changed components ·{" "}
-            {result.affected_project_ids.length} linked assessments ·{" "}
-            {result.affected_passport_ids.length} passports
-          </p>
+          <MetricCards
+            label="Version change results"
+            metrics={[
+              {
+                label: "Changed components",
+                value: fmt(result.changes.length),
+                icon: Boxes,
+                tone: "gold",
+              },
+              {
+                label: "Linked assessments",
+                value: fmt(result.affected_project_ids.length),
+                icon: Files,
+                tone: "blue",
+              },
+              {
+                label: "Linked passports",
+                value: fmt(result.affected_passport_ids.length),
+                icon: PackageCheck,
+                tone: "lavender",
+              },
+            ]}
+          />
           <div className="atlas-table-wrap">
             <table>
               <thead>

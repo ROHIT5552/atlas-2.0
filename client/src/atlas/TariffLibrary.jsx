@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CalendarRange,
+  Download,
+  ListFilter,
+  RotateCw,
+} from "lucide-react";
 import { request, query, download } from "../services/atlas";
 import { Field, Notice, Loading, Empty, Badge, Json } from "./Common";
-import { label } from "./format";
+import { fmt, label } from "./format";
 import AskAtlas from "./AskAtlas";
 import TodSchedule from "./TodSchedule";
 import "./library-query.css";
@@ -87,7 +94,11 @@ export function TariffCategorySelect({ context, onChange }) {
           ))}
         </select>
       </Field>
-      {error && <button onClick={retry}>Retry categories</button>}
+      {error && (
+        <button className="atlas-button-action" type="button" onClick={retry}>
+          <RotateCw size={15} aria-hidden="true" /> Retry categories
+        </button>
+      )}
     </div>
   );
 }
@@ -288,6 +299,7 @@ export default function TariffLibrary({
           <div className="atlas-library-actions">
             {detail && <Badge status={detail.review_status} />}
             <button
+              className="atlas-button-action atlas-button-light"
               type="button"
               disabled={!detail}
               onClick={() =>
@@ -301,7 +313,7 @@ export default function TariffLibrary({
                 })
               }
             >
-              Export category
+              <Download size={16} aria-hidden="true" /> Export category
             </button>
           </div>
         </div>
@@ -314,7 +326,11 @@ export default function TariffLibrary({
               {w}
             </Notice>
           ))}
-        {error && <button onClick={retry}>Retry tariff schedule</button>}
+        {error && (
+          <button className="atlas-button-action" type="button" onClick={retry}>
+            <RotateCw size={15} aria-hidden="true" /> Retry tariff schedule
+          </button>
+        )}
         {!loading && !error && !detail && (
           <Empty>
             No tariff schedule is recorded for this selection. Source review is
@@ -323,11 +339,28 @@ export default function TariffLibrary({
         )}
         {detail && (
           <div aria-live="polite">
-            <p>
-              {period.effective_from} to{" "}
-              {period.effective_until || "End date not established"} ·{" "}
-              {data.categories.length} categories in this schedule
-            </p>
+            <div className="atlas-library-facts">
+              <span className="atlas-inline-stat" data-tone="blue">
+                <CalendarRange
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
+                {period.effective_from} to{" "}
+                {period.effective_until || "End date not established"}
+              </span>
+              <span className="atlas-inline-stat" data-tone="aqua">
+                <ListFilter
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
+                <span>
+                  <strong>{fmt(data.categories.length)}</strong> categories in
+                  this schedule
+                </span>
+              </span>
+            </div>
             {period.source_type === "example" ? (
               <Notice>
                 Generated example. Codes, values and reference titles are
@@ -407,6 +440,8 @@ export default function TariffLibrary({
                 )}
                 {r.context && (
                   <button
+                    className="atlas-button-action atlas-button-light"
+                    type="button"
                     onClick={() =>
                       navigate("workspace", {
                         ...context,
@@ -420,6 +455,7 @@ export default function TariffLibrary({
                     {period.source_type === "example"
                       ? "Explore this example"
                       : "Use for assessment"}
+                    <ArrowRight size={16} aria-hidden="true" />
                   </button>
                 )}
               </div>

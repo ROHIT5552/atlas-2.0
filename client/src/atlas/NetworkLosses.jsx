@@ -1,8 +1,20 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  Calculator,
+  Download,
+  FlaskConical,
+  Gauge,
+  Minus,
+  PlugZap,
+  Plus,
+  TrendingDown,
+  Zap,
+} from "lucide-react";
 import { request, download } from "../services/atlas";
 import { Field, Notice } from "./Common";
 import { fmt, label } from "./format";
 import { LossWaterfall } from "./Infographics";
+import MetricCards from "./MetricCards";
 
 const networks = [
   "injection-distribution",
@@ -52,15 +64,38 @@ export function LossLedger({ result, collapseBreakdown = false }) {
   );
   return (
     <>
-      <p className="atlas-loss-summary">
-        <strong>{fmt(result.injection_kwh)} kWh injected</strong>
-        <span aria-hidden="true">→</span>
-        <strong>{fmt(result.delivered_kwh)} kWh delivered</strong>
-      </p>
-      <p>
-        {fmt(result.loss_kwh)} kWh deducted ·{" "}
-        {fmt(result.effective_loss_pct, 4)}% effective loss
-      </p>
+      <MetricCards
+        label="Energy delivered and lost"
+        metrics={[
+          {
+            label: "Injected energy",
+            value: fmt(result.injection_kwh),
+            detail: "kWh",
+            icon: Zap,
+            tone: "blue",
+          },
+          {
+            label: "Delivered energy",
+            value: fmt(result.delivered_kwh),
+            detail: "kWh",
+            icon: PlugZap,
+            tone: "green",
+          },
+          {
+            label: "Energy deducted",
+            value: fmt(result.loss_kwh),
+            detail: "kWh",
+            icon: TrendingDown,
+            tone: "gold",
+          },
+          {
+            label: "Effective loss",
+            value: `${fmt(result.effective_loss_pct, 4)}%`,
+            icon: Gauge,
+            tone: "lavender",
+          },
+        ]}
+      />
       <LossWaterfall result={result} />
       {collapseBreakdown ? (
         <details className="atlas-details">
@@ -145,6 +180,7 @@ export default function NetworkLosses({ assessmentDate }) {
           <div className="atlas-section-heading">
             <h2 id="loss-scenario-heading">Trace a network route</h2>
             <button
+              className="atlas-button-action atlas-button-light"
               type="button"
               onClick={() => {
                 invalidate();
@@ -156,6 +192,7 @@ export default function NetworkLosses({ assessmentDate }) {
                 ]);
               }}
             >
+              <FlaskConical size={16} aria-hidden="true" />
               Load an arithmetic example
             </button>
           </div>
@@ -268,6 +305,8 @@ export default function NetworkLosses({ assessmentDate }) {
                 </Field>
               </div>
               <button
+                className="atlas-button-action"
+                data-tone="muted"
                 type="button"
                 disabled={stages.length === 1}
                 onClick={() => {
@@ -275,12 +314,19 @@ export default function NetworkLosses({ assessmentDate }) {
                   setStages((rows) => rows.filter((_, j) => j !== i));
                 }}
               >
+                <Minus
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
                 Remove stage {i + 1}
               </button>
             </fieldset>
           ))}
           <div className="atlas-actions">
             <button
+              className="atlas-button-action"
+              data-tone="aqua"
               type="button"
               disabled={stages.length >= 12}
               onClick={() => {
@@ -288,9 +334,11 @@ export default function NetworkLosses({ assessmentDate }) {
                 setStages((rows) => [...rows, stage("delivery-distribution")]);
               }}
             >
+              <Plus className="atlas-tone-icon" size={16} aria-hidden="true" />
               Add network stage
             </button>
             <button className="primary" type="submit" disabled={busy}>
+              <Calculator size={16} aria-hidden="true" />
               {busy ? "Tracing energy…" : "Calculate network losses"}
             </button>
           </div>
@@ -311,10 +359,18 @@ export default function NetworkLosses({ assessmentDate }) {
             <h3>Network loss result</h3>
             {result && (
               <button
+                className="atlas-button-action"
+                data-tone="aqua"
+                type="button"
                 onClick={() =>
                   download(`atlas-network-loss-scenario-${date}.json`, result)
                 }
               >
+                <Download
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
                 Export loss breakdown
               </button>
             )}

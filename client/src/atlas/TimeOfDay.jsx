@@ -1,8 +1,21 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Calculator,
+  CalendarRange,
+  Clock3,
+  Download,
+  MapPin,
+  ReceiptText,
+  RotateCw,
+  Scale,
+} from "lucide-react";
 import { request, query, download } from "../services/atlas";
 import { Badge, Empty, Field, Notice, Loading } from "./Common";
 import { fmt, signed } from "./format";
 import TodSchedule from "./TodSchedule";
+import MetricCards from "./MetricCards";
 import { revealSection } from "./section-navigation";
 import "./library-query.css";
 
@@ -170,19 +183,7 @@ export default function TimeOfDay({ context, onContextChange }) {
               ))}
             </select>
           </Field>
-          <Field
-            name="Assessment date"
-            hint="Split readings if a bill spans a season or rate change."
-          >
-            <input
-              type="date"
-              required
-              value={day}
-              onChange={(e) => {
-                onContextChange?.({ assessment_date: e.target.value });
-              }}
-            />
-          </Field>
+          <small>Split readings if a bill spans a season or rate change.</small>
           {profiles.length > 1 && (
             <Field name="Connection / rate variant">
               <select
@@ -219,6 +220,7 @@ export default function TimeOfDay({ context, onContextChange }) {
           <div className="atlas-library-actions">
             {profile && <Badge status={profile.review_status} />}
             <button
+              className="atlas-button-action atlas-button-light"
               type="button"
               disabled={!data}
               onClick={() =>
@@ -228,25 +230,38 @@ export default function TimeOfDay({ context, onContextChange }) {
                 })
               }
             >
-              Export state schedules
+              <Download size={16} aria-hidden="true" /> Export state schedules
             </button>
           </div>
         </div>
         {!current && <Loading label="Loading ToD schedules…" />}
         <Notice error>{current?.error}</Notice>
         {current?.error && (
-          <button onClick={() => setAttempt((n) => n + 1)}>
-            Retry schedules
+          <button
+            className="atlas-button-action"
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            <RotateCw size={15} aria-hidden="true" /> Retry schedules
           </button>
         )}
         {jurisdiction && (
           <>
             {profile ? (
               <>
-                <p>
-                  {profile.voltage_scope} · {profile.effective_from} to{" "}
-                  {profile.effective_until}
-                </p>
+                <div className="atlas-library-facts">
+                  <span className="atlas-inline-stat" data-tone="blue">
+                    <CalendarRange
+                      className="atlas-tone-icon"
+                      size={16}
+                      aria-hidden="true"
+                    />
+                    {profile.effective_from} to {profile.effective_until}
+                  </span>
+                  <span className="atlas-inline-stat">
+                    {profile.voltage_scope}
+                  </span>
+                </div>
                 <div id="tod-timeline" tabIndex={-1}>
                   <TodSchedule profile={profile} assessmentDate={day} />
                 </div>
@@ -311,12 +326,27 @@ export default function TimeOfDay({ context, onContextChange }) {
           <details className="atlas-details">
             <summary>National coverage and gaps</summary>
             <p>
-              The directory lists all 36 states and UTs. The {data.as_of}{" "}
-              snapshot has {data.summary.source_category_profiles} profiles
-              across selected categories in{" "}
-              {data.summary.partially_extracted_states} states. Extracted
-              schedules require independent review.
+              The directory lists all 36 states and UTs. Snapshot checked{" "}
+              {data.as_of}. Extracted schedules require independent review.
             </p>
+            <MetricCards
+              className="atlas-library-metric-group"
+              label="Recorded ToD coverage"
+              metrics={[
+                {
+                  label: "Category profiles",
+                  value: fmt(data.summary.source_category_profiles),
+                  icon: Clock3,
+                  tone: "aqua",
+                },
+                {
+                  label: "States with partial coverage",
+                  value: fmt(data.summary.partially_extracted_states),
+                  icon: MapPin,
+                  tone: "blue",
+                },
+              ]}
+            />
             <div
               className="atlas-table-wrap"
               tabIndex={0}
@@ -336,6 +366,8 @@ export default function TimeOfDay({ context, onContextChange }) {
                     <tr key={j.id}>
                       <th scope="row">
                         <button
+                          className="atlas-button-action"
+                          type="button"
                           onClick={() => {
                             onContextChange?.({ state_id: j.id });
                             setCode("");
@@ -343,7 +375,7 @@ export default function TimeOfDay({ context, onContextChange }) {
                             resultHeading.current?.focus();
                           }}
                         >
-                          {j.name}
+                          <MapPin size={14} aria-hidden="true" /> {j.name}
                         </button>
                       </th>
                       <td>
@@ -481,7 +513,8 @@ function TodIllustration({ profile, day }) {
           I have checked the connection and meter conditions above.
         </label>
         <div className="atlas-actions">
-          <button className="primary" disabled={busy}>
+          <button className="primary atlas-button-action" disabled={busy}>
+            <Calculator size={16} aria-hidden="true" />
             {busy ? "Calculating…" : "Calculate ToD effect"}
           </button>
         </div>
@@ -492,29 +525,43 @@ function TodIllustration({ profile, day }) {
           <div className="atlas-section-heading">
             <h3>Energy cost illustration</h3>
             <button
+              className="atlas-button-action atlas-button-light"
+              type="button"
               onClick={() => download("atlas-tod-illustration.json", result)}
             >
-              Export illustration
+              <Download size={16} aria-hidden="true" /> Export illustration
             </button>
           </div>
-          <dl className="atlas-tod-totals">
-            <div>
-              <dt>Surcharge</dt>
-              <dd>+₹{fmt(result.surcharge_inr, 2)}</dd>
-            </div>
-            <div>
-              <dt>Rebate</dt>
-              <dd>−₹{fmt(result.rebate_inr, 2)}</dd>
-            </div>
-            <div>
-              <dt>Net ToD adjustment</dt>
-              <dd>{signed(result.net_adjustment_inr)} INR</dd>
-            </div>
-            <div>
-              <dt>Energy including ToD</dt>
-              <dd>₹{fmt(result.energy_inr, 2)}</dd>
-            </div>
-          </dl>
+          <MetricCards
+            className="atlas-library-metric-group"
+            label="Illustrative energy charges"
+            metrics={[
+              {
+                label: "Surcharge",
+                value: "+₹" + fmt(result.surcharge_inr, 2),
+                icon: ArrowUpRight,
+                tone: "gold",
+              },
+              {
+                label: "Rebate",
+                value: "−₹" + fmt(result.rebate_inr, 2),
+                icon: ArrowDownRight,
+                tone: "green",
+              },
+              {
+                label: "Net ToD adjustment",
+                value: signed(result.net_adjustment_inr) + " INR",
+                icon: Scale,
+                tone: "lavender",
+              },
+              {
+                label: "Energy including ToD",
+                value: "₹" + fmt(result.energy_inr, 2),
+                icon: ReceiptText,
+                tone: "aqua",
+              },
+            ]}
+          />
           <div
             className="atlas-table-wrap"
             tabIndex={0}

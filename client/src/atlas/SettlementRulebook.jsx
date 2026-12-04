@@ -1,7 +1,19 @@
 import { useEffect, useState } from "react";
-import { Download, ArrowRight, BookOpen, AlertCircle } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CircleHelp,
+  Download,
+  FileCheck2,
+  RotateCw,
+  TriangleAlert,
+} from "lucide-react";
 import { request, query, download } from "../services/atlas";
 import { Field, Notice, Loading } from "./Common";
+import { fmt } from "./format";
+import MetricCards from "./MetricCards";
 import "./settlement-rulebook.css";
 
 const statuses = {
@@ -184,10 +196,14 @@ export default function SettlementRulebook({ context, onContextChange }) {
       aria-label="Combined state settlement rulebook"
     >
       <div className="atlas-section-heading">
-        <h2>
-          <BookOpen size={21} aria-hidden="true" /> Settlement rulebook
+        <h2 data-tone="lavender">
+          <BookOpen className="atlas-tone-icon" size={21} aria-hidden="true" />
+          Settlement rulebook
         </h2>
         <button
+          className="atlas-button-action"
+          data-tone="aqua"
+          type="button"
           disabled={!data || !!error}
           onClick={() =>
             download(
@@ -196,7 +212,8 @@ export default function SettlementRulebook({ context, onContextChange }) {
             )
           }
         >
-          <Download size={16} aria-hidden="true" /> Export rules & logic
+          <Download className="atlas-tone-icon" size={16} aria-hidden="true" />
+          Export rules & logic
         </button>
       </div>
       <p>
@@ -261,7 +278,17 @@ export default function SettlementRulebook({ context, onContextChange }) {
       {error ? (
         <>
           <Notice error>{error}</Notice>
-          <button onClick={() => setAttempt((n) => n + 1)}>
+          <button
+            className="atlas-button-action"
+            data-tone="blue"
+            type="button"
+            onClick={() => setAttempt((n) => n + 1)}
+          >
+            <RotateCw
+              className="atlas-tone-icon"
+              size={16}
+              aria-hidden="true"
+            />
             Retry settlement rulebook
           </button>
         </>
@@ -269,23 +296,29 @@ export default function SettlementRulebook({ context, onContextChange }) {
         <Loading label="Combining settlement clauses…" />
       ) : (
         <>
-          <div
-            className="atlas-rule-summary"
-            aria-label="Settlement evidence summary"
-          >
-            <p>
-              <strong>{data.summary.extracted_decisions}</strong> extracted
-              decisions
-            </p>
-            <p>
-              <strong>{data.summary.unresolved_decisions}</strong> unresolved
-              decisions
-            </p>
-            <p>
-              <strong>{data.summary.conflicts}</strong> conflicts /
-              reconciliation issues
-            </p>
-          </div>
+          <MetricCards
+            label="Settlement evidence summary"
+            metrics={[
+              {
+                label: "Extracted decisions",
+                value: fmt(data.summary.extracted_decisions),
+                icon: FileCheck2,
+                tone: "aqua",
+              },
+              {
+                label: "Unresolved decisions",
+                value: fmt(data.summary.unresolved_decisions),
+                icon: CircleHelp,
+                tone: "lavender",
+              },
+              {
+                label: "Conflicts and reconciliation issues",
+                value: fmt(data.summary.conflicts),
+                icon: TriangleAlert,
+                tone: "gold",
+              },
+            ]}
+          />
           <Notice>
             Research checked through {data.as_of}; assessment date{" "}
             {context.assessment_date}. Independent approval and the complete
@@ -509,10 +542,18 @@ export default function SettlementRulebook({ context, onContextChange }) {
                       <td>Pending</td>
                       <td>
                         <button
+                          className="atlas-button-action"
+                          data-tone="aqua"
+                          type="button"
                           onClick={() => onContextChange({ state_id: j.id })}
                           aria-label={`Open settlement rules for ${j.name}`}
                         >
                           View rules
+                          <ArrowUpRight
+                            className="atlas-tone-icon"
+                            size={14}
+                            aria-hidden="true"
+                          />
                         </button>
                       </td>
                     </tr>

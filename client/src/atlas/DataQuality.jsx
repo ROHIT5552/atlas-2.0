@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
-import { Download, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Clock3,
+  Download,
+  MapPin,
+  RotateCcw,
+  ShieldCheck,
+} from "lucide-react";
 import { request, query, download } from "../services/atlas";
 import { Field, Loading, Notice } from "./Common";
-import { label } from "./format";
+import MetricCards from "./MetricCards";
+import { fmt, label } from "./format";
 
 export default function DataQuality({ context, navigate, revision }) {
   const day = context.assessment_date;
@@ -35,6 +43,7 @@ export default function DataQuality({ context, navigate, revision }) {
       <div className="atlas-section-heading">
         <h2>Evidence by jurisdiction</h2>
         <button
+          className="atlas-button-action atlas-button-light"
           disabled={!data}
           onClick={() => download(`atlas-data-quality-${day}.json`, data)}
         >
@@ -45,38 +54,49 @@ export default function DataQuality({ context, navigate, revision }) {
         <>
           <Notice error>{current.error}</Notice>
           <button
+            className="atlas-button-action atlas-button-light"
             onClick={() => {
               setReply(null);
               setAttempt((n) => n + 1);
             }}
           >
-            Retry evidence checks
+            <RotateCcw size={15} aria-hidden="true" /> Retry evidence checks
           </button>
         </>
       ) : !data ? (
         <Loading label="Checking the evidence library…" />
       ) : (
         <>
-          <div className="atlas-metrics" aria-label="Evidence summary">
-            <div>
-              <span>Active packages</span>
-              <strong>{data.active_validated_packages}</strong>
-              <small>Exact approved context only</small>
-            </div>
-            <div>
-              <span>Sources awaiting review</span>
-              <strong>{data.pending_sources}</strong>
-              <small>Independent approval pending</small>
-            </div>
-            <div>
-              <span>Jurisdictions recorded</span>
-              <strong>{data.states.length}</strong>
-              <small>Partial coverage</small>
-            </div>
-          </div>
+          <MetricCards
+            label="Evidence summary"
+            metrics={[
+              {
+                label: "Active packages",
+                value: fmt(data.active_validated_packages),
+                detail: "Exact approved context only",
+                icon: ShieldCheck,
+                tone: "green",
+              },
+              {
+                label: "Sources awaiting review",
+                value: fmt(data.pending_sources),
+                detail: "Independent approval pending",
+                icon: Clock3,
+                tone: "gold",
+              },
+              {
+                label: "Jurisdictions recorded",
+                value: fmt(data.states.length),
+                detail: "Partial coverage",
+                icon: MapPin,
+                tone: "blue",
+              },
+            ]}
+          />
           {data.integrity.status !== "passed" && (
             <Notice error>
-              {data.integrity.issues.length} integrity issues need correction.
+              {fmt(data.integrity.issues.length)} integrity issues need
+              correction.
             </Notice>
           )}
           {data.integrity.issues.length > 0 && (
@@ -90,7 +110,8 @@ export default function DataQuality({ context, navigate, revision }) {
           )}
           {data.overdue_sources.length > 0 && (
             <Notice>
-              {data.overdue_sources.length} scheduled source checks are overdue.
+              {fmt(data.overdue_sources.length)} scheduled source checks are
+              overdue.
             </Notice>
           )}
           <div className="atlas-coverage-controls">
@@ -103,8 +124,16 @@ export default function DataQuality({ context, navigate, revision }) {
                 placeholder="State or regulator"
               />
             </Field>
-            <span role="status">
-              {rows.length} of {data.states.length} jurisdictions
+            <span className="atlas-inline-stat" data-tone="blue" role="status">
+              <MapPin
+                className="atlas-tone-icon"
+                size={15}
+                aria-hidden="true"
+              />
+              <span>
+                <strong>{fmt(rows.length)}</strong> of {fmt(data.states.length)}{" "}
+                jurisdictions
+              </span>
             </span>
           </div>
           <div
@@ -136,12 +165,16 @@ export default function DataQuality({ context, navigate, revision }) {
                       {s.name}
                       <small>{s.authority} · partial</small>
                     </th>
-                    <td className="numeric">{s.tariff_category_families}</td>
-                    <td className="numeric">{s.tod_profiles}</td>
-                    <td className="numeric">{s.benefit_references}</td>
-                    <td className="numeric">{s.settlement_provisions}</td>
-                    <td className="numeric">{s.numeric_loss_rates}</td>
-                    <td className="numeric">{s.active_published_packages}</td>
+                    <td className="numeric">
+                      {fmt(s.tariff_category_families)}
+                    </td>
+                    <td className="numeric">{fmt(s.tod_profiles)}</td>
+                    <td className="numeric">{fmt(s.benefit_references)}</td>
+                    <td className="numeric">{fmt(s.settlement_provisions)}</td>
+                    <td className="numeric">{fmt(s.numeric_loss_rates)}</td>
+                    <td className="numeric">
+                      {fmt(s.active_published_packages)}
+                    </td>
                     <td>
                       <button
                         className="link"
@@ -195,8 +228,12 @@ export default function DataQuality({ context, navigate, revision }) {
               <p key={note}>{note}</p>
             ))}
           </details>
-          <button onClick={() => navigate("review")}>
-            Open evidence review <ArrowRight size={16} aria-hidden="true" />
+          <button
+            className="primary atlas-button-action"
+            onClick={() => navigate("review")}
+          >
+            <ShieldCheck size={16} aria-hidden="true" /> Open evidence review
+            <ArrowRight size={16} aria-hidden="true" />
           </button>
         </>
       )}

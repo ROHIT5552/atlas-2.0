@@ -55,3 +55,19 @@
     grid-template-columns: minmax(14rem, 0.6fr) minmax(0, 1.4fr);
   }
 }
+
+.atlas-library-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  margin-block: 0.55rem 0.75rem;
+}
+
+.atlas-library-facts .atlas-inline-stat {
+  max-width: 100%;
+}
+
+.atlas-library-metric-group {
+  margin-block: 0.65rem;
+}

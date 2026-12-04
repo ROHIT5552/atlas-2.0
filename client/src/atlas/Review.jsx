@@ -1,4 +1,5 @@
-import { label } from "./format";
+import { FilePlus2, Files, LogIn, PackagePlus, Send } from "lucide-react";
+import { fmt, label } from "./format";
 import React, { useEffect, useRef, useState } from "react";
 import { request } from "../services/atlas";
 import { Field, Notice, Badge, Empty, Components, Json } from "./Common";
@@ -269,6 +270,7 @@ export default function Review({
                 />
               </Field>
               <button className="primary" disabled={busy || !password}>
+                <LogIn size={16} aria-hidden="true" />
                 {busy ? "Signing in…" : "Sign in"}
               </button>
             </form>
@@ -310,8 +312,9 @@ export default function Review({
         <section id="atlas-review-sources" hidden={selectedPanel !== "sources"}>
           <div className="atlas-section-heading">
             <h2>Source register</h2>
-            <span className="atlas-review-count">
-              {sources.length} registered
+            <span className="atlas-inline-stat" data-tone="blue">
+              <Files size={15} className="atlas-tone-icon" aria-hidden="true" />
+              <strong>{fmt(sources.length)}</strong> registered
             </span>
           </div>
           <p>
@@ -533,6 +536,7 @@ export default function Review({
                 </Field>
                 <div className="atlas-actions">
                   <button
+                    className="primary"
                     disabled={
                       busy ||
                       Boolean(
@@ -541,7 +545,8 @@ export default function Review({
                       )
                     }
                   >
-                    Register for review
+                    <FilePlus2 size={16} aria-hidden="true" /> Register for
+                    review
                   </button>
                   {source.supersedes && (
                     <button
@@ -732,7 +737,15 @@ export default function Review({
           <div className="atlas-section-heading">
             <h2>Immutable packages</h2>
             {canWrite && (
-              <button onClick={newDraft}>Prepare a new package</button>
+              <button className="atlas-button-action" onClick={newDraft}>
+                <PackagePlus
+                  size={16}
+                  className="atlas-tone-icon"
+                  data-tone="lavender"
+                  aria-hidden="true"
+                />
+                Prepare a new package
+              </button>
             )}
           </div>
           <p>
@@ -764,7 +777,9 @@ export default function Review({
                   onChange={(e) => setDraft(e.target.value)}
                 />
               </Field>
-              <button disabled={busy}>Submit package for review</button>
+              <button className="primary" disabled={busy}>
+                <Send size={15} aria-hidden="true" /> Submit package for review
+              </button>
             </form>
           )}
           {!packages.length && (

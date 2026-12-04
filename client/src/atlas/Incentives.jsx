@@ -1,9 +1,17 @@
 import { useRef, useState } from "react";
-import { Download, ExternalLink, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  ReceiptText,
+  RotateCcw,
+} from "lucide-react";
 import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
 import { Empty, Field, Loading, Notice } from "./Common";
-import { label } from "./format";
+import { fmt, label } from "./format";
 import { pageHref } from "./routes";
 import "./incentives.css";
 
@@ -162,12 +170,21 @@ function BenefitRecord({ record, kinds, context, navigate }) {
 }
 
 export default function Incentives({ context, onContextChange, navigate }) {
-  const [filters, setFilters] = useState(DEFAULTS);
+  const [stored, setFilters] = useState(() => ({
+    ...DEFAULTS,
+    date: context.assessment_date || "",
+  }));
   const [nationwide, setNationwide] = useState(false);
   const results = useRef(null);
   const state = context.state_id || "",
     discom = context.discom_id || "",
     day = context.assessment_date || "";
+  const { date, ...storedFilters } = stored;
+  const filters =
+    date === day
+      ? storedFilters
+      : { ...storedFilters, offset: 0, tariff_category_code: "" };
+  if (date !== day) setFilters({ ...filters, date: day });
   const { data, previousData, error, busy, retry } = useReference(
     "/incentives",
     {
@@ -316,16 +333,6 @@ export default function Incentives({ context, onContextChange, navigate }) {
                 ))}
               </select>
             </Field>
-            <Field name="Benefit assessment date">
-              <input
-                type="date"
-                required
-                value={day}
-                onChange={(event) =>
-                  changeContext({ assessment_date: event.target.value })
-                }
-              />
-            </Field>
             <Field name="Source period">
               <select
                 value={filters.period}
@@ -341,11 +348,12 @@ export default function Incentives({ context, onContextChange, navigate }) {
             </Field>
           </div>
           <button
+            className="atlas-button-action atlas-button-light"
             onClick={() => {
-              setFilters(DEFAULTS);
+              setFilters({ ...DEFAULTS, date: day });
             }}
           >
-            Clear benefit filters
+            <RotateCcw size={15} aria-hidden="true" /> Clear benefit filters
           </button>
         </details>
         <details className="atlas-benefit-detail">
@@ -373,7 +381,14 @@ export default function Incentives({ context, onContextChange, navigate }) {
         </details>
       </div>
       <Notice error>{error}</Notice>
-      {error && <button onClick={retry}>Retry benefit references</button>}
+      {error && (
+        <button
+          className="atlas-button-action atlas-button-light"
+          onClick={retry}
+        >
+          <RotateCcw size={15} aria-hidden="true" /> Retry benefit references
+        </button>
+      )}
       <div
         ref={results}
         tabIndex={-1}
@@ -383,14 +398,37 @@ export default function Incentives({ context, onContextChange, navigate }) {
         <h2 className="atlas-sr-only">Benefit references</h2>
         <div className="atlas-benefit-results-bar">
           {data && !busy && !error && (
-            <p role="status">
-              {data.page.total
-                ? `${data.page.offset + 1}–${Math.min(data.page.offset + data.page.limit, data.page.total)} of ${data.page.total} references`
-                : "0 matches"}{" "}
-              · {day}
+            <p className="atlas-inline-stat" data-tone="blue" role="status">
+              <ReceiptText
+                size={15}
+                className="atlas-tone-icon"
+                aria-hidden="true"
+              />
+              <span>
+                {data.page.total ? (
+                  <>
+                    <strong>
+                      {fmt(data.page.offset + 1)}–
+                      {fmt(
+                        Math.min(
+                          data.page.offset + data.page.limit,
+                          data.page.total,
+                        ),
+                      )}
+                    </strong>{" "}
+                    of {fmt(data.page.total)} references
+                  </>
+                ) : (
+                  <>
+                    <strong>0</strong> matches
+                  </>
+                )}{" "}
+                · {day}
+              </span>
             </p>
           )}
           <button
+            className="atlas-button-action atlas-button-light"
             disabled={busy || !!error || !data?.records.length}
             onClick={() => download("atlas-benefits-filtered-page.json", data)}
           >
@@ -430,22 +468,24 @@ export default function Incentives({ context, onContextChange, navigate }) {
                 aria-label="Benefit result pages"
               >
                 <button
+                  className="atlas-button-action atlas-button-light"
                   disabled={!data.page.offset}
                   onClick={() =>
                     move(Math.max(0, data.page.offset - data.page.limit))
                   }
                 >
-                  Previous page
+                  <ChevronLeft size={15} aria-hidden="true" /> Previous page
                 </button>
                 <span>
                   Page {Math.floor(data.page.offset / data.page.limit) + 1} of{" "}
                   {Math.max(1, Math.ceil(data.page.total / data.page.limit))}
                 </span>
                 <button
+                  className="atlas-button-action atlas-button-light"
                   disabled={!data.page.has_more}
                   onClick={() => move(data.page.offset + data.page.limit)}
                 >
-                  Next page
+                  Next page <ChevronRight size={15} aria-hidden="true" />
                 </button>
               </nav>
             </>
@@ -462,7 +502,7 @@ export default function Incentives({ context, onContextChange, navigate }) {
           <p>{data.scope_note}</p>
           {local && !nationwide && (
             <p>
-              {local.non_tod_reference_count} non-ToD references recorded.{" "}
+              {fmt(local.non_tod_reference_count)} non-ToD references recorded.{" "}
               {local.missing_benefit_types.length > 0 &&
                 `Not yet extracted here: ${local.missing_benefit_types.map((kind) => data.kinds[kind]).join(", ")}.`}
             </p>
@@ -476,8 +516,8 @@ export default function Incentives({ context, onContextChange, navigate }) {
                   <li key={item.id}>
                     {item.name}{" "}
                     <small>
-                      {item.direct_reference_count} direct references · utility
-                      coverage incomplete
+                      {fmt(item.direct_reference_count)} direct references ·
+                      utility coverage incomplete
                     </small>
                   </li>
                 ))}
@@ -527,7 +567,9 @@ export default function Incentives({ context, onContextChange, navigate }) {
                           {item.name}
                         </button>
                       </td>
-                      <td>{item.non_tod_reference_count}</td>
+                      <td className="numeric">
+                        {fmt(item.non_tod_reference_count)}
+                      </td>
                       <td>
                         {item.coverage_status === "partial"
                           ? "Partially extracted"

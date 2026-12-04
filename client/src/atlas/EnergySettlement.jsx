@@ -1,8 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import {
+  Calculator,
+  Download,
+  Factory,
+  FlaskConical,
+  Network,
+  PlugZap,
+  Zap,
+} from "lucide-react";
 import { request, download } from "../services/atlas";
 import { Field, Notice } from "./Common";
 import { fmt } from "./format";
 import { LoadBalance } from "./Infographics";
+import MetricCards from "./MetricCards";
 
 const HEADERS = "timestamp,band,delivered_kwh,load_kwh";
 const BASIS_LABELS = {
@@ -10,16 +20,23 @@ const BASIS_LABELS = {
   withdrawal_gross: "Deduct from gross bank debit at drawal",
   withdrawal_net: "Charge on usable withdrawal at drawal",
 };
-const TOTALS = {
-  delivered_kwh: "Delivered energy",
-  load_kwh: "Consumer load",
-  direct_kwh: "Direct adjustment",
+const LEDGER_METRICS = [
+  { key: "delivered_kwh", label: "Delivered energy", icon: Zap, tone: "aqua" },
+  { key: "load_kwh", label: "Consumer load", icon: Factory, tone: "blue" },
+  {
+    key: "direct_kwh",
+    label: "Direct adjustment",
+    icon: PlugZap,
+    tone: "green",
+  },
+  { key: "grid_kwh", label: "Grid energy needed", icon: Network, tone: "gold" },
+];
+const OTHER_TOTALS = {
   bank_gross_deposit_kwh: "Gross bank deposits",
   bank_deposit_kwh: "Net bank deposits",
   bank_debit_kwh: "Bank debits",
   bank_withdrawal_kwh: "Usable bank withdrawals",
   bank_charge_kwh: "In-kind banking charge",
-  grid_kwh: "Grid energy needed",
   unbanked_surplus_kwh: "Unbanked surplus",
   closing_bank_kwh: "Closing bank",
   expired_kwh: "Expired energy",
@@ -189,8 +206,13 @@ export default function EnergySettlement({
         <form className="atlas-card" onSubmit={calculate}>
           <div className="atlas-section-heading">
             <h2 id="settlement-scenario-heading">Settlement scenario</h2>
-            <button type="button" onClick={example}>
-              Load arithmetic example
+            <button
+              className="atlas-button-action atlas-button-light"
+              type="button"
+              onClick={example}
+            >
+              <FlaskConical size={16} aria-hidden="true" /> Load arithmetic
+              example
             </button>
           </div>
           <p>
@@ -330,6 +352,7 @@ export default function EnergySettlement({
           </label>
           <div className="atlas-actions">
             <button className="primary" type="submit" disabled={busy}>
+              <Calculator size={16} aria-hidden="true" />
               {busy ? "Calculating energy ledger…" : "Calculate energy ledger"}
             </button>
           </div>
@@ -349,6 +372,8 @@ export default function EnergySettlement({
             </h3>
             {result && (
               <button
+                className="atlas-button-action"
+                data-tone="aqua"
                 type="button"
                 onClick={() =>
                   download(
@@ -357,6 +382,11 @@ export default function EnergySettlement({
                   )
                 }
               >
+                <Download
+                  className="atlas-tone-icon"
+                  size={16}
+                  aria-hidden="true"
+                />
                 Export energy ledger
               </button>
             )}
@@ -368,9 +398,17 @@ export default function EnergySettlement({
                 zero opening bank. A complete utility settlement requires a full
                 month, reviewed meter data and approved policy.
               </Notice>
+              <MetricCards
+                label="Energy ledger totals"
+                metrics={LEDGER_METRICS.map(({ key, ...metric }) => ({
+                  ...metric,
+                  value: fmt(result.totals[key], 6),
+                  detail: "kWh",
+                }))}
+              />
               <LoadBalance totals={result.totals} />
               <dl className="atlas-tod-totals">
-                {Object.entries(TOTALS).map(([key, text]) => (
+                {Object.entries(OTHER_TOTALS).map(([key, text]) => (
                   <div key={key}>
                     <dt>{text}</dt>
                     <dd>{fmt(result.totals[key], 6)} kWh</dd>
