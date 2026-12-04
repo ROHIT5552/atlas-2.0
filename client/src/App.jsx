@@ -16,9 +16,11 @@ import Catalogue from "./atlas/Library";
 import Navigation, { Breadcrumbs } from "./atlas/Navigation";
 import DataQuality from "./atlas/DataQuality";
 import ContextActions from "./atlas/ContextActions";
+import LibraryTabs from "./atlas/LibraryTabs";
 import {
   PAGES,
   LIBRARY_PAGES,
+  libraryGroupFor,
   pageFromLocation,
   pageHref,
 } from "./atlas/routes";
@@ -48,13 +50,7 @@ const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
 const today = () => assessmentDateFormat.format(new Date());
 
 const ASSESSMENT_PAGES = ["workspace", "scenarios"];
-const SHARED_DATE_PAGES = [
-  "open-access",
-  "settlement",
-  "losses",
-  "regulations",
-  "coverage",
-];
+const SHARED_DATE_PAGES = ["open-access", "settlement", "losses", "coverage"];
 
 const WORKSPACE_TOOLS = [
   { id: "saved", label: "Saved assessments" },
@@ -112,6 +108,8 @@ function App() {
   const needsResolution = ASSESSMENT_PAGES.includes(loc.page);
   const needsSources = loc.page === "workspace";
   const libraryView = LIBRARY_PAGES.includes(loc.page);
+  const libraryGroup = libraryGroupFor(loc.page);
+  const workspaceKey = libraryGroup?.key ?? loc.page;
   function navigate(page, c = context, viewParams = {}, hash = "") {
     const destination = page === "library" ? "tariffs" : page;
     const search = new URLSearchParams(location.search);
@@ -197,8 +195,10 @@ function App() {
     if (location.hash !== "#india-coverage") {
       main.current?.focus({ preventScroll: true });
     }
-    document.title = `${PAGES.find((page) => page.key === loc.page)?.title || "Workspace"} · NewRa Atlas`;
-  }, [loc.page, isReady]);
+  }, [workspaceKey, isReady]);
+  useEffect(() => {
+    document.title = `${currentPage?.title || "Workspace"} · NewRa Atlas`;
+  }, [currentPage]);
   useEffect(() => {
     const connected = () => setOnline(true),
       disconnected = () => setOnline(false);
@@ -369,18 +369,32 @@ function App() {
         <main id="atlas-main" className="atlas-main" ref={main} tabIndex={-1}>
           <Notice error={!!startupError}>{startupError}</Notice>
           {loc.page !== "overview" && (
-            <header className="atlas-page-heading">
+            <header
+              className={
+                libraryGroup
+                  ? "atlas-page-heading atlas-library-heading"
+                  : "atlas-page-heading"
+              }
+            >
               <Breadcrumbs
                 page={loc.page}
                 context={context}
                 navigate={navigate}
               />
-              <h1>{currentPage?.title}</h1>
+              <h1>{libraryGroup?.title ?? currentPage?.title}</h1>
               <ContextActions
                 page={loc.page}
                 context={context}
                 extra={
                   <>
+                    {libraryGroup && (
+                      <LibraryTabs
+                        group={libraryGroup}
+                        page={loc.page}
+                        context={context}
+                        navigate={navigate}
+                      />
+                    )}
                     {SHARED_DATE_PAGES.includes(loc.page) && (
                       <div className="atlas-assessment-date">
                         <Field name="Assessment date">
@@ -605,14 +619,23 @@ function App() {
               />
             )}
             {libraryView && (
-              <Catalogue
-                section={loc.page}
-                user={user}
-                context={context}
-                bootstrap={bootstrap}
-                navigate={navigate}
-                onContextChange={changeBrowseContext}
-              />
+              <div
+                id={libraryGroup ? "atlas-library-panel" : undefined}
+                role={libraryGroup ? "tabpanel" : undefined}
+                aria-labelledby={
+                  libraryGroup ? `atlas-tab-${loc.page}` : undefined
+                }
+                tabIndex={libraryGroup ? 0 : undefined}
+              >
+                <Catalogue
+                  section={loc.page}
+                  user={user}
+                  context={context}
+                  bootstrap={bootstrap}
+                  navigate={navigate}
+                  onContextChange={changeBrowseContext}
+                />
+              </div>
             )}
             {loc.page === "scenarios" && (
               <Scenarios

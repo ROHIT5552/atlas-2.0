@@ -20,7 +20,13 @@ import {
   GitBranch,
   LayoutDashboard,
 } from "lucide-react";
-import { NAV_GROUPS, PAGE_PARENTS, PAGES, pageHref } from "./routes";
+import {
+  NAV_GROUPS,
+  PAGE_PARENTS,
+  PAGES,
+  libraryGroupFor,
+  pageHref,
+} from "./routes";
 
 const ICONS = {
   overview: LayoutDashboard,
@@ -75,12 +81,15 @@ function WorkspaceLink({
 
 export function Breadcrumbs({ page, context, navigate }) {
   const current = PAGES.find((item) => item.key === page);
-  const parent = PAGES.find((item) => item.key === PAGE_PARENTS[page]);
+  const library = libraryGroupFor(page);
+  const parent = library
+    ? null
+    : PAGES.find((item) => item.key === PAGE_PARENTS[page]);
   if (!current || page === "overview") return null;
   const trail = [
     { key: "overview", label: "Overview" },
     ...(parent ? [parent] : []),
-    current,
+    library ? { key: page, label: library.title } : current,
   ];
   return (
     <nav className="atlas-breadcrumbs" aria-label="Breadcrumbs">
@@ -109,6 +118,7 @@ export function Breadcrumbs({ page, context, navigate }) {
 export default function Navigation({ page, context, navigate }) {
   const drawer = useRef(null);
   const [disclosure, setDisclosure] = useState(null);
+  const library = libraryGroupFor(page);
   const activeBranch = PAGE_PARENTS[page] ?? page;
   const openBranch =
     disclosure?.page === page ? disclosure.branch : activeBranch;
@@ -135,11 +145,17 @@ export default function Navigation({ page, context, navigate }) {
         context={context}
         navigate={navigate}
         onSelect={close}
-        aria-current={page === item.key ? "page" : undefined}
+        aria-current={
+          page === item.key
+            ? "page"
+            : library?.key === item.key
+              ? "location"
+              : undefined
+        }
         data-ancestor={PAGE_PARENTS[page] === item.key ? "" : undefined}
       >
         <Icon size={17} aria-hidden="true" />
-        <span>{item.label}</span>
+        <span>{libraryGroupFor(item.key)?.title ?? item.label}</span>
       </WorkspaceLink>
     );
   }
@@ -153,9 +169,11 @@ export default function Navigation({ page, context, navigate }) {
             <h2>{group.label}</h2>
             <ul>
               {roots.map((item) => {
-                const children = PAGES.filter(
-                  (candidate) => PAGE_PARENTS[candidate.key] === item.key,
-                );
+                const children = libraryGroupFor(item.key)
+                  ? []
+                  : PAGES.filter(
+                      (candidate) => PAGE_PARENTS[candidate.key] === item.key,
+                    );
                 const childId = `${mobile ? "mobile" : "desktop"}-nav-${item.key}`;
                 const hasChildren = children.length > 0;
                 const expanded = openBranch === item.key;
@@ -209,7 +227,7 @@ export default function Navigation({ page, context, navigate }) {
         >
           <Menu size={19} aria-hidden="true" />
           <span>Browse Atlas</span>
-          <strong>{current.label}</strong>
+          <strong>{library?.title ?? current.label}</strong>
           <ChevronDown size={16} aria-hidden="true" />
         </button>
       </div>

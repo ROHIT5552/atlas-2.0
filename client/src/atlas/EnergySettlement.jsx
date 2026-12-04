@@ -48,7 +48,7 @@ export default function EnergySettlement({
   assessmentDate,
 }) {
   const [form, setForm] = useState({
-    assessment_date: assessmentDate || "",
+    assessment_date: "",
     mode: "no-banking",
     rate: "",
     basis: "deposit",
@@ -63,6 +63,7 @@ export default function EnergySettlement({
     [busy, setBusy] = useState(false);
   const active = useRef(null);
   const resultView = useRef(null);
+  const scenarioDate = form.assessment_date || assessmentDate;
   useEffect(() => () => active.current?.abort(), []);
   useEffect(() => {
     if (result) {
@@ -85,7 +86,7 @@ export default function EnergySettlement({
     setBusy(false);
     setResult(null);
     setError("");
-    const day = form.assessment_date;
+    const day = scenarioDate;
     if (!day) {
       setError(
         "Choose a settlement assessment date before loading an example.",
@@ -94,7 +95,6 @@ export default function EnergySettlement({
     }
     setForm((f) => ({
       ...f,
-      assessment_date: day,
       mode: "banking",
       rate: "8",
       basis: "deposit",
@@ -107,6 +107,10 @@ export default function EnergySettlement({
   }
   async function calculate(e) {
     e.preventDefault();
+    if (!scenarioDate) {
+      setError("Choose a settlement scenario date.");
+      return;
+    }
     active.current?.abort();
     const controller = new AbortController();
     active.current = controller;
@@ -144,8 +148,8 @@ export default function EnergySettlement({
         signal: controller.signal,
         body: {
           state_id: stateId,
-          assessment_date: form.assessment_date,
-          billing_month: form.assessment_date.slice(0, 7),
+          assessment_date: scenarioDate,
+          billing_month: scenarioDate.slice(0, 7),
           assumptions_acknowledged: form.acknowledged,
           mode: form.mode,
           close_period: form.close,
@@ -163,20 +167,10 @@ export default function EnergySettlement({
   return (
     <section
       className="atlas-workbench"
-      aria-label="Energy settlement illustration"
+      aria-labelledby="settlement-scenario-heading"
       id="settlement-calculator"
       tabIndex={-1}
     >
-      <div className="atlas-section-heading">
-        <h2>Illustrate energy settlement</h2>
-        <button type="button" onClick={example}>
-          Load arithmetic example
-        </button>
-      </div>
-      <p>
-        Trace delivered energy through direct use, banking and grid supply for{" "}
-        {stateName} using your own assumptions.
-      </p>
       {stateId === "punjab" && (
         <Notice>
           Punjab’s recorded 2026 provision carries bank credit through a
@@ -193,20 +187,18 @@ export default function EnergySettlement({
       )}
       <div className="atlas-tool-grid">
         <form className="atlas-card" onSubmit={calculate}>
-          <h3>Scenario inputs</h3>
+          <div className="atlas-section-heading">
+            <h2 id="settlement-scenario-heading">Settlement scenario</h2>
+            <button type="button" onClick={example}>
+              Load arithmetic example
+            </button>
+          </div>
           <p>
-            Use consecutive 15-minute readings after losses from one Indian
-            calendar month. The illustrated bank opens with zero credit.
+            Use consecutive 15-minute readings for {stateName} after losses,
+            within one Indian calendar month. The illustrated bank opens with
+            zero credit.
           </p>
           <div className="atlas-form-grid">
-            <Field name="Settlement assessment date">
-              <input
-                type="date"
-                required
-                value={form.assessment_date}
-                onChange={(e) => change("assessment_date", e.target.value)}
-              />
-            </Field>
             <Field name="Energy adjustment mode">
               <select
                 value={form.mode}
@@ -267,6 +259,22 @@ export default function EnergySettlement({
               </>
             )}
           </div>
+          <details className="atlas-details">
+            <summary>Scenario date · {scenarioDate || "choose date"}</summary>
+            <Field
+              name="Scenario date override"
+              hint={
+                assessmentDate &&
+                `Leave blank to use ${assessmentDate}, the library assessment date.`
+              }
+            >
+              <input
+                type="date"
+                value={form.assessment_date}
+                onChange={(e) => change("assessment_date", e.target.value)}
+              />
+            </Field>
+          </details>
           {form.mode === "banking" && (
             <details className="atlas-details">
               <summary>How the banking assumptions work</summary>

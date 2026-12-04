@@ -1,0 +1,66 @@
+.atlas-central-laws {
+  gap: 10px;
+}
+
+.atlas-central-laws > .atlas-law-filters {
+  margin-block: 0;
+}
+
+.atlas-law-results-bar,
+.atlas-law-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.atlas-law-results-bar {
+  justify-content: space-between;
+}
+
+.atlas-app .atlas-law-results-bar p,
+.atlas-app .atlas-law-note {
+  margin-block: 0;
+  font-size: 13px;
+}
+
+.atlas-law-record > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  list-style: none;
+}
+
+.atlas-law-record > summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-law-record > summary svg {
+  color: var(--atlas-accent);
+}
+
+.atlas-law-record[open] > summary svg {
+  transform: rotate(90deg);
+}
+
+.atlas-law-record .atlas-law-status {
+  margin: 0;
+}
+
+.atlas-law-record .atlas-oa-rules dt {
+  margin-block: 12px 3px;
+}
+
+@media (max-width: 480px) {
+  .atlas-law-record > summary {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 8px;
+    padding-block: 6px;
+  }
+
+  .atlas-law-record .atlas-law-status {
+    grid-column: 2;
+  }
+}

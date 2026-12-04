@@ -150,6 +150,41 @@ test("regulatory navigation keeps subject bookmarks and assessment tools while m
   assert.equal(keys.length, new Set(keys).size);
 });
 
+test("library tabs share one workspace while retaining subject bookmarks", async () => {
+  const {
+    LIBRARY_PAGES,
+    PAGE_PARENTS,
+    libraryGroupFor,
+    pageFromLocation,
+    pageHref,
+  } = await routes;
+  const subjects = {
+    tariffs: ["tariffs", "tod", "incentives"],
+    "open-access": ["open-access", "settlement", "losses"],
+    regulations: ["regulations", "central-laws"],
+  };
+  for (const [parent, tabs] of Object.entries(subjects)) {
+    const group = libraryGroupFor(parent);
+    assert.deepEqual(
+      group.tabs.map((tab) => tab.key),
+      tabs,
+    );
+    for (const child of tabs) {
+      assert.ok(LIBRARY_PAGES.includes(child));
+      assert.equal(libraryGroupFor(child), group);
+      if (child !== parent) assert.equal(PAGE_PARENTS[child], parent);
+      const link = pageHref(child, {
+        state_id: "bihar",
+        discom_id: "",
+        assessment_date: "2026-12-04",
+      });
+      assert.equal(pageFromLocation(link), child);
+      assert.equal(new URLSearchParams(link).get("discom_id"), "");
+    }
+  }
+  assert.equal(libraryGroupFor("brain-map"), undefined);
+});
+
 test("subject links retain tariff selection, assessment date and an explicit all-DISCOM scope", async () => {
   const { pageHref, pageFromLocation } = await routes;
   const href = pageHref(

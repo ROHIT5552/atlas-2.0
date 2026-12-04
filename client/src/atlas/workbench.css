@@ -378,3 +378,75 @@
     min-height: 44px;
   }
 }
+
+.atlas-app .atlas-library-heading {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
+  padding-bottom: 7px;
+}
+
+.atlas-library-heading .atlas-context-actions {
+  column-gap: 12px;
+}
+
+.atlas-library-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.atlas-app .atlas-library-tabs a {
+  display: flex;
+  align-items: center;
+  padding: 6px 11px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--atlas-muted);
+  font-size: 0.84rem;
+  font-weight: 640;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.atlas-app .atlas-library-tabs a:hover {
+  background: var(--atlas-panel);
+  color: var(--atlas-ink);
+}
+
+.atlas-app .atlas-library-tabs a[aria-selected="true"] {
+  color: var(--atlas-ink);
+  background: var(--atlas-raised);
+  border-color: var(--atlas-control-line);
+}
+
+.atlas-record-catalogue > .atlas-record-jurisdiction {
+  margin-top: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.atlas-record-catalogue > .atlas-record-filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+  .atlas-library-tabs {
+    display: flex;
+    flex: 1 0 100%;
+  }
+
+  .atlas-app .atlas-library-tabs a {
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: 0.8rem;
+  }
+
+  .atlas-record-catalogue > .atlas-record-jurisdiction {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

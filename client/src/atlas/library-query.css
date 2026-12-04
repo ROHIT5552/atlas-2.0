@@ -1,0 +1,57 @@
+.atlas-library-filters .atlas-form-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  margin: 0.55rem 0 0;
+}
+
+.atlas-library-filters .atlas-check {
+  margin: 0.7rem 0 0;
+}
+
+.atlas-library-output .atlas-library-result-heading {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-bottom: 0.45rem;
+}
+
+.atlas-library-result-heading h2 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.atlas-library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.atlas-library-output .atlas-tariff-variant {
+  margin-block: 0.75rem 1rem;
+}
+
+.atlas-tariff-variant > h3 {
+  margin-block: 0 0.4rem;
+}
+
+.atlas-library-output .atlas-tod-day {
+  margin-block: 0.65rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+}
+
+.atlas-app .atlas-library-output .atlas-coverage-note {
+  margin-block: 0.45rem 0.65rem;
+}
+
+.atlas-library-output .atlas-tod-illustration .atlas-check {
+  margin-block: 0.55rem;
+}
+
+.atlas-library-output .atlas-table-wrap {
+  max-width: 100%;
+}
+
+@media (min-width: 68rem) {
+  .atlas-app .atlas-library-query-grid {
+    grid-template-columns: minmax(14rem, 0.6fr) minmax(0, 1.4fr);
+  }
+}

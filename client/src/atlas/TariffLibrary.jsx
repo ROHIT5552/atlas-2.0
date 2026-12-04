@@ -4,6 +4,7 @@ import { Field, Notice, Loading, Empty, Badge, Json } from "./Common";
 import { label } from "./format";
 import AskAtlas from "./AskAtlas";
 import TodSchedule from "./TodSchedule";
+import "./library-query.css";
 
 function useTariffs(filters) {
   const fingerprint = query(filters);
@@ -47,14 +48,12 @@ export function TariffCategorySelect({ context, onChange }) {
       <Field
         name="Consumer / connection category"
         hint={
-          loading
-            ? "Loading categories from this tariff period…"
-            : error ||
-              (categories.length
-                ? "Categories listed in this DISCOM's tariff records."
-                : context.mode === "published"
-                  ? "No published tariff categories for this DISCOM and date. Browse Library for pending references."
-                  : "No example tariff for this DISCOM and date.")
+          error ||
+          (!loading && !categories.length
+            ? context.mode === "published"
+              ? "Browse the library for pending tariff references."
+              : "No example tariff for this DISCOM and date."
+            : undefined)
         }
       >
         <select
@@ -149,47 +148,15 @@ export default function TariffLibrary({
     ...new Map(refs.map((r) => [`${r.url || r.title}:${r.page}`, r])).values(),
   ];
   return (
-    <section className="atlas-workbench" aria-label="Tariff library">
-      <div className="atlas-section-heading">
-        <h2>Find a tariff category</h2>
-        <button
-          disabled={!detail}
-          onClick={() =>
-            download(`atlas-tariff-category-${selection.discom_id}.json`, {
-              state: data.state,
-              discom: data.discom,
-              period,
-              category: detail,
-              commercial_use: detail.commercial_use,
-              warnings: data.warnings,
-            })
-          }
-        >
-          Export category
-        </button>
-      </div>
-      <div className="atlas-filter-card">
-        <label className="atlas-check">
-          <input
-            type="checkbox"
-            checked={showExamples}
-            onChange={(e) => {
-              const enabled = e.target.checked;
-              const url = new URL(location.href);
-              if (enabled) url.searchParams.set("tariff_show_examples", "true");
-              else url.searchParams.delete("tariff_show_examples");
-              for (const key of ["tariff_period_id", "tariff_category_id"])
-                url.searchParams.delete(key);
-              history.replaceState({}, "", url);
-              setShowExamples(enabled);
-              setSelection({
-                state_id: selection.state_id,
-                discom_id: selection.discom_id,
-              });
-            }}
-          />
-          Include generated examples
-        </label>
+    <section
+      className="atlas-tool-grid atlas-library-query-grid"
+      aria-label="Tariff library"
+    >
+      <section
+        className="atlas-card atlas-library-filters"
+        aria-labelledby="atlas-tariff-filters"
+      >
+        <h2 id="atlas-tariff-filters">Tariff filters</h2>
         <div className="atlas-form-grid atlas-tariff-controls">
           <Field name="State">
             <select
@@ -284,214 +251,267 @@ export default function TariffLibrary({
             </select>
           </Field>
         </div>
-      </div>
-      {loading && <Loading label="Loading the tariff schedule…" />}
-      <Notice error>{error}</Notice>
-      {data?.warnings
-        .filter((w) => w.includes("failed current evidence"))
-        .map((w) => (
-          <Notice error key={w}>
-            {w}
-          </Notice>
-        ))}
-      {error && <button onClick={retry}>Retry tariff schedule</button>}
-      {!loading && !error && !detail && (
-        <Empty>
-          No tariff schedule is recorded for this selection. Source review is
-          still required.
-        </Empty>
-      )}
-      {detail && (
-        <div aria-live="polite">
-          <div className="atlas-section-heading">
-            <h3>
-              {detail.code ? `${detail.code} · ` : ""}
-              {detail.name}
-            </h3>
-            <Badge status={detail.review_status} />
-          </div>
-          <p>
-            {period.effective_from} to{" "}
-            {period.effective_until || "End date not established"} ·{" "}
-            {data.categories.length} categories in this schedule
-          </p>
-          {period.source_type === "example" ? (
-            <Notice>
-              Generated example. Codes, values and reference titles are
-              unverified.
-            </Notice>
-          ) : (
-            period.source_type !== "published" && (
-              <Notice>
-                Source extract awaiting review. These base references cannot
-                supply an approved calculation.
-              </Notice>
-            )
-          )}
-          <AskAtlas
-            key={`${data.state.id}:${data.discom.id}:${data.selected_period_id}:${data.selected_category_id}:${context.assessment_date}`}
-            assessmentDate={context.assessment_date}
-            scope={{
-              state_id: data.state.id,
-              discom_id: data.discom.id,
-              period_id: data.selected_period_id,
-              category_id: data.selected_category_id,
+        <label className="atlas-check">
+          <input
+            type="checkbox"
+            checked={showExamples}
+            onChange={(e) => {
+              const enabled = e.target.checked;
+              const url = new URL(location.href);
+              if (enabled) url.searchParams.set("tariff_show_examples", "true");
+              else url.searchParams.delete("tariff_show_examples");
+              for (const key of ["tariff_period_id", "tariff_category_id"])
+                url.searchParams.delete(key);
+              history.replaceState({}, "", url);
+              setShowExamples(enabled);
+              setSelection({
+                state_id: selection.state_id,
+                discom_id: selection.discom_id,
+              });
             }}
-            period={period}
-            category={detail}
-            user={user}
-            navigate={navigate}
           />
-          <h3>Rates</h3>
-          {!detail.rates.length && (
-            <Empty>
-              The category is identified in the order; its rate bands have not
-              yet been extracted.
-            </Empty>
-          )}
-          {detail.rates.map((r) => (
-            <div key={r.id} className="atlas-tariff-variant">
-              <h4>
-                {r.voltage || "Voltage not recorded"}
-                {r.band ? ` · ${r.band}` : ""}
-                {r.context?.procurement_type
-                  ? ` · ${label(r.context.procurement_type)}`
-                  : ""}
-              </h4>
-              <div
-                className="atlas-table-wrap"
-                tabIndex={0}
-                role="region"
-                aria-label={`Rates for ${r.band || r.voltage || "category"}`}
-              >
-                <table>
-                  <caption className="atlas-sr-only">
-                    {detail.code} rates at {r.voltage} {r.band || ""}
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Charge</th>
-                      <th scope="col">Value</th>
-                      <th scope="col">Unit / basis</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {r.charges.map((v, i) => (
-                      <tr key={`${v.name}-${i}`}>
-                        <th scope="row">{label(v.name)}</th>
-                        <td className="numeric">
-                          {v.value === null
-                            ? "Not assessed / dash in source"
-                            : v.value.toLocaleString("en-IN", {
-                                maximumFractionDigits: 6,
-                              })}
-                        </td>
-                        <td>
-                          {v.unit}
-                          {v.basis && <small>{label(v.basis)}</small>}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {r.conditions.length > 0 && (
-                <details className="atlas-details">
-                  <summary>
-                    Conditions and adjustments · {r.band || r.voltage}
-                  </summary>
-                  <ul>
-                    {r.conditions.map((v, i) => (
-                      <li key={i}>{v}</li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {r.context && (
-                <button
-                  onClick={() =>
-                    navigate("workspace", {
-                      ...context,
-                      ...r.context,
-                      procurement_type:
-                        r.context.procurement_type || context.procurement_type,
-                    })
-                  }
-                >
-                  {period.source_type === "example"
-                    ? "Explore this example"
-                    : "Use for assessment"}
-                </button>
-              )}
-            </div>
-          ))}
-          <h3>Time of day</h3>
-          {!detail.tod.length ? (
-            <Empty>
-              No ToD schedule is linked to this category and period. This does
-              not establish a zero ToD charge.
-            </Empty>
-          ) : (
-            detail.tod.map((t) => (
-              <div key={t.profile_id}>
-                {(t.voltage || t.season) && (
-                  <p>
-                    {t.voltage || t.season}
-                    {t.route ? ` · ${label(t.route)}` : ""}
-                  </p>
-                )}
-                {t.effective_from && (
-                  <p>
-                    {t.voltage_scope} · {t.effective_from} to{" "}
-                    {t.effective_until}
-                  </p>
-                )}
-                <TodSchedule
-                  profile={t}
-                  assessmentDate={
-                    context.assessment_date < period.effective_from ||
-                    (period.effective_until &&
-                      context.assessment_date > period.effective_until)
-                      ? period.effective_from
-                      : context.assessment_date
-                  }
-                />
-                {t.conditions?.length > 0 && (
-                  <ul>
-                    {t.conditions.map((c) => (
-                      <li key={c}>{c}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))
-          )}
-          {detail.conditions.length > 0 && <p>{detail.conditions.join(" ")}</p>}
-          <h3>Source order</h3>
-          {distinctRefs.length ? (
-            <ul>
-              {distinctRefs.map((ref, i) => (
-                <li key={i}>
-                  {ref.url ? (
-                    <a href={ref.url} target="_blank" rel="noreferrer">
-                      {ref.title}
-                    </a>
-                  ) : (
-                    ref.title
-                  )}
-                  <small>
-                    {ref.page ? `Page ${ref.page}` : "Page not recorded"}
-                    {ref.clause ? ` · ${ref.clause}` : ""}
-                  </small>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Empty>Source references are not recorded.</Empty>
-          )}
-          <Json value={{ period, category: detail }} />
+          Include generated examples
+        </label>
+      </section>
+      <section
+        className="atlas-card atlas-library-output"
+        aria-labelledby="atlas-tariff-result"
+      >
+        <div className="atlas-section-heading atlas-library-result-heading">
+          <h2 id="atlas-tariff-result">
+            {detail
+              ? detail.code
+                ? detail.code + " · " + detail.name
+                : detail.name
+              : "Category rates"}
+          </h2>
+          <div className="atlas-library-actions">
+            {detail && <Badge status={detail.review_status} />}
+            <button
+              type="button"
+              disabled={!detail}
+              onClick={() =>
+                download(`atlas-tariff-category-${selection.discom_id}.json`, {
+                  state: data.state,
+                  discom: data.discom,
+                  period,
+                  category: detail,
+                  commercial_use: detail.commercial_use,
+                  warnings: data.warnings,
+                })
+              }
+            >
+              Export category
+            </button>
+          </div>
         </div>
-      )}
+        {loading && <Loading label="Loading the tariff schedule…" />}
+        <Notice error>{error}</Notice>
+        {data?.warnings
+          .filter((w) => w.includes("failed current evidence"))
+          .map((w) => (
+            <Notice error key={w}>
+              {w}
+            </Notice>
+          ))}
+        {error && <button onClick={retry}>Retry tariff schedule</button>}
+        {!loading && !error && !detail && (
+          <Empty>
+            No tariff schedule is recorded for this selection. Source review is
+            still required.
+          </Empty>
+        )}
+        {detail && (
+          <div aria-live="polite">
+            <p>
+              {period.effective_from} to{" "}
+              {period.effective_until || "End date not established"} ·{" "}
+              {data.categories.length} categories in this schedule
+            </p>
+            {period.source_type === "example" ? (
+              <Notice>
+                Generated example. Codes, values and reference titles are
+                unverified.
+              </Notice>
+            ) : (
+              period.source_type !== "published" && (
+                <Notice>
+                  Source extract awaiting review. These base references cannot
+                  supply an approved calculation.
+                </Notice>
+              )
+            )}
+            {!detail.rates.length && (
+              <Empty>
+                The category is identified in the order; its rate bands have not
+                yet been extracted.
+              </Empty>
+            )}
+            {detail.rates.map((r) => (
+              <div key={r.id} className="atlas-tariff-variant">
+                <h3>
+                  {r.voltage || "Voltage not recorded"}
+                  {r.band ? ` · ${r.band}` : ""}
+                  {r.context?.procurement_type
+                    ? ` · ${label(r.context.procurement_type)}`
+                    : ""}
+                </h3>
+                <div
+                  className="atlas-table-wrap"
+                  tabIndex={0}
+                  role="region"
+                  aria-label={`Rates for ${r.band || r.voltage || "category"}`}
+                >
+                  <table>
+                    <caption className="atlas-sr-only">
+                      {detail.code} rates at {r.voltage} {r.band || ""}
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Charge</th>
+                        <th scope="col">Value</th>
+                        <th scope="col">Unit / basis</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {r.charges.map((v, i) => (
+                        <tr key={`${v.name}-${i}`}>
+                          <th scope="row">{label(v.name)}</th>
+                          <td className="numeric">
+                            {v.value === null
+                              ? "Not assessed / dash in source"
+                              : v.value.toLocaleString("en-IN", {
+                                  maximumFractionDigits: 6,
+                                })}
+                          </td>
+                          <td>
+                            {v.unit}
+                            {v.basis && <small>{label(v.basis)}</small>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {r.conditions.length > 0 && (
+                  <details className="atlas-details">
+                    <summary>
+                      Conditions and adjustments · {r.band || r.voltage}
+                    </summary>
+                    <ul>
+                      {r.conditions.map((v, i) => (
+                        <li key={i}>{v}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                {r.context && (
+                  <button
+                    onClick={() =>
+                      navigate("workspace", {
+                        ...context,
+                        ...r.context,
+                        procurement_type:
+                          r.context.procurement_type ||
+                          context.procurement_type,
+                      })
+                    }
+                  >
+                    {period.source_type === "example"
+                      ? "Explore this example"
+                      : "Use for assessment"}
+                  </button>
+                )}
+              </div>
+            ))}
+            <AskAtlas
+              key={`${data.state.id}:${data.discom.id}:${data.selected_period_id}:${data.selected_category_id}:${context.assessment_date}`}
+              assessmentDate={context.assessment_date}
+              scope={{
+                state_id: data.state.id,
+                discom_id: data.discom.id,
+                period_id: data.selected_period_id,
+                category_id: data.selected_category_id,
+              }}
+              period={period}
+              category={detail}
+              user={user}
+              navigate={navigate}
+            />
+            <details className="atlas-details">
+              <summary>Time-of-day schedules</summary>
+              {!detail.tod.length ? (
+                <Empty>
+                  No ToD schedule is linked to this category and period. This
+                  does not establish a zero ToD charge.
+                </Empty>
+              ) : (
+                detail.tod.map((t) => (
+                  <div key={t.profile_id}>
+                    {(t.voltage || t.season) && (
+                      <p>
+                        {t.voltage || t.season}
+                        {t.route ? ` · ${label(t.route)}` : ""}
+                      </p>
+                    )}
+                    {t.effective_from && (
+                      <p>
+                        {t.voltage_scope} · {t.effective_from} to{" "}
+                        {t.effective_until}
+                      </p>
+                    )}
+                    <TodSchedule
+                      profile={t}
+                      assessmentDate={
+                        context.assessment_date < period.effective_from ||
+                        (period.effective_until &&
+                          context.assessment_date > period.effective_until)
+                          ? period.effective_from
+                          : context.assessment_date
+                      }
+                    />
+                    {t.conditions?.length > 0 && (
+                      <ul>
+                        {t.conditions.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))
+              )}
+            </details>
+            <details className="atlas-details">
+              <summary>Source order and category conditions</summary>
+              {detail.conditions.length > 0 && (
+                <p>{detail.conditions.join(" ")}</p>
+              )}
+              {distinctRefs.length ? (
+                <ul>
+                  {distinctRefs.map((ref, i) => (
+                    <li key={i}>
+                      {ref.url ? (
+                        <a href={ref.url} target="_blank" rel="noreferrer">
+                          {ref.title}
+                        </a>
+                      ) : (
+                        ref.title
+                      )}
+                      <small>
+                        {ref.page ? `Page ${ref.page}` : "Page not recorded"}
+                        {ref.clause ? ` · ${ref.clause}` : ""}
+                      </small>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <Empty>Source references are not recorded.</Empty>
+              )}
+            </details>
+            <Json value={{ period, category: detail }} />
+          </div>
+        )}
+      </section>
     </section>
   );
 }

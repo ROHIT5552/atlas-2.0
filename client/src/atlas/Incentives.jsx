@@ -208,40 +208,12 @@ export default function Incentives({ context, onContextChange, navigate }) {
       className="atlas-workbench atlas-incentives"
       aria-label="Incentives, rebates and subsidies"
     >
-      <div className="atlas-section-heading">
-        <h2>Find a benefit</h2>
-        <button
-          disabled={busy || !!error || !data?.records.length}
-          onClick={() => download("atlas-benefits-filtered-page.json", data)}
-        >
-          <Download size={16} aria-hidden="true" /> Export this page
-        </button>
-      </div>
-      <details className="atlas-subject-options">
-        <summary>Types of electricity benefits</summary>
-        <div
-          className="atlas-benefit-guide"
-          aria-label="How electricity benefits are paid"
-        >
-          <div>
-            <strong>Bill rebates</strong>
-            <span>Eligible payment, metering or tariff behaviour</span>
-            <small>Adjusts specified bill components</small>
-          </div>
-          <div>
-            <strong>Government support</strong>
-            <span>Household, agricultural or business eligibility</span>
-            <small>Subject to the subsidy order and limits</small>
-          </div>
-          <div>
-            <strong>Installation assistance</strong>
-            <span>Eligible solar, pumps or connection expenditure</span>
-            <small>Grant or reimbursement after verification</small>
-          </div>
-        </div>
-      </details>
-      <div className="atlas-form-grid atlas-benefit-filters atlas-filter-card">
-        <Field name="Benefit state / UT">
+      <div
+        className="atlas-form-grid atlas-benefit-filters atlas-filter-card"
+        role="group"
+        aria-label="Benefit filters"
+      >
+        <Field name="State or union territory">
           <select
             value={nationwide ? "all" : state}
             onChange={(event) => {
@@ -264,7 +236,7 @@ export default function Incentives({ context, onContextChange, navigate }) {
           </select>
         </Field>
         <Field
-          name="Benefit DISCOM"
+          name="Distribution licensee"
           hint="Named utility references plus relevant state and central frameworks."
         >
           <select
@@ -307,72 +279,99 @@ export default function Incentives({ context, onContextChange, navigate }) {
           />
         </Field>
       </div>
-      <details className="atlas-benefit-more">
-        <summary>More filters · consumer, tariff category and period</summary>
-        <div className="atlas-form-grid">
-          <Field
-            name="Beneficiary group"
-            hint="A scheme eligibility group; exact tariff categories remain source-defined."
+      <div className="atlas-benefit-options">
+        <details className="atlas-benefit-detail atlas-benefit-more">
+          <summary>More filters · consumer, tariff category and period</summary>
+          <div className="atlas-form-grid">
+            <Field
+              name="Beneficiary group"
+              hint="A scheme eligibility group; exact tariff categories remain source-defined."
+            >
+              <select
+                value={filters.beneficiary}
+                onChange={(event) => change("beneficiary", event.target.value)}
+              >
+                <option value="">All groups</option>
+                {Object.entries(options?.beneficiaries || {}).map(
+                  ([key, value]) => (
+                    <option key={key} value={key}>
+                      {value}
+                    </option>
+                  ),
+                )}
+              </select>
+            </Field>
+            <Field name="Exact source tariff category">
+              <select
+                value={filters.tariff_category_code}
+                onChange={(event) =>
+                  change("tariff_category_code", event.target.value)
+                }
+              >
+                <option value="">
+                  All categories / scheme-level references
+                </option>
+                {options?.categories.map((code) => (
+                  <option key={code}>{code}</option>
+                ))}
+              </select>
+            </Field>
+            <Field name="Benefit assessment date">
+              <input
+                type="date"
+                required
+                value={day}
+                onChange={(event) =>
+                  changeContext({ assessment_date: event.target.value })
+                }
+              />
+            </Field>
+            <Field name="Source period">
+              <select
+                value={filters.period}
+                onChange={(event) => change("period", event.target.value)}
+              >
+                <option value="date_relevant">
+                  Selected date + validity unconfirmed
+                </option>
+                <option value="all">All periods, including proposals</option>
+                <option value="historical">Recorded past periods only</option>
+                <option value="proposals">Drafts and proposals only</option>
+              </select>
+            </Field>
+          </div>
+          <button
+            onClick={() => {
+              setFilters(DEFAULTS);
+            }}
           >
-            <select
-              value={filters.beneficiary}
-              onChange={(event) => change("beneficiary", event.target.value)}
-            >
-              <option value="">All groups</option>
-              {Object.entries(options?.beneficiaries || {}).map(
-                ([key, value]) => (
-                  <option key={key} value={key}>
-                    {value}
-                  </option>
-                ),
-              )}
-            </select>
-          </Field>
-          <Field name="Exact source tariff category">
-            <select
-              value={filters.tariff_category_code}
-              onChange={(event) =>
-                change("tariff_category_code", event.target.value)
-              }
-            >
-              <option value="">All categories / scheme-level references</option>
-              {options?.categories.map((code) => (
-                <option key={code}>{code}</option>
-              ))}
-            </select>
-          </Field>
-          <Field name="Benefit assessment date">
-            <input
-              type="date"
-              required
-              value={day}
-              onChange={(event) =>
-                changeContext({ assessment_date: event.target.value })
-              }
-            />
-          </Field>
-          <Field name="Source period">
-            <select
-              value={filters.period}
-              onChange={(event) => change("period", event.target.value)}
-            >
-              <option value="date_relevant">
-                Selected date + validity unconfirmed
-              </option>
-              <option value="all">All periods, including proposals</option>
-              <option value="historical">Recorded past periods only</option>
-              <option value="proposals">Drafts and proposals only</option>
-            </select>
-          </Field>
-        </div>
-        <button
-          onClick={() => {
-            setFilters(DEFAULTS);
-          }}
-        >
-          Clear benefit filters
-        </button>
-      </details>
+            Clear benefit filters
+          </button>
+        </details>
+        <details className="atlas-benefit-detail">
+          <summary>Types of electricity benefits</summary>
+          <div
+            className="atlas-benefit-guide"
+            aria-label="How electricity benefits are paid"
+          >
+            <div>
+              <strong>Bill rebates</strong>
+              <span>Eligible payment, metering or tariff behaviour</span>
+              <small>Adjusts specified bill components</small>
+            </div>
+            <div>
+              <strong>Government support</strong>
+              <span>Household, agricultural or business eligibility</span>
+              <small>Subject to the subsidy order and limits</small>
+            </div>
+            <div>
+              <strong>Installation assistance</strong>
+              <span>Eligible solar, pumps or connection expenditure</span>
+              <small>Grant or reimbursement after verification</small>
+            </div>
+          </div>
+        </details>
+      </div>
       <Notice error>{error}</Notice>
       {error && <button onClick={retry}>Retry benefit references</button>}
       <div
@@ -381,21 +380,29 @@ export default function Incentives({ context, onContextChange, navigate }) {
         className="atlas-benefit-results"
         aria-busy={busy}
       >
+        <h2 className="atlas-sr-only">Benefit references</h2>
+        <div className="atlas-benefit-results-bar">
+          {data && !busy && !error && (
+            <p role="status">
+              {data.page.total
+                ? `${data.page.offset + 1}–${Math.min(data.page.offset + data.page.limit, data.page.total)} of ${data.page.total} references`
+                : "0 matches"}{" "}
+              · {day}
+            </p>
+          )}
+          <button
+            disabled={busy || !!error || !data?.records.length}
+            onClick={() => download("atlas-benefits-filtered-page.json", data)}
+          >
+            <Download size={16} aria-hidden="true" /> Export this page
+          </button>
+        </div>
         {busy ? (
           <Loading label="Loading benefit references…" />
         ) : (
           !error &&
           data && (
             <>
-              <div className="atlas-section-heading">
-                <h3>Benefit references</h3>
-                <p role="status">
-                  {data.page.total
-                    ? `${data.page.offset + 1}–${Math.min(data.page.offset + data.page.limit, data.page.total)} of ${data.page.total}`
-                    : "0 matches"}{" "}
-                  · {day}
-                </p>
-              </div>
               <p className="atlas-benefit-review-note">
                 Source checks: 12 October 2026; linked ToD extracts: 10 October.
                 Independent review is pending. Benefits are not automatically
@@ -446,15 +453,12 @@ export default function Incentives({ context, onContextChange, navigate }) {
         )}
       </div>
       {data && !busy && !error && (
-        <section
-          className="atlas-benefit-coverage"
-          aria-label="Benefit coverage and gaps"
-        >
-          <h3>
+        <details className="atlas-card atlas-benefit-coverage">
+          <summary>
             {local && !nationwide
               ? `${local.name}: coverage still in progress`
               : "Nationwide coverage still in progress"}
-          </h3>
+          </summary>
           <p>{data.scope_note}</p>
           {local && !nationwide && (
             <p>
@@ -535,7 +539,7 @@ export default function Incentives({ context, onContextChange, navigate }) {
               </table>
             </div>
           </details>
-        </section>
+        </details>
       )}
     </section>
   );

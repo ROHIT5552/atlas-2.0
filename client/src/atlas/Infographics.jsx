@@ -9,6 +9,7 @@ import {
   ArrowLeftRight,
 } from "lucide-react";
 import { pageHref } from "./routes";
+import { revealSection } from "./section-navigation";
 import { fmt, label } from "./format";
 import "./infographics.css";
 
@@ -33,16 +34,6 @@ function SubjectLink({ page, context, navigate, children, className }) {
       {children}
     </a>
   );
-}
-
-function revealSection(id) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  if (target.tagName === "DETAILS") target.open = true;
-  target.scrollIntoView({ block: "start", behavior: "instant" });
-  const focus =
-    target.tagName === "DETAILS" ? target.querySelector("summary") : target;
-  focus?.focus({ preventScroll: true });
 }
 
 function sectionClick(event, id) {

@@ -75,7 +75,7 @@ export function LossLedger({ result, collapseBreakdown = false }) {
 }
 
 export default function NetworkLosses({ assessmentDate }) {
-  const [date, setDate] = useState(assessmentDate || "");
+  const [dateOverride, setDateOverride] = useState("");
   const [injection, setInjection] = useState("");
   const [route, setRoute] = useState("intra-state");
   const [stages, setStages] = useState([
@@ -87,6 +87,7 @@ export default function NetworkLosses({ assessmentDate }) {
     [busy, setBusy] = useState(false);
   const controller = useRef(null);
   const resultView = useRef(null);
+  const date = dateOverride || assessmentDate;
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
     if (result) {
@@ -112,6 +113,10 @@ export default function NetworkLosses({ assessmentDate }) {
   async function run(e) {
     e.preventDefault();
     invalidate();
+    if (!date) {
+      setError("Choose a network loss scenario date.");
+      return;
+    }
     const abort = new AbortController();
     controller.current = abort;
     setBusy(true);
@@ -133,28 +138,27 @@ export default function NetworkLosses({ assessmentDate }) {
       id="loss-calculator"
       tabIndex={-1}
       className="atlas-workbench"
-      aria-label="Network loss scenario"
+      aria-labelledby="loss-scenario-heading"
     >
-      <div className="atlas-section-heading">
-        <h2>Trace energy through the network</h2>
-        <button
-          type="button"
-          onClick={() => {
-            invalidate();
-            setRoute("intra-state");
-            setInjection("1000");
-            setStages([
-              { ...stage("delivery-transmission"), loss_pct: "3" },
-              { ...stage("delivery-distribution"), loss_pct: "5" },
-            ]);
-          }}
-        >
-          Load an arithmetic example
-        </button>
-      </div>
       <div className="atlas-tool-grid">
         <form className="atlas-card" onSubmit={run}>
-          <h3>Route inputs</h3>
+          <div className="atlas-section-heading">
+            <h2 id="loss-scenario-heading">Trace a network route</h2>
+            <button
+              type="button"
+              onClick={() => {
+                invalidate();
+                setRoute("intra-state");
+                setInjection("1000");
+                setStages([
+                  { ...stage("delivery-transmission"), loss_pct: "3" },
+                  { ...stage("delivery-distribution"), loss_pct: "5" },
+                ]);
+              }}
+            >
+              Load an arithmetic example
+            </button>
+          </div>
           <p>
             Enter independently assessed rates in injection-to-delivery order.
           </p>
@@ -169,17 +173,6 @@ export default function NetworkLosses({ assessmentDate }) {
                 onChange={(e) => {
                   invalidate();
                   setInjection(e.target.value);
-                }}
-              />
-            </Field>
-            <Field name="Loss scenario date">
-              <input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => {
-                  invalidate();
-                  setDate(e.target.value);
                 }}
               />
             </Field>
@@ -209,6 +202,25 @@ export default function NetworkLosses({ assessmentDate }) {
               </select>
             </Field>
           </div>
+          <details className="atlas-details">
+            <summary>Scenario date · {date || "choose date"}</summary>
+            <Field
+              name="Scenario date override"
+              hint={
+                assessmentDate &&
+                `Leave blank to use ${assessmentDate}, the library assessment date.`
+              }
+            >
+              <input
+                type="date"
+                value={dateOverride}
+                onChange={(e) => {
+                  invalidate();
+                  setDateOverride(e.target.value);
+                }}
+              />
+            </Field>
+          </details>
           {stages.map((s, i) => (
             <fieldset className="atlas-loss-stage" key={i}>
               <legend>

@@ -108,7 +108,6 @@ export default function Library({
         />
       ) : ["open-access", "settlement", "losses"].includes(section) ? (
         <OpenAccess
-          key={section}
           context={context}
           section={section}
           navigate={navigate}
@@ -120,8 +119,11 @@ export default function Library({
           onDateChange={(day) => onContextChange({ assessment_date: day })}
         />
       ) : section === "regulations" ? (
-        <>
-          <div className="atlas-form-grid atlas-filter-card">
+        <section
+          className="atlas-card atlas-record-catalogue"
+          aria-label="Library records"
+        >
+          <div className="atlas-form-grid atlas-record-jurisdiction">
             <Field name="Regulation state / UT">
               <select
                 value={context.state_id}
@@ -154,7 +156,7 @@ export default function Library({
             key={`${context.state_id}:${context.discom_id}`}
             context={context}
           />
-        </>
+        </section>
       ) : !bootstrap.discoms.some((d) => d.state_id === context.state_id) ? (
         <section className="atlas-card" aria-label="Tariff catalogue gap">
           <h2>Tariff references still needed</h2>
@@ -273,8 +275,8 @@ function RecordCatalogue({ context }) {
   const rows = data?.records || [],
     page = data?.pagination;
   return (
-    <section className="atlas-card" aria-label="Library records">
-      <div className="atlas-form-grid">
+    <>
+      <div className="atlas-form-grid atlas-record-filters">
         <Field name="Record collection">
           <select
             value={kind}
@@ -480,6 +482,6 @@ function RecordCatalogue({ context }) {
           </section>
         )}
       </div>
-    </section>
+    </>
   );
 }

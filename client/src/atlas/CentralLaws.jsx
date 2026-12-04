@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { ChevronRight, Download } from "lucide-react";
 import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
 import { Badge, Empty, Field, Loading, Notice } from "./Common";
 import { label } from "./format";
+import "./central-laws.css";
 
 const INITIAL_FILTERS = { q: "", topic: "", legal_status: "" };
 
@@ -41,32 +43,14 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
   }
   return (
     <section
-      className="atlas-workbench"
+      className="atlas-workbench atlas-central-laws"
       aria-label="Electricity Act and central rules"
     >
-      <div className="atlas-section-heading">
-        <h2>Find an instrument</h2>
-        <div className="atlas-actions">
-          <button
-            className="link"
-            disabled={!Object.values(filters).some(Boolean)}
-            onClick={() => setFilters(INITIAL_FILTERS)}
-          >
-            Clear filters
-          </button>
-          <button
-            disabled={busy || !!error || !data}
-            onClick={() => download("atlas-central-law-references.json", data)}
-          >
-            Export filtered references
-          </button>
-        </div>
-      </div>
-      <Notice>
-        Research checked 10 October 2026. Drafts are proposals. Confirm
-        commencement for each instrument.
-      </Notice>
-      <div className="atlas-form-grid atlas-filter-card">
+      <div
+        className="atlas-form-grid atlas-filter-card atlas-law-filters"
+        role="group"
+        aria-label="Instrument filters"
+      >
         <Field name="Search central law">
           <input
             type="search"
@@ -104,7 +88,7 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
             )}
           </select>
         </Field>
-        <Field name="Legal assessment date">
+        <Field name="Assessment date">
           <input
             type="date"
             required
@@ -113,21 +97,44 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
           />
         </Field>
       </div>
+      <div className="atlas-law-results-bar">
+        {data && !busy && !error && (
+          <p role="status">
+            {data.summary.matching_references} of{" "}
+            {data.summary.total_references} references · {data.summary.drafts}{" "}
+            drafts in the register · complete consolidation pending
+          </p>
+        )}
+        <div className="atlas-law-actions">
+          <button
+            className="link"
+            disabled={!Object.values(filters).some(Boolean)}
+            onClick={() => setFilters(INITIAL_FILTERS)}
+          >
+            Clear filters
+          </button>
+          <button
+            disabled={busy || !!error || !data}
+            onClick={() => download("atlas-central-law-references.json", data)}
+          >
+            <Download size={16} aria-hidden="true" /> Export filtered references
+          </button>
+        </div>
+      </div>
       <Notice error>{error}</Notice>
       {error && <button onClick={retry}>Retry legal references</button>}
       <div aria-busy={busy}>
+        <h2 className="atlas-sr-only">Instrument references</h2>
+        <p className="atlas-law-note">
+          Research checked 10 October 2026. Drafts are proposals. Confirm
+          commencement for each instrument.
+        </p>
         {busy ? (
           <Loading label="Loading central law references…" />
         ) : (
           !error &&
           data && (
             <>
-              <p role="status">
-                {data.summary.matching_references} of{" "}
-                {data.summary.total_references} references ·{" "}
-                {data.summary.drafts} drafts in the register · complete
-                consolidation pending
-              </p>
               <details className="atlas-subject-options">
                 <summary>How to read instrument dates</summary>
                 <p>{data.date_note}</p>
@@ -135,9 +142,13 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
               {data.records.length ? (
                 <div className="atlas-law-list">
                   {data.records.map((r) => (
-                    <details className="atlas-details" key={r.id}>
+                    <details
+                      className="atlas-details atlas-law-record"
+                      key={r.id}
+                    >
                       <summary>
-                        {r.title}{" "}
+                        <ChevronRight size={15} aria-hidden="true" />
+                        <span>{r.title}</span>
                         <span className="atlas-law-status">
                           {label(r.legal_status)}
                         </span>

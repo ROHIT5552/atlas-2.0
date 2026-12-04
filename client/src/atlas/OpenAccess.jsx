@@ -12,12 +12,6 @@ import {
   SettlementFlow,
 } from "./Infographics";
 
-const SCOPE_TITLES = {
-  "open-access": "Jurisdiction and utility",
-  settlement: "Settlement jurisdiction",
-  losses: "Network loss jurisdiction",
-};
-
 export default function OpenAccess({
   context,
   section = "open-access",
@@ -40,7 +34,7 @@ export default function OpenAccess({
   const directory = reply?.directory;
   const jurisdiction = directory?.find((entry) => entry.id === selected);
   const state = data?.jurisdictions.find((entry) => entry.id === selected);
-  const heading = useRef(null);
+  const filters = useRef(null);
 
   function selectState(id) {
     onContextChange?.({ state_id: id });
@@ -48,8 +42,8 @@ export default function OpenAccess({
 
   function showState(id) {
     selectState(id);
-    heading.current?.scrollIntoView({ block: "start" });
-    heading.current?.focus({ preventScroll: true });
+    filters.current?.scrollIntoView({ block: "start" });
+    filters.current?.querySelector("select")?.focus({ preventScroll: true });
   }
 
   useEffect(() => {
@@ -75,36 +69,14 @@ export default function OpenAccess({
     return () => controller.abort();
   }, [attempt, day, fingerprint]);
 
-  function exportFindings() {
-    if (section === "settlement") {
-      download(
-        `atlas-settlement-${state.id}-${utilityId || "all-utilities"}.json`,
-        {
-          as_of: data.as_of,
-          state: state.id,
-          discom_id: utilityId || null,
-          assessment_date: day,
-          ...state.energy_settlement,
-        },
-      );
-    } else {
-      download(`atlas-open-access-review-${data.as_of}.json`, data);
-    }
-  }
-
   return (
     <div className="atlas-workbench">
-      <section className="atlas-card" aria-labelledby="oa-scope">
-        <div className="atlas-section-heading">
-          <h2 id="oa-scope" ref={heading} tabIndex={-1}>
-            {SCOPE_TITLES[section]}
-          </h2>
-          {section !== "losses" && (
-            <button type="button" disabled={!state} onClick={exportFindings}>
-              Export selected findings
-            </button>
-          )}
-        </div>
+      <section
+        id="oa-scope"
+        className="atlas-filter-card"
+        aria-label="Jurisdiction filters"
+        ref={filters}
+      >
         {directory && (
           <div className="atlas-form-grid">
             <Field name="State or Union Territory">
@@ -122,10 +94,7 @@ export default function OpenAccess({
                 ))}
               </select>
             </Field>
-            <Field
-              name="DISCOM / licensee"
-              hint="State-wide rules stay visible when you select a utility."
-            >
+            <Field name="DISCOM / licensee" hint="Includes state-wide rules.">
               <select
                 value={utilityId}
                 onChange={(e) =>
@@ -204,10 +173,6 @@ function SettlementResearch({ state, data, context, onContextChange }) {
           { id: "settlement-concept", name: "Energy flow" },
         ]}
       />
-      <Notice>
-        The clauses are research awaiting independent review. Scenarios require
-        your own assumptions about state settlement policy.
-      </Notice>
       <SettlementRulebook
         key={`${state.id}:${context.discom_id}`}
         context={context}
@@ -223,9 +188,26 @@ function SettlementResearch({ state, data, context, onContextChange }) {
         <details id="settlement-clauses" className="atlas-card atlas-details">
           <summary>Earlier clause inventory for {state.name}</summary>
           <p>
-            Research snapshot {data.as_of}. The combined rulebook contains newer
-            extracts, conditional branches and unresolved decisions.
+            Research snapshot {data.as_of}, awaiting independent review. The
+            combined rulebook includes newer extracts and conditional branches.
           </p>
+          <button
+            type="button"
+            onClick={() =>
+              download(
+                `atlas-settlement-${state.id}-${context.discom_id || "all-utilities"}.json`,
+                {
+                  as_of: data.as_of,
+                  state: state.id,
+                  discom_id: context.discom_id || null,
+                  assessment_date: context.assessment_date,
+                  ...state.energy_settlement,
+                },
+              )
+            }
+          >
+            Export clause inventory
+          </button>
           <SettlementFindings state={state} />
         </details>
         <details id="settlement-concept" className="atlas-card atlas-details">
@@ -289,15 +271,6 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
   );
   return (
     <>
-      <SectionNav
-        items={[
-          { id: "oa-rules", name: "State rules" },
-          { id: "oa-sources", name: "Official sources" },
-          { id: "oa-checks", name: "Review checks" },
-          { id: "oa-compare", name: "Compare states" },
-          { id: "oa-overview", name: "How access works" },
-        ]}
-      />
       <div className="atlas-card-grid">
         <section className="atlas-card" aria-labelledby="oa-rules">
           <div className="atlas-section-heading">
@@ -318,9 +291,19 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
           <p>{state.notes}</p>
         </section>
         <section className="atlas-card" aria-labelledby="oa-sources">
-          <h2 id="oa-sources" tabIndex={-1}>
-            Official sources
-          </h2>
+          <div className="atlas-section-heading">
+            <h2 id="oa-sources" tabIndex={-1}>
+              Official sources
+            </h2>
+            <button
+              type="button"
+              onClick={() =>
+                download(`atlas-open-access-review-${data.as_of}.json`, data)
+              }
+            >
+              Export review
+            </button>
+          </div>
           <p>
             Research snapshot {data.as_of} · independent review pending.
             {rechecked.length > 0 &&
@@ -338,6 +321,17 @@ function StateAccessRules({ state, data, context, navigate, showState }) {
           </ul>
           <EvidenceOverview checks={state.energy_settlement.checks} />
         </section>
+      </div>
+      <SectionNav
+        items={[
+          { id: "oa-rules", name: "State rules" },
+          { id: "oa-sources", name: "Official sources" },
+          { id: "oa-checks", name: "Review checks" },
+          { id: "oa-compare", name: "Compare states" },
+          { id: "oa-overview", name: "How access works" },
+        ]}
+      />
+      <div className="atlas-card-grid">
         {rechecked.length > 0 && (
           <details className="atlas-card atlas-card-wide atlas-details">
             <summary>
@@ -483,7 +477,6 @@ function LossFindings({ rows }) {
   if (!rows.length) return null;
   return (
     <div aria-label="Extracted official loss allowances">
-      <h3>Official loss allowances · review pending</h3>
       <div
         className="atlas-table-wrap"
         tabIndex={0}

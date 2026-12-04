@@ -123,13 +123,51 @@ export const NAV_GROUPS = [
 
 export const PAGES = NAV_GROUPS.flatMap((group) => group.pages);
 
+const LIBRARY_GROUPS = [
+  {
+    key: "tariffs",
+    title: "Tariffs & connections",
+    tabs: [
+      { key: "tariffs", label: "Tariff schedules" },
+      { key: "tod", label: "Time of day" },
+      { key: "incentives", label: "Incentives & subsidies" },
+    ],
+  },
+  {
+    key: "open-access",
+    title: "Open access",
+    tabs: [
+      { key: "open-access", label: "Access rules" },
+      { key: "settlement", label: "Energy settlement" },
+      { key: "losses", label: "Network losses" },
+    ],
+  },
+  {
+    key: "regulations",
+    title: "Regulations",
+    tabs: [
+      { key: "regulations", label: "State records" },
+      { key: "central-laws", label: "Acts & central rules" },
+    ],
+  },
+];
+
+export function libraryGroupFor(page) {
+  return LIBRARY_GROUPS.find((group) =>
+    group.tabs.some((tab) => tab.key === page),
+  );
+}
+
 export const PAGE_PARENTS = {
   scenarios: "workspace",
   review: "coverage",
-  tod: "tariffs",
-  incentives: "tariffs",
-  settlement: "open-access",
-  losses: "open-access",
+  ...Object.fromEntries(
+    LIBRARY_GROUPS.flatMap((group) =>
+      group.tabs
+        .filter((tab) => tab.key !== group.key)
+        .map((tab) => [tab.key, group.key]),
+    ),
+  ),
 };
 export const LIBRARY_PAGES = NAV_GROUPS.find(
   (group) => group.label === "Library",

@@ -3,7 +3,15 @@ import { request, query, download } from "../services/atlas";
 import { Badge, Empty, Field, Notice, Loading } from "./Common";
 import { fmt, signed } from "./format";
 import TodSchedule from "./TodSchedule";
-import { SectionNav } from "./Infographics";
+import { revealSection } from "./section-navigation";
+import "./library-query.css";
+
+const SCHEDULE_SECTIONS = [
+  "tod-timeline",
+  "tod-conditions",
+  "tod-sources",
+  "tod-calculator",
+];
 
 export default function TimeOfDay({ context, onContextChange }) {
   const stateId = context.state_id || "maharashtra";
@@ -13,6 +21,7 @@ export default function TimeOfDay({ context, onContextChange }) {
   const day = context.assessment_date || "";
   const [reply, setReply] = useState(null);
   const [attempt, setAttempt] = useState(0);
+  const resultHeading = useRef(null);
   useEffect(() => {
     if (!day) return;
     const controller = new AbortController();
@@ -70,269 +79,287 @@ export default function TimeOfDay({ context, onContextChange }) {
   );
   const profile =
     profiles.find((p) => p.profile_id === profileId) || profiles[0];
+  const activeProfileId = profile?.profile_id;
+
+  useEffect(() => {
+    if (!activeProfileId) return;
+    function revealLinkedSection() {
+      const id = window.location.hash.slice(1);
+      if (SCHEDULE_SECTIONS.includes(id)) revealSection(id);
+    }
+    revealLinkedSection();
+    window.addEventListener("hashchange", revealLinkedSection);
+    return () => window.removeEventListener("hashchange", revealLinkedSection);
+  }, [activeProfileId]);
+
   return (
-    <section className="atlas-workbench" aria-label="Time of day library">
-      <div className="atlas-section-heading">
-        <h2>Tariff time bands</h2>
-        <button
-          disabled={!data}
-          onClick={() =>
-            download(`atlas-tod-${stateId}-${day}.json`, {
-              ...data,
-              profiles: stateProfiles,
-            })
-          }
-        >
-          Export state schedules
-        </button>
-      </div>
-      {data && (
-        <details className="atlas-subject-options">
-          <summary>Coverage and how to read time bands</summary>
-          <p className="atlas-coverage-note">
-            Positive values are surcharges. Negative values are rebates.{" "}
-            Selected categories in {data.summary.partially_extracted_states}{" "}
-            states · {data.summary.source_category_profiles} category profiles ·
-            Checked {data.as_of}. Nationwide coverage is incomplete.
-          </p>
-        </details>
-      )}
-      <div className="atlas-form-grid atlas-tod-controls atlas-filter-card">
-        <Field name="ToD state / UT">
-          <select
-            value={stateId}
-            onChange={(e) => {
-              setCode("");
-              setProfileId("");
-              onContextChange?.({ state_id: e.target.value });
-            }}
-            disabled={!data}
-          >
-            {data ? (
-              data.jurisdictions.map((j) => (
-                <option key={j.id} value={j.id}>
-                  {j.name}
-                </option>
-              ))
-            ) : (
-              <option value={stateId}>Loading states…</option>
-            )}
-          </select>
-        </Field>
-        <Field name="ToD DISCOM / licensee">
-          <select
-            value={selectedDiscom}
-            onChange={(e) => {
-              setCode("");
-              setProfileId("");
-              onContextChange?.({ discom_id: e.target.value });
-            }}
-            disabled={!licensees.length}
-          >
-            <option value="">
-              {licensees.length
-                ? "Choose a DISCOM / licensee"
-                : "No schedule extracted for this date"}
-            </option>
-            {licensees.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field name="ToD tariff category">
-          <select
-            value={selectedCode}
-            onChange={(e) => {
-              setCode(e.target.value);
-              setProfileId("");
-            }}
-            disabled={!categories.length}
-          >
-            {!categories.length && (
+    <section
+      className="atlas-tool-grid atlas-library-query-grid"
+      aria-label="Time of day library"
+    >
+      <section
+        className="atlas-card atlas-library-filters"
+        aria-labelledby="atlas-tod-filters"
+      >
+        <h2 id="atlas-tod-filters">Schedule filters</h2>
+        <div className="atlas-form-grid atlas-tod-controls">
+          <Field name="State / UT">
+            <select
+              value={stateId}
+              onChange={(e) => {
+                setCode("");
+                setProfileId("");
+                onContextChange?.({ state_id: e.target.value });
+              }}
+              disabled={!data}
+            >
+              {data ? (
+                data.jurisdictions.map((j) => (
+                  <option key={j.id} value={j.id}>
+                    {j.name}
+                  </option>
+                ))
+              ) : (
+                <option value={stateId}>Loading states…</option>
+              )}
+            </select>
+          </Field>
+          <Field name="DISCOM / licensee">
+            <select
+              value={selectedDiscom}
+              onChange={(e) => {
+                setCode("");
+                setProfileId("");
+                onContextChange?.({ discom_id: e.target.value });
+              }}
+              disabled={!licensees.length}
+            >
               <option value="">
-                {licensees.length && !selectedDiscom
-                  ? "Choose a DISCOM first"
-                  : "Category extraction pending"}
+                {licensees.length
+                  ? "Choose a DISCOM / licensee"
+                  : "No schedule extracted for this date"}
               </option>
-            )}
-            {categories.map((c) => (
-              <option key={c.code} value={c.code}>
-                {c.code} · {c.name}
-                {c.status === "not_extracted" ? " · ToD pending" : ""}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field
-          name="ToD assessment date"
-          hint="Split readings if a bill spans a season or rate change."
-        >
-          <input
-            type="date"
-            required
-            value={day}
-            onChange={(e) => {
-              onContextChange?.({ assessment_date: e.target.value });
-            }}
-          />
-        </Field>
-      </div>
-      {!current && <Loading label="Loading ToD schedules…" />}
-      <Notice error>{current?.error}</Notice>
-      {current?.error && (
-        <button onClick={() => setAttempt((n) => n + 1)}>
-          Retry schedules
-        </button>
-      )}
-      {jurisdiction && (
-        <>
-          {profile ? (
-            <>
-              {profiles.length > 1 && (
-                <Field name="Connection / rate variant">
-                  <select
-                    value={profile.profile_id}
-                    onChange={(e) => setProfileId(e.target.value)}
-                  >
-                    {profiles.map((p) => (
-                      <option key={p.profile_id} value={p.profile_id}>
-                        {p.tariff_category_name}
-                        {p.id === "pb-water-waste"
-                          ? " · ₹5.30 floor"
-                          : p.id === "pb-general"
-                            ? " · ₹5.50 floor"
-                            : ""}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
+              {licensees.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field name="Tariff category">
+            <select
+              value={selectedCode}
+              onChange={(e) => {
+                setCode(e.target.value);
+                setProfileId("");
+              }}
+              disabled={!categories.length}
+            >
+              {!categories.length && (
+                <option value="">
+                  {licensees.length && !selectedDiscom
+                    ? "Choose a DISCOM first"
+                    : "Category extraction pending"}
+                </option>
               )}
-              <div className="atlas-section-heading">
-                <h3>
-                  {profile.tariff_category_code} ·{" "}
-                  {profile.tariff_category_name}
-                </h3>
-                <Badge status={profile.review_status} />
-              </div>
-              <p>
-                {profile.voltage_scope} · {profile.effective_from} to{" "}
-                {profile.effective_until}
-              </p>
-              <SectionNav
-                items={[
-                  { id: "tod-timeline", name: "Daily timeline" },
-                  { id: "tod-conditions", name: "Connection conditions" },
-                  { id: "tod-sources", name: "Official sources" },
-                  { id: "tod-calculator", name: "Estimate cost effect" },
-                ]}
-              />
-              <div id="tod-timeline" tabIndex={-1}>
-                <TodSchedule profile={profile} assessmentDate={day} />
-              </div>
-              <p className="atlas-coverage-note">{jurisdiction.note}</p>
-              <details id="tod-conditions" className="atlas-details">
-                <summary>Connection and meter conditions</summary>
-                <ul>
-                  {profile.conditions.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-              </details>
-              <details id="tod-sources" className="atlas-details">
-                <summary>Official sources and page references</summary>
-                <p>{data.page_convention}</p>
-                <ul>
-                  {profile.source_references.map((s) => (
-                    <li key={s.id}>
-                      <a href={s.url} target="_blank" rel="noreferrer">
-                        {s.title}
-                      </a>
-                      <small>
-                        Page {s.page} · {s.clause}
-                      </small>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-              <TodIllustration
-                key={`${profile.profile_id}:${day}`}
-                profile={profile}
-                day={day}
-              />
-            </>
-          ) : (
-            <>
-              <Empty>
-                {licensees.length && !selectedDiscom
-                  ? "Choose a DISCOM / licensee to see its recorded tariff categories."
-                  : "No ToD schedule is recorded for this selection and date. This does not establish a zero charge or exemption."}
-              </Empty>
-              <p>{jurisdiction.note}</p>
-              {jurisdiction.references.length > 0 && (
-                <ul>
-                  {jurisdiction.references.map((s) => (
-                    <li key={s.url}>
-                      <a href={s.url} target="_blank" rel="noreferrer">
-                        {s.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </>
-      )}
-      {data && (
-        <details className="atlas-details">
-          <summary>Coverage and remaining gaps · all 36 states and UTs</summary>
-          <p>
-            Every jurisdiction is listed. Extracted schedules cover selected
-            licensees and categories; all require independent review.
-          </p>
-          <div
-            className="atlas-table-wrap"
-            tabIndex={0}
-            role="region"
-            aria-label="National ToD coverage"
+              {categories.map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.code} · {c.name}
+                  {c.status === "not_extracted" ? " · ToD pending" : ""}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field
+            name="Assessment date"
+            hint="Split readings if a bill spans a season or rate change."
           >
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">State / UT</th>
-                  <th scope="col">Coverage</th>
-                  <th scope="col">Remaining work</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.jurisdictions.map((j) => (
-                  <tr key={j.id}>
-                    <th scope="row">
-                      <button
-                        onClick={() => {
-                          onContextChange?.({ state_id: j.id });
-                          setCode("");
-                          setProfileId("");
-                        }}
-                      >
-                        {j.name}
-                      </button>
-                    </th>
-                    <td>
-                      {j.profile_count
-                        ? `${j.profile_count} selected profiles · ${j.active_profile_count} on this date`
-                        : "Not extracted"}
-                    </td>
-                    <td>{j.note}</td>
-                  </tr>
+            <input
+              type="date"
+              required
+              value={day}
+              onChange={(e) => {
+                onContextChange?.({ assessment_date: e.target.value });
+              }}
+            />
+          </Field>
+          {profiles.length > 1 && (
+            <Field name="Connection / rate variant">
+              <select
+                value={profile.profile_id}
+                onChange={(e) => setProfileId(e.target.value)}
+              >
+                {profiles.map((p) => (
+                  <option key={p.profile_id} value={p.profile_id}>
+                    {p.tariff_category_name}
+                    {p.id === "pb-water-waste"
+                      ? " · ₹5.30 floor"
+                      : p.id === "pb-general"
+                        ? " · ₹5.50 floor"
+                        : ""}
+                  </option>
                 ))}
-              </tbody>
-            </table>
+              </select>
+            </Field>
+          )}
+        </div>
+      </section>
+      <section
+        className="atlas-card atlas-library-output"
+        aria-labelledby="atlas-tod-result"
+      >
+        <div className="atlas-section-heading atlas-library-result-heading">
+          <h2 id="atlas-tod-result" ref={resultHeading} tabIndex={-1}>
+            {profile
+              ? profile.tariff_category_code +
+                " · " +
+                profile.tariff_category_name
+              : "Time bands"}
+          </h2>
+          <div className="atlas-library-actions">
+            {profile && <Badge status={profile.review_status} />}
+            <button
+              type="button"
+              disabled={!data}
+              onClick={() =>
+                download(`atlas-tod-${stateId}-${day}.json`, {
+                  ...data,
+                  profiles: stateProfiles,
+                })
+              }
+            >
+              Export state schedules
+            </button>
           </div>
-        </details>
-      )}
+        </div>
+        {!current && <Loading label="Loading ToD schedules…" />}
+        <Notice error>{current?.error}</Notice>
+        {current?.error && (
+          <button onClick={() => setAttempt((n) => n + 1)}>
+            Retry schedules
+          </button>
+        )}
+        {jurisdiction && (
+          <>
+            {profile ? (
+              <>
+                <p>
+                  {profile.voltage_scope} · {profile.effective_from} to{" "}
+                  {profile.effective_until}
+                </p>
+                <div id="tod-timeline" tabIndex={-1}>
+                  <TodSchedule profile={profile} assessmentDate={day} />
+                </div>
+                <p className="atlas-coverage-note">
+                  Positive adjustments are surcharges. Negative adjustments are
+                  rebates. {jurisdiction.note}
+                </p>
+                <details id="tod-conditions" className="atlas-details">
+                  <summary>Connection and meter conditions</summary>
+                  <ul>
+                    {profile.conditions.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </details>
+                <details id="tod-sources" className="atlas-details">
+                  <summary>Official sources and page references</summary>
+                  <p>{data.page_convention}</p>
+                  <ul>
+                    {profile.source_references.map((s) => (
+                      <li key={s.id}>
+                        <a href={s.url} target="_blank" rel="noreferrer">
+                          {s.title}
+                        </a>
+                        <small>
+                          Page {s.page} · {s.clause}
+                        </small>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+                <TodIllustration
+                  key={`${profile.profile_id}:${day}`}
+                  profile={profile}
+                  day={day}
+                />
+              </>
+            ) : (
+              <>
+                <Empty>
+                  {licensees.length && !selectedDiscom
+                    ? "Choose a DISCOM / licensee to see its recorded tariff categories."
+                    : "No ToD schedule is recorded for this selection and date. This does not establish a zero charge or exemption."}
+                </Empty>
+                <p>{jurisdiction.note}</p>
+                {jurisdiction.references.length > 0 && (
+                  <ul>
+                    {jurisdiction.references.map((s) => (
+                      <li key={s.url}>
+                        <a href={s.url} target="_blank" rel="noreferrer">
+                          {s.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </>
+        )}
+        {data && (
+          <details className="atlas-details">
+            <summary>National coverage and gaps</summary>
+            <p>
+              The directory lists all 36 states and UTs. The {data.as_of}{" "}
+              snapshot has {data.summary.source_category_profiles} profiles
+              across selected categories in{" "}
+              {data.summary.partially_extracted_states} states. Extracted
+              schedules require independent review.
+            </p>
+            <div
+              className="atlas-table-wrap"
+              tabIndex={0}
+              role="region"
+              aria-label="National ToD coverage"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">State / UT</th>
+                    <th scope="col">Coverage</th>
+                    <th scope="col">Remaining work</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.jurisdictions.map((j) => (
+                    <tr key={j.id}>
+                      <th scope="row">
+                        <button
+                          onClick={() => {
+                            onContextChange?.({ state_id: j.id });
+                            setCode("");
+                            setProfileId("");
+                            resultHeading.current?.focus();
+                          }}
+                        >
+                          {j.name}
+                        </button>
+                      </th>
+                      <td>
+                        {j.profile_count
+                          ? `${j.profile_count} selected profiles · ${j.active_profile_count} on this date`
+                          : "Not extracted"}
+                      </td>
+                      <td>{j.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+        )}
+      </section>
     </section>
   );
 }
@@ -395,8 +422,8 @@ function TodIllustration({ profile, day }) {
     >
       <summary>Estimate the ToD cost effect</summary>
       <p>
-        Enter the normal energy rate and metered readings for this season. This
-        estimates energy charges only and awaits tariff review.
+        Energy charges for the selected season only. Independent tariff review
+        is still required.
       </p>
       <form onSubmit={calculate}>
         <div className="atlas-form-grid">
