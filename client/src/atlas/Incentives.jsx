@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
-import { Empty, Field, Loading, Notice } from "./Common";
+import { AssessmentDateField, Empty, Field, Loading, Notice } from "./Common";
 import { fmt, label } from "./format";
 import { pageHref } from "./routes";
 import "./incentives.css";
@@ -226,10 +226,14 @@ export default function Incentives({ context, onContextChange, navigate }) {
       aria-label="Incentives, rebates and subsidies"
     >
       <div
-        className="atlas-form-grid atlas-benefit-filters atlas-filter-card"
+        className="atlas-form-grid atlas-scope-grid atlas-benefit-filters atlas-filter-card"
         role="group"
         aria-label="Benefit filters"
       >
+        <AssessmentDateField
+          value={day}
+          onChange={(assessment_date) => changeContext({ assessment_date })}
+        />
         <Field name="State or union territory">
           <select
             value={nationwide ? "all" : state}

@@ -1,4 +1,4 @@
-import { label, fmt } from "./atlas/format";
+import { label, fmt, todayInIndia } from "./atlas/format";
 import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { request, query, download } from "./services/atlas";
 import {
+  AssessmentDateField,
   Field,
   Notice,
   Badge,
@@ -56,25 +57,7 @@ import "./atlas/workbench.css";
 import "./atlas/visual-system.css";
 import MetricCards from "./atlas/MetricCards";
 
-const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Kolkata",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
-const today = () => assessmentDateFormat.format(new Date());
-
 const ASSESSMENT_PAGES = ["workspace", "scenarios"];
-const SHARED_DATE_PAGES = [
-  "open-access",
-  "settlement",
-  "losses",
-  "coverage",
-  "tod",
-  "incentives",
-  "central-laws",
-  "brain-map",
-];
 
 const WORKSPACE_TOOLS = [
   { id: "saved", label: "Saved assessments", Icon: Files, tone: "blue" },
@@ -96,7 +79,7 @@ const INITIAL = {
   generator_state_id: "",
   generator_voltage: "",
   procurement_type: "third-party",
-  assessment_date: today(),
+  assessment_date: todayInIndia(),
   mode: "published",
 };
 
@@ -109,6 +92,8 @@ function locationState() {
       p.has(key) ? p.get(key) : value,
     ]),
   );
+  if (!p.has("discom_id") && context.state_id !== INITIAL.state_id)
+    context.discom_id = "";
   if (p.get("view") === "library" && page === "tariffs") {
     context.state_id = p.get("tariff_state_id") || context.state_id;
     context.discom_id = p.get("tariff_discom_id") || context.discom_id;
@@ -207,10 +192,6 @@ function App() {
     )
       delete next.connection_type;
     navigate(loc.page, next);
-  }
-  function changeAssessmentDate(assessment_date) {
-    const update = needsResolution ? changeContext : changeBrowseContext;
-    update({ assessment_date });
   }
   useEffect(() => {
     if (new URLSearchParams(location.search).get("view") === "library") {
@@ -425,38 +406,14 @@ function App() {
                 page={loc.page}
                 context={context}
                 extra={
-                  <>
-                    {libraryGroup && (
-                      <LibraryTabs
-                        group={libraryGroup}
-                        page={loc.page}
-                        context={context}
-                        navigate={navigate}
-                      />
-                    )}
-                    {(needsResolution ||
-                      SHARED_DATE_PAGES.includes(loc.page)) && (
-                      <div className="atlas-assessment-date">
-                        <Field name="Assessment date">
-                          <input
-                            type="date"
-                            required
-                            value={context.assessment_date}
-                            onChange={(event) =>
-                              changeAssessmentDate(event.target.value)
-                            }
-                          />
-                        </Field>
-                        <button
-                          className="link"
-                          type="button"
-                          onClick={() => changeAssessmentDate(today())}
-                        >
-                          Today
-                        </button>
-                      </div>
-                    )}
-                  </>
+                  libraryGroup && (
+                    <LibraryTabs
+                      group={libraryGroup}
+                      page={loc.page}
+                      context={context}
+                      navigate={navigate}
+                    />
+                  )
                 }
               />
             </header>
@@ -476,7 +433,13 @@ function App() {
                 className="atlas-context"
                 aria-label="Assessment context"
               >
-                <div className="atlas-form-grid">
+                <div className="atlas-form-grid atlas-scope-grid">
+                  <AssessmentDateField
+                    value={context.assessment_date}
+                    onChange={(date) =>
+                      changeContext({ assessment_date: date })
+                    }
+                  />
                   <Field name="State">
                     <select
                       value={context.state_id}
@@ -633,6 +596,7 @@ function App() {
                 navigate={navigate}
                 context={context}
                 revision={refresh}
+                onContextChange={changeBrowseContext}
               />
             )}
             {loc.page === "workspace" && (
@@ -694,11 +658,16 @@ function App() {
   );
 }
 
-function Coverage({ data, navigate, context, revision }) {
+function Coverage({ data, navigate, context, revision, onContextChange }) {
   const [openedRecheck, setOpenedRecheck] = useState(false);
   return (
     <div className="atlas-workbench">
-      <DataQuality context={context} navigate={navigate} revision={revision} />
+      <DataQuality
+        context={context}
+        navigate={navigate}
+        revision={revision}
+        onContextChange={onContextChange}
+      />
       <section className="atlas-card">
         <div className="atlas-section-heading">
           <h2>Research and examples</h2>

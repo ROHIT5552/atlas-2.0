@@ -6,15 +6,18 @@ export const fmt = (n, maximumFractionDigits = 4) =>
   typeof n === "number"
     ? new Intl.NumberFormat("en-IN", { maximumFractionDigits }).format(n)
     : (n ?? "—");
+const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+export const todayInIndia = (now = new Date()) =>
+  assessmentDateFormat.format(now);
+
 export function researchDate(period, selectedDate, now = new Date()) {
-  const selected =
-    selectedDate ||
-    new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(now);
+  const selected = selectedDate || todayInIndia(now);
   if (period.effective_from && selected < period.effective_from)
     return period.effective_from;
   if (period.effective_until && selected > period.effective_until)

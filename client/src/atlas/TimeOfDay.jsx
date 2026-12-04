@@ -12,7 +12,14 @@ import {
   Scale,
 } from "lucide-react";
 import { request, query, download } from "../services/atlas";
-import { Badge, Empty, Field, Notice, Loading } from "./Common";
+import {
+  AssessmentDateField,
+  Badge,
+  Empty,
+  Field,
+  Notice,
+  Loading,
+} from "./Common";
 import { fmt, signed } from "./format";
 import TodSchedule from "./TodSchedule";
 import MetricCards from "./MetricCards";
@@ -115,7 +122,11 @@ export default function TimeOfDay({ context, onContextChange }) {
         aria-labelledby="atlas-tod-filters"
       >
         <h2 id="atlas-tod-filters">Schedule filters</h2>
-        <div className="atlas-form-grid atlas-tod-controls">
+        <div className="atlas-form-grid atlas-scope-grid">
+          <AssessmentDateField
+            value={day}
+            onChange={(date) => onContextChange?.({ assessment_date: date })}
+          />
           <Field name="State / UT">
             <select
               value={stateId}
@@ -183,7 +194,6 @@ export default function TimeOfDay({ context, onContextChange }) {
               ))}
             </select>
           </Field>
-          <small>Split readings if a bill spans a season or rate change.</small>
           {profiles.length > 1 && (
             <Field name="Connection / rate variant">
               <select
@@ -204,6 +214,9 @@ export default function TimeOfDay({ context, onContextChange }) {
             </Field>
           )}
         </div>
+        <p className="atlas-coverage-note">
+          Split readings if a bill spans a season or rate change.
+        </p>
       </section>
       <section
         className="atlas-card atlas-library-output"

@@ -1,5 +1,4 @@
-.atlas-context-actions,
-.atlas-assessment-date {
+.atlas-context-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -11,21 +10,6 @@
   min-width: 32px;
   justify-content: center;
   margin-inline-start: auto;
-}
-
-.atlas-context-actions .atlas-assessment-date .atlas-field {
-  display: flex;
-  flex-flow: row wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  font-size: 0.8rem;
-}
-
-.atlas-app .atlas-context-actions .atlas-assessment-date input {
-  width: auto;
-  min-height: 34px;
-  padding: 4px 8px;
 }
 
 .atlas-context-actions .atlas-context-link {
@@ -43,9 +27,27 @@
     min-width: 40px;
     min-height: 40px;
   }
+
+  .atlas-app .atlas-page-heading.atlas-library-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .atlas-library-heading > .atlas-context-actions {
+    display: contents;
+  }
+
+  .atlas-library-heading :is(.atlas-library-tabs, .atlas-context-link) {
+    grid-column: 1 / -1;
+  }
+
+  .atlas-library-heading .atlas-share-action {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
 }
 
-.atlas-page-heading:not(:has(.atlas-assessment-date, .atlas-context-link)) {
+.atlas-page-heading:not(:has(.atlas-context-link)) {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
 }

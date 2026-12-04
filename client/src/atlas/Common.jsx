@@ -6,7 +6,7 @@ import {
   FlaskConical,
   ShieldAlert,
 } from "lucide-react";
-import { label, fmt } from "./format";
+import { label, fmt, todayInIndia } from "./format";
 export function Notice({ children, error = false }) {
   return children ? (
     <div
@@ -17,19 +17,61 @@ export function Notice({ children, error = false }) {
     </div>
   ) : null;
 }
-export function Field({ name, children, hint }) {
+export function Field({ name, children, hint, action }) {
   const id = React.useId();
+  const control = React.cloneElement(children, {
+    id,
+    "aria-describedby": hint ? `${id}-hint` : undefined,
+  });
   return (
     <div className="atlas-field">
-      <label htmlFor={id}>{name}</label>
-      {React.cloneElement(children, {
-        id,
-        "aria-describedby": hint ? `${id}-hint` : undefined,
-      })}
+      <label htmlFor={id}>
+        {name}
+        {children.props.required && (
+          <span className="atlas-required-mark" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        )}
+      </label>
+      {action ? (
+        <div className="atlas-field-with-action">
+          {control}
+          {action}
+        </div>
+      ) : (
+        control
+      )}
       {hint && <small id={`${id}-hint`}>{hint}</small>}
     </div>
   );
 }
+
+export function AssessmentDateField({ value, onChange }) {
+  return (
+    <Field
+      name="Assessment date"
+      action={
+        <button
+          className="link"
+          type="button"
+          aria-label="Set assessment date to today"
+          onClick={() => onChange(todayInIndia())}
+        >
+          Today
+        </button>
+      }
+    >
+      <input
+        type="date"
+        required
+        value={value ?? ""}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </Field>
+  );
+}
+
 const BADGE_STYLES = {
   resolved: [CheckCircle2, "green"],
   published: [CheckCircle2, "green"],

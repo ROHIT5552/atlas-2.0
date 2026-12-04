@@ -8,7 +8,14 @@ import {
 } from "lucide-react";
 import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
-import { Badge, Empty, Field, Loading, Notice } from "./Common";
+import {
+  AssessmentDateField,
+  Badge,
+  Empty,
+  Field,
+  Loading,
+  Notice,
+} from "./Common";
 import { fmt, label } from "./format";
 import "./central-laws.css";
 
@@ -38,7 +45,7 @@ const DATE_LABELS = {
     "Historical instrument; current applicability is not established",
 };
 
-export default function CentralLaws({ assessmentDate }) {
+export default function CentralLaws({ assessmentDate, onDateChange }) {
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const { data, error, busy, retry } = useReference("/central-laws", {
     ...filters,
@@ -53,10 +60,11 @@ export default function CentralLaws({ assessmentDate }) {
       aria-label="Electricity Act and central rules"
     >
       <div
-        className="atlas-form-grid atlas-filter-card atlas-law-filters"
+        className="atlas-form-grid atlas-scope-grid atlas-filter-card atlas-law-filters"
         role="group"
         aria-label="Instrument filters"
       >
+        <AssessmentDateField value={assessmentDate} onChange={onDateChange} />
         <Field name="Search central law">
           <input
             type="search"

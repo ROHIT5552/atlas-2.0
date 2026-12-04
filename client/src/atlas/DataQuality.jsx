@@ -8,16 +8,22 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { request, query, download } from "../services/atlas";
-import { Field, Loading, Notice } from "./Common";
+import { AssessmentDateField, Field, Loading, Notice } from "./Common";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
 
-export default function DataQuality({ context, navigate, revision }) {
+export default function DataQuality({
+  context,
+  navigate,
+  revision,
+  onContextChange,
+}) {
   const day = context.assessment_date;
   const [reply, setReply] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState("");
   useEffect(() => {
+    if (!day) return;
     const controller = new AbortController();
     request(`/data-quality?${query({ assessment_date: day })}`, {
       signal: controller.signal,
@@ -50,7 +56,28 @@ export default function DataQuality({ context, navigate, revision }) {
           <Download size={16} aria-hidden="true" /> Export evidence report
         </button>
       </div>
-      {current?.error ? (
+      <div
+        className="atlas-form-grid atlas-scope-grid"
+        role="group"
+        aria-label="Evidence filters"
+      >
+        <AssessmentDateField
+          value={day ?? ""}
+          onChange={(assessment_date) => onContextChange({ assessment_date })}
+        />
+        <Field name="Find a state or regulator">
+          <input
+            type="search"
+            value={filter}
+            maxLength={100}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="State or regulator"
+          />
+        </Field>
+      </div>
+      {!day ? (
+        <Notice>Choose an assessment date.</Notice>
+      ) : current?.error ? (
         <>
           <Notice error>{current.error}</Notice>
           <button
@@ -115,15 +142,6 @@ export default function DataQuality({ context, navigate, revision }) {
             </Notice>
           )}
           <div className="atlas-coverage-controls">
-            <Field name="Find a state or regulator">
-              <input
-                type="search"
-                value={filter}
-                maxLength={100}
-                onChange={(e) => setFilter(e.target.value)}
-                placeholder="State or regulator"
-              />
-            </Field>
             <span className="atlas-inline-stat" data-tone="blue" role="status">
               <MapPin
                 className="atlas-tone-icon"

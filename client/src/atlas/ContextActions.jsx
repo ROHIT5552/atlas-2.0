@@ -29,6 +29,7 @@ export default function ContextActions({ page, context, extra }) {
       <button
         className="link atlas-share-action"
         type="button"
+        aria-label="Copy view link"
         onClick={copyLink}
       >
         {feedback?.copied ? (

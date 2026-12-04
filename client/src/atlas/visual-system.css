@@ -186,29 +186,43 @@
   margin-inline-start: 0;
 }
 
-.atlas-context-actions > .atlas-assessment-date {
-  justify-content: flex-end;
-  margin-inline-start: auto;
+.atlas-form-grid.atlas-scope-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: start;
 }
 
-.atlas-context-actions:has(.atlas-assessment-date) > .atlas-share-action {
-  margin-inline-start: 0;
+.atlas-scope-grid,
+.atlas-overview-scope {
+  --atlas-scope-control-height: 40px;
 }
 
-.atlas-reg-date > .link {
-  margin-inline-start: auto;
+.atlas-app
+  :is(.atlas-scope-grid, .atlas-overview-scope)
+  .atlas-field
+  :is(input, select) {
+  height: var(--atlas-scope-control-height);
+  min-height: var(--atlas-scope-control-height);
+  padding-block: 0;
 }
 
-.atlas-app .atlas-overview-scope .atlas-reg-date {
-  display: flex;
-  justify-content: flex-end;
-  align-items: end;
-  gap: 8px;
+.atlas-required-mark {
+  color: var(--atlas-tone-gold);
+  font-weight: 650;
 }
 
-.atlas-overview-scope .atlas-reg-date > .atlas-field {
-  min-width: 0;
-  flex: 1;
+.atlas-field-with-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 6px;
+  max-inline-size: 22rem;
+}
+
+.atlas-app .atlas-field-with-action > .link {
+  align-self: stretch;
+  min-height: 38px;
+  padding-inline: 8px;
+  font-size: 0.8rem;
 }
 
 @media (max-width: 820px) {
@@ -222,6 +236,11 @@
 }
 
 @media (max-width: 590px) {
+  .atlas-scope-grid,
+  .atlas-overview-scope {
+    --atlas-scope-control-height: 44px;
+  }
+
   .atlas-app .atlas-metric-card {
     padding: 10px 11px;
   }

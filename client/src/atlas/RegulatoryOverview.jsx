@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
-import { Empty, Field, Notice } from "./Common";
+import { AssessmentDateField, Empty, Field, Notice } from "./Common";
 import AtlasMap from "./AtlasMap";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
@@ -99,18 +99,10 @@ function ReadError({ error, retry }) {
 }
 
 function OverviewScope({ context, bootstrap, onContextChange }) {
-  const today = () =>
-    onContextChange({
-      assessment_date: new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).format(new Date()),
-    });
   const states = [...bootstrap.states].sort((a, b) =>
     a.name.localeCompare(b.name),
   );
+  const selectedState = states.find((state) => state.id === context.state_id);
   const utilities = bootstrap.discoms
     .filter((utility) => utility.state_id === context.state_id)
     .sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
@@ -123,11 +115,13 @@ function OverviewScope({ context, bootstrap, onContextChange }) {
     >
       <Field name="State or Union Territory">
         <select
-          value={context.state_id}
+          required
+          value={selectedState?.id ?? ""}
           onChange={(event) =>
             onContextChange({ state_id: event.target.value, discom_id: "" })
           }
         >
+          {!selectedState && <option value="">Choose a state or UT</option>}
           {states.map((state) => (
             <option key={state.id} value={state.id}>
               {state.name}
@@ -135,18 +129,30 @@ function OverviewScope({ context, bootstrap, onContextChange }) {
           ))}
         </select>
       </Field>
-      <Field name="Distribution licensee">
+      <Field
+        name="Distribution licensee"
+        hint={selectedState ? `Optional · ${selectedState.name}` : "Optional"}
+      >
         <select
           value={context.discom_id}
+          disabled={!selectedState || (!utilities.length && !context.discom_id)}
           onChange={(event) =>
             onContextChange({ discom_id: event.target.value })
           }
         >
           <option value="">
-            {utilities.length
-              ? "All recorded licensees"
-              : "No recorded licensees"}
+            {!selectedState
+              ? "Choose a state or UT first"
+              : utilities.length
+                ? "All recorded licensees"
+                : "No recorded licensees"}
           </option>
+          {context.discom_id &&
+            !utilities.some((utility) => utility.id === context.discom_id) && (
+              <option value={context.discom_id} disabled>
+                Unknown or out-of-state licensee
+              </option>
+            )}
           {utilities.map((utility) => (
             <option key={utility.id} value={utility.id}>
               {utility.name || utility.id}
@@ -154,21 +160,10 @@ function OverviewScope({ context, bootstrap, onContextChange }) {
           ))}
         </select>
       </Field>
-      <div className="atlas-reg-date">
-        <Field name="Assessment date">
-          <input
-            type="date"
-            required
-            value={context.assessment_date}
-            onChange={(event) =>
-              onContextChange({ assessment_date: event.target.value })
-            }
-          />
-        </Field>
-        <button type="button" className="link" onClick={today}>
-          Today
-        </button>
-      </div>
+      <AssessmentDateField
+        value={context.assessment_date}
+        onChange={(date) => onContextChange({ assessment_date: date })}
+      />
     </section>
   );
 }
@@ -524,7 +519,7 @@ export default function RegulatoryOverview({
         <div
           className="atlas-overview-pills"
           role="group"
-          aria-label="Overview shortcuts"
+          aria-label="Open the selected jurisdiction"
         >
           <JumpLink
             page="workspace"

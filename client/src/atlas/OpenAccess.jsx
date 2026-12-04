@@ -9,7 +9,7 @@ import {
   Waypoints,
 } from "lucide-react";
 import { request, download, query } from "../services/atlas";
-import { Field, Notice, Badge, Loading } from "./Common";
+import { AssessmentDateField, Field, Notice, Badge, Loading } from "./Common";
 import { fmt, label } from "./format";
 import MetricCards from "./MetricCards";
 import NetworkLosses from "./NetworkLosses";
@@ -87,48 +87,56 @@ export default function OpenAccess({
         aria-label="Jurisdiction filters"
         ref={filters}
       >
-        {directory && (
-          <div className="atlas-form-grid">
-            <Field name="State or Union Territory">
-              <select
-                value={selected}
-                onChange={(e) => selectState(e.target.value)}
-              >
-                {!jurisdiction && (
-                  <option value={selected}>Unknown jurisdiction</option>
-                )}
-                {directory.map((entry) => (
-                  <option key={entry.id} value={entry.id}>
-                    {entry.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field name="DISCOM / licensee" hint="Includes state-wide rules.">
-              <select
-                value={utilityId}
-                onChange={(e) =>
-                  onContextChange?.({ discom_id: e.target.value })
-                }
-              >
-                <option value="">All recorded utilities in this state</option>
-                {utilityId &&
-                  !jurisdiction?.discoms.some(
-                    (entry) => entry.id === utilityId,
-                  ) && (
-                    <option value={utilityId}>
-                      Unknown or out-of-state utility
-                    </option>
+        <div className="atlas-form-grid atlas-scope-grid">
+          <AssessmentDateField
+            value={day}
+            onChange={(assessment_date) =>
+              onContextChange?.({ assessment_date })
+            }
+          />
+          {directory && (
+            <>
+              <Field name="State or Union Territory">
+                <select
+                  value={selected}
+                  onChange={(e) => selectState(e.target.value)}
+                >
+                  {!jurisdiction && (
+                    <option value={selected}>Unknown jurisdiction</option>
                   )}
-                {jurisdiction?.discoms.map((entry) => (
-                  <option key={entry.id} value={entry.id}>
-                    {entry.name}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
-        )}
+                  {directory.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {entry.name}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field name="DISCOM / licensee" hint="Includes state-wide rules.">
+                <select
+                  value={utilityId}
+                  onChange={(e) =>
+                    onContextChange?.({ discom_id: e.target.value })
+                  }
+                >
+                  <option value="">All recorded utilities in this state</option>
+                  {utilityId &&
+                    !jurisdiction?.discoms.some(
+                      (entry) => entry.id === utilityId,
+                    ) && (
+                      <option value={utilityId}>
+                        Unknown or out-of-state utility
+                      </option>
+                    )}
+                  {jurisdiction?.discoms.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {entry.name}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            </>
+          )}
+        </div>
         {error ? (
           <>
             <Notice error>{error}</Notice>

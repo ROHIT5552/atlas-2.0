@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
-import { Empty, Field, Loading, Notice } from "./Common";
+import { AssessmentDateField, Empty, Field, Loading, Notice } from "./Common";
 import { fmt, label } from "./format";
 import { pageHref } from "./routes";
 import {
@@ -341,7 +341,15 @@ export default function BrainMap({
     "Choose a state";
   return (
     <div className="atlas-brain">
-      <div className="atlas-brain-controls atlas-filter-card">
+      <div
+        className="atlas-brain-controls atlas-filter-card atlas-form-grid atlas-scope-grid"
+        role="group"
+        aria-label="Map filters"
+      >
+        <AssessmentDateField
+          value={context.assessment_date}
+          onChange={(assessment_date) => onContextChange({ assessment_date })}
+        />
         <Field name="Map state / UT">
           <select
             value={context.state_id}
@@ -410,12 +418,14 @@ export default function BrainMap({
       {error ? (
         <>
           <Notice error>{error}</Notice>
-          <button
-            className="atlas-button-action atlas-button-light"
-            onClick={retry}
-          >
-            <RotateCcw size={15} aria-hidden="true" /> Retry map
-          </button>
+          {context.assessment_date && (
+            <button
+              className="atlas-button-action atlas-button-light"
+              onClick={retry}
+            >
+              <RotateCcw size={15} aria-hidden="true" /> Retry map
+            </button>
+          )}
         </>
       ) : busy ? (
         <div className="atlas-brain-loading">
