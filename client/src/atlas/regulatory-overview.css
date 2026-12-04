@@ -709,3 +709,134 @@
     font-size: 1.8rem;
   }
 }
+
+.atlas-overview-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.atlas-app .atlas-overview-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 7px 13px;
+  border: 1px solid var(--atlas-control-line);
+  border-radius: 999px;
+  background: var(--atlas-panel);
+  color: var(--atlas-accent);
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.atlas-app .atlas-overview-pill svg {
+  margin: 0;
+}
+
+.atlas-app .atlas-overview-pill:hover {
+  background: var(--atlas-raised);
+  color: var(--atlas-ink);
+}
+
+.atlas-app .atlas-overview-pill.is-primary {
+  border-color: #5479cc;
+  background: linear-gradient(108deg, #1b315e, #2a4e98);
+  color: var(--atlas-ink);
+}
+
+.atlas-app .atlas-overview-pill.is-primary > svg:first-child {
+  color: #79dfdd;
+}
+
+.atlas-app .atlas-overview-pill.is-primary:hover {
+  background: #355ba8;
+}
+
+.atlas-app .atlas-overview-pill.is-light {
+  border-color: #9db6f8;
+  background: #e9efff;
+  color: #20396d;
+}
+
+.atlas-app .atlas-overview-pill.is-light:hover {
+  background: #d2dfff;
+}
+
+.atlas-library-metrics {
+  margin-bottom: 16px;
+}
+
+.atlas-library-metrics dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.atlas-library-metric {
+  --metric-accent: var(--atlas-accent);
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--atlas-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-surface);
+}
+
+.atlas-library-metric[data-tone="aqua"] {
+  --metric-accent: #79dfdd;
+}
+.atlas-library-metric[data-tone="gold"] {
+  --metric-accent: #ffd477;
+}
+.atlas-library-metric[data-tone="lavender"] {
+  --metric-accent: #cabaef;
+}
+.atlas-library-metric[data-tone="green"] {
+  --metric-accent: var(--atlas-success);
+}
+.atlas-library-metric[data-tone="muted"] {
+  --metric-accent: #c0cbe2;
+}
+
+.atlas-library-metric dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--atlas-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.atlas-library-metric dt svg,
+.atlas-library-metric dd strong {
+  color: var(--metric-accent);
+}
+
+.atlas-library-metric dd {
+  margin: 0;
+}
+
+.atlas-library-metric dd strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 590px) {
+  .atlas-library-metrics dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .atlas-library-metric {
+    padding: 11px;
+  }
+}

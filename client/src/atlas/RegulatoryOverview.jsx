@@ -1,6 +1,12 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowLeftRight,
+  Building2,
+  Clock3,
+  Compass,
+  GitCompareArrows,
+  ReceiptText,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -345,6 +351,82 @@ export function ChangeRegister({ context }) {
   );
 }
 
+function LibraryMetrics({ bootstrap, overview, loading }) {
+  const catalogue = bootstrap.coverage;
+  const registry = overview?.registry;
+  const reviewed = registry?.registered_sources
+    ? `${Math.round((100 * registry.reviewed_sources) / registry.registered_sources)}%`
+    : "—";
+  const metrics = [
+    {
+      label: "States covered",
+      value: catalogue.example_states,
+      detail: "With example tariffs",
+      Icon: MapPin,
+      tone: "aqua",
+    },
+    {
+      label: "DISCOMs",
+      value: catalogue.example_discoms,
+      detail: "In the example catalogue",
+      Icon: Building2,
+      tone: "blue",
+    },
+    {
+      label: "Tariffs",
+      value: catalogue.example_tariffs,
+      detail: "Generated example records",
+      Icon: ReceiptText,
+      tone: "gold",
+    },
+    {
+      label: "Orders & acts",
+      value: overview?.instrument_watchlist.recorded.length,
+      detail: "Recorded central instruments",
+      Icon: FileCheck2,
+      tone: "lavender",
+    },
+    {
+      label: "Sources reviewed",
+      value: reviewed,
+      detail: "Independently reviewed",
+      Icon: CheckCircle2,
+      tone: "green",
+    },
+    {
+      label: "Under review",
+      value: registry?.pending_sources ?? catalogue.pending_sources,
+      detail: "Sources awaiting review",
+      Icon: Clock3,
+      tone: "muted",
+    },
+  ];
+  return (
+    <section
+      className="atlas-library-metrics"
+      aria-label="Library at a glance"
+      aria-busy={loading}
+    >
+      <dl>
+        {metrics.map(({ label, value, detail, Icon, tone }) => (
+          <div className="atlas-library-metric" data-tone={tone} key={label}>
+            <dt>
+              {label}
+              <Icon size={16} aria-hidden="true" />
+            </dt>
+            <dd>
+              <strong>
+                {typeof value === "number" ? fmt(value) : (value ?? "—")}
+              </strong>
+              <small>{detail}</small>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function OverviewMetric({
   label,
   value,
@@ -450,7 +532,44 @@ export default function RegulatoryOverview({
           bootstrap={bootstrap}
           onContextChange={onContextChange}
         />
+        <div
+          className="atlas-overview-pills"
+          role="group"
+          aria-label="Overview shortcuts"
+        >
+          <JumpLink
+            page="workspace"
+            context={context}
+            navigate={navigate}
+            className="atlas-overview-pill is-primary"
+          >
+            <Compass size={17} aria-hidden="true" /> Regulatory Explorer
+          </JumpLink>
+          <JumpLink
+            page="settlement"
+            context={context}
+            navigate={navigate}
+            className="atlas-overview-pill is-light"
+          >
+            <ArrowLeftRight size={17} aria-hidden="true" /> Energy Settlement
+          </JumpLink>
+          <JumpLink
+            page="brain-map"
+            context={context}
+            navigate={navigate}
+            viewParams={{ map_panel: "coverage" }}
+            className="atlas-overview-pill"
+          >
+            <GitCompareArrows size={16} aria-hidden="true" /> Compare
+            Jurisdictions
+          </JumpLink>
+        </div>
       </section>
+      <LibraryMetrics
+        bootstrap={bootstrap}
+        overview={nationalOverview}
+        loading={busy}
+      />
       <section
         className="atlas-overview-group"
         aria-labelledby="atlas-explore-heading"
