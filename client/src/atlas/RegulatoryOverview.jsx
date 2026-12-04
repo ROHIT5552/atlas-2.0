@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
+  BookOpen,
+  Cable,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -92,7 +93,7 @@ function ReadError({ error, retry }) {
   );
 }
 
-function OverviewTools({ context, onContextChange, data }) {
+function OverviewScope({ context, bootstrap, onContextChange }) {
   const today = () =>
     onContextChange({
       assessment_date: new Intl.DateTimeFormat("en-CA", {
@@ -102,8 +103,52 @@ function OverviewTools({ context, onContextChange, data }) {
         day: "2-digit",
       }).format(new Date()),
     });
+  const states = [...bootstrap.states].sort((a, b) =>
+    a.name.localeCompare(b.name),
+  );
+  const utilities = bootstrap.discoms
+    .filter((utility) => utility.state_id === context.state_id)
+    .sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
   return (
-    <div className="atlas-reg-toolbar">
+    <section
+      id="atlas-overview-scope"
+      tabIndex={-1}
+      className="atlas-overview-scope"
+      aria-label="Working jurisdiction"
+    >
+      <Field name="State or Union Territory">
+        <select
+          value={context.state_id}
+          onChange={(event) =>
+            onContextChange({ state_id: event.target.value, discom_id: "" })
+          }
+        >
+          {states.map((state) => (
+            <option key={state.id} value={state.id}>
+              {state.name}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field name="Distribution licensee">
+        <select
+          value={context.discom_id}
+          onChange={(event) =>
+            onContextChange({ discom_id: event.target.value })
+          }
+        >
+          <option value="">
+            {utilities.length
+              ? "All recorded licensees"
+              : "No recorded licensees"}
+          </option>
+          {utilities.map((utility) => (
+            <option key={utility.id} value={utility.id}>
+              {utility.name || utility.id}
+            </option>
+          ))}
+        </select>
+      </Field>
       <div className="atlas-reg-date">
         <Field name="Assessment date">
           <input
@@ -116,24 +161,33 @@ function OverviewTools({ context, onContextChange, data }) {
           />
         </Field>
         <button type="button" className="link" onClick={today}>
-          Use today’s date
+          Today
         </button>
       </div>
-      <button
-        disabled={!data}
-        onClick={() =>
-          download(
-            `atlas-regulatory-overview-${context.assessment_date}.json`,
-            data,
-          )
-        }
-      >
-        <Download size={16} aria-hidden="true" />
-        Export overview
-      </button>
-    </div>
+    </section>
   );
 }
+
+const OVERVIEW_TASKS = [
+  {
+    page: "workspace",
+    title: "Check applicable rules",
+    detail: "Check requirements for a specific connection.",
+    Icon: ShieldCheck,
+  },
+  {
+    page: "tariffs",
+    title: "Find a tariff",
+    detail: "Browse rates, periods and consumer categories.",
+    Icon: BookOpen,
+  },
+  {
+    page: "open-access",
+    title: "Check open access",
+    detail: "Find eligibility, conditions and official sources.",
+    Icon: Cable,
+  },
+];
 
 function OverviewCard({ title, preview, group, children, cardRef }) {
   return (
@@ -402,95 +456,41 @@ export default function RegulatoryOverview({
         className="atlas-overview-intro"
         aria-labelledby="atlas-overview-title"
       >
-        <div>
-          <h1 id="atlas-overview-title">Regulatory overview</h1>
-          <p>
-            Find applicable electricity rules, tariff schedules and official
-            evidence across India.
-          </p>
-        </div>
-        <div className="atlas-overview-actions">
-          <JumpLink
-            page="workspace"
-            context={context}
-            navigate={navigate}
-            className="atlas-overview-primary"
-          >
-            Explore applicability
-          </JumpLink>
-          <a href="#india-coverage" className="atlas-overview-secondary">
+        <div className="atlas-overview-title-row">
+          <div>
+            <h1 id="atlas-overview-title">Regulatory overview</h1>
+            <p>
+              Choose a jurisdiction to find electricity tariffs, requirements
+              and official sources.
+            </p>
+          </div>
+          <a href="#india-coverage" className="atlas-overview-map-link">
             <MapPin size={16} aria-hidden="true" /> India coverage map
-            <ArrowDown size={15} aria-hidden="true" />
           </a>
         </div>
+        <OverviewScope
+          context={context}
+          bootstrap={bootstrap}
+          onContextChange={onContextChange}
+        />
+        <nav className="atlas-overview-tasks" aria-label="Common Atlas tasks">
+          {OVERVIEW_TASKS.map(({ page, title, detail, Icon }) => (
+            <JumpLink
+              key={page}
+              page={page}
+              context={context}
+              navigate={navigate}
+              className="atlas-overview-task"
+            >
+              <Icon size={18} aria-hidden="true" />
+              <span>
+                <strong>{title}</strong>
+                <small>{detail}</small>
+              </span>
+            </JumpLink>
+          ))}
+        </nav>
       </section>
-      <OverviewTools
-        context={context}
-        onContextChange={onContextChange}
-        data={data}
-      />
-      {error ? (
-        <ReadError error={error} retry={retry} />
-      ) : !nationalOverview ? (
-        <OverviewLoading />
-      ) : (
-        <>
-          <div className="atlas-reg-position">
-            <ReviewStatus reviewed={registry.active_validated_packages > 0}>
-              {registry.active_validated_packages > 0
-                ? "Published contexts available"
-                : "Research library · review pending"}
-            </ReviewStatus>
-            <span>
-              All-India register · validity on{" "}
-              {nationalOverview.assessment_date}
-            </span>
-          </div>
-          <div
-            className="atlas-reg-metrics"
-            aria-label="National regulatory KPIs"
-            aria-busy={busy}
-          >
-            <OverviewMetric
-              label="Published rule sets"
-              value={registry.active_validated_packages}
-              detail="Active on the selected date"
-              icon={ShieldCheck}
-              tone="blue"
-              disabled={busy}
-              onClick={() => focus(published)}
-            />
-            <OverviewMetric
-              label="Independently reviewed"
-              value={registry.reviewed_sources}
-              total={registry.registered_sources}
-              detail="Of registered sources"
-              icon={ClipboardCheck}
-              tone="green"
-              disabled={busy}
-              onClick={() => showSources("reviewed")}
-            />
-            <OverviewMetric
-              label="Sources awaiting review"
-              value={registry.pending_sources}
-              detail="Pending independent review"
-              icon={FileSearch}
-              tone="amber"
-              disabled={busy}
-              onClick={() => showSources("pending")}
-            />
-            <OverviewMetric
-              label="Review calendar gaps"
-              value={registry.checks_without_schedule}
-              detail={`No check date · ${registry.overdue_checks} overdue · ${registry.checks_due_today} due today`}
-              icon={CalendarDays}
-              tone="lavender"
-              disabled={busy}
-              onClick={() => showSources("checks")}
-            />
-          </div>
-        </>
-      )}
       <section
         className="atlas-overview-group"
         aria-labelledby="atlas-explore-heading"
@@ -664,6 +664,88 @@ export default function RegulatoryOverview({
             </>
           )}
         </div>
+      </section>
+      <section
+        className="atlas-overview-group"
+        aria-labelledby="atlas-register-heading"
+      >
+        <div className="atlas-section-heading">
+          <h2 id="atlas-register-heading">Evidence register</h2>
+          <button
+            disabled={!data}
+            onClick={() =>
+              download(
+                `atlas-regulatory-overview-${context.assessment_date}.json`,
+                data,
+              )
+            }
+          >
+            <Download size={16} aria-hidden="true" />
+            Export overview
+          </button>
+        </div>
+        {error ? (
+          <ReadError error={error} retry={retry} />
+        ) : !nationalOverview ? (
+          <OverviewLoading />
+        ) : (
+          <>
+            <div className="atlas-reg-position">
+              <ReviewStatus reviewed={registry.active_validated_packages > 0}>
+                {registry.active_validated_packages > 0
+                  ? "Published contexts available"
+                  : "Research library · review pending"}
+              </ReviewStatus>
+              <span>
+                All-India register · validity on{" "}
+                {nationalOverview.assessment_date}
+              </span>
+            </div>
+            <div
+              className="atlas-reg-metrics"
+              aria-label="National regulatory KPIs"
+              aria-busy={busy}
+            >
+              <OverviewMetric
+                label="Published rule sets"
+                value={registry.active_validated_packages}
+                detail="Active on the selected date"
+                icon={ShieldCheck}
+                tone="blue"
+                disabled={busy}
+                onClick={() => focus(published)}
+              />
+              <OverviewMetric
+                label="Independently reviewed"
+                value={registry.reviewed_sources}
+                total={registry.registered_sources}
+                detail="Of registered sources"
+                icon={ClipboardCheck}
+                tone="green"
+                disabled={busy}
+                onClick={() => showSources("reviewed")}
+              />
+              <OverviewMetric
+                label="Sources awaiting review"
+                value={registry.pending_sources}
+                detail="Pending independent review"
+                icon={FileSearch}
+                tone="amber"
+                disabled={busy}
+                onClick={() => showSources("pending")}
+              />
+              <OverviewMetric
+                label="Review calendar gaps"
+                value={registry.checks_without_schedule}
+                detail={`No check date · ${registry.overdue_checks} overdue · ${registry.checks_due_today} due today`}
+                icon={CalendarDays}
+                tone="lavender"
+                disabled={busy}
+                onClick={() => showSources("checks")}
+              />
+            </div>
+          </>
+        )}
       </section>
       {data && (
         <section

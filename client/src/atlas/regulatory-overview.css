@@ -549,40 +549,69 @@
   margin: 4px 0 0;
   max-width: 62ch;
 }
-.atlas-overview-actions {
+.atlas-overview-title-row {
   display: flex;
-  gap: 10px;
+  align-items: start;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 6px 16px;
+  width: 100%;
 }
-.atlas-app .atlas-overview-actions a {
-  min-height: 42px;
+.atlas-app .atlas-overview-map-link {
   display: inline-flex;
+  gap: 6px;
   align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
-  border: 1px solid var(--atlas-control-line);
-  border-radius: 999px;
-  color: var(--atlas-ink);
-  text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 620;
+  min-height: 38px;
+  white-space: nowrap;
 }
-.atlas-app .atlas-overview-actions a svg {
+.atlas-overview-scope,
+.atlas-overview-tasks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.atlas-overview-scope {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(154px, 0.8fr);
+  scroll-margin-top: 150px;
+}
+.atlas-overview-scope .atlas-field {
   margin: 0;
 }
-.atlas-app .atlas-overview-actions .atlas-overview-primary {
-  background: var(--atlas-accent-strong);
-  border-color: #5579cd;
+.atlas-app .atlas-overview-scope .atlas-reg-date > button {
+  margin: 0;
+  min-height: 30px;
 }
-.atlas-app .atlas-overview-actions .atlas-overview-primary:hover {
-  background: #395eac;
+.atlas-app .atlas-overview-task {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: start;
+  padding: 11px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 10px;
+  background: var(--atlas-surface);
+  color: var(--atlas-ink);
+  text-decoration: none;
 }
-.atlas-app .atlas-overview-actions .atlas-overview-secondary {
+.atlas-app .atlas-overview-task:hover {
   background: var(--atlas-panel);
+  border-color: var(--atlas-control-line);
+}
+.atlas-app .atlas-overview-task svg {
+  margin: 2px 0 0;
   color: var(--atlas-accent);
 }
-.atlas-app .atlas-overview-actions .atlas-overview-secondary:hover {
-  background: var(--atlas-raised);
+.atlas-overview-task strong {
+  display: block;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+@media (max-width: 690px) {
+  .atlas-overview-scope,
+  .atlas-overview-tasks {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .atlas-reg-overview .atlas-map h2 svg {
   margin: 0;

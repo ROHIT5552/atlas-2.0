@@ -295,44 +295,7 @@ export default function AtlasMap({
           </ul>
         </div>
         <div className="atlas-map-panel">
-          <div className="atlas-map-controls">
-            <label>
-              <span>State or union territory</span>
-              <select
-                value={selected?.id ?? ""}
-                onChange={(event) => selectState(event.target.value)}
-              >
-                {!selected && (
-                  <option value="" disabled>
-                    Choose a jurisdiction
-                  </option>
-                )}
-                {states.map((state) => (
-                  <option key={state.id} value={state.id}>
-                    {state.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {utilities.length > 0 && (
-              <label>
-                <span>Distribution licensee</span>
-                <select
-                  value={context.discom_id}
-                  onChange={(event) =>
-                    onContextChange({ discom_id: event.target.value })
-                  }
-                >
-                  <option value="">All recorded licensees</option>
-                  {utilities.map((utility) => (
-                    <option key={utility.id} value={utility.id}>
-                      {utility.name || utility.id}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
+          <a href="#atlas-overview-scope">Change state or licensee</a>
           {selected && (
             <div className="atlas-map-profile">
               <h3>{selected.name}</h3>
