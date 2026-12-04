@@ -22,8 +22,21 @@ const shortcuts = [
   { page: "open-access", label: "Check open access", Icon: Network },
 ];
 
-function JurisdictionMap({ states, utilityCounts, selectedId, onSelect }) {
+function coverageStatus(entry) {
+  if (!entry) return "Coverage unavailable";
+  return entry.in_example_catalogue ? "Covered" : "Not covered";
+}
+
+function JurisdictionMap({
+  states,
+  catalogue,
+  utilityCounts,
+  selectedId,
+  onSelect,
+}) {
+  const canvas = useRef(null);
   const [focusId, setFocusId] = useState("");
+  const [tooltip, setTooltip] = useState(null);
   const statesById = new Map(states.map((state) => [state.id, state]));
   const mapStateIds = states
     .filter((state) => regions.some((region) => region.id === state.id))
@@ -31,6 +44,19 @@ function JurisdictionMap({ states, utilityCounts, selectedId, onSelect }) {
   const tabId =
     focusId || (mapStateIds.includes(selectedId) ? selectedId : mapStateIds[0]);
   const selectedRegion = regions.find((region) => region.id === selectedId);
+  const tooltipEntry = catalogue.get(tooltip?.id);
+  const tooltipName = statesById.get(tooltip?.id)?.name;
+
+  function placeTooltip(id, x, y) {
+    const bounds = canvas.current?.getBoundingClientRect();
+    if (bounds) setTooltip({ id, x: x - bounds.left, y: y - bounds.top });
+  }
+
+  function showPointerTooltip(event, id) {
+    if (event.pointerType !== "touch" || event.type === "pointerdown") {
+      placeTooltip(id, event.clientX, event.clientY);
+    }
+  }
 
   function keyDown(event, id) {
     if (event.key === "Enter" || event.key === " ") {
@@ -55,57 +81,121 @@ function JurisdictionMap({ states, utilityCounts, selectedId, onSelect }) {
   }
 
   return (
-    <svg
-      className="atlas-map-geometry"
-      viewBox="0 12 520 575"
-      role="group"
-      aria-label="India state and union territory map"
-      aria-describedby="atlas-map-keys"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocusId("");
-      }}
-    >
-      <desc id="atlas-map-keys">
-        Use the arrow keys to move between jurisdictions and Enter or Space to
-        select.
-      </desc>
-      {regions.map((region) => {
-        const state = statesById.get(region.id);
-        const name = state?.name ?? region.name;
-        const hasUtility = utilityCounts.has(region.id);
-        const selected = selectedId === region.id;
-        return (
+    <div className="atlas-map-canvas" ref={canvas}>
+      <svg
+        className="atlas-map-geometry"
+        viewBox="0 12 520 575"
+        role="group"
+        aria-label="India map. Highlighted states are covered by the example tariff catalogue."
+        aria-describedby="atlas-map-keys"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setTooltip(null);
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setFocusId("");
+            setTooltip(null);
+          }
+        }}
+      >
+        <desc id="atlas-map-keys">
+          Use the arrow keys to move between jurisdictions and Enter or Space to
+          select.
+        </desc>
+        {regions.map((region) => {
+          const { id } = region;
+          const state = statesById.get(id);
+          const entry = catalogue.get(id);
+          const selected = selectedId === id;
+          const showingTooltip = tooltip?.id === id;
+          return (
+            <path
+              key={id}
+              data-state-id={id}
+              d={region.d}
+              className={`atlas-map-region${entry?.in_example_catalogue ? " is-covered" : ""}${selected ? " is-selected" : ""}`}
+              role={state ? "button" : undefined}
+              tabIndex={state ? (tabId === id ? 0 : -1) : undefined}
+              aria-label={state?.name}
+              aria-pressed={state ? selected : undefined}
+              aria-hidden={state ? undefined : true}
+              aria-describedby={
+                showingTooltip ? "atlas-map-tooltip-detail" : undefined
+              }
+              aria-description={
+                showingTooltip
+                  ? undefined
+                  : `${coverageStatus(entry)} in the example tariff catalogue`
+              }
+              onFocus={
+                state
+                  ? (event) => {
+                      setFocusId(id);
+                      const bounds =
+                        event.currentTarget.getBoundingClientRect();
+                      placeTooltip(
+                        id,
+                        bounds.left + bounds.width / 2,
+                        bounds.top + bounds.height / 2,
+                      );
+                    }
+                  : undefined
+              }
+              onPointerEnter={
+                state ? (event) => showPointerTooltip(event, id) : undefined
+              }
+              onPointerMove={
+                state ? (event) => showPointerTooltip(event, id) : undefined
+              }
+              onPointerDown={
+                state
+                  ? (event) => {
+                      if (event.pointerType === "touch")
+                        showPointerTooltip(event, id);
+                    }
+                  : undefined
+              }
+              onPointerLeave={(event) => {
+                if (event.pointerType !== "touch") setTooltip(null);
+              }}
+              onClick={state ? () => onSelect(id) : undefined}
+              onKeyDown={state ? (event) => keyDown(event, id) : undefined}
+            />
+          );
+        })}
+        {selectedRegion && (
           <path
-            key={region.id}
-            data-state-id={region.id}
-            d={region.d}
-            className={`atlas-map-region${hasUtility ? " has-utilities" : ""}${selected ? " is-selected" : ""}`}
-            role={state ? "button" : undefined}
-            tabIndex={state ? (tabId === region.id ? 0 : -1) : undefined}
-            aria-label={state ? name : undefined}
-            aria-pressed={state ? selected : undefined}
-            aria-hidden={state ? undefined : true}
-            onFocus={state ? () => setFocusId(region.id) : undefined}
-            onClick={state ? () => onSelect(region.id) : undefined}
-            onKeyDown={state ? (event) => keyDown(event, region.id) : undefined}
-          >
-            <title>
-              {name}
-              {hasUtility
-                ? " · Recorded licensees"
-                : " · In the state directory"}
-            </title>
-          </path>
-        );
-      })}
-      {selectedRegion && (
-        <path
-          d={selectedRegion.d}
-          className="atlas-map-selection-outline"
-          aria-hidden="true"
-        />
+            d={selectedRegion.d}
+            className="atlas-map-selection-outline"
+            aria-hidden="true"
+          />
+        )}
+      </svg>
+      {tooltipName && (
+        <div
+          role="tooltip"
+          className={`atlas-map-tooltip${tooltip.y < 106 ? " is-below" : ""}`}
+          style={{
+            "--tooltip-x": `${tooltip.x}px`,
+            "--tooltip-y": `${tooltip.y}px`,
+          }}
+        >
+          <strong>{tooltipName}</strong>
+          <div id="atlas-map-tooltip-detail">
+            <span
+              className={tooltipEntry?.in_example_catalogue ? "is-covered" : ""}
+            >
+              {coverageStatus(tooltipEntry)}
+            </span>
+            <small>
+              {tooltipEntry &&
+                `${fmt(tooltipEntry.example_tariffs)} example tariffs · `}
+              {fmt(utilityCounts.get(tooltip.id) ?? 0)} recorded licensees
+            </small>
+          </div>
+        </div>
       )}
-    </svg>
+    </div>
   );
 }
 
@@ -125,6 +215,15 @@ export default function AtlasMap({
   const states = [...bootstrap.states].sort((a, b) =>
     a.name.localeCompare(b.name),
   );
+  const catalogue = new Map(
+    (bootstrap.coverage?.state_coverage ?? []).map((entry) => [
+      entry.id,
+      entry,
+    ]),
+  );
+  const coveredStates = states.filter(
+    (state) => catalogue.get(state.id)?.in_example_catalogue,
+  ).length;
   const stateIds = new Set(states.map((state) => state.id));
   const utilityCounts = new Map();
   for (const utility of bootstrap.discoms) {
@@ -161,32 +260,33 @@ export default function AtlasMap({
             India coverage map
           </h2>
           <p>
-            Choose a state or union territory to jump to its tariff and
-            regulatory references.
+            Hover or tap a jurisdiction to see its example tariff coverage.
+            Select it to open the available references.
           </p>
         </div>
         <span className="atlas-map-total">
-          {utilityCounts.size} of {states.length} with recorded licensees
+          {catalogue.size
+            ? `${coveredStates} / ${states.length} covered`
+            : "Coverage unavailable"}
         </span>
       </div>
       <div className="atlas-map-layout">
         <div className="atlas-map-figure">
-          <div className="atlas-map-canvas">
-            <JurisdictionMap
-              states={states}
-              utilityCounts={utilityCounts}
-              selectedId={context.state_id}
-              onSelect={selectState}
-            />
-          </div>
+          <JurisdictionMap
+            states={states}
+            catalogue={catalogue}
+            utilityCounts={utilityCounts}
+            selectedId={context.state_id}
+            onSelect={selectState}
+          />
           <ul className="atlas-map-legend" aria-label="Coverage legend">
             <li>
-              <i className="has-utilities" aria-hidden="true" />
-              Recorded licensees
+              <i className="is-covered" aria-hidden="true" />
+              Covered
             </li>
             <li>
               <i aria-hidden="true" />
-              Directory only
+              Not covered
             </li>
             <li>
               <i className="is-selected" aria-hidden="true" />
@@ -238,6 +338,12 @@ export default function AtlasMap({
               <h3>{selected.name}</h3>
               {selected.authority && <p>{selected.authority}</p>}
               <dl className="atlas-map-stats">
+                {catalogue.has(selected.id) && (
+                  <div>
+                    <dt>Example tariffs</dt>
+                    <dd>{fmt(catalogue.get(selected.id).example_tariffs)}</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Recorded licensees</dt>
                   <dd>{fmt(utilities.length)}</dd>

@@ -1,6 +1,6 @@
 .atlas-map {
-  --map-directory: #26324d;
-  --map-utility: #506ac0;
+  --map-uncovered: #26324d;
+  --map-covered: #506ac0;
   --map-active: #a4b9ff;
   --map-outline: #c8eeff;
   --map-grid-line: rgb(154 178 243 / 9%);
@@ -154,6 +154,7 @@
 }
 
 .atlas-map-canvas {
+  position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -168,6 +169,52 @@
   background-size: 26px 26px;
 }
 
+.atlas-map-tooltip {
+  --tooltip-width: min(13rem, calc(100% - 16px));
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: clamp(
+    calc(var(--tooltip-width) / 2 + 8px),
+    var(--tooltip-x),
+    calc(100% - var(--tooltip-width) / 2 - 8px)
+  );
+  inset-block-start: var(--tooltip-y);
+  inline-size: var(--tooltip-width);
+  padding: 9px 11px;
+  border: 1px solid var(--atlas-control-line);
+  border-radius: 10px;
+  background: var(--atlas-surface);
+  box-shadow: 0 6px 18px rgb(2 7 18 / 42%);
+  color: var(--atlas-ink);
+  font-size: 0.825rem;
+  line-height: 1.35;
+  text-align: start;
+  transform: translate(-50%, calc(-100% - 10px));
+  pointer-events: none;
+}
+
+.atlas-map-tooltip.is-below {
+  transform: translate(-50%, 10px);
+}
+
+.atlas-map-tooltip strong {
+  display: block;
+  margin-block-end: 3px;
+}
+
+.atlas-map-tooltip #atlas-map-tooltip-detail > span {
+  color: var(--atlas-muted);
+  font-weight: 650;
+}
+
+.atlas-map-tooltip #atlas-map-tooltip-detail > .is-covered {
+  color: var(--atlas-success);
+}
+
+.atlas-map-tooltip small {
+  margin-block-start: 2px;
+}
+
 .atlas-map-geometry {
   display: block;
   width: min(100%, 370px);
@@ -176,7 +223,7 @@
 }
 
 .atlas-map-region {
-  fill: var(--map-directory);
+  fill: var(--map-uncovered);
   stroke: #828daf;
   stroke-width: 0.7;
   vector-effect: non-scaling-stroke;
@@ -184,8 +231,8 @@
   stroke-linejoin: round;
 }
 
-.atlas-map-region.has-utilities {
-  fill: var(--map-utility);
+.atlas-map-region.is-covered {
+  fill: var(--map-covered);
 }
 .atlas-map-region[role="button"] {
   cursor: pointer;
@@ -233,11 +280,11 @@
   height: 12px;
   border: 1px solid #828daf;
   border-radius: 3px;
-  background: var(--map-directory);
+  background: var(--map-uncovered);
 }
 
-.atlas-map-legend i.has-utilities {
-  background: var(--map-utility);
+.atlas-map-legend i.is-covered {
+  background: var(--map-covered);
 }
 
 .atlas-map-legend i.is-selected {
