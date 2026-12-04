@@ -564,8 +564,7 @@
   min-height: 38px;
   white-space: nowrap;
 }
-.atlas-overview-scope,
-.atlas-overview-tasks {
+.atlas-overview-scope {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
@@ -582,34 +581,8 @@
   margin: 0;
   min-height: 30px;
 }
-.atlas-app .atlas-overview-task {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 8px;
-  align-items: start;
-  padding: 11px;
-  border: 1px solid var(--atlas-line);
-  border-radius: 10px;
-  background: var(--atlas-surface);
-  color: var(--atlas-ink);
-  text-decoration: none;
-}
-.atlas-app .atlas-overview-task:hover {
-  background: var(--atlas-panel);
-  border-color: var(--atlas-control-line);
-}
-.atlas-app .atlas-overview-task svg {
-  margin: 2px 0 0;
-  color: var(--atlas-accent);
-}
-.atlas-overview-task strong {
-  display: block;
-  line-height: 1.3;
-  margin-bottom: 3px;
-}
 @media (max-width: 690px) {
-  .atlas-overview-scope,
-  .atlas-overview-tasks {
+  .atlas-overview-scope {
     grid-template-columns: minmax(0, 1fr);
   }
 }

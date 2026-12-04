@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, FileText, MapPin, Network, Zap } from "lucide-react";
+import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { fmt } from "./format";
 import { indiaStateMap } from "./india-state-map";
 import { pageHref } from "./routes";
@@ -17,9 +17,7 @@ const regions = indiaStateMap.map((region) => ({
 }));
 
 const shortcuts = [
-  { page: "tariffs", label: "Browse tariffs", Icon: Zap },
   { page: "regulations", label: "Read state regulations", Icon: FileText },
-  { page: "open-access", label: "Check open access", Icon: Network },
 ];
 
 function coverageStatus(entry) {

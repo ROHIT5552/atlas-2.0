@@ -1,52 +1,21 @@
 .atlas-context-actions,
-.atlas-context-actions nav {
+.atlas-assessment-date {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
+  gap: 4px 10px;
 }
 
-.atlas-context-actions {
-  min-width: 0;
-  font-size: 0.82rem;
-}
-
-.atlas-context-actions nav a,
-.atlas-app .atlas-context-actions .link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  gap: 5px;
-  font-size: inherit;
-}
-
-.atlas-context-actions nav a {
-  text-decoration: none;
-}
-
-.atlas-context-actions nav a:hover {
-  text-decoration: underline;
-}
-
-.atlas-app .atlas-context-actions .atlas-evidence-chip {
-  min-height: 30px;
-  padding: 3px 8px;
-  color: var(--atlas-accent);
-  font-size: 0.77rem;
-  border-color: var(--atlas-line);
-}
-
-.atlas-context-actions .atlas-assessment-date {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 8px;
+.atlas-context-actions .atlas-share-action {
+  min-height: 32px;
+  min-width: 32px;
+  justify-content: center;
+  margin-inline-start: auto;
 }
 
 .atlas-context-actions .atlas-assessment-date .atlas-field {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   align-items: center;
   gap: 6px;
   margin: 0;
@@ -56,36 +25,31 @@
 .atlas-app .atlas-context-actions .atlas-assessment-date input {
   width: auto;
   min-height: 34px;
-  padding: 4px 6px;
-  font-size: inherit;
-}
-
-.atlas-context-actions .atlas-share-action {
-  margin-inline-start: auto;
+  padding: 4px 8px;
 }
 
 .atlas-context-actions .atlas-context-link {
   flex: 1 0 100%;
+  margin: 4px 0;
 }
 
 .atlas-context-actions .atlas-context-link input {
   display: block;
-  width: 100%;
   margin-top: 4px;
 }
 
 @media (max-width: 600px) {
-  .atlas-context-actions nav {
-    width: 100%;
-  }
-  .atlas-context-actions .atlas-assessment-date {
-    flex: 1 0 100%;
-  }
   .atlas-context-actions .atlas-share-action {
-    margin-inline-start: 0;
-  }
-  .atlas-context-actions nav a,
-  .atlas-app .atlas-context-actions button {
+    min-width: 40px;
     min-height: 40px;
   }
+}
+
+.atlas-page-heading:not(:has(.atlas-assessment-date, .atlas-context-link)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+.atlas-page-heading > .atlas-breadcrumbs {
+  grid-column: 1 / -1;
 }

@@ -1,8 +1,6 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
-  BookOpen,
-  Cable,
   CalendarDays,
   ChevronDown,
   ClipboardCheck,
@@ -167,27 +165,6 @@ function OverviewScope({ context, bootstrap, onContextChange }) {
     </section>
   );
 }
-
-const OVERVIEW_TASKS = [
-  {
-    page: "workspace",
-    title: "Check applicable rules",
-    detail: "Check requirements for a specific connection.",
-    Icon: ShieldCheck,
-  },
-  {
-    page: "tariffs",
-    title: "Find a tariff",
-    detail: "Browse rates, periods and consumer categories.",
-    Icon: BookOpen,
-  },
-  {
-    page: "open-access",
-    title: "Check open access",
-    detail: "Find eligibility, conditions and official sources.",
-    Icon: Cable,
-  },
-];
 
 function OverviewCard({ title, preview, group, children, cardRef }) {
   return (
@@ -473,23 +450,6 @@ export default function RegulatoryOverview({
           bootstrap={bootstrap}
           onContextChange={onContextChange}
         />
-        <nav className="atlas-overview-tasks" aria-label="Common Atlas tasks">
-          {OVERVIEW_TASKS.map(({ page, title, detail, Icon }) => (
-            <JumpLink
-              key={page}
-              page={page}
-              context={context}
-              navigate={navigate}
-              className="atlas-overview-task"
-            >
-              <Icon size={18} aria-hidden="true" />
-              <span>
-                <strong>{title}</strong>
-                <small>{detail}</small>
-              </span>
-            </JumpLink>
-          ))}
-        </nav>
       </section>
       <section
         className="atlas-overview-group"

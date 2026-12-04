@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
   BadgePercent,
@@ -108,6 +108,13 @@ export function Breadcrumbs({ page, context, navigate }) {
 
 export default function Navigation({ page, context, navigate }) {
   const drawer = useRef(null);
+  const [disclosure, setDisclosure] = useState(null);
+  const activeBranch = PAGE_PARENTS[page] ?? page;
+  const openBranch =
+    disclosure?.page === page ? disclosure.branch : activeBranch;
+  function toggleBranch(branch) {
+    setDisclosure({ page, branch: openBranch === branch ? null : branch });
+  }
   useEffect(() => {
     const desktop = matchMedia("(min-width: 821px)");
     const closeOnDesktop = (event) => {
@@ -149,11 +156,34 @@ export default function Navigation({ page, context, navigate }) {
                 const children = PAGES.filter(
                   (candidate) => PAGE_PARENTS[candidate.key] === item.key,
                 );
+                const childId = `${mobile ? "mobile" : "desktop"}-nav-${item.key}`;
+                const hasChildren = children.length > 0;
+                const expanded = openBranch === item.key;
                 return (
                   <li key={item.key}>
-                    {link(item)}
-                    {children.length > 0 && (
-                      <ul className="atlas-nav-children">
+                    {hasChildren ? (
+                      <div className="atlas-nav-branch">
+                        {link(item)}
+                        <button
+                          type="button"
+                          className="atlas-nav-toggle"
+                          aria-label={`${item.label} subpages`}
+                          aria-expanded={expanded}
+                          aria-controls={childId}
+                          onClick={() => toggleBranch(item.key)}
+                        >
+                          <ChevronDown size={16} aria-hidden="true" />
+                        </button>
+                      </div>
+                    ) : (
+                      link(item)
+                    )}
+                    {hasChildren && (
+                      <ul
+                        id={childId}
+                        className="atlas-nav-children"
+                        hidden={!expanded}
+                      >
                         {children.map((child) => (
                           <li key={child.key}>{link(child)}</li>
                         ))}

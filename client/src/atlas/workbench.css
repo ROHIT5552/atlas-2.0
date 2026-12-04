@@ -345,3 +345,36 @@
     min-height: 40px;
   }
 }
+
+.atlas-nav-branch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.atlas-app .atlas-nav-group .atlas-nav-toggle {
+  min-width: 34px;
+  min-height: 35px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--atlas-muted);
+}
+
+.atlas-app .atlas-nav-group .atlas-nav-toggle:hover,
+.atlas-app .atlas-nav-group .atlas-nav-toggle:focus-visible {
+  background: var(--atlas-panel);
+  color: var(--atlas-ink);
+}
+
+.atlas-nav-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 820px) {
+  .atlas-app .atlas-navigation-drawer .atlas-nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

@@ -379,7 +379,6 @@ function App() {
               <ContextActions
                 page={loc.page}
                 context={context}
-                navigate={navigate}
                 extra={
                   <>
                     {SHARED_DATE_PAGES.includes(loc.page) && (
@@ -406,17 +405,6 @@ function App() {
                           Today
                         </button>
                       </div>
-                    )}
-                    {libraryView && loc.page !== "brain-map" && (
-                      <button
-                        className="atlas-evidence-chip"
-                        onClick={() => navigate("coverage")}
-                      >
-                        {bootstrap.coverage.published_packages
-                          ? "Check evidence coverage"
-                          : "Research only"}
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </button>
                     )}
                   </>
                 }
