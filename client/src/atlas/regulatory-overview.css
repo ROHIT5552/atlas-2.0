@@ -503,11 +503,6 @@
 }
 
 .atlas-overview-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
   padding: 16px 20px;
   margin-bottom: 14px;
   background: linear-gradient(112deg, #161f39, var(--atlas-surface) 68%);
@@ -537,6 +532,11 @@
   align-items: center;
   min-height: 38px;
   white-space: nowrap;
+}
+.atlas-overview-filters {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 14px;
 }
 .atlas-overview-scope {
   display: grid;
@@ -672,7 +672,6 @@
 
 @media (max-width: 600px) {
   .atlas-overview-intro {
-    gap: 10px;
     padding: 14px;
   }
   .atlas-overview-intro h1 {

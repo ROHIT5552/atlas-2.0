@@ -511,6 +511,13 @@ export default function RegulatoryOverview({
             <MapPin size={16} aria-hidden="true" /> India coverage map
           </a>
         </div>
+      </section>
+      <LibraryMetrics
+        bootstrap={bootstrap}
+        overview={nationalOverview}
+        loading={busy}
+      />
+      <div className="atlas-filter-card atlas-overview-filters">
         <OverviewScope
           context={context}
           bootstrap={bootstrap}
@@ -548,12 +555,7 @@ export default function RegulatoryOverview({
             Jurisdictions
           </JumpLink>
         </div>
-      </section>
-      <LibraryMetrics
-        bootstrap={bootstrap}
-        overview={nationalOverview}
-        loading={busy}
-      />
+      </div>
       <section
         className="atlas-overview-group"
         aria-labelledby="atlas-explore-heading"
