@@ -534,26 +534,24 @@
   white-space: nowrap;
 }
 .atlas-overview-filters {
+  container: overview-filters / inline-size;
   display: grid;
   gap: 12px;
   margin-block-end: 14px;
 }
 .atlas-overview-scope {
   display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(10rem, 16rem);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 10px 16px;
   scroll-margin-top: 150px;
 }
-.atlas-overview-scope > .atlas-field:nth-child(-n + 2) {
-  grid-column: 1;
-}
 .atlas-overview-scope .atlas-field {
   margin: 0;
 }
-@media (max-width: 600px) {
+@container overview-filters (min-width: 40rem) {
   .atlas-overview-scope {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(12rem, 0.8fr);
   }
 }
 .atlas-reg-overview .atlas-map h2 svg {
