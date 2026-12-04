@@ -46,7 +46,6 @@ export default function EnergySettlement({
   stateId,
   stateName,
   assessmentDate,
-  defaultOpen = false,
 }) {
   const [form, setForm] = useState({
     assessment_date: assessmentDate || "",
@@ -163,16 +162,20 @@ export default function EnergySettlement({
   }
   return (
     <section
-      className="atlas-section"
+      className="atlas-workbench"
       aria-label="Energy settlement illustration"
       id="settlement-calculator"
       tabIndex={-1}
     >
-      <h2>Illustrate energy settlement</h2>
+      <div className="atlas-section-heading">
+        <h2>Illustrate energy settlement</h2>
+        <button type="button" onClick={example}>
+          Load arithmetic example
+        </button>
+      </div>
       <p>
         Trace delivered energy through direct use, banking and grid supply for{" "}
-        {stateName}. State rules are never filled in automatically from partial
-        research.
+        {stateName} using your own assumptions.
       </p>
       {stateId === "punjab" && (
         <Notice>
@@ -188,23 +191,13 @@ export default function EnergySettlement({
           cannot calculate that charge.
         </Notice>
       )}
-      <details className="atlas-details" open={defaultOpen}>
-        <summary>Open the energy ledger calculator</summary>
-        <p>
-          Supply consecutive 15-minute readings within one Indian calendar
-          month, after network losses. This ledger starts with a zero bank and
-          adjusts energy chronologically. It does not calculate scheduled
-          deviations or a utility bill.
-        </p>
-        <button type="button" onClick={example}>
-          Load arithmetic example
-        </button>
-        <p className="atlas-legal-note">
-          The example uses fictional readings and an 8% deposit charge to
-          explain the arithmetic. It does not represent an approved state
-          policy.
-        </p>
-        <form onSubmit={calculate}>
+      <div className="atlas-tool-grid">
+        <form className="atlas-card" onSubmit={calculate}>
+          <h3>Scenario inputs</h3>
+          <p>
+            Use consecutive 15-minute readings after losses from one Indian
+            calendar month. The illustrated bank opens with zero credit.
+          </p>
           <div className="atlas-form-grid">
             <Field name="Settlement assessment date">
               <input
@@ -220,7 +213,7 @@ export default function EnergySettlement({
                 onChange={(e) => change("mode", e.target.value)}
               >
                 <option value="no-banking">
-                  Direct use; surplus remains unbanked
+                  Direct use with unbanked surplus
                 </option>
                 <option value="banking">Direct use with assumed banking</option>
               </select>
@@ -275,13 +268,16 @@ export default function EnergySettlement({
             )}
           </div>
           {form.mode === "banking" && (
-            <p className="atlas-legal-note">
-              Calendar-month bank; no carry-forward. Off-peak bank is used
-              before peak bank when both are permitted. An 8% gross-debit charge
-              supplies 92 kWh from 100 banked kWh; an 8% usable-withdrawal
-              charge supplies 100 ÷ 1.08 kWh. Convert any percentage cap to a
-              separately assessed kWh value.
-            </p>
+            <details className="atlas-details">
+              <summary>How the banking assumptions work</summary>
+              <p>
+                This example uses calendar-month banking without carry-forward.
+                Off-peak bank is used before peak bank when both are permitted.
+                An 8% gross-debit charge supplies 92 kWh from 100 banked kWh. An
+                8% usable-withdrawal charge supplies 100 ÷ 1.08 kWh. Convert any
+                percentage cap to a separately assessed kWh value.
+              </p>
+            </details>
           )}
           <Field name="Energy readings (CSV)">
             <textarea
@@ -293,12 +289,18 @@ export default function EnergySettlement({
               onChange={(e) => change("readings", e.target.value)}
             />
           </Field>
-          <p className="atlas-legal-note">
-            Use an explicit timezone, for example 2026-10-10T12:00:00+05:30.
-            Bands are “off-peak” or “peak”; their clock-hour classification is
-            your assumption. The API also supports additional named bands and
-            transfer directions.
-          </p>
+          <details className="atlas-details">
+            <summary>Readings and example format</summary>
+            <p>
+              Use an explicit timezone, for example 2026-10-10T12:00:00+05:30.
+              Enter “off-peak” or “peak” based on the clock hours you assume.
+              The API supports additional named bands and transfer directions.
+            </p>
+            <p>
+              The arithmetic example uses fictional readings and an illustrative
+              8% deposit charge. Use approved evidence for state policy.
+            </p>
+          </details>
           <label className="atlas-check">
             <input
               type="checkbox"
@@ -319,22 +321,27 @@ export default function EnergySettlement({
             illustration awaiting policy and meter review.
           </label>
           <div className="atlas-actions">
-            <button type="submit" disabled={busy}>
+            <button className="primary" type="submit" disabled={busy}>
               {busy ? "Calculating energy ledger…" : "Calculate energy ledger"}
             </button>
           </div>
+          <Notice error>{error}</Notice>
         </form>
-        <Notice error>{error}</Notice>
-        {result && (
-          <div
-            ref={resultView}
-            tabIndex={-1}
-            className="atlas-settlement-result"
-            aria-live="polite"
-          >
-            <div className="atlas-section-heading">
-              <h3>Energy ledger · {result.billing_month}</h3>
+        <div
+          ref={resultView}
+          tabIndex={-1}
+          className="atlas-card"
+          role="region"
+          aria-labelledby="settlement-ledger-title"
+          aria-live="polite"
+        >
+          <div className="atlas-section-heading">
+            <h3 id="settlement-ledger-title">
+              Energy ledger{result ? ` · ${result.billing_month}` : ""}
+            </h3>
+            {result && (
               <button
+                type="button"
                 onClick={() =>
                   download(
                     `atlas-energy-settlement-${stateId}-${result.billing_month}.json`,
@@ -344,85 +351,98 @@ export default function EnergySettlement({
               >
                 Export energy ledger
               </button>
-            </div>
-            <Notice>
-              Illustration only · {result.blocks.length} supplied blocks · zero
-              opening bank. A partial month does not establish a complete
-              utility settlement.
-            </Notice>
-            <LoadBalance totals={result.totals} />
-            <dl className="atlas-tod-totals">
-              {Object.entries(TOTALS).map(([key, text]) => (
-                <div key={key}>
-                  <dt>{text}</dt>
-                  <dd>{fmt(result.totals[key], 6)} kWh</dd>
-                </div>
-              ))}
-            </dl>
-            <div
-              className="atlas-table-wrap"
-              tabIndex={0}
-              role="region"
-              aria-label="Scrollable energy ledger"
-            >
-              <table>
-                <caption>Block energy adjustment (kWh)</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Timestamp / band</th>
-                    <th scope="col">Delivered / load</th>
-                    <th scope="col">Direct</th>
-                    <th scope="col">Net deposit</th>
-                    <th scope="col">Usable withdrawal</th>
-                    <th scope="col">Charge</th>
-                    <th scope="col">Grid</th>
-                    <th scope="col">Unbanked</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.blocks.slice(0, 96).map((b) => (
-                    <tr key={b.index}>
-                      <td>
-                        {b.timestamp}
-                        <small>{b.band || "No band applied"}</small>
-                      </td>
-                      <td>
-                        {fmt(b.delivered_kwh)} / {fmt(b.load_kwh)}
-                      </td>
-                      <td>{fmt(b.direct_kwh)}</td>
-                      <td>{fmt(b.bank_deposit_kwh)}</td>
-                      <td>{fmt(b.bank_withdrawal_kwh)}</td>
-                      <td>{fmt(b.bank_charge_kwh)}</td>
-                      <td>{fmt(b.grid_kwh)}</td>
-                      <td>{fmt(b.unbanked_surplus_kwh)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {result.blocks.length > 96 && (
-              <p>
-                Showing the first 96 blocks. Export includes every block and the
-                source-band withdrawal trace.
-              </p>
             )}
-            <p>
-              Energy reconciliation: supply residual{" "}
-              {fmt(result.reconciliation.supply_residual_kwh, 9)} kWh · load
-              residual {fmt(result.reconciliation.load_residual_kwh, 9)} kWh.
-            </p>
-            <details className="atlas-details">
-              <summary>Assumptions and exclusions</summary>
-              <ul>
-                {result.warnings.map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-              </ul>
-              <pre>{JSON.stringify(result.assumptions, null, 2)}</pre>
-            </details>
           </div>
-        )}
-      </details>
+          {result ? (
+            <>
+              <Notice>
+                Illustration only · {result.blocks.length} supplied blocks ·
+                zero opening bank. A complete utility settlement requires a full
+                month, reviewed meter data and approved policy.
+              </Notice>
+              <LoadBalance totals={result.totals} />
+              <dl className="atlas-tod-totals">
+                {Object.entries(TOTALS).map(([key, text]) => (
+                  <div key={key}>
+                    <dt>{text}</dt>
+                    <dd>{fmt(result.totals[key], 6)} kWh</dd>
+                  </div>
+                ))}
+              </dl>
+              <details className="atlas-details">
+                <summary>View adjustment for each 15-minute block</summary>
+                <div
+                  className="atlas-table-wrap"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Scrollable energy ledger"
+                >
+                  <table>
+                    <caption>Block energy adjustment (kWh)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Timestamp / band</th>
+                        <th scope="col">Delivered / load</th>
+                        <th scope="col">Direct</th>
+                        <th scope="col">Net deposit</th>
+                        <th scope="col">Usable withdrawal</th>
+                        <th scope="col">Charge</th>
+                        <th scope="col">Grid</th>
+                        <th scope="col">Unbanked</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {result.blocks.slice(0, 96).map((b) => (
+                        <tr key={b.index}>
+                          <td>
+                            {b.timestamp}
+                            <small>{b.band || "No band applied"}</small>
+                          </td>
+                          <td>
+                            {fmt(b.delivered_kwh)} / {fmt(b.load_kwh)}
+                          </td>
+                          <td>{fmt(b.direct_kwh)}</td>
+                          <td>{fmt(b.bank_deposit_kwh)}</td>
+                          <td>{fmt(b.bank_withdrawal_kwh)}</td>
+                          <td>{fmt(b.bank_charge_kwh)}</td>
+                          <td>{fmt(b.grid_kwh)}</td>
+                          <td>{fmt(b.unbanked_surplus_kwh)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {result.blocks.length > 96 && (
+                  <p>
+                    Showing the first 96 blocks. Export includes every block and
+                    the source-band withdrawal trace.
+                  </p>
+                )}
+              </details>
+              <p>
+                Energy reconciliation: supply residual{" "}
+                {fmt(result.reconciliation.supply_residual_kwh, 9)} kWh · load
+                residual {fmt(result.reconciliation.load_residual_kwh, 9)} kWh.
+              </p>
+              <details className="atlas-details">
+                <summary>Assumptions and exclusions</summary>
+                <ul>
+                  {result.warnings.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
+                <pre>{JSON.stringify(result.assumptions, null, 2)}</pre>
+              </details>
+            </>
+          ) : (
+            <p>
+              Calculate with your readings to see direct use, bank withdrawals
+              and grid supply. Schedule deviations and utility bills require
+              separate calculations.
+            </p>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

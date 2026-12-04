@@ -3,6 +3,7 @@ import {
   ArrowDown,
   ArrowRight,
   CalendarDays,
+  ChevronDown,
   ClipboardCheck,
   FileSearch,
   MapPin,
@@ -91,7 +92,7 @@ function ReadError({ error, retry }) {
   );
 }
 
-function SelectionControls({ context, bootstrap, onContextChange }) {
+function OverviewTools({ context, onContextChange, data }) {
   const today = () =>
     onContextChange({
       assessment_date: new Intl.DateTimeFormat("en-CA", {
@@ -102,42 +103,7 @@ function SelectionControls({ context, bootstrap, onContextChange }) {
       }).format(new Date()),
     });
   return (
-    <div
-      className="atlas-reg-context"
-      role="group"
-      aria-label="Library selection"
-    >
-      <Field name="State / Union Territory">
-        <select
-          value={context.state_id}
-          onChange={(event) =>
-            onContextChange({ state_id: event.target.value, discom_id: "" })
-          }
-        >
-          {bootstrap.states.map((state) => (
-            <option key={state.id} value={state.id}>
-              {state.name}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <Field name="Distribution licensee">
-        <select
-          value={context.discom_id}
-          onChange={(event) =>
-            onContextChange({ discom_id: event.target.value })
-          }
-        >
-          <option value="">All recorded utilities in this state</option>
-          {bootstrap.discoms
-            .filter((utility) => utility.state_id === context.state_id)
-            .map((utility) => (
-              <option key={utility.id} value={utility.id}>
-                {utility.name || utility.id}
-              </option>
-            ))}
-        </select>
-      </Field>
+    <div className="atlas-reg-toolbar">
       <div className="atlas-reg-date">
         <Field name="Assessment date">
           <input
@@ -153,7 +119,38 @@ function SelectionControls({ context, bootstrap, onContextChange }) {
           Use today’s date
         </button>
       </div>
+      <button
+        disabled={!data}
+        onClick={() =>
+          download(
+            `atlas-regulatory-overview-${context.assessment_date}.json`,
+            data,
+          )
+        }
+      >
+        <Download size={16} aria-hidden="true" />
+        Export overview
+      </button>
     </div>
+  );
+}
+
+function OverviewCard({ title, preview, group, children, cardRef }) {
+  return (
+    <details
+      className="atlas-card atlas-overview-card"
+      name={group}
+      ref={cardRef}
+    >
+      <summary>
+        <span>
+          <strong>{title}</strong>
+          <small>{preview}</small>
+        </span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <div className="atlas-overview-card-body">{children}</div>
+    </details>
   );
 }
 
@@ -162,12 +159,8 @@ function InstrumentWatchlist({ data, expanded = false }) {
   const watchlist = data.instrument_watchlist;
   const records = watchlist[kind];
   return (
-    <section
-      className="atlas-reg-section"
-      aria-label="Dated central instruments"
-    >
+    <div>
       <div className="atlas-reg-section-heading">
-        <h2>Dated central instruments</h2>
         <a
           href={pageHref("central-laws", data.scope.selection, location.search)}
         >
@@ -175,8 +168,8 @@ function InstrumentWatchlist({ data, expanded = false }) {
         </a>
       </div>
       <p className="atlas-reg-muted">
-        Research checked {watchlist.checked_on}. This is a dated reference
-        register; continuous change detection is not connected.
+        References checked {watchlist.checked_on}. The register is a dated
+        snapshot.
       </p>
       <div
         className="atlas-reg-tabs"
@@ -255,18 +248,13 @@ function InstrumentWatchlist({ data, expanded = false }) {
           includes undated and historical references.
         </small>
       )}
-    </section>
+    </div>
   );
 }
 
 function PublicationActivity({ data }) {
   return (
-    <section className="atlas-reg-section" aria-label="Publication activity">
-      <h2>Recorded publication activity</h2>
-      <p className="atlas-reg-muted">
-        Rule-set workflow events from the current register. These are not a
-        nationwide legal-change feed.
-      </p>
+    <>
       {data.activity.length ? (
         <ol className="atlas-reg-timeline">
           {data.activity.slice(0, 20).map((event) => (
@@ -282,12 +270,9 @@ function PublicationActivity({ data }) {
           ))}
         </ol>
       ) : (
-        <Empty>
-          No publication events have been recorded. Reviewed versions will
-          appear here when the evidence workflow is completed.
-        </Empty>
+        <Empty>No publication events recorded yet.</Empty>
       )}
-    </section>
+    </>
   );
 }
 
@@ -300,18 +285,30 @@ export function ChangeRegister({ context }) {
   return (
     <div className="atlas-reg-overview">
       <p className="atlas-reg-scope">
-        Reference cut-off: {context.assessment_date}. Publication activity shows
-        current register events.
+        Reference cut-off {context.assessment_date} · Publication activity
+        reflects the current register.
       </p>
       {error ? (
         <ReadError error={error} retry={retry} />
       ) : busy ? (
         <OverviewLoading />
       ) : (
-        <>
-          <InstrumentWatchlist data={data} expanded />
-          <PublicationActivity data={data} />
-        </>
+        <div className="atlas-card-grid atlas-overview-grid">
+          <OverviewCard
+            title="Dated central instruments"
+            preview={`${fmt(data.instrument_watchlist.recorded.length)} recorded · ${fmt(data.instrument_watchlist.drafts.length)} draft proposals`}
+            group="atlas-change-register"
+          >
+            <InstrumentWatchlist data={data} expanded />
+          </OverviewCard>
+          <OverviewCard
+            title="Publication activity"
+            preview={`${fmt(data.activity.length)} rule-set workflow events`}
+            group="atlas-change-register"
+          >
+            <PublicationActivity data={data} />
+          </OverviewCard>
+        </div>
       )}
     </div>
   );
@@ -364,12 +361,14 @@ export default function RegulatoryOverview({
   const [sourceFilter, setSourceFilter] = useState("pending");
   const [search, setSearch] = useState("");
   const [sourceLimit, setSourceLimit] = useState(6);
-  const register = useRef(null),
-    published = useRef(null),
-    explorer = useRef(null);
+  const register = useRef(null);
+  const published = useRef(null);
   function focus(ref) {
-    ref.current?.scrollIntoView({ behavior: "auto", block: "start" });
-    ref.current?.focus({ preventScroll: true });
+    const card = ref.current;
+    if (!card) return;
+    card.open = true;
+    card.scrollIntoView({ behavior: "auto", block: "start" });
+    card.querySelector("summary")?.focus({ preventScroll: true });
   }
   function showSources(filter) {
     setSourceFilter(filter);
@@ -425,29 +424,10 @@ export default function RegulatoryOverview({
           </a>
         </div>
       </section>
-      <div className="atlas-reg-toolbar">
-        <p>
-          <ShieldCheck size={18} aria-hidden="true" />
-          Shared regulatory evidence. Exact applicability stays with each
-          published rule set.
-        </p>
-        <button
-          disabled={!data || busy || !!error}
-          onClick={() =>
-            download(
-              `atlas-regulatory-overview-${context.assessment_date}.json`,
-              data,
-            )
-          }
-        >
-          <Download size={16} aria-hidden="true" />
-          Export overview
-        </button>
-      </div>
-      <SelectionControls
+      <OverviewTools
         context={context}
-        bootstrap={bootstrap}
         onContextChange={onContextChange}
+        data={data}
       />
       {error ? (
         <ReadError error={error} retry={retry} />
@@ -474,7 +454,7 @@ export default function RegulatoryOverview({
             <OverviewMetric
               label="Published rule sets"
               value={registry.active_validated_packages}
-              detail="Active and validated on the selected date"
+              detail="Active on the selected date"
               icon={ShieldCheck}
               tone="blue"
               disabled={busy}
@@ -484,7 +464,7 @@ export default function RegulatoryOverview({
               label="Independently reviewed"
               value={registry.reviewed_sources}
               total={registry.registered_sources}
-              detail="Documents in the registered-source inventory"
+              detail="Of registered sources"
               icon={ClipboardCheck}
               tone="green"
               disabled={busy}
@@ -493,7 +473,7 @@ export default function RegulatoryOverview({
             <OverviewMetric
               label="Sources awaiting review"
               value={registry.pending_sources}
-              detail="Research registration does not approve a rule"
+              detail="Pending independent review"
               icon={FileSearch}
               tone="amber"
               disabled={busy}
@@ -511,603 +491,647 @@ export default function RegulatoryOverview({
           </div>
         </>
       )}
-      <AtlasMap
-        bootstrap={bootstrap}
-        context={context}
-        onContextChange={onContextChange}
-        navigate={navigate}
-        coverage={data?.coverage}
-      />
-      {data && (
-        <>
-          <section
-            className="atlas-reg-recheck"
-            aria-label="Official-source recheck results"
-          >
-            <div className="atlas-reg-section-heading">
-              <h2>Official-source recheck</h2>
-              <span>{data.official_recheck.checked_on}</span>
-            </div>
-            <p>
-              All {data.official_recheck.original_inventory.checked} original
-              pending records assessed:{" "}
-              {data.official_recheck.original_inventory.documents_checked}{" "}
-              document checks,{" "}
-              {data.official_recheck.original_inventory.registers_screened}{" "}
-              register / directory checks and{" "}
-              {data.official_recheck.original_inventory.retrieval_gaps}{" "}
-              retrieval gaps.{" "}
-              {data.official_recheck.original_inventory.recovered} broken links
-              recovered through official replacements.{" "}
-              {data.official_recheck.additional_primary_documents} additional
-              primary PDFs are retained for review.
-            </p>
-            <p className="atlas-reg-caution">
-              Retrieved material has been screened and selected clauses checked.
-              Independent approval and exact-context publication remain pending.
-            </p>
-            <JumpLink page="review" context={context} navigate={navigate}>
-              Open Maharashtra / MSEDCL review handoff
-            </JumpLink>
-            <details className="atlas-details">
-              <summary>
-                Read all 18 check results and remaining demo gaps
-              </summary>
-              <ol className="atlas-reg-audit-list">
-                {data.official_recheck.checks.map((c) => (
-                  <li key={c.id}>
-                    <a
-                      href={c.resolved_url || c.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {c.title}
-                    </a>
-                    <strong>
-                      {label(c.check_result)} · {label(c.classification)}
-                    </strong>
-                    <p>{c.finding}</p>
-                    {c.retrieval_status === "recovered" && (
+      <section
+        className="atlas-overview-group"
+        aria-labelledby="atlas-explore-heading"
+      >
+        <h2 id="atlas-explore-heading">Explore the library</h2>
+        <div className="atlas-card-grid atlas-overview-grid">
+          <div className="atlas-card-wide atlas-overview-map">
+            <AtlasMap
+              bootstrap={bootstrap}
+              context={context}
+              onContextChange={onContextChange}
+              navigate={navigate}
+              coverage={data?.coverage}
+            />
+          </div>
+          {data && (
+            <>
+              <OverviewCard
+                title="Selected context"
+                preview={`${data.selection.state.name} · ${data.selection.discom?.name || "All recorded utilities"}`}
+                group="atlas-overview-explore"
+              >
+                <JumpLink
+                  page="workspace"
+                  context={{ ...context, mode: "published" }}
+                  navigate={navigate}
+                >
+                  Check exact applicability
+                </JumpLink>
+                <p className="atlas-reg-scope">
+                  <strong>{data.selection.state.name}</strong> ·{" "}
+                  {data.selection.discom?.name || "All recorded utilities"}.
+                  Categories follow the utility tariff schedule.
+                </p>
+                <div className="atlas-reg-topic-list">
+                  {data.selection.topics.map((topic) => (
+                    <div className="atlas-reg-topic" key={topic.id}>
+                      <JumpLink
+                        page={topic.id}
+                        context={context}
+                        navigate={navigate}
+                      >
+                        {topic.title}
+                      </JumpLink>
+                      <div>
+                        <strong>
+                          {topic.count
+                            ? `${fmt(topic.count)} ${topic.metric}`
+                            : "Extract missing"}
+                        </strong>
+                        <small>{topic.scope}</small>
+                      </div>
+                      <ReviewStatus
+                        reviewed={topic.published_package_count > 0}
+                        missing={!topic.count && !topic.published_package_count}
+                      >
+                        {topic.published_package_count
+                          ? `${topic.published_package_count} published context(s)`
+                          : topic.count
+                            ? "Research · pending review"
+                            : "Gap · requires extraction"}
+                      </ReviewStatus>
                       <details>
-                        <summary>
-                          Recovery evidence and original failure
-                        </summary>
-                        <p>{c.initial_observation.retrieval_error}</p>
-                        <a href={c.url} target="_blank" rel="noreferrer">
-                          Original registered URL
-                        </a>
+                        <summary>Evidence & remaining checks</summary>
+                        <p>
+                          Source check: {topic.checked_on || "Not recorded"}.
+                          Counts do not establish applicability.
+                        </p>
                         <ul>
-                          {c.recovery_documents.map((d) => (
-                            <li key={d.id}>
-                              <a href={d.url} target="_blank" rel="noreferrer">
-                                {label(d.id)}
+                          {topic.gaps.map((gap) => (
+                            <li key={gap}>{gap}</li>
+                          ))}
+                        </ul>
+                        <ul>
+                          {topic.sources.map((source, index) => (
+                            <li key={`${source.url}:${index}`}>
+                              <a
+                                href={source.url}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                {source.title}
+                                <ExternalLink size={12} aria-hidden="true" />
                               </a>
                               <small>
-                                {" "}
-                                · PDF pages {d.page} · SHA-256{" "}
-                                {d.document_hash.slice(0, 12)}…
+                                {source.page ? `Page ${source.page} · ` : ""}
+                                {source.clause || "Clause locator needs review"}
                               </small>
                             </li>
                           ))}
                         </ul>
+                        {!topic.sources.length && (
+                          <p>
+                            No source extract is linked for this topic and
+                            selection.
+                          </p>
+                        )}
                       </details>
-                    )}
-                    {c.fingerprint_matches === true && (
-                      <small>
-                        Live PDF matches the registered fingerprint.
-                      </small>
-                    )}
-                  </li>
-                ))}
-              </ol>
-              <h3>Remaining review work</h3>
-              <dl className="atlas-reg-definitions">
-                {data.official_recheck.gaps.map((g) => (
-                  <div key={g.id}>
-                    <dt>{g.title}</dt>
-                    <dd>{g.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-            </details>
-            {data.official_recheck.loss_schedules.length > 0 && (
-              <div className="atlas-reg-recheck-links">
-                <JumpLink page="losses" context={context} navigate={navigate}>
-                  Read {data.official_recheck.loss_schedules.length} loss
-                  allowances
-                </JumpLink>
-                <JumpLink
-                  page="open-access"
-                  context={context}
-                  navigate={navigate}
-                >
-                  Read access and charge findings
-                </JumpLink>
-                <JumpLink page="tariffs" context={context} navigate={navigate}>
-                  Read tariff bands
-                </JumpLink>
-              </div>
-            )}
-          </section>
-          {registry.invalid_published_packages > 0 && (
-            <Notice error>
-              {registry.invalid_published_packages} published rule sets failed
-              validation and are excluded from usable counts. Open evidence
-              review to resolve them.
-            </Notice>
-          )}
-          <div className="atlas-reg-summary-grid">
-            <section aria-label="National research availability">
-              <div className="atlas-reg-section-heading">
-                <h2>Research availability</h2>
+                    </div>
+                  ))}
+                </div>
+              </OverviewCard>
+              <OverviewCard
+                title="Research availability"
+                preview={`${fmt(data.coverage.length)} jurisdictions across tariff, access and settlement topics`}
+                group="atlas-overview-explore"
+              >
                 <JumpLink
                   page="brain-map"
                   context={context}
                   navigate={navigate}
                 >
-                  <GitBranch size={15} aria-hidden="true" />
-                  Brain map
+                  <GitBranch size={15} aria-hidden="true" /> Brain map
                 </JumpLink>
-              </div>
-              <p className="atlas-reg-muted">
-                Jurisdictions with recorded evidence out of{" "}
-                {data.coverage.length}. These bars measure availability, not
-                legal completeness.
-              </p>
-              <div className="atlas-reg-bars">
-                {summaries.map((item) => (
-                  <JumpLink
-                    key={item.key}
-                    page="brain-map"
-                    viewParams={{
-                      map_panel: "coverage",
-                      map_topic:
-                        item.topic === "coverage" ? "tariffs" : item.topic,
-                    }}
-                    context={context}
-                    navigate={navigate}
-                    className="atlas-reg-bar-link"
-                  >
-                    <span>{item.title}</span>
-                    <span className="atlas-reg-bar" aria-hidden="true">
-                      <i
-                        style={{
-                          width: `${(item.jurisdictions / item.total) * 100}%`,
-                        }}
-                      />
-                    </span>
-                    <strong>
-                      {item.jurisdictions}
-                      <em> / {item.total}</em>
-                    </strong>
-                  </JumpLink>
-                ))}
-              </div>
-              <p className="atlas-reg-footnote">
-                Benefit and access/settlement references include partial and
-                historical material. No jurisdiction is marked complete.
-              </p>
-            </section>
-            <section
-              className="atlas-reg-readiness"
-              aria-label="Evidence readiness"
-            >
-              <h2>Evidence to applicable rule</h2>
-              <ol>
-                <li>
-                  <FileCheck2 size={19} aria-hidden="true" />
-                  <div>
-                    <strong>Register the official source</strong>
-                    <span>
-                      {registry.registered_sources} documents ·{" "}
-                      {registry.fingerprints_recorded} fingerprints recorded
-                    </span>
-                  </div>
-                </li>
-                <li>
-                  <ShieldCheck size={19} aria-hidden="true" />
-                  <div>
-                    <strong>Review independently</strong>
-                    <span>
-                      {registry.reviewed_sources} reviewed documents ·{" "}
-                      {registry.packages.reviewed} rule sets awaiting
-                      publication
-                    </span>
-                  </div>
-                </li>
-                <li>
-                  <CheckCircle2 size={19} aria-hidden="true" />
-                  <div>
-                    <strong>Publish an exact context</strong>
-                    <span>
-                      {registry.active_validated_packages} active rule sets ·
-                      category, voltage, route, period and scope
-                    </span>
-                  </div>
-                </li>
-              </ol>
-              <JumpLink page="review" context={context} navigate={navigate}>
-                Open evidence review
-              </JumpLink>
-              <p className="atlas-reg-footnote">
-                Document counts and rule-set counts are separate units. Source
-                review alone does not establish applicability.
-              </p>
-            </section>
-          </div>
-          <section
-            className="atlas-reg-section"
-            aria-label="Regulatory context explorer"
-          >
-            <div className="atlas-reg-section-heading">
-              <h2 ref={explorer} tabIndex={-1}>
-                Explore a regulatory context
-              </h2>
-              <JumpLink
-                page="workspace"
-                context={{ ...context, mode: "published" }}
-                navigate={navigate}
-              >
-                Check exact applicability
-              </JumpLink>
-            </div>
-            <p className="atlas-reg-scope">
-              <strong>{data.selection.state.name}</strong> ·{" "}
-              {data.selection.discom?.name || "All recorded utilities"}. The KPI
-              register above remains national. Categories come from the selected
-              utility’s tariff schedule.
-            </p>
-            <div className="atlas-reg-topic-list">
-              {data.selection.topics.map((topic) => (
-                <div className="atlas-reg-topic" key={topic.id}>
-                  <JumpLink
-                    page={topic.id}
-                    context={context}
-                    navigate={navigate}
-                  >
-                    {topic.title}
-                  </JumpLink>
-                  <div>
-                    <strong>
-                      {topic.count
-                        ? `${fmt(topic.count)} ${topic.metric}`
-                        : "Extract missing"}
-                    </strong>
-                    <small>{topic.scope}</small>
-                  </div>
-                  <ReviewStatus
-                    reviewed={topic.published_package_count > 0}
-                    missing={!topic.count && !topic.published_package_count}
-                  >
-                    {topic.published_package_count
-                      ? `${topic.published_package_count} published context(s)`
-                      : topic.count
-                        ? "Research · pending review"
-                        : "Gap · requires extraction"}
-                  </ReviewStatus>
-                  <details>
-                    <summary>Evidence & remaining checks</summary>
-                    <p>
-                      Source check: {topic.checked_on || "Not recorded"}. Counts
-                      do not establish applicability.
-                    </p>
-                    <ul>
-                      {topic.gaps.map((gap) => (
-                        <li key={gap}>{gap}</li>
-                      ))}
-                    </ul>
-                    <ul>
-                      {topic.sources.map((source, index) => (
-                        <li key={`${source.url}:${index}`}>
-                          <a href={source.url} target="_blank" rel="noreferrer">
-                            {source.title}
-                            <ExternalLink size={12} aria-hidden="true" />
-                          </a>
-                          <small>
-                            {source.page ? `Page ${source.page} · ` : ""}
-                            {source.clause || "Clause locator needs review"}
-                          </small>
-                        </li>
-                      ))}
-                    </ul>
-                    {!topic.sources.length && (
-                      <p>
-                        No source extract is linked for this topic and
-                        selection.
-                      </p>
-                    )}
-                  </details>
+                <p className="atlas-reg-muted">
+                  Counts show recorded evidence by jurisdiction. Coverage
+                  remains partial.
+                </p>
+                <div className="atlas-reg-bars">
+                  {summaries.map((item) => (
+                    <JumpLink
+                      key={item.key}
+                      page="brain-map"
+                      viewParams={{
+                        map_panel: "coverage",
+                        map_topic:
+                          item.topic === "coverage" ? "tariffs" : item.topic,
+                      }}
+                      context={context}
+                      navigate={navigate}
+                      className="atlas-reg-bar-link"
+                    >
+                      <span>{item.title}</span>
+                      <span className="atlas-reg-bar" aria-hidden="true">
+                        <i
+                          style={{
+                            width: `${(item.jurisdictions / item.total) * 100}%`,
+                          }}
+                        />
+                      </span>
+                      <strong>
+                        {item.jurisdictions}
+                        <em> / {item.total}</em>
+                      </strong>
+                    </JumpLink>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
-          <section
-            className="atlas-reg-section"
-            aria-label="Published applicability"
-          >
-            <h2 ref={published} tabIndex={-1}>
-              Published applicability
-            </h2>
-            <p className="atlas-reg-muted">
-              National register · {registry.packages.draft} draft ·{" "}
-              {registry.packages.reviewed} reviewed awaiting publication ·{" "}
-              {registry.packages.withdrawn} withdrawn rule sets. Active versions
-              remain limited to their approved scope.
-            </p>
-            {data.active_rule_sets.length ? (
-              <div
-                className="atlas-table-wrap"
-                role="region"
-                tabIndex={0}
-                aria-label="Published rule-set contexts"
+                <p className="atlas-reg-footnote">
+                  Benefits and access/settlement include historical references.
+                </p>
+              </OverviewCard>
+              <OverviewCard
+                title="Dated central instruments"
+                preview={`${fmt(data.instrument_watchlist.recorded.length)} recorded · ${fmt(data.instrument_watchlist.drafts.length)} draft proposals`}
+                group="atlas-overview-explore"
               >
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Version / context</th>
-                      <th scope="col">Validity</th>
-                      <th scope="col">Approved scope</th>
-                      <th scope="col">Explore</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.active_rule_sets.map((rule) => (
-                      <tr key={rule.atlas_version}>
-                        <th scope="row">
-                          {rule.atlas_version}
-                          <small>
-                            {rule.context.state_id} · {rule.context.discom_id} ·{" "}
-                            {rule.context.consumer_category_id} ·{" "}
-                            {rule.context.voltage_level} ·{" "}
-                            {rule.context.procurement_type}
-                          </small>
-                        </th>
-                        <td>
-                          {rule.effective_from} → {rule.effective_until}
-                        </td>
-                        <td>{rule.scope.join(", ")}</td>
-                        <td>
-                          <JumpLink
-                            page="workspace"
-                            context={{
-                              ...rule.context,
-                              assessment_date: data.assessment_date,
-                              mode: "published",
-                            }}
-                            navigate={navigate}
-                          >
-                            Inspect applicability
-                          </JumpLink>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="atlas-reg-empty">
-                <ShieldCheck size={24} aria-hidden="true" />
+                <InstrumentWatchlist data={data} />
+              </OverviewCard>
+              <section
+                className="atlas-card atlas-overview-tile"
+                aria-label="Changes and versions"
+              >
                 <div>
-                  <strong>
-                    No published rule sets are usable on this date.
-                  </strong>
-                  <p>
-                    Official references and research extracts can be explored.
-                    Exact rules need independent review and publication before
-                    they supply an approved assessment.
-                  </p>
-                  <JumpLink page="review" context={context} navigate={navigate}>
-                    Inspect the review workflow
-                  </JumpLink>
+                  <strong>Changes &amp; versions</strong>
+                  <small>Publication activity and rule-set differences</small>
                 </div>
-              </div>
-            )}
-          </section>
-          <section
-            className="atlas-reg-section"
-            aria-label="Source review register"
-          >
-            <div className="atlas-reg-section-heading">
-              <h2 ref={register} tabIndex={-1}>
-                Source review register
-              </h2>
+                <JumpLink page="changes" context={context} navigate={navigate}>
+                  Open register
+                </JumpLink>
+              </section>
+            </>
+          )}
+        </div>
+      </section>
+      {data && (
+        <section
+          className="atlas-overview-group"
+          aria-labelledby="atlas-evidence-heading"
+        >
+          <h2 id="atlas-evidence-heading">Evidence &amp; oversight</h2>
+          {registry.invalid_published_packages > 0 && (
+            <Notice error>
+              {registry.invalid_published_packages} published rule sets failed
+              validation. Open evidence review to resolve them.
+            </Notice>
+          )}
+          <div className="atlas-card-grid atlas-overview-grid">
+            <OverviewCard
+              title="Published applicability"
+              preview={`${fmt(registry.active_validated_packages)} active on the selected date`}
+              group="atlas-overview-evidence"
+              cardRef={published}
+            >
+              <p className="atlas-reg-muted">
+                National register · {registry.packages.draft} draft ·{" "}
+                {registry.packages.reviewed} reviewed awaiting publication ·{" "}
+                {registry.packages.withdrawn} withdrawn rule sets. Active
+                versions remain limited to their approved scope.
+              </p>
+              {data.active_rule_sets.length ? (
+                <div
+                  className="atlas-table-wrap"
+                  role="region"
+                  tabIndex={0}
+                  aria-label="Published rule-set contexts"
+                >
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Version / context</th>
+                        <th scope="col">Validity</th>
+                        <th scope="col">Approved scope</th>
+                        <th scope="col">Explore</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {data.active_rule_sets.map((rule) => (
+                        <tr key={rule.atlas_version}>
+                          <th scope="row">
+                            {rule.atlas_version}
+                            <small>
+                              {rule.context.state_id} · {rule.context.discom_id}{" "}
+                              · {rule.context.consumer_category_id} ·{" "}
+                              {rule.context.voltage_level} ·{" "}
+                              {rule.context.procurement_type}
+                            </small>
+                          </th>
+                          <td>
+                            {rule.effective_from} → {rule.effective_until}
+                          </td>
+                          <td>{rule.scope.join(", ")}</td>
+                          <td>
+                            <JumpLink
+                              page="workspace"
+                              context={{
+                                ...rule.context,
+                                assessment_date: data.assessment_date,
+                                mode: "published",
+                              }}
+                              navigate={navigate}
+                            >
+                              Inspect applicability
+                            </JumpLink>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <div className="atlas-reg-empty">
+                  <ShieldCheck size={24} aria-hidden="true" />
+                  <div>
+                    <strong>
+                      No published rule sets are usable on this date.
+                    </strong>
+                    <p>
+                      An approved assessment requires independently reviewed
+                      rules published for the exact context.
+                    </p>
+                    <JumpLink
+                      page="review"
+                      context={context}
+                      navigate={navigate}
+                    >
+                      Inspect the review workflow
+                    </JumpLink>
+                  </div>
+                </div>
+              )}
+            </OverviewCard>
+            <OverviewCard
+              title="Source review register"
+              preview={`${fmt(registry.registered_sources)} registered · ${fmt(registry.pending_sources)} pending review`}
+              group="atlas-overview-evidence"
+              cardRef={register}
+            >
               <JumpLink page="review" context={context} navigate={navigate}>
                 Review workspace
               </JumpLink>
-            </div>
-            <p className="atlas-reg-muted">
-              All registered jurisdictions · current review status. Missing
-              metadata identifies review prerequisites; completing it does not
-              itself approve a source.
-            </p>
-            <div className="atlas-reg-register-filters">
-              <Field name="Review status">
-                <select
-                  value={sourceFilter}
-                  onChange={(event) => {
-                    setSourceFilter(event.target.value);
-                    setSourceLimit(6);
-                  }}
-                >
-                  <option value="all">All registered sources</option>
-                  <option value="pending">Pending independent review</option>
-                  <option value="reviewed">Independently reviewed</option>
-                  <option value="checks">
-                    Unscheduled, due or overdue checks
-                  </option>
-                </select>
-              </Field>
-              <Field name="Find a source">
-                <input
-                  type="search"
-                  value={search}
-                  maxLength={150}
-                  onChange={(event) => {
-                    setSearch(event.target.value);
-                    setSourceLimit(6);
-                  }}
-                  placeholder="Document, regulator or jurisdiction…"
-                />
-              </Field>
-            </div>
-            <p className="atlas-reg-scope" role="status">
-              {sources.length} of {registry.registered_sources} registered
-              sources match.
-            </p>
-            <div className="atlas-reg-source-list">
-              {sources.slice(0, sourceLimit).map((source) => (
-                <article key={source.id}>
-                  <div className="atlas-reg-source-title">
-                    <a
-                      href={source.official_check?.resolved_url || source.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {source.title}
-                      <ExternalLink size={13} aria-hidden="true" />
-                    </a>
-                    <ReviewStatus
-                      reviewed={source.review_status === "reviewed"}
-                    >
-                      {source.review_status === "reviewed"
-                        ? "Independently reviewed"
-                        : "Pending review"}
-                    </ReviewStatus>
-                  </div>
-                  <small>
-                    {source.authority} · {label(source.jurisdiction)} · document
-                    status: {label(source.legal_status)}
-                  </small>
-                  <dl>
-                    <div>
-                      <dt>Publication</dt>
-                      <dd>{source.publication_date || "Not recorded"}</dd>
+              <p className="atlas-reg-muted">
+                All jurisdictions · current review status. Missing metadata
+                identifies review prerequisites.
+              </p>
+              <div className="atlas-reg-register-filters">
+                <Field name="Review status">
+                  <select
+                    value={sourceFilter}
+                    onChange={(event) => {
+                      setSourceFilter(event.target.value);
+                      setSourceLimit(6);
+                    }}
+                  >
+                    <option value="all">All registered sources</option>
+                    <option value="pending">Pending independent review</option>
+                    <option value="reviewed">Independently reviewed</option>
+                    <option value="checks">
+                      Unscheduled, due or overdue checks
+                    </option>
+                  </select>
+                </Field>
+                <Field name="Find a source">
+                  <input
+                    type="search"
+                    value={search}
+                    maxLength={150}
+                    onChange={(event) => {
+                      setSearch(event.target.value);
+                      setSourceLimit(6);
+                    }}
+                    placeholder="Document, regulator or jurisdiction…"
+                  />
+                </Field>
+              </div>
+              <p className="atlas-reg-scope" role="status">
+                {sources.length} of {registry.registered_sources} registered
+                sources match.
+              </p>
+              <div className="atlas-reg-source-list">
+                {sources.slice(0, sourceLimit).map((source) => (
+                  <article key={source.id}>
+                    <div className="atlas-reg-source-title">
+                      <a
+                        href={source.official_check?.resolved_url || source.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {source.title}
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                      <ReviewStatus
+                        reviewed={source.review_status === "reviewed"}
+                      >
+                        {source.review_status === "reviewed"
+                          ? "Independently reviewed"
+                          : "Pending review"}
+                      </ReviewStatus>
                     </div>
-                    <div>
-                      <dt>Effective from</dt>
-                      <dd>{source.effective_from || "Not recorded"}</dd>
-                    </div>
-                    <div>
-                      <dt>Fingerprint</dt>
-                      <dd>
-                        {source.fingerprint_recorded ? "Recorded" : "Missing"}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Next check</dt>
-                      <dd>
-                        {source.next_check_date || "Not scheduled"}
-                        {["overdue", "due_today"].includes(source.check_status)
-                          ? ` · ${label(source.check_status)}`
-                          : ""}
-                      </dd>
-                    </div>
-                  </dl>
-                  {source.official_check && (
-                    <div className="atlas-reg-source-check">
-                      <strong>
-                        Official check · {source.official_check.checked_on} ·{" "}
-                        {label(source.official_check.check_result)}
-                      </strong>
-                      <p>{source.official_check.finding}</p>
-                      {source.official_check.alternative_url && (
-                        <a
-                          href={source.official_check.alternative_url}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          Accessible discovery portal{" "}
-                          <ExternalLink size={13} aria-hidden="true" />
-                        </a>
+                    <small>
+                      {source.authority} · {label(source.jurisdiction)} ·
+                      document status: {label(source.legal_status)}
+                    </small>
+                    <details className="atlas-details atlas-reg-source-details">
+                      <summary>Source checks and metadata</summary>
+                      <dl>
+                        <div>
+                          <dt>Publication</dt>
+                          <dd>{source.publication_date || "Not recorded"}</dd>
+                        </div>
+                        <div>
+                          <dt>Effective from</dt>
+                          <dd>{source.effective_from || "Not recorded"}</dd>
+                        </div>
+                        <div>
+                          <dt>Fingerprint</dt>
+                          <dd>
+                            {source.fingerprint_recorded
+                              ? "Recorded"
+                              : "Missing"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt>Next check</dt>
+                          <dd>
+                            {source.next_check_date || "Not scheduled"}
+                            {["overdue", "due_today"].includes(
+                              source.check_status,
+                            )
+                              ? ` · ${label(source.check_status)}`
+                              : ""}
+                          </dd>
+                        </div>
+                      </dl>
+                      {source.official_check && (
+                        <div className="atlas-reg-source-check">
+                          <strong>
+                            Official check · {source.official_check.checked_on}{" "}
+                            · {label(source.official_check.check_result)}
+                          </strong>
+                          <p>{source.official_check.finding}</p>
+                          {source.official_check.alternative_url && (
+                            <a
+                              href={source.official_check.alternative_url}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              Accessible discovery portal{" "}
+                              <ExternalLink size={13} aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
                       )}
+                      {source.review_metadata_missing.length > 0 && (
+                        <p className="atlas-reg-caution">
+                          Review prerequisites missing:{" "}
+                          {source.review_metadata_missing.join(", ")}.
+                        </p>
+                      )}
+                    </details>
+                  </article>
+                ))}
+              </div>
+              {sources.length > sourceLimit && (
+                <button onClick={() => setSourceLimit((count) => count + 12)}>
+                  Show more sources · {sources.length - sourceLimit} remaining
+                </button>
+              )}
+              {!sources.length && (
+                <Empty>
+                  {sourceFilter === "reviewed" && !registry.reviewed_sources
+                    ? "No registered sources have completed independent review. Pending research remains available in the library."
+                    : "No sources match these filters. Change the review status or clear the search."}
+                </Empty>
+              )}
+            </OverviewCard>
+            <OverviewCard
+              title="Official-source recheck"
+              preview={`${fmt(data.official_recheck.original_inventory.checked)} records checked · ${data.official_recheck.checked_on}`}
+              group="atlas-overview-evidence"
+            >
+              <p>
+                All {data.official_recheck.original_inventory.checked} original
+                pending records assessed:{" "}
+                {data.official_recheck.original_inventory.documents_checked}{" "}
+                document checks,{" "}
+                {data.official_recheck.original_inventory.registers_screened}{" "}
+                register / directory checks and{" "}
+                {data.official_recheck.original_inventory.retrieval_gaps}{" "}
+                retrieval gaps.{" "}
+                {data.official_recheck.original_inventory.recovered} broken
+                links recovered through official replacements.{" "}
+                {data.official_recheck.additional_primary_documents} additional
+                primary PDFs are retained for review.
+              </p>
+              <p className="atlas-reg-caution">
+                Retrieved material has been screened and selected clauses
+                checked. Independent approval and exact-context publication
+                remain pending.
+              </p>
+              <JumpLink page="review" context={context} navigate={navigate}>
+                Open Maharashtra / MSEDCL review handoff
+              </JumpLink>
+              <details className="atlas-details">
+                <summary>Read the check results and remaining gaps</summary>
+                <ol className="atlas-reg-audit-list">
+                  {data.official_recheck.checks.map((c) => (
+                    <li key={c.id}>
+                      <a
+                        href={c.resolved_url || c.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {c.title}
+                      </a>
+                      <strong>
+                        {label(c.check_result)} · {label(c.classification)}
+                      </strong>
+                      <p>{c.finding}</p>
+                      {c.retrieval_status === "recovered" && (
+                        <details>
+                          <summary>
+                            Recovery evidence and original failure
+                          </summary>
+                          <p>{c.initial_observation.retrieval_error}</p>
+                          <a href={c.url} target="_blank" rel="noreferrer">
+                            Original registered URL
+                          </a>
+                          <ul>
+                            {c.recovery_documents.map((d) => (
+                              <li key={d.id}>
+                                <a
+                                  href={d.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                >
+                                  {label(d.id)}
+                                </a>
+                                <small>
+                                  {" "}
+                                  · PDF pages {d.page} · SHA-256{" "}
+                                  {d.document_hash.slice(0, 12)}…
+                                </small>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                      {c.fingerprint_matches === true && (
+                        <small>
+                          Live PDF matches the registered fingerprint.
+                        </small>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+                <h3>Remaining review work</h3>
+                <dl className="atlas-reg-definitions">
+                  {data.official_recheck.gaps.map((g) => (
+                    <div key={g.id}>
+                      <dt>{g.title}</dt>
+                      <dd>{g.detail}</dd>
                     </div>
-                  )}
-                  {source.review_metadata_missing.length > 0 && (
-                    <p className="atlas-reg-caution">
-                      Review prerequisites missing:{" "}
-                      {source.review_metadata_missing.join(", ")}.
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
-            {sources.length > sourceLimit && (
-              <button onClick={() => setSourceLimit((count) => count + 12)}>
-                Show more sources · {sources.length - sourceLimit} remaining
-              </button>
-            )}
-            {!sources.length && (
-              <Empty>
-                {sourceFilter === "reviewed" && !registry.reviewed_sources
-                  ? "No registered sources have completed independent review. Pending research remains available in the library."
-                  : "No sources match these filters. Change the review status or clear the search."}
-              </Empty>
-            )}
-          </section>
-          <section
-            className="atlas-reg-section"
-            aria-label="Measurement definitions"
-          >
-            <h2>What these KPIs establish</h2>
-            <dl className="atlas-reg-definitions">
-              <div>
-                <dt>
-                  Scope completeness <span>Not assessed</span>
-                </dt>
-                <dd>{data.measurements.scope_completeness.reason}</dd>
+                  ))}
+                </dl>
+              </details>
+              {data.official_recheck.loss_schedules.length > 0 && (
+                <div className="atlas-reg-recheck-links">
+                  <JumpLink page="losses" context={context} navigate={navigate}>
+                    Read {data.official_recheck.loss_schedules.length} loss
+                    allowances
+                  </JumpLink>
+                  <JumpLink
+                    page="open-access"
+                    context={context}
+                    navigate={navigate}
+                  >
+                    Read access and charge findings
+                  </JumpLink>
+                  <JumpLink
+                    page="tariffs"
+                    context={context}
+                    navigate={navigate}
+                  >
+                    Read tariff bands
+                  </JumpLink>
+                </div>
+              )}
+            </OverviewCard>
+            <OverviewCard
+              title="Evidence workflow"
+              preview="Register sources, review evidence and publish exact rule sets"
+              group="atlas-overview-evidence"
+            >
+              <div className="atlas-reg-readiness">
+                <ol>
+                  <li>
+                    <FileCheck2 size={19} aria-hidden="true" />
+                    <div>
+                      <strong>Register the official source</strong>
+                      <span>
+                        {registry.registered_sources} documents ·{" "}
+                        {registry.fingerprints_recorded} fingerprints recorded
+                      </span>
+                    </div>
+                  </li>
+                  <li>
+                    <ShieldCheck size={19} aria-hidden="true" />
+                    <div>
+                      <strong>Review independently</strong>
+                      <span>
+                        {registry.reviewed_sources} reviewed documents ·{" "}
+                        {registry.packages.reviewed} rule sets awaiting
+                        publication
+                      </span>
+                    </div>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={19} aria-hidden="true" />
+                    <div>
+                      <strong>Publish an exact context</strong>
+                      <span>
+                        {registry.active_validated_packages} active rule sets ·
+                        category, voltage, route, period and scope
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+                <JumpLink page="review" context={context} navigate={navigate}>
+                  Open evidence review
+                </JumpLink>
+                <p className="atlas-reg-footnote">
+                  Document counts and rule-set counts are separate units. Source
+                  review alone does not establish applicability.
+                </p>
               </div>
-              <div>
-                <dt>
-                  Published component traceability{" "}
-                  <span>
-                    {data.measurements.published_component_traceability
-                      .percentage === null
-                      ? "Not assessed"
-                      : `${data.measurements.published_component_traceability.with_locator} / ${data.measurements.published_component_traceability.total} components`}
-                  </span>
-                </dt>
-                <dd>
-                  {
-                    data.measurements.published_component_traceability
-                      .definition
-                  }
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  Update turnaround <span>Not measured</span>
-                </dt>
-                <dd>{data.measurements.update_turnaround.reason}</dd>
-              </div>
-            </dl>
-          </section>
-          <InstrumentWatchlist data={data} />
-          <details className="atlas-reg-section atlas-reg-method">
-            <summary>Source-check dates and measurement method</summary>
-            <ul>
-              {data.snapshots.map((snapshot) => (
-                <li key={snapshot.id}>
-                  {label(snapshot.id)} · checked {snapshot.checked_on}
-                  {snapshot.corrections_on
-                    ? ` · corrections ${snapshot.corrections_on}`
-                    : ""}
-                  {snapshot.assessment_after_snapshot
-                    ? " · subsequent changes need review"
-                    : ""}
-                </li>
-              ))}
-            </ul>
-            <p>{data.scope.date_note}</p>
-            {data.notes.map((note) => (
-              <p key={note}>{note}</p>
-            ))}
-            <p>
-              Local integrity checks: {data.integrity.status}. These checks
-              verify record consistency, not legal currentness or live source
-              availability.
-            </p>
-          </details>
-        </>
+            </OverviewCard>
+            <OverviewCard
+              title="Measurements and method"
+              preview="Scope, traceability and source-check dates"
+              group="atlas-overview-evidence"
+            >
+              <dl className="atlas-reg-definitions">
+                <div>
+                  <dt>
+                    Scope completeness <span>Not assessed</span>
+                  </dt>
+                  <dd>{data.measurements.scope_completeness.reason}</dd>
+                </div>
+                <div>
+                  <dt>
+                    Published component traceability{" "}
+                    <span>
+                      {data.measurements.published_component_traceability
+                        .percentage === null
+                        ? "Not assessed"
+                        : `${data.measurements.published_component_traceability.with_locator} / ${data.measurements.published_component_traceability.total} components`}
+                    </span>
+                  </dt>
+                  <dd>
+                    {
+                      data.measurements.published_component_traceability
+                        .definition
+                    }
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    Update turnaround <span>Not measured</span>
+                  </dt>
+                  <dd>{data.measurements.update_turnaround.reason}</dd>
+                </div>
+              </dl>
+
+              <details className="atlas-details atlas-reg-method">
+                <summary>Source-check dates and measurement method</summary>
+                <ul>
+                  {data.snapshots.map((snapshot) => (
+                    <li key={snapshot.id}>
+                      {label(snapshot.id)} · checked {snapshot.checked_on}
+                      {snapshot.corrections_on
+                        ? ` · corrections ${snapshot.corrections_on}`
+                        : ""}
+                      {snapshot.assessment_after_snapshot
+                        ? " · subsequent changes need review"
+                        : ""}
+                    </li>
+                  ))}
+                </ul>
+                <p>{data.scope.date_note}</p>
+                {data.notes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
+                <p>
+                  Local integrity checks: {data.integrity.status}. These checks
+                  verify record consistency, not legal currentness or live
+                  source availability.
+                </p>
+              </details>
+            </OverviewCard>
+          </div>
+        </section>
       )}
     </div>
   );

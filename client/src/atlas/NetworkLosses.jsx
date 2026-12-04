@@ -15,12 +15,46 @@ const networks = [
 const stage = (network) => ({ network, loss_pct: "", basis: "stage_input" });
 const networkName = (network) =>
   network === "ists" ? "Inter-state transmission (ISTS)" : label(network);
-export function LossLedger({ result }) {
+export function LossLedger({ result, collapseBreakdown = false }) {
+  const breakdown = (
+    <div
+      className="atlas-table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label="Network loss breakdown"
+    >
+      <table>
+        <caption>Network loss breakdown · kWh</caption>
+        <thead>
+          <tr>
+            <th>Network</th>
+            <th>Loss rate</th>
+            <th>Energy basis</th>
+            <th>Input</th>
+            <th>Loss</th>
+            <th>Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          {result.stages.map((s) => (
+            <tr key={s.component_id}>
+              <td>{networkName(s.name || s.network)}</td>
+              <td className="numeric">{fmt(s.loss_pct, 6)}%</td>
+              <td>{label(s.basis)}</td>
+              <td className="numeric">{fmt(s.input_kwh)}</td>
+              <td className="numeric">{fmt(s.loss_kwh)}</td>
+              <td className="numeric">{fmt(s.output_kwh)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
   return (
     <>
       <p className="atlas-loss-summary">
         <strong>{fmt(result.injection_kwh)} kWh injected</strong>
-        <span>→</span>
+        <span aria-hidden="true">→</span>
         <strong>{fmt(result.delivered_kwh)} kWh delivered</strong>
       </p>
       <p>
@@ -28,33 +62,14 @@ export function LossLedger({ result }) {
         {fmt(result.effective_loss_pct, 4)}% effective loss
       </p>
       <LossWaterfall result={result} />
-      <div className="atlas-table-wrap">
-        <table>
-          <caption>Network loss breakdown · kWh</caption>
-          <thead>
-            <tr>
-              <th>Network</th>
-              <th>Loss rate</th>
-              <th>Energy basis</th>
-              <th>Input</th>
-              <th>Loss</th>
-              <th>Output</th>
-            </tr>
-          </thead>
-          <tbody>
-            {result.stages.map((s) => (
-              <tr key={s.component_id}>
-                <td>{networkName(s.name || s.network)}</td>
-                <td className="numeric">{fmt(s.loss_pct, 6)}%</td>
-                <td>{label(s.basis)}</td>
-                <td className="numeric">{fmt(s.input_kwh)}</td>
-                <td className="numeric">{fmt(s.loss_kwh)}</td>
-                <td className="numeric">{fmt(s.output_kwh)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {collapseBreakdown ? (
+        <details className="atlas-details">
+          <summary>View loss breakdown by network</summary>
+          {breakdown}
+        </details>
+      ) : (
+        breakdown
+      )}
     </>
   );
 }
@@ -117,7 +132,7 @@ export default function NetworkLosses({ assessmentDate }) {
     <section
       id="loss-calculator"
       tabIndex={-1}
-      className="atlas-section"
+      className="atlas-workbench"
       aria-label="Network loss scenario"
     >
       <div className="atlas-section-heading">
@@ -137,164 +152,178 @@ export default function NetworkLosses({ assessmentDate }) {
           Load an arithmetic example
         </button>
       </div>
-      <p>
-        Enter the loss rates for your route in injection-to-delivery order.
-        Rates here are your scenario assumptions; they are never saved as
-        approved regulations.
-      </p>
-      <form onSubmit={run}>
-        <div className="atlas-form-grid">
-          <Field name="Energy injected · kWh">
-            <input
-              type="number"
-              min="0"
-              step="any"
-              required
-              value={injection}
-              onChange={(e) => {
-                invalidate();
-                setInjection(e.target.value);
-              }}
-            />
-          </Field>
-          <Field name="Loss scenario date">
-            <input
-              type="date"
-              required
-              value={date}
-              onChange={(e) => {
-                invalidate();
-                setDate(e.target.value);
-              }}
-            />
-          </Field>
-          <Field
-            name="Starting network path"
-            hint="Adjust the stages to match the actual networks used."
-          >
-            <select
-              value={route}
-              onChange={(e) => {
-                invalidate();
-                const v = e.target.value;
-                setRoute(v);
-                setStages(
-                  (v === "inter-state"
-                    ? networks.slice(0, 5)
-                    : v === "dedicated"
-                      ? ["dedicated-line"]
-                      : networks.slice(3, 5)
-                  ).map(stage),
-                );
-              }}
+      <div className="atlas-tool-grid">
+        <form className="atlas-card" onSubmit={run}>
+          <h3>Route inputs</h3>
+          <p>
+            Enter independently assessed rates in injection-to-delivery order.
+          </p>
+          <div className="atlas-form-grid">
+            <Field name="Energy injected · kWh">
+              <input
+                type="number"
+                min="0"
+                step="any"
+                required
+                value={injection}
+                onChange={(e) => {
+                  invalidate();
+                  setInjection(e.target.value);
+                }}
+              />
+            </Field>
+            <Field name="Loss scenario date">
+              <input
+                type="date"
+                required
+                value={date}
+                onChange={(e) => {
+                  invalidate();
+                  setDate(e.target.value);
+                }}
+              />
+            </Field>
+            <Field
+              name="Starting network path"
+              hint="Adjust the stages to match the actual networks used."
             >
-              <option value="intra-state">Within one state</option>
-              <option value="inter-state">Across states</option>
-              <option value="dedicated">Dedicated line</option>
-            </select>
-          </Field>
-        </div>
-        {stages.map((s, i) => (
-          <fieldset className="atlas-loss-stage" key={i}>
-            <legend>
-              Stage {i + 1} · {networkName(s.network)}
-            </legend>
-            <div className="atlas-form-grid">
-              <Field name={`Stage ${i + 1} network`}>
-                <select
-                  value={s.network}
-                  onChange={(e) => update(i, { network: e.target.value })}
-                >
-                  {networks.map((n) => (
-                    <option key={n} value={n}>
-                      {networkName(n)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field
-                name={`Stage ${i + 1} loss · %`}
-                hint="Unknown stays blank. Enter 0 only for an assessed zero."
+              <select
+                value={route}
+                onChange={(e) => {
+                  invalidate();
+                  const v = e.target.value;
+                  setRoute(v);
+                  setStages(
+                    (v === "inter-state"
+                      ? networks.slice(0, 5)
+                      : v === "dedicated"
+                        ? ["dedicated-line"]
+                        : networks.slice(3, 5)
+                    ).map(stage),
+                  );
+                }}
               >
-                <input
-                  type="number"
-                  min="0"
-                  max="99.999999"
-                  step="any"
-                  required
-                  value={s.loss_pct}
-                  onChange={(e) => update(i, { loss_pct: e.target.value })}
-                />
-              </Field>
-              <Field name={`Stage ${i + 1} energy basis`}>
-                <select
-                  value={s.basis}
-                  onChange={(e) => update(i, { basis: e.target.value })}
-                >
-                  <option value="stage_input">
-                    Energy entering this stage
-                  </option>
-                  <option value="stage_output">
-                    Energy leaving this stage
-                  </option>
-                  <option value="injected_energy">
-                    Original injected energy
-                  </option>
-                </select>
-              </Field>
-            </div>
+                <option value="intra-state">Within one state</option>
+                <option value="inter-state">Across states</option>
+                <option value="dedicated">Dedicated line</option>
+              </select>
+            </Field>
+          </div>
+          {stages.map((s, i) => (
+            <fieldset className="atlas-loss-stage" key={i}>
+              <legend>
+                Stage {i + 1} · {networkName(s.network)}
+              </legend>
+              <div className="atlas-form-grid">
+                <Field name={`Stage ${i + 1} network`}>
+                  <select
+                    value={s.network}
+                    onChange={(e) => update(i, { network: e.target.value })}
+                  >
+                    {networks.map((n) => (
+                      <option key={n} value={n}>
+                        {networkName(n)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field name={`Stage ${i + 1} loss (%)`}>
+                  <input
+                    type="number"
+                    min="0"
+                    max="99.999999"
+                    step="any"
+                    required
+                    value={s.loss_pct}
+                    onChange={(e) => update(i, { loss_pct: e.target.value })}
+                  />
+                </Field>
+                <Field name={`Stage ${i + 1} energy basis`}>
+                  <select
+                    value={s.basis}
+                    onChange={(e) => update(i, { basis: e.target.value })}
+                  >
+                    <option value="stage_input">
+                      Energy entering this stage
+                    </option>
+                    <option value="stage_output">
+                      Energy leaving this stage
+                    </option>
+                    <option value="injected_energy">
+                      Original injected energy
+                    </option>
+                  </select>
+                </Field>
+              </div>
+              <button
+                type="button"
+                disabled={stages.length === 1}
+                onClick={() => {
+                  invalidate();
+                  setStages((rows) => rows.filter((_, j) => j !== i));
+                }}
+              >
+                Remove stage {i + 1}
+              </button>
+            </fieldset>
+          ))}
+          <div className="atlas-actions">
             <button
               type="button"
-              disabled={stages.length === 1}
+              disabled={stages.length >= 12}
               onClick={() => {
                 invalidate();
-                setStages((rows) => rows.filter((_, j) => j !== i));
+                setStages((rows) => [...rows, stage("delivery-distribution")]);
               }}
             >
-              Remove stage {i + 1}
+              Add network stage
             </button>
-          </fieldset>
-        ))}
-        <div className="atlas-actions">
-          <button
-            type="button"
-            disabled={stages.length >= 12}
-            onClick={() => {
-              invalidate();
-              setStages((rows) => [...rows, stage("delivery-distribution")]);
-            }}
-          >
-            Add network stage
-          </button>
-          <button className="primary" type="submit" disabled={busy}>
-            {busy ? "Tracing energy…" : "Calculate network losses"}
-          </button>
-        </div>
-      </form>
-      <Notice error>{error}</Notice>
-      {result && (
+            <button className="primary" type="submit" disabled={busy}>
+              {busy ? "Tracing energy…" : "Calculate network losses"}
+            </button>
+          </div>
+          <p>
+            Enter 0% only when a zero loss has been assessed. Scenario inputs
+            are treated as assumptions.
+          </p>
+          <Notice error>{error}</Notice>
+        </form>
         <div
-          className="atlas-loss-result"
+          className="atlas-card"
           ref={resultView}
           tabIndex={-1}
           role="region"
           aria-label="Network loss result"
         >
-          <Notice>
-            Scenario assumptions · {result.assessment_date}. A charge waiver
-            does not establish a loss waiver. Use approved OA settlement losses,
-            not AT&amp;C targets.
-          </Notice>
-          <LossLedger result={result} />
-          <button
-            onClick={() =>
-              download(`atlas-network-loss-scenario-${date}.json`, result)
-            }
-          >
-            Export loss breakdown
-          </button>
+          <div className="atlas-section-heading">
+            <h3>Network loss result</h3>
+            {result && (
+              <button
+                onClick={() =>
+                  download(`atlas-network-loss-scenario-${date}.json`, result)
+                }
+              >
+                Export loss breakdown
+              </button>
+            )}
+          </div>
+          {result ? (
+            <>
+              <Notice>
+                Scenario assumptions · {result.assessment_date}. Use approved
+                open-access settlement losses. Charge waivers and AT&amp;C
+                targets cannot determine route losses.
+              </Notice>
+              <LossLedger result={result} collapseBreakdown />
+            </>
+          ) : (
+            <p>
+              Calculate a route to see delivered energy and deductions at each
+              network stage.
+            </p>
+          )}
         </div>
-      )}
+      </div>
     </section>
   );
 }

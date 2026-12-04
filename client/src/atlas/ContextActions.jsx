@@ -26,7 +26,7 @@ function contextHref(page, context) {
   return pageHref(page, context, params);
 }
 
-export default function ContextActions({ page, context, navigate }) {
+export default function ContextActions({ page, context, navigate, extra }) {
   const [copy, setCopy] = useState(null);
   const feedback =
     copy?.context === context && copy?.page === page ? copy : null;
@@ -46,7 +46,6 @@ export default function ContextActions({ page, context, navigate }) {
   return (
     <div className="atlas-context-actions">
       <nav aria-label="Related tools">
-        <span>Related tools</span>
         {related.map((key) => {
           const destination = PAGES.find((item) => item.key === key);
           return (
@@ -72,7 +71,12 @@ export default function ContextActions({ page, context, navigate }) {
           );
         })}
       </nav>
-      <button className="link" type="button" onClick={copyLink}>
+      {extra}
+      <button
+        className="link atlas-share-action"
+        type="button"
+        onClick={copyLink}
+      >
         {feedback?.copied ? (
           <Check size={16} aria-hidden="true" />
         ) : (

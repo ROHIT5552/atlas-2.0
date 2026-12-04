@@ -149,7 +149,7 @@ export default function TariffLibrary({
     ...new Map(refs.map((r) => [`${r.url || r.title}:${r.page}`, r])).values(),
   ];
   return (
-    <section className="atlas-section" aria-label="Tariff library">
+    <section className="atlas-workbench" aria-label="Tariff library">
       <div className="atlas-section-heading">
         <h2>Find a tariff category</h2>
         <button
@@ -168,124 +168,122 @@ export default function TariffLibrary({
           Export category
         </button>
       </div>
-      <p>
-        Choose a state, DISCOM and tariff period. Consumer and connection
-        categories follow that schedule.
-      </p>
-      <label className="atlas-check">
-        <input
-          type="checkbox"
-          checked={showExamples}
-          onChange={(e) => {
-            const enabled = e.target.checked;
-            const url = new URL(location.href);
-            if (enabled) url.searchParams.set("tariff_show_examples", "true");
-            else url.searchParams.delete("tariff_show_examples");
-            for (const key of ["tariff_period_id", "tariff_category_id"])
-              url.searchParams.delete(key);
-            history.replaceState({}, "", url);
-            setShowExamples(enabled);
-            setSelection({
-              state_id: selection.state_id,
-              discom_id: selection.discom_id,
-            });
-          }}
-        />
-        Include generated examples for exploration
-      </label>
-      <div className="atlas-form-grid atlas-tariff-controls">
-        <Field name="State">
-          <select
-            value={selection.state_id}
-            onChange={(e) =>
-              setSelection({
-                state_id: e.target.value,
-                discom_id:
-                  bootstrap.discoms.find((d) => d.state_id === e.target.value)
-                    ?.id || "",
-              })
-            }
-          >
-            {bootstrap.states.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field
-          name="DISCOM"
-          hint="Recorded utilities only; licensed areas and current names still need review."
-        >
-          <select
-            value={selection.discom_id}
-            onChange={(e) =>
+      <div className="atlas-filter-card">
+        <label className="atlas-check">
+          <input
+            type="checkbox"
+            checked={showExamples}
+            onChange={(e) => {
+              const enabled = e.target.checked;
+              const url = new URL(location.href);
+              if (enabled) url.searchParams.set("tariff_show_examples", "true");
+              else url.searchParams.delete("tariff_show_examples");
+              for (const key of ["tariff_period_id", "tariff_category_id"])
+                url.searchParams.delete(key);
+              history.replaceState({}, "", url);
+              setShowExamples(enabled);
               setSelection({
                 state_id: selection.state_id,
-                discom_id: e.target.value,
-              })
-            }
-          >
-            {bootstrap.discoms
-              .filter((d) => d.state_id === selection.state_id)
-              .map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.name || d.short_name || d.id}
+                discom_id: selection.discom_id,
+              });
+            }}
+          />
+          Include generated examples
+        </label>
+        <div className="atlas-form-grid atlas-tariff-controls">
+          <Field name="State">
+            <select
+              value={selection.state_id}
+              onChange={(e) =>
+                setSelection({
+                  state_id: e.target.value,
+                  discom_id:
+                    bootstrap.discoms.find((d) => d.state_id === e.target.value)
+                      ?.id || "",
+                })
+              }
+            >
+              {bootstrap.states.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
                 </option>
               ))}
-          </select>
-        </Field>
-        <Field name="Tariff period">
-          <select
-            disabled={loading || !data?.periods.length}
-            value={data?.selected_period_id || ""}
-            onChange={(e) =>
-              setSelection((s) => ({
-                state_id: s.state_id,
-                discom_id: s.discom_id,
-                period_id: e.target.value,
-              }))
-            }
+            </select>
+          </Field>
+          <Field
+            name="DISCOM"
+            hint="Recorded utilities only; licensed areas and current names still need review."
           >
-            {!data?.periods.length && (
-              <option value="">
-                {loading ? "Loading periods…" : "No tariff periods recorded"}
-              </option>
-            )}
-            {data?.periods.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field name="Consumer / connection category">
-          <select
-            disabled={loading || !data?.categories.length}
-            value={data?.selected_category_id || ""}
-            onChange={(e) =>
-              setSelection((s) => ({
-                ...s,
-                period_id: data.selected_period_id,
-                category_id: e.target.value,
-              }))
-            }
-          >
-            {!data?.categories.length && (
-              <option value="">
-                {loading
-                  ? "Loading categories…"
-                  : "No tariff categories recorded"}
-              </option>
-            )}
-            {data?.categories.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.code ? `${c.code} · ` : ""}
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </Field>
+            <select
+              value={selection.discom_id}
+              onChange={(e) =>
+                setSelection({
+                  state_id: selection.state_id,
+                  discom_id: e.target.value,
+                })
+              }
+            >
+              {bootstrap.discoms
+                .filter((d) => d.state_id === selection.state_id)
+                .map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name || d.short_name || d.id}
+                  </option>
+                ))}
+            </select>
+          </Field>
+          <Field name="Tariff period">
+            <select
+              disabled={loading || !data?.periods.length}
+              value={data?.selected_period_id || ""}
+              onChange={(e) =>
+                setSelection((s) => ({
+                  state_id: s.state_id,
+                  discom_id: s.discom_id,
+                  period_id: e.target.value,
+                }))
+              }
+            >
+              {!data?.periods.length && (
+                <option value="">
+                  {loading ? "Loading periods…" : "No tariff periods recorded"}
+                </option>
+              )}
+              {data?.periods.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field name="Consumer / connection category">
+            <select
+              disabled={loading || !data?.categories.length}
+              value={data?.selected_category_id || ""}
+              onChange={(e) =>
+                setSelection((s) => ({
+                  ...s,
+                  period_id: data.selected_period_id,
+                  category_id: e.target.value,
+                }))
+              }
+            >
+              {!data?.categories.length && (
+                <option value="">
+                  {loading
+                    ? "Loading categories…"
+                    : "No tariff categories recorded"}
+                </option>
+              )}
+              {data?.categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.code ? `${c.code} · ` : ""}
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
       </div>
       {loading && <Loading label="Loading the tariff schedule…" />}
       <Notice error>{error}</Notice>

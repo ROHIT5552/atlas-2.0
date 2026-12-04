@@ -4,6 +4,8 @@ import { useReference } from "../services/useReference";
 import { Badge, Empty, Field, Loading, Notice } from "./Common";
 import { label } from "./format";
 
+const INITIAL_FILTERS = { q: "", topic: "", legal_status: "" };
+
 const TOPICS = [
   "act",
   "open_access",
@@ -29,11 +31,7 @@ const DATE_LABELS = {
 };
 
 export default function CentralLaws({ assessmentDate, onDateChange }) {
-  const [filters, setFilters] = useState({
-    q: "",
-    topic: "",
-    legal_status: "",
-  });
+  const [filters, setFilters] = useState(INITIAL_FILTERS);
   const { data, error, busy, retry } = useReference("/central-laws", {
     ...filters,
     assessment_date: assessmentDate,
@@ -43,28 +41,32 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
   }
   return (
     <section
-      className="atlas-section"
+      className="atlas-workbench"
       aria-label="Electricity Act and central rules"
     >
       <div className="atlas-section-heading">
-        <h2>Electricity Act and central rules</h2>
-        <button
-          disabled={busy || !!error || !data}
-          onClick={() => download("atlas-central-law-references.json", data)}
-        >
-          Export filtered references
-        </button>
+        <h2>Find an instrument</h2>
+        <div className="atlas-actions">
+          <button
+            className="link"
+            disabled={!Object.values(filters).some(Boolean)}
+            onClick={() => setFilters(INITIAL_FILTERS)}
+          >
+            Clear filters
+          </button>
+          <button
+            disabled={busy || !!error || !data}
+            onClick={() => download("atlas-central-law-references.json", data)}
+          >
+            Export filtered references
+          </button>
+        </div>
       </div>
-      <p>
-        The Act, its amendments, Central Government rules, CEA standards and
-        CERC regulations. Source checks dated 10 October 2026.
-      </p>
       <Notice>
-        These are research references awaiting independent review. A notified
-        instrument can have separate commencement dates. Drafts remain
-        proposals.
+        Research checked 10 October 2026. Drafts are proposals. Confirm
+        commencement for each instrument.
       </Notice>
-      <div className="atlas-form-grid">
+      <div className="atlas-form-grid atlas-filter-card">
         <Field name="Search central law">
           <input
             type="search"
@@ -126,7 +128,10 @@ export default function CentralLaws({ assessmentDate, onDateChange }) {
                 {data.summary.drafts} drafts in the register · complete
                 consolidation pending
               </p>
-              <p className="atlas-legal-note">{data.date_note}</p>
+              <details className="atlas-subject-options">
+                <summary>How to read instrument dates</summary>
+                <p>{data.date_note}</p>
+              </details>
               {data.records.length ? (
                 <div className="atlas-law-list">
                   {data.records.map((r) => (

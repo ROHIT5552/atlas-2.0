@@ -3,6 +3,16 @@ import React, { useState, useRef, useEffect } from "react";
 import { request, download } from "../services/atlas";
 import { Field, Notice, Empty, Badge, Components, Json } from "./Common";
 import { LossLedger } from "./NetworkLosses";
+import "./tool-workbench.css";
+
+const CALCULATIONS = [
+  ["bill", "Bill audit"],
+  ["settlement", "Settlement"],
+  ["settlement-compare", "Compare regimes"],
+  ["captive", "Captive assessment"],
+  ["dispatch", "96-block ToD"],
+  ["routes", "Network route"],
+];
 export default function Scenarios({ context, resolution }) {
   const [kind, setKind] = useState("bill"),
     [result, setResult] = useState(null),
@@ -45,12 +55,28 @@ export default function Scenarios({ context, resolution }) {
     [todText, setTodText] = useState(""),
     [assumeBank, setAssumeBank] = useState(false);
   const controller = useRef(null);
+  const sampleController = useRef(null);
+  const resultHeading = useRef(null);
+  const canCalculate =
+    kind === "change" || ["resolved", "example"].includes(resolution?.status);
   useEffect(() => {
-    return () => controller.current?.abort();
-  }, [kind]);
+    if (result) resultHeading.current?.focus();
+  }, [result]);
+  useEffect(() => {
+    return () => {
+      controller.current?.abort();
+      sampleController.current?.abort();
+    };
+  }, []);
+  function clearResult() {
+    controller.current?.abort();
+    sampleController.current?.abort();
+    setResult(null);
+    setError("");
+    setBusy(false);
+  }
   const change = (key, value) => {
     setInputs((v) => ({ ...v, [key]: value }));
-    setResult(null);
   };
   const numeric = (key, name, hint) => (
     <Field name={name} key={key} hint={hint}>
@@ -76,6 +102,7 @@ export default function Scenarios({ context, resolution }) {
   async function run(e) {
     e.preventDefault();
     controller.current?.abort();
+    sampleController.current?.abort();
     const abort = new AbortController();
     controller.current = abort;
     setBusy(true);
@@ -142,11 +169,14 @@ export default function Scenarios({ context, resolution }) {
     }
   }
   async function sample() {
-    setError("");
+    clearResult();
+    const abort = new AbortController();
+    sampleController.current = abort;
     try {
       const vector = await request("/calculate/dispatch", {
         method: "POST",
         body: { context },
+        signal: abort.signal,
       });
       const date = context.assessment_date;
       setBlocksText(
@@ -165,42 +195,31 @@ export default function Scenarios({ context, resolution }) {
         billing_months: "0",
       }));
     } catch (e) {
-      setError(e.message);
+      if (e.name !== "AbortError") setError(e.message);
     }
   }
   return (
-    <>
-      <section className="atlas-section">
-        <h2>Calculation inputs</h2>
-        <p>
-          Calculations apply supported rule definitions to explicit inputs.
-          Results remain limited to the assessed scope and supplied assumptions.
-        </p>
-        <Field name="Calculation">
-          <select
-            value={kind}
-            onChange={(e) => {
-              setKind(e.target.value);
-              setResult(null);
-              setError("");
-              setBusy(false);
-            }}
-          >
-            {[
-              ["bill", "Bill audit"],
-              ["settlement", "Settlement and charge illustration"],
-              ["settlement-compare", "Compare settlement regimes"],
-              ["captive", "Captive numeric assessment"],
-              ["dispatch", "96-block TOD and dispatch"],
-              ["routes", "Network route components"],
-            ].map(([key, name]) => (
-              <option key={key} value={key}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <form onSubmit={run}>
+    <div className="atlas-tool-grid atlas-scenario-workbench">
+      <section className="atlas-card" aria-labelledby="atlas-scenario-inputs">
+        <h2 id="atlas-scenario-inputs">Calculation inputs</h2>
+        <nav className="atlas-view-tabs" aria-label="Calculation type">
+          {CALCULATIONS.map(([key, name]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={kind === key}
+              aria-controls="atlas-scenario-form"
+              onClick={() => {
+                if (key === kind) return;
+                clearResult();
+                setKind(key);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </nav>
+        <form id="atlas-scenario-form" onChange={clearResult} onSubmit={run}>
           {kind === "bill" && (
             <>
               <div className="atlas-form-grid">
@@ -215,8 +234,8 @@ export default function Scenarios({ context, resolution }) {
                 {numeric("billed_amount_inr", "Actual bill amount · INR")}
               </div>
               {context.mode === "example" && (
-                <fieldset>
-                  <legend>Explicit example assumptions</legend>
+                <details className="atlas-details">
+                  <summary>Example billing assumptions</summary>
                   <Notice>
                     These fields describe your scenario. They do not establish
                     the applicable tariff formula.
@@ -238,7 +257,6 @@ export default function Scenarios({ context, resolution }) {
                               ...v,
                               [key]: e.target.value,
                             }));
-                            setResult(null);
                           }}
                         />
                       </Field>
@@ -251,7 +269,6 @@ export default function Scenarios({ context, resolution }) {
                             ...v,
                             duty_base: e.target.value.split(","),
                           }));
-                          setResult(null);
                         }}
                       >
                         <option value="energy">Energy charge only</option>
@@ -265,7 +282,7 @@ export default function Scenarios({ context, resolution }) {
                     PF adjustment: excluded in this example scenario. Publish
                     the complete PF definition to assess an actual bill.
                   </p>
-                </fieldset>
+                </details>
               )}
               <Field
                 name="TOD meter readings"
@@ -276,7 +293,6 @@ export default function Scenarios({ context, resolution }) {
                   value={todText}
                   onChange={(e) => {
                     setTodText(e.target.value);
-                    setResult(null);
                   }}
                   placeholder="Night Off-Peak, 1200"
                 />
@@ -333,7 +349,6 @@ export default function Scenarios({ context, resolution }) {
                   value={blocksText}
                   onChange={(e) => {
                     setBlocksText(e.target.value);
-                    setResult(null);
                   }}
                   placeholder="2025-04-01T00:00:00+05:30, 100, 50, 8, Night Off-Peak, 2025-04"
                 />
@@ -349,7 +364,6 @@ export default function Scenarios({ context, resolution }) {
                       checked={assumeBank}
                       onChange={(e) => {
                         setAssumeBank(e.target.checked);
-                        setResult(null);
                       }}
                     />
                     Assume monthly expiry, no carry forward and same-slot
@@ -371,7 +385,6 @@ export default function Scenarios({ context, resolution }) {
                   value={usersText}
                   onChange={(e) => {
                     setUsersText(e.target.value);
-                    setResult(null);
                   }}
                   placeholder="Consumer A, 30, 60"
                 />
@@ -397,7 +410,6 @@ export default function Scenarios({ context, resolution }) {
                               ...v,
                               [key]: e.target.value,
                             }));
-                            setResult(null);
                           }}
                         />
                       </Field>
@@ -454,185 +466,205 @@ export default function Scenarios({ context, resolution }) {
             </p>
           )}
           <div className="atlas-actions">
-            <button
-              className="primary"
-              disabled={
-                busy ||
-                (kind !== "change" &&
-                  !["resolved", "example"].includes(resolution?.status))
-              }
-            >
+            <button className="primary" disabled={busy || !canCalculate}>
               {busy ? "Calculating…" : "Calculate"}
             </button>
           </div>
         </form>
+        {!canCalculate && (
+          <p className="atlas-muted">
+            Choose a resolved package or an explicit example to calculate.
+          </p>
+        )}
         <Notice error>{error}</Notice>
       </section>
-      {result && (
-        <section className="atlas-section">
-          <div className="atlas-section-heading">
-            <h2>Calculation result</h2>
+      <section
+        className="atlas-card atlas-calculation-output"
+        aria-labelledby="atlas-scenario-result"
+      >
+        <div className="atlas-section-heading">
+          <h2 id="atlas-scenario-result" ref={resultHeading} tabIndex={-1}>
+            Calculation result
+          </h2>
+          {result && (
             <button
+              type="button"
               onClick={() => download(`atlas-${kind}-result.json`, result)}
             >
               Export result
             </button>
-          </div>
-          <Badge status={result.status || "scenario comparison"} />
-          {result.atlas_version && <p>{result.atlas_version}</p>}
-          {result.warnings?.map((w) => (
-            <Notice key={w}>{w}</Notice>
-          ))}
-          {kind === "bill" && (
-            <>
-              <p>
-                Calculated total <strong>INR {fmt(result.total_inr)}</strong> ·
-                Bill difference INR {fmt(result.difference_inr)}
-              </p>
-              <div className="atlas-table-wrap">
+          )}
+        </div>
+        {result ? (
+          <>
+            <Badge status={result.status || "scenario comparison"} />
+            {result.atlas_version && <p>{result.atlas_version}</p>}
+            {result.warnings?.map((w) => (
+              <Notice key={w}>{w}</Notice>
+            ))}
+            {kind === "bill" && (
+              <>
+                <p>
+                  Calculated total <strong>INR {fmt(result.total_inr)}</strong>{" "}
+                  · Bill difference INR {fmt(result.difference_inr)}
+                </p>
+                <div className="atlas-table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Bill component</th>
+                        <th>INR</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {result.lines.map((l) => (
+                        <tr key={l.component_id}>
+                          <td>{label(l.component_id)}</td>
+                          <td className="numeric">{fmt(l.amount_inr)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Billing demand {fmt(result.billing_demand_kva)} kVA · Excess{" "}
+                  {fmt(result.overdraw_kva)} kVA
+                </p>
+                {result.tod && (
+                  <p>
+                    ToD included in energy: surcharge INR{" "}
+                    {fmt(result.tod.surcharge_inr, 2)}, rebate INR{" "}
+                    {fmt(result.tod.rebate_inr, 2)}, net adjustment INR{" "}
+                    {fmt(result.tod.net_adjustment_inr, 2)}.
+                  </p>
+                )}
+              </>
+            )}
+            {kind === "settlement" && <SettlementResult result={result} />}
+            {kind === "settlement-compare" &&
+              result.results.map((r) => (
+                <div key={r.settlement_mode}>
+                  <h3>{label(r.settlement_mode)}</h3>
+                  {r.error ? (
+                    <Notice>{r.error}</Notice>
+                  ) : (
+                    <SettlementResult result={r} />
+                  )}
+                </div>
+              ))}
+            {kind === "dispatch" && (
+              <div
+                className="atlas-table-wrap atlas-dispatch-results"
+                role="region"
+                aria-label="96-block dispatch table"
+                tabIndex={0}
+              >
                 <table>
                   <thead>
                     <tr>
-                      <th>Bill component</th>
-                      <th>INR</th>
+                      <th>Block</th>
+                      <th>Time</th>
+                      <th>TOD slot</th>
+                      <th>Signed adjustment</th>
+                      <th>Effective energy rate</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {result.lines.map((l) => (
-                      <tr key={l.component_id}>
-                        <td>{label(l.component_id)}</td>
-                        <td className="numeric">{fmt(l.amount_inr)}</td>
+                    {result.blocks.map((b) => (
+                      <tr key={b.block_index}>
+                        <td>{b.block_index}</td>
+                        <td>
+                          {b.time_start}–{b.time_end}
+                        </td>
+                        <td>{b.slot_name}</td>
+                        <td className="numeric">
+                          {b.tod_rate_delta > 0 ? "+" : ""}
+                          {fmt(b.tod_rate_delta)} {b.tod_energy_unit}
+                        </td>
+                        <td className="numeric">
+                          {fmt(b.effective_energy_rate)} {b.tod_energy_unit}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p>
-                Billing demand {fmt(result.billing_demand_kva)} kVA · Excess{" "}
-                {fmt(result.overdraw_kva)} kVA
-              </p>
-              {result.tod && (
+            )}
+            {kind === "routes" &&
+              result.segments.map((s) => (
+                <div className="atlas-record" key={s.segment}>
+                  <h3>{s.segment}</h3>
+                  {s.approval_status && (
+                    <p>Approval: {label(s.approval_status)}</p>
+                  )}
+                  {s.components && <Components components={s.components} />}
+                </div>
+              ))}
+            {kind === "routes" && result.network_loss_stages?.length > 0 && (
+              <section>
+                <h3>Losses in network order</h3>
+                <Components
+                  components={result.network_loss_stages.map((s) => ({
+                    ...s,
+                    description: label(s.network),
+                    value: s.loss_pct,
+                    unit: "%",
+                  }))}
+                />
+              </section>
+            )}
+            {kind === "captive" && (
+              <>
+                <p>{label(result.compliance_verdict.status)}</p>
                 <p>
-                  ToD included in energy: surcharge INR{" "}
-                  {fmt(result.tod.surcharge_inr, 2)}, rebate INR{" "}
-                  {fmt(result.tod.rebate_inr, 2)}, net adjustment INR{" "}
-                  {fmt(result.tod.net_adjustment_inr, 2)}.
+                  Captive equity{" "}
+                  {fmt(
+                    result.spv_equity_structure
+                      .total_captive_equity_holding_pct,
+                  )}
+                  % · Generation consumed{" "}
+                  {fmt(
+                    result.plant_parameters.consumption_compliance_ratio_pct,
+                  )}
+                  %
                 </p>
-              )}
-            </>
-          )}
-          {kind === "settlement" && <SettlementResult result={result} />}
-          {kind === "settlement-compare" &&
-            result.results.map((r) => (
-              <div key={r.settlement_mode}>
-                <h3>{label(r.settlement_mode)}</h3>
-                {r.error ? (
-                  <Notice>{r.error}</Notice>
-                ) : (
-                  <SettlementResult result={r} />
-                )}
-              </div>
-            ))}
-          {kind === "dispatch" && (
-            <div className="atlas-table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Block</th>
-                    <th>Time</th>
-                    <th>TOD slot</th>
-                    <th>Signed adjustment</th>
-                    <th>Effective energy rate</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {result.blocks.map((b) => (
-                    <tr key={b.block_index}>
-                      <td>{b.block_index}</td>
-                      <td>
-                        {b.time_start}–{b.time_end}
-                      </td>
-                      <td>{b.slot_name}</td>
-                      <td className="numeric">
-                        {b.tod_rate_delta > 0 ? "+" : ""}
-                        {fmt(b.tod_rate_delta)} {b.tod_energy_unit}
-                      </td>
-                      <td className="numeric">
-                        {fmt(b.effective_energy_rate)} {b.tod_energy_unit}
-                      </td>
+              </>
+            )}
+            {kind === "change" && (
+              <div className="atlas-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Route</th>
+                      <th>Landed cost change · INR/kWh</th>
+                      <th>Annual savings change · INR</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          {kind === "routes" &&
-            result.segments.map((s) => (
-              <div className="atlas-record" key={s.segment}>
-                <h3>{s.segment}</h3>
-                {s.approval_status && (
-                  <p>Approval: {label(s.approval_status)}</p>
-                )}
-                {s.components && <Components components={s.components} />}
+                  </thead>
+                  <tbody>
+                    {Object.entries(result.routes).map(([route, value]) => (
+                      <tr key={route}>
+                        <td>{label(route)}</td>
+                        <td>{fmt(value.landed_cost_shift_rs_kwh)}</td>
+                        <td>{fmt(value.annual_delta_inr)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
-            ))}
-          {kind === "routes" && result.network_loss_stages?.length > 0 && (
-            <section>
-              <h3>Losses in network order</h3>
-              <Components
-                components={result.network_loss_stages.map((s) => ({
-                  ...s,
-                  description: label(s.network),
-                  value: s.loss_pct,
-                  unit: "%",
-                }))}
-              />
-            </section>
-          )}
-          {kind === "captive" && (
-            <>
-              <p>{label(result.compliance_verdict.status)}</p>
-              <p>
-                Captive equity{" "}
-                {fmt(
-                  result.spv_equity_structure.total_captive_equity_holding_pct,
-                )}
-                % · Generation consumed{" "}
-                {fmt(result.plant_parameters.consumption_compliance_ratio_pct)}%
-              </p>
-            </>
-          )}
-          {kind === "change" && (
-            <div className="atlas-table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Route</th>
-                    <th>Landed cost change · INR/kWh</th>
-                    <th>Annual savings change · INR</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {Object.entries(result.routes).map(([route, value]) => (
-                    <tr key={route}>
-                      <td>{label(route)}</td>
-                      <td>{fmt(value.landed_cost_shift_rs_kwh)}</td>
-                      <td>{fmt(value.annual_delta_inr)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-          <Json value={result} />
-        </section>
-      )}
-      {!result && !error && (
-        <Empty>
-          Run a calculation to see its component totals, assumptions and export.
-        </Empty>
-      )}
-    </>
+            )}
+            <Json value={result} />
+          </>
+        ) : (
+          <Empty>
+            {busy
+              ? "Calculating…"
+              : error
+                ? "Resolve the input error and run again."
+                : "Results apply to the selected scope and the assumptions you enter."}
+          </Empty>
+        )}
+      </section>
+    </div>
   );
 }
 function SettlementResult({ result }) {

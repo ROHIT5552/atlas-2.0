@@ -13,7 +13,7 @@ import {
 } from "./atlas/Common";
 import Search from "./atlas/Search";
 import Catalogue from "./atlas/Library";
-import Navigation from "./atlas/Navigation";
+import Navigation, { Breadcrumbs } from "./atlas/Navigation";
 import DataQuality from "./atlas/DataQuality";
 import ContextActions from "./atlas/ContextActions";
 import {
@@ -22,7 +22,11 @@ import {
   pageFromLocation,
   pageHref,
 } from "./atlas/routes";
-import { TariffCategorySelect } from "./atlas/TariffLibrary";
+const TariffCategorySelect = lazy(() =>
+  import("./atlas/TariffLibrary").then((module) => ({
+    default: module.TariffCategorySelect,
+  })),
+);
 const Scenarios = lazy(() => import("./atlas/Scenarios"));
 const Review = lazy(() => import("./atlas/Review"));
 const RegulatoryReview = lazy(() => import("./atlas/RegulatoryReview"));
@@ -33,13 +37,31 @@ const ChangeRegister = lazy(() =>
   })),
 );
 import "./atlas/atlas.css";
+import "./atlas/workbench.css";
 
-const TODAY = new Intl.DateTimeFormat("en-CA", {
+const assessmentDateFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
-}).format(new Date());
+});
+const today = () => assessmentDateFormat.format(new Date());
+
+const ASSESSMENT_PAGES = ["workspace", "scenarios"];
+const SHARED_DATE_PAGES = [
+  "open-access",
+  "settlement",
+  "losses",
+  "regulations",
+  "coverage",
+];
+
+const WORKSPACE_TOOLS = [
+  { id: "saved", label: "Saved assessments" },
+  { id: "timeline", label: "Tariff timeline" },
+  { id: "evidence", label: "Find evidence" },
+  { id: "contracts", label: "App contracts" },
+];
 
 const INITIAL = {
   state_id: "maharashtra",
@@ -49,7 +71,7 @@ const INITIAL = {
   generator_state_id: "",
   generator_voltage: "",
   procurement_type: "third-party",
-  assessment_date: TODAY,
+  assessment_date: today(),
   mode: "published",
 };
 
@@ -87,6 +109,9 @@ function App() {
     fingerprint = JSON.stringify(context),
     isReady = !!bootstrap;
   const currentPage = PAGES.find((page) => page.key === loc.page);
+  const needsResolution = ASSESSMENT_PAGES.includes(loc.page);
+  const needsSources = loc.page === "workspace";
+  const libraryView = LIBRARY_PAGES.includes(loc.page);
   function navigate(page, c = context, viewParams = {}, hash = "") {
     const destination = page === "library" ? "tariffs" : page;
     const search = new URLSearchParams(location.search);
@@ -197,12 +222,10 @@ function App() {
     const abort = new AbortController();
     Promise.all([
       request("/bootstrap", { signal: abort.signal }),
-      request("/sources", { signal: abort.signal }),
       request("/session", { signal: abort.signal }),
     ])
-      .then(([b, s, u]) => {
+      .then(([b, u]) => {
         setBootstrap(b);
-        setSources(s.sources);
         setUser(u.user);
         setStartupError("");
       })
@@ -212,6 +235,17 @@ function App() {
     return () => abort.abort();
   }, [refresh]);
   useEffect(() => {
+    if (!needsSources) return;
+    const abort = new AbortController();
+    request("/sources", { signal: abort.signal })
+      .then((result) => setSources(result.sources))
+      .catch((error) => {
+        if (error.name !== "AbortError") setStartupError(error.message);
+      });
+    return () => abort.abort();
+  }, [needsSources, refresh]);
+  useEffect(() => {
+    if (!needsResolution) return;
     const abort = new AbortController();
     request(`/resolve?${query(context)}`, { signal: abort.signal })
       .then((r) => {
@@ -223,7 +257,7 @@ function App() {
           setResolutionFailure({ fingerprint, message: e.message });
       });
     return () => abort.abort();
-  }, [context, fingerprint, refresh]);
+  }, [context, fingerprint, needsResolution, refresh]);
   const current = resolution?.fingerprint === fingerprint ? resolution : null;
   const resolutionError =
     resolutionFailure?.fingerprint === fingerprint
@@ -335,24 +369,62 @@ function App() {
         <main id="atlas-main" className="atlas-main" ref={main} tabIndex={-1}>
           <Notice error={!!startupError}>{startupError}</Notice>
           {loc.page !== "overview" && (
-            <>
-              <div className="atlas-page-heading">
-                <h1>{currentPage?.title}</h1>
-                <p>{currentPage?.description}</p>
-              </div>
-              <ContextActions
+            <header className="atlas-page-heading">
+              <Breadcrumbs
                 page={loc.page}
                 context={context}
                 navigate={navigate}
               />
-            </>
+              <h1>{currentPage?.title}</h1>
+              <ContextActions
+                page={loc.page}
+                context={context}
+                navigate={navigate}
+                extra={
+                  <>
+                    {SHARED_DATE_PAGES.includes(loc.page) && (
+                      <div className="atlas-assessment-date">
+                        <Field name="Assessment date">
+                          <input
+                            type="date"
+                            required
+                            value={context.assessment_date}
+                            onChange={(event) =>
+                              changeBrowseContext({
+                                assessment_date: event.target.value,
+                              })
+                            }
+                          />
+                        </Field>
+                        <button
+                          className="link"
+                          type="button"
+                          onClick={() =>
+                            changeBrowseContext({ assessment_date: today() })
+                          }
+                        >
+                          Today
+                        </button>
+                      </div>
+                    )}
+                    {libraryView && loc.page !== "brain-map" && (
+                      <button
+                        className="atlas-evidence-chip"
+                        onClick={() => navigate("coverage")}
+                      >
+                        {bootstrap.coverage.published_packages
+                          ? "Check evidence coverage"
+                          : "Research only"}
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </button>
+                    )}
+                  </>
+                }
+              />
+            </header>
           )}
-          {["workspace", "scenarios"].includes(loc.page) && (
-            <details
-              className="atlas-context-fold"
-              key={loc.page}
-              open={["workspace", "scenarios"].includes(loc.page)}
-            >
+          {needsResolution && (
+            <details className="atlas-context-fold" key={loc.page} open>
               <summary>
                 <strong>Assessment context</strong>
                 <span>
@@ -403,10 +475,14 @@ function App() {
                         ))}
                     </select>
                   </Field>
-                  <TariffCategorySelect
-                    context={context}
-                    onChange={changeContext}
-                  />
+                  <Suspense
+                    fallback={<small>Loading tariff categories…</small>}
+                  >
+                    <TariffCategorySelect
+                      context={context}
+                      onChange={changeContext}
+                    />
+                  </Suspense>
                   <Field name="Voltage">
                     <select
                       value={context.voltage_level}
@@ -522,48 +598,6 @@ function App() {
                 navigate={navigate}
               />
             )}
-            {LIBRARY_PAGES.includes(loc.page) && loc.page !== "brain-map" && (
-              <div
-                className="atlas-library-trust"
-                aria-label="Library evidence status"
-              >
-                <p>
-                  <strong>Source-linked research</strong>
-                  <span>
-                    {bootstrap.coverage.published_packages
-                      ? "Calculation approval depends on your exact selection."
-                      : "No approved calculation packages are published yet."}
-                  </span>
-                </p>
-                <button className="link" onClick={() => navigate("coverage")}>
-                  Check evidence coverage{" "}
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-              </div>
-            )}
-            {[
-              "open-access",
-              "losses",
-              "settlement",
-              "regulations",
-              "coverage",
-            ].includes(loc.page) && (
-              <div className="atlas-library-date">
-                <Field
-                  name="Library assessment date"
-                  hint="Source-check dates remain visible on each reference."
-                >
-                  <input
-                    type="date"
-                    required
-                    value={context.assessment_date}
-                    onChange={(e) =>
-                      changeBrowseContext({ assessment_date: e.target.value })
-                    }
-                  />
-                </Field>
-              </div>
-            )}
             {loc.page === "coverage" && (
               <Coverage
                 data={bootstrap.coverage}
@@ -582,7 +616,7 @@ function App() {
                 navigate={navigate}
               />
             )}
-            {LIBRARY_PAGES.includes(loc.page) && (
+            {libraryView && (
               <Catalogue
                 section={loc.page}
                 user={user}
@@ -600,10 +634,10 @@ function App() {
               />
             )}
             {loc.page === "changes" && (
-              <>
+              <div className="atlas-card-grid">
                 <ChangeRegister key={refresh} context={context} />
                 <Changes refresh={refresh} />
-              </>
+              </div>
             )}
             {loc.page === "review" && (
               <Review
@@ -623,49 +657,61 @@ function App() {
 }
 
 function Coverage({ data, navigate, context, revision }) {
+  const [openedRecheck, setOpenedRecheck] = useState(false);
   return (
-    <>
+    <div className="atlas-workbench">
       <DataQuality context={context} navigate={navigate} revision={revision} />
-      <div className="atlas-actions">
-        <button onClick={() => navigate("brain-map")}>
-          Explore the brain map <ArrowRight size={16} aria-hidden="true" />
-        </button>
-      </div>
-      <section className="atlas-section">
-        <h2>Research notes and example data</h2>
-        <details className="atlas-details">
-          <summary>Detailed regulatory recheck and remaining findings</summary>
-          <Suspense fallback={<Loading label="Loading regulatory recheck…" />}>
-            <RegulatoryReview />
-          </Suspense>
-        </details>
-        <details className="atlas-details">
-          <summary>Generated examples for learning</summary>
-          <p>
-            {fmt(data.example_tariffs)} generated tariffs across{" "}
-            {data.example_discoms} utilities and {data.example_states}{" "}
-            jurisdictions. These records are unverified and excluded from normal
-            tariff browsing. The example below uses Maharashtra / MSEDCL and
-            supplied arithmetic assumptions.
-          </p>
-          <button
-            onClick={() =>
-              navigate("workspace", {
-                ...context,
-                state_id: "maharashtra",
-                discom_id: "msedcl",
-                mode: "example",
-                assessment_date: "2025-04-01",
-                consumer_category_id: "ht-industrial-cont",
-                voltage_level: "33 kV",
-              })
-            }
-          >
-            Explore a 2025 example
+      <section className="atlas-card">
+        <div className="atlas-section-heading">
+          <h2>Research and examples</h2>
+          <button className="link" onClick={() => navigate("brain-map")}>
+            Open brain map <ArrowRight size={16} aria-hidden="true" />
           </button>
-        </details>
+        </div>
+        <div className="atlas-card-grid">
+          <details
+            className="atlas-details"
+            onToggle={(event) => {
+              if (event.currentTarget.open) setOpenedRecheck(true);
+            }}
+          >
+            <summary>Regulatory recheck and remaining findings</summary>
+            {openedRecheck && (
+              <Suspense
+                fallback={<Loading label="Loading regulatory recheck…" />}
+              >
+                <RegulatoryReview />
+              </Suspense>
+            )}
+          </details>
+          <details className="atlas-details">
+            <summary>Generated examples for learning</summary>
+            <p>
+              {fmt(data.example_tariffs)} generated tariffs across{" "}
+              {data.example_discoms} utilities and {data.example_states}{" "}
+              jurisdictions. These records are unverified and excluded from
+              normal tariff browsing. The example below uses Maharashtra /
+              MSEDCL and supplied arithmetic assumptions.
+            </p>
+            <button
+              onClick={() =>
+                navigate("workspace", {
+                  ...context,
+                  state_id: "maharashtra",
+                  discom_id: "msedcl",
+                  mode: "example",
+                  assessment_date: "2025-04-01",
+                  consumer_category_id: "ht-industrial-cont",
+                  voltage_level: "33 kV",
+                })
+              }
+            >
+              Explore a 2025 example
+            </button>
+          </details>
+        </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -681,9 +727,11 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
     [question, setQuestion] = useState(""),
     [answer, setAnswer] = useState(null),
     [calendar, setCalendar] = useState(null),
+    [tool, setTool] = useState("evidence"),
     [busy, setBusy] = useState(false);
   const key = JSON.stringify(context);
   useEffect(() => {
+    if (tool !== "timeline") return;
     const abort = new AbortController();
     request(`/calendar?${query(context)}`, { signal: abort.signal })
       .then((r) => setCalendar({ ...r, key }))
@@ -691,7 +739,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
         if (e.name !== "AbortError") setError(e.message);
       });
     return () => abort.abort();
-  }, [context, key, refresh]);
+  }, [context, key, refresh, tool]);
   useEffect(() => {
     const abort = new AbortController();
     if (user)
@@ -725,8 +773,8 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
     }
   }
   return (
-    <>
-      <section className="atlas-section">
+    <div className="atlas-tool-grid">
+      <section className="atlas-card">
         <div className="atlas-section-heading">
           <h2>Applicable definitions</h2>
           {resolution && (
@@ -767,240 +815,272 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
           </Empty>
         )}
       </section>
-      <Notice error={!!error}>{error || message}</Notice>
-      <section className="atlas-section">
-        <h2>Saved assessment and regulatory passport</h2>
-        <p>
-          Save an assessment, then freeze its definitions and assumptions in a
-          new passport. Existing passports retain their original version.
-        </p>
-        {!user ? (
-          <Empty>
-            Sign in under Evidence review to save assessments and passports.
-          </Empty>
-        ) : (
-          <>
-            <div className="atlas-form-grid">
-              <Field name="Saved assessment">
-                <select
-                  value={project?.id || ""}
-                  onChange={(e) => {
-                    const p = projects.find((p) => p.id === e.target.value);
-                    setProject(p || null);
-                    setPassports([]);
-                    setName(p?.name || "");
-                    setGes(p?.ges_id || "");
-                    setGenerator(p?.generator_id || "");
-                    if (p) navigate("workspace", p.context);
-                  }}
-                >
-                  <option value="">New assessment</option>
-                  {projects.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-              <Field name="Assessment name">
-                <input value={name} onChange={(e) => setName(e.target.value)} />
-              </Field>
-              <Field name="GES ID">
-                <input value={ges} onChange={(e) => setGes(e.target.value)} />
-              </Field>
-              <Field name="Generator ID">
-                <input
-                  value={generator}
-                  onChange={(e) => setGenerator(e.target.value)}
-                />
-              </Field>
-            </div>
-            <div className="atlas-actions">
-              <button
-                disabled={busy || !name.trim()}
-                onClick={() =>
-                  action(async () => {
-                    const p = await request("/projects", {
-                      method: "POST",
-                      body: {
-                        ...(project || {}),
-                        name,
-                        ges_id: ges,
-                        generator_id: generator,
-                        context,
-                      },
-                    });
-                    setProject(p);
-                    setProjects((ps) => [
-                      p,
-                      ...ps.filter((x) => x.id !== p.id),
-                    ]);
-                    setMessage("Assessment saved.");
-                  })
-                }
-              >
-                Save current context
-              </button>
-              <button
-                disabled={
-                  busy ||
-                  !project ||
-                  !["resolved", "example"].includes(resolution?.status) ||
-                  Object.keys(context).some(
-                    (k) => project.context[k] !== context[k],
-                  )
-                }
-                onClick={() =>
-                  action(async () => {
-                    const p = await request(
-                      `/projects/${project.id}/passports`,
-                      { method: "POST", body: {} },
-                    );
-                    setPassports((ps) => [p, ...ps]);
-                    setMessage("New passport saved.");
-                  })
-                }
-              >
-                Create passport
-              </button>
-            </div>
-            {project && (
-              <small>
-                Save the current context before creating a passport.
-              </small>
-            )}
-            {passports.map((p) => (
-              <div className="atlas-record" key={p.id}>
-                <div>
-                  <Badge status={p.resolution.status} />
-                  <strong>
-                    {p.created_at.slice(0, 10)} · Assessment revision{" "}
-                    {p.resolution.project_revision}
-                  </strong>
-                  <small>
-                    {p.resolution.atlas_version ||
-                      p.resolution.example_snapshot}
-                  </small>
-                </div>
-                <button
-                  onClick={() => download(`atlas-passport-${p.id}.json`, p)}
-                >
-                  Export passport
-                </button>
-                <Json value={p} />
-              </div>
-            ))}
-          </>
-        )}
-      </section>
-      <section className="atlas-section">
-        <h2>Tariff and FAC timeline</h2>
-        {calendar?.key === key && calendar?.entries.length ? (
-          calendar.entries.map((p) => (
-            <div className="atlas-record" key={p.atlas_version}>
-              <Badge status={p.status} />
-              <strong>
-                {p.effective_from} to {p.effective_until}
-              </strong>
-              <p>
-                Energy: {p.energy?.value} {p.energy?.unit} · FAC: {p.fac?.value}{" "}
-                {p.fac?.unit}
-              </p>
-              <small>{p.atlas_version}</small>
-            </div>
-          ))
-        ) : (
-          <Empty>
-            No reviewed tariff or FAC periods have been published for this
-            combination.
-          </Empty>
-        )}
-        {calendar?.key === key && calendar?.examples.length > 0 && (
-          <details>
-            <summary>
-              {calendar.examples.length} generated historical examples
-            </summary>
-            {calendar.examples.map((t) => (
-              <p key={t.id}>
-                {t.financial_year} · {t.energy_charge} {t.energy_charge_unit} ·
-                FAC {t.fac_fppas} · Example data
-              </p>
-            ))}
-          </details>
-        )}
-      </section>
-      <section className="atlas-section">
-        <h2>Find approved evidence</h2>
-        <p>
-          Search the selected package for components and their source citations.
-        </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            action(async () =>
-              setAnswer({
-                ...(await request("/assistant", {
-                  method: "POST",
-                  body: { context, question },
-                })),
-                key,
-              }),
-            );
-          }}
-          className="atlas-inline-form"
+      <div className="atlas-card">
+        <h2>Assessment tools</h2>
+        <div
+          className="atlas-view-tabs"
+          role="group"
+          aria-label="Assessment tools"
         >
-          <input
-            aria-label="Question about the approved package"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="For example: What is the wheeling charge?"
-          />
-          <button disabled={busy || !question.trim()}>Find evidence</button>
-        </form>
-        {answer?.key === key && (
-          <>
-            <Notice>{answer.answer}</Notice>
-            <Components
-              components={answer.components || []}
-              sources={sources}
-            />
-          </>
-        )}
-      </section>
-      <section className="atlas-section">
-        <h2>Downstream contracts</h2>
-        <p>
-          Versioned adapters are available for Lens, Load DNA, GridFlex,
-          Connect, Ledger, Guard and LFDE. App connections still need to pass
-          their pilot checks.
-        </p>
-        <div className="atlas-actions">
-          {[
-            "lens",
-            "load-dna",
-            "gridflex",
-            "connect",
-            "ledger",
-            "guard",
-            "lfde",
-          ].map((product) => (
+          {WORKSPACE_TOOLS.map(({ id, label }) => (
             <button
-              key={product}
-              onClick={() =>
-                action(async () =>
-                  download(
-                    `atlas-${product}-contract.json`,
-                    await request(`/feed/${product}?${query(context)}`),
-                  ),
-                )
-              }
+              key={id}
+              type="button"
+              aria-pressed={tool === id}
+              aria-controls={`atlas-workspace-${id}`}
+              onClick={() => setTool(id)}
             >
-              {label(product)} contract
+              {label}
             </button>
           ))}
         </div>
-      </section>
-    </>
+        <Notice error={!!error}>{error || message}</Notice>
+        <section
+          className="atlas-tool-panel"
+          id="atlas-workspace-saved"
+          hidden={tool !== "saved"}
+        >
+          <h3>Save an assessment or passport</h3>
+          {!user ? (
+            <div className="atlas-actions">
+              <button type="button" onClick={() => navigate("review")}>
+                Sign in to save an assessment
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="atlas-form-grid">
+                <Field name="Saved assessment">
+                  <select
+                    value={project?.id || ""}
+                    onChange={(e) => {
+                      const p = projects.find((p) => p.id === e.target.value);
+                      setProject(p || null);
+                      setPassports([]);
+                      setName(p?.name || "");
+                      setGes(p?.ges_id || "");
+                      setGenerator(p?.generator_id || "");
+                      if (p) navigate("workspace", p.context);
+                    }}
+                  >
+                    <option value="">New assessment</option>
+                    {projects.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field name="Assessment name">
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </Field>
+                <Field name="GES ID">
+                  <input value={ges} onChange={(e) => setGes(e.target.value)} />
+                </Field>
+                <Field name="Generator ID">
+                  <input
+                    value={generator}
+                    onChange={(e) => setGenerator(e.target.value)}
+                  />
+                </Field>
+              </div>
+              <div className="atlas-actions">
+                <button
+                  disabled={busy || !name.trim()}
+                  onClick={() =>
+                    action(async () => {
+                      const p = await request("/projects", {
+                        method: "POST",
+                        body: {
+                          ...(project || {}),
+                          name,
+                          ges_id: ges,
+                          generator_id: generator,
+                          context,
+                        },
+                      });
+                      setProject(p);
+                      setProjects((ps) => [
+                        p,
+                        ...ps.filter((x) => x.id !== p.id),
+                      ]);
+                      setMessage("Assessment saved.");
+                    })
+                  }
+                >
+                  Save current context
+                </button>
+                <button
+                  disabled={
+                    busy ||
+                    !project ||
+                    !["resolved", "example"].includes(resolution?.status) ||
+                    Object.keys(context).some(
+                      (k) => project.context[k] !== context[k],
+                    )
+                  }
+                  onClick={() =>
+                    action(async () => {
+                      const p = await request(
+                        `/projects/${project.id}/passports`,
+                        { method: "POST", body: {} },
+                      );
+                      setPassports((ps) => [p, ...ps]);
+                      setMessage("New passport saved.");
+                    })
+                  }
+                >
+                  Create passport
+                </button>
+              </div>
+              {project && (
+                <small>
+                  Save the current context before creating a passport.
+                </small>
+              )}
+              {passports.map((p) => (
+                <div className="atlas-record" key={p.id}>
+                  <div>
+                    <Badge status={p.resolution.status} />
+                    <strong>
+                      {p.created_at.slice(0, 10)} · Assessment revision{" "}
+                      {p.resolution.project_revision}
+                    </strong>
+                    <small>
+                      {p.resolution.atlas_version ||
+                        p.resolution.example_snapshot}
+                    </small>
+                  </div>
+                  <button
+                    onClick={() => download(`atlas-passport-${p.id}.json`, p)}
+                  >
+                    Export passport
+                  </button>
+                  <Json value={p} />
+                </div>
+              ))}
+            </>
+          )}
+        </section>
+        <section
+          className="atlas-tool-panel"
+          id="atlas-workspace-timeline"
+          hidden={tool !== "timeline"}
+        >
+          <h3>Tariff and FAC timeline</h3>
+          {calendar?.key !== key && !error ? (
+            <Loading label="Loading the tariff timeline…" />
+          ) : calendar?.entries.length ? (
+            calendar.entries.map((p) => (
+              <div className="atlas-record" key={p.atlas_version}>
+                <Badge status={p.status} />
+                <strong>
+                  {p.effective_from} to {p.effective_until}
+                </strong>
+                <p>
+                  Energy: {p.energy?.value} {p.energy?.unit} · FAC:{" "}
+                  {p.fac?.value} {p.fac?.unit}
+                </p>
+                <small>{p.atlas_version}</small>
+              </div>
+            ))
+          ) : (
+            <Empty>
+              No reviewed tariff or FAC periods have been published for this
+              combination.
+            </Empty>
+          )}
+          {calendar?.key === key && calendar?.examples.length > 0 && (
+            <details>
+              <summary>
+                {calendar.examples.length} generated historical examples
+              </summary>
+              {calendar.examples.map((t) => (
+                <p key={t.id}>
+                  {t.financial_year} · {t.energy_charge} {t.energy_charge_unit}{" "}
+                  · FAC {t.fac_fppas} · Example data
+                </p>
+              ))}
+            </details>
+          )}
+        </section>
+        <section
+          className="atlas-tool-panel"
+          id="atlas-workspace-evidence"
+          hidden={tool !== "evidence"}
+        >
+          <h3>Search the approved package</h3>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              action(async () =>
+                setAnswer({
+                  ...(await request("/assistant", {
+                    method: "POST",
+                    body: { context, question },
+                  })),
+                  key,
+                }),
+              );
+            }}
+            className="atlas-inline-form"
+          >
+            <input
+              aria-label="Question about the approved package"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="For example: What is the wheeling charge?"
+            />
+            <button disabled={busy || !question.trim()}>Find evidence</button>
+          </form>
+          {answer?.key === key && (
+            <>
+              <Notice>{answer.answer}</Notice>
+              <Components
+                components={answer.components || []}
+                sources={sources}
+              />
+            </>
+          )}
+        </section>
+        <section
+          className="atlas-tool-panel"
+          id="atlas-workspace-contracts"
+          hidden={tool !== "contracts"}
+        >
+          <h3>Export downstream contracts</h3>
+          <p>App connections require pilot validation.</p>
+          <div className="atlas-actions">
+            {[
+              "lens",
+              "load-dna",
+              "gridflex",
+              "connect",
+              "ledger",
+              "guard",
+              "lfde",
+            ].map((product) => (
+              <button
+                key={product}
+                onClick={() =>
+                  action(async () =>
+                    download(
+                      `atlas-${product}-contract.json`,
+                      await request(`/feed/${product}?${query(context)}`),
+                    ),
+                  )
+                }
+              >
+                {label(product)} contract
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }
 
@@ -1020,12 +1100,8 @@ function Changes({ refresh }) {
     return () => a.abort();
   }, [refresh]);
   return (
-    <section className="atlas-section">
-      <h2>Rule-set version comparison</h2>
-      <p>
-        Choose two recorded versions. Refreshing an assessment is an explicit
-        action; historic passports are preserved.
-      </p>
+    <section className="atlas-card">
+      <h2>Compare rule-set versions</h2>
       <Notice error>{error}</Notice>
       {packages.length < 2 ? (
         <Empty>

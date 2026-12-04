@@ -31,9 +31,9 @@ export default function DataQuality({ context, navigate, revision }) {
         .includes(filter.toLowerCase().trim()),
     ) || [];
   return (
-    <section className="atlas-section" aria-label="Evidence and data quality">
+    <section className="atlas-card" aria-label="Evidence and data quality">
       <div className="atlas-section-heading">
-        <h2>What can Atlas support?</h2>
+        <h2>Evidence by jurisdiction</h2>
         <button
           disabled={!data}
           onClick={() => download(`atlas-data-quality-${day}.json`, data)}
@@ -57,37 +57,28 @@ export default function DataQuality({ context, navigate, revision }) {
         <Loading label="Checking the evidence library…" />
       ) : (
         <>
-          <Notice error={data.integrity.status !== "passed"}>
-            {data.integrity.status === "passed"
-              ? `Record integrity checks passed across ${data.integrity.checks.documents} reference collections and ${data.integrity.checks.local_pdf_hashes} bundled PDF fingerprints.`
-              : `${data.integrity.issues.length} integrity issues need correction.`}{" "}
-            Legal completeness and current applicability still need independent
-            review.
-          </Notice>
-          <p>
-            On {day}, <strong>{data.active_validated_packages} packages</strong>{" "}
-            have passed publication checks and are within their recorded dates.
-            Each applies only to its approved utility, category, voltage, route
-            and scope. {data.pending_sources} registered sources await review.
-          </p>
-          <div
-            className="atlas-evidence-legend"
-            aria-label="How evidence becomes usable"
-          >
-            <span>
-              <strong>Reference</strong> Official source or partial extract
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-            <span>
-              <strong>Independent review</strong> Dates, clauses and
-              applicability checked
-            </span>
-            <ArrowRight size={16} aria-hidden="true" />
-            <span>
-              <strong>Published package</strong> Exact context approved for
-              calculation
-            </span>
+          <div className="atlas-metrics" aria-label="Evidence summary">
+            <div>
+              <span>Active packages</span>
+              <strong>{data.active_validated_packages}</strong>
+              <small>Exact approved context only</small>
+            </div>
+            <div>
+              <span>Sources awaiting review</span>
+              <strong>{data.pending_sources}</strong>
+              <small>Independent approval pending</small>
+            </div>
+            <div>
+              <span>Jurisdictions recorded</span>
+              <strong>{data.states.length}</strong>
+              <small>Partial coverage</small>
+            </div>
           </div>
+          {data.integrity.status !== "passed" && (
+            <Notice error>
+              {data.integrity.issues.length} integrity issues need correction.
+            </Notice>
+          )}
           {data.integrity.issues.length > 0 && (
             <ul>
               {data.integrity.issues.map((i, n) => (
@@ -102,31 +93,29 @@ export default function DataQuality({ context, navigate, revision }) {
               {data.overdue_sources.length} scheduled source checks are overdue.
             </Notice>
           )}
-          <Field name="Find a state or regulator">
-            <input
-              type="search"
-              value={filter}
-              maxLength={100}
-              onChange={(e) => setFilter(e.target.value)}
-              placeholder="Maharashtra, MnERC…"
-            />
-          </Field>
-          <p className="atlas-coverage-note">
-            All jurisdictions remain partial. Tariff and ToD counts use {day};
-            benefits and settlement counts include historical references. Loss
-            counts show extracted allowances awaiting independent review, not
-            approved routes. A zero means evidence is missing.
-          </p>
+          <div className="atlas-coverage-controls">
+            <Field name="Find a state or regulator">
+              <input
+                type="search"
+                value={filter}
+                maxLength={100}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="State or regulator"
+              />
+            </Field>
+            <span role="status">
+              {rows.length} of {data.states.length} jurisdictions
+            </span>
+          </div>
           <div
-            className="atlas-table-wrap"
+            className="atlas-table-wrap atlas-coverage-table"
             tabIndex={0}
             role="region"
             aria-label="Scrollable national evidence coverage"
           >
             <table>
-              <caption>
-                Recorded evidence across {data.states.length} states and Union
-                Territories
+              <caption className="atlas-sr-only">
+                Recorded evidence by jurisdiction
               </caption>
               <thead>
                 <tr>
@@ -177,7 +166,18 @@ export default function DataQuality({ context, navigate, revision }) {
           </div>
           {!rows.length && <p role="status">No state matches this search.</p>}
           <details className="atlas-details">
-            <summary>Source-check dates and what these checks cover</summary>
+            <summary>Coverage limits and source checks</summary>
+            <p>
+              Tariff and ToD counts use {day}. Benefits and settlement include
+              historical references. Loss allowances await independent review. A
+              zero marks missing evidence.
+            </p>
+            <p>
+              Integrity checks cover {data.integrity.checks.documents} reference
+              collections and {data.integrity.checks.local_pdf_hashes} PDF
+              fingerprints. Legal completeness and current applicability still
+              need independent review.
+            </p>
             <ul>
               {data.snapshots.map((s) => (
                 <li key={s.id}>

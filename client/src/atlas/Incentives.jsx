@@ -205,7 +205,7 @@ export default function Incentives({ context, onContextChange, navigate }) {
   const local = data?.selected_jurisdiction;
   return (
     <section
-      className="atlas-section atlas-incentives"
+      className="atlas-workbench atlas-incentives"
       aria-label="Incentives, rebates and subsidies"
     >
       <div className="atlas-section-heading">
@@ -217,32 +217,30 @@ export default function Incentives({ context, onContextChange, navigate }) {
           <Download size={16} aria-hidden="true" /> Export this page
         </button>
       </div>
-      <p>
-        Tariff rebates, government bill support and installation grants have
-        different rules. Start with your state and utility, then check the
-        eligibility behind each benefit.
-      </p>
-      <div
-        className="atlas-benefit-guide"
-        aria-label="How electricity benefits are paid"
-      >
-        <div>
-          <strong>Bill rebates</strong>
-          <span>Eligible payment, metering or tariff behaviour</span>
-          <small>Adjusts specified bill components</small>
+      <details className="atlas-subject-options">
+        <summary>Types of electricity benefits</summary>
+        <div
+          className="atlas-benefit-guide"
+          aria-label="How electricity benefits are paid"
+        >
+          <div>
+            <strong>Bill rebates</strong>
+            <span>Eligible payment, metering or tariff behaviour</span>
+            <small>Adjusts specified bill components</small>
+          </div>
+          <div>
+            <strong>Government support</strong>
+            <span>Household, agricultural or business eligibility</span>
+            <small>Subject to the subsidy order and limits</small>
+          </div>
+          <div>
+            <strong>Installation assistance</strong>
+            <span>Eligible solar, pumps or connection expenditure</span>
+            <small>Grant or reimbursement after verification</small>
+          </div>
         </div>
-        <div>
-          <strong>Government support</strong>
-          <span>Household, agricultural or business eligibility</span>
-          <small>Subject to the subsidy order and limits</small>
-        </div>
-        <div>
-          <strong>Installation assistance</strong>
-          <span>Eligible solar, pumps or connection expenditure</span>
-          <small>Grant or reimbursement after verification</small>
-        </div>
-      </div>
-      <div className="atlas-form-grid atlas-benefit-filters">
+      </details>
+      <div className="atlas-form-grid atlas-benefit-filters atlas-filter-card">
         <Field name="Benefit state / UT">
           <select
             value={nationwide ? "all" : state}

@@ -2,10 +2,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 20px;
-  padding-block: 12px;
-  margin: 12px 0 22px;
-  border-block: 1px solid var(--atlas-line);
+  gap: 4px 14px;
+  padding-block: 4px;
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--atlas-line);
   font-size: 13px;
 }
 .atlas-section-nav > span {
@@ -583,10 +583,10 @@
   .atlas-section-nav {
     gap: 4px 16px;
     font-size: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 4px;
   }
   .atlas-section-nav > span {
-    flex-basis: 100%;
+    display: none;
   }
   .atlas-section-nav a {
     min-height: 36px;

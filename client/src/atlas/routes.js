@@ -122,6 +122,15 @@ export const NAV_GROUPS = [
 ];
 
 export const PAGES = NAV_GROUPS.flatMap((group) => group.pages);
+
+export const PAGE_PARENTS = {
+  scenarios: "workspace",
+  review: "coverage",
+  tod: "tariffs",
+  incentives: "tariffs",
+  settlement: "open-access",
+  losses: "open-access",
+};
 export const LIBRARY_PAGES = NAV_GROUPS.find(
   (group) => group.label === "Library",
 ).pages.map((page) => page.key);

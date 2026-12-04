@@ -1,0 +1,173 @@
+.atlas-review-workbench {
+  align-items: start;
+}
+
+.atlas-review-workbench > *,
+.atlas-scenario-workbench > * {
+  min-width: 0;
+}
+
+.atlas-app .atlas-review-tabs {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.atlas-review-sidebar > .atlas-section {
+  margin-top: 1rem;
+  padding-bottom: 0;
+}
+
+.atlas-review-sidebar .atlas-signin .atlas-details {
+  margin-bottom: 0;
+}
+
+.atlas-review-body > [hidden] {
+  display: none;
+}
+
+.atlas-review-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.atlas-review-count,
+.atlas-review-pagination span {
+  color: var(--atlas-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+
+.atlas-review-list {
+  border-top: 1px solid var(--atlas-line);
+}
+
+.atlas-review-list:empty {
+  display: none;
+}
+
+.atlas-review-entry {
+  border-bottom: 1px solid var(--atlas-line);
+  scroll-margin-top: 1rem;
+}
+
+.atlas-review-entry > summary {
+  display: grid;
+  grid-template-columns: 0.6rem minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.65rem 0.35rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.atlas-review-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-review-entry > summary::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid var(--atlas-muted);
+  border-bottom: 1.5px solid var(--atlas-muted);
+  transform: rotate(-45deg);
+}
+
+.atlas-review-entry[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.atlas-review-entry > summary:hover {
+  background: var(--atlas-raised);
+}
+
+.atlas-review-entry > summary small {
+  display: block;
+  color: var(--atlas-muted);
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+
+.atlas-review-entry-body {
+  padding: 0 0.35rem 0.75rem 1.65rem;
+  overflow-wrap: anywhere;
+}
+
+.atlas-review-entry-body .atlas-details:last-child,
+.atlas-review-sidebar .atlas-review-notes .atlas-field {
+  margin-bottom: 0;
+}
+
+.atlas-app .atlas-review-notes-link {
+  min-height: 32px;
+  margin-left: 0.2rem;
+  padding-inline: 0.55rem;
+  font-size: 0.875rem;
+}
+
+.atlas-review-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.atlas-app .atlas-review-notes-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--atlas-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.atlas-calculation-output h2:focus {
+  scroll-margin-top: 1rem;
+}
+
+.atlas-calculation-output .atlas-section-heading {
+  flex-wrap: wrap;
+}
+
+.atlas-calculation-output .atlas-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.atlas-calculation-output .atlas-metrics > div {
+  padding: 0.65rem;
+}
+
+.atlas-dispatch-results {
+  max-height: min(28rem, 60vh);
+  overflow: auto;
+}
+
+@media (min-width: 70rem) {
+  .atlas-app .atlas-review-workbench {
+    grid-template-columns: minmax(15rem, 0.65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .atlas-review-entry > summary {
+    grid-template-columns: 0.6rem minmax(0, 1fr);
+  }
+
+  .atlas-review-entry > summary .atlas-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

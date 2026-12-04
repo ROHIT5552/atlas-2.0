@@ -71,7 +71,7 @@ export default function TimeOfDay({ context, onContextChange }) {
   const profile =
     profiles.find((p) => p.profile_id === profileId) || profiles[0];
   return (
-    <section className="atlas-section" aria-label="Time of day library">
+    <section className="atlas-workbench" aria-label="Time of day library">
       <div className="atlas-section-heading">
         <h2>Tariff time bands</h2>
         <button
@@ -86,18 +86,18 @@ export default function TimeOfDay({ context, onContextChange }) {
           Export state schedules
         </button>
       </div>
-      <p className="atlas-tod-intro">
-        Choose a connection to see its time bands. Positive values add a
-        surcharge; negative values give a rebate.
-      </p>
       {data && (
-        <p className="atlas-coverage-note">
-          Selected categories in {data.summary.partially_extracted_states}{" "}
-          states · {data.summary.source_category_profiles} category profiles ·
-          Checked {data.as_of}. Nationwide coverage is incomplete.
-        </p>
+        <details className="atlas-subject-options">
+          <summary>Coverage and how to read time bands</summary>
+          <p className="atlas-coverage-note">
+            Positive values are surcharges. Negative values are rebates.{" "}
+            Selected categories in {data.summary.partially_extracted_states}{" "}
+            states · {data.summary.source_category_profiles} category profiles ·
+            Checked {data.as_of}. Nationwide coverage is incomplete.
+          </p>
+        </details>
       )}
-      <div className="atlas-form-grid atlas-tod-controls">
+      <div className="atlas-form-grid atlas-tod-controls atlas-filter-card">
         <Field name="ToD state / UT">
           <select
             value={stateId}

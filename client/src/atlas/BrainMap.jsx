@@ -310,7 +310,7 @@ export default function BrainMap({
     "Choose a state";
   return (
     <div className="atlas-brain">
-      <div className="atlas-brain-controls">
+      <div className="atlas-brain-controls atlas-filter-card">
         <Field name="Map state / UT">
           <select
             value={context.state_id}
@@ -353,7 +353,7 @@ export default function BrainMap({
       </div>
       <div className="atlas-brain-toolbar">
         <div
-          className="atlas-brain-switch"
+          className="atlas-brain-switch atlas-view-tabs"
           role="group"
           aria-label="Choose visualization"
         >

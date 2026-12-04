@@ -3,37 +3,69 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 14px;
+  gap: 4px 12px;
 }
 
 .atlas-context-actions {
-  justify-content: space-between;
-  margin: 0 0 20px;
-  padding: 4px 0;
-  border-bottom: 1px solid var(--atlas-line);
-  font-size: 0.875rem;
+  min-width: 0;
+  font-size: 0.82rem;
 }
 
-.atlas-context-actions nav > span {
-  color: var(--atlas-muted);
+.atlas-context-actions nav a,
+.atlas-app .atlas-context-actions .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  gap: 5px;
+  font-size: inherit;
 }
 
 .atlas-context-actions nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  gap: 4px;
-  font-weight: 600;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .atlas-context-actions nav a:hover {
   text-decoration: underline;
 }
 
+.atlas-app .atlas-context-actions .atlas-evidence-chip {
+  min-height: 30px;
+  padding: 3px 8px;
+  color: var(--atlas-accent);
+  font-size: 0.77rem;
+  border-color: var(--atlas-line);
+}
+
+.atlas-context-actions .atlas-assessment-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.atlas-context-actions .atlas-assessment-date .atlas-field {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.atlas-app .atlas-context-actions .atlas-assessment-date input {
+  width: auto;
+  min-height: 34px;
+  padding: 4px 6px;
+  font-size: inherit;
+}
+
+.atlas-context-actions .atlas-share-action {
+  margin-inline-start: auto;
+}
+
 .atlas-context-actions .atlas-context-link {
   flex: 1 0 100%;
-  margin: 4px 0 8px;
 }
 
 .atlas-context-actions .atlas-context-link input {
@@ -42,8 +74,18 @@
   margin-top: 4px;
 }
 
-@media (max-width: 580px) {
-  .atlas-context-actions nav > span {
-    flex-basis: 100%;
+@media (max-width: 600px) {
+  .atlas-context-actions nav {
+    width: 100%;
+  }
+  .atlas-context-actions .atlas-assessment-date {
+    flex: 1 0 100%;
+  }
+  .atlas-context-actions .atlas-share-action {
+    margin-inline-start: 0;
+  }
+  .atlas-context-actions nav a,
+  .atlas-app .atlas-context-actions button {
+    min-height: 40px;
   }
 }

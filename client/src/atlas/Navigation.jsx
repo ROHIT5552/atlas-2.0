@@ -16,10 +16,11 @@ import {
   Menu,
   X,
   ChevronDown,
+  ChevronRight,
   GitBranch,
   LayoutDashboard,
 } from "lucide-react";
-import { NAV_GROUPS, PAGES, pageHref } from "./routes";
+import { NAV_GROUPS, PAGE_PARENTS, PAGES, pageHref } from "./routes";
 
 const ICONS = {
   overview: LayoutDashboard,
@@ -39,6 +40,72 @@ const ICONS = {
   review: ClipboardCheck,
 };
 
+function WorkspaceLink({
+  destination,
+  context,
+  navigate,
+  onSelect,
+  children,
+  ...attributes
+}) {
+  const params = new URLSearchParams(location.search);
+  if (destination !== "review") params.delete("source_id");
+  return (
+    <a
+      {...attributes}
+      href={pageHref(destination, context, params)}
+      onClick={(event) => {
+        if (
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        onSelect?.();
+        navigate(destination);
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+export function Breadcrumbs({ page, context, navigate }) {
+  const current = PAGES.find((item) => item.key === page);
+  const parent = PAGES.find((item) => item.key === PAGE_PARENTS[page]);
+  if (!current || page === "overview") return null;
+  const trail = [
+    { key: "overview", label: "Overview" },
+    ...(parent ? [parent] : []),
+    current,
+  ];
+  return (
+    <nav className="atlas-breadcrumbs" aria-label="Breadcrumbs">
+      <ol>
+        {trail.map((item, index) => (
+          <li key={item.key}>
+            {index > 0 && <ChevronRight size={13} aria-hidden="true" />}
+            {item.key === page ? (
+              <span aria-current="page">{item.label}</span>
+            ) : (
+              <WorkspaceLink
+                destination={item.key}
+                context={context}
+                navigate={navigate}
+              >
+                {item.label}
+              </WorkspaceLink>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 export default function Navigation({ page, context, navigate }) {
   const drawer = useRef(null);
   useEffect(() => {
@@ -53,49 +120,57 @@ export default function Navigation({ page, context, navigate }) {
   function close() {
     drawer.current?.close();
   }
+  function link(item) {
+    const Icon = ICONS[item.key];
+    return (
+      <WorkspaceLink
+        destination={item.key}
+        context={context}
+        navigate={navigate}
+        onSelect={close}
+        aria-current={page === item.key ? "page" : undefined}
+        data-ancestor={PAGE_PARENTS[page] === item.key ? "" : undefined}
+      >
+        <Icon size={17} aria-hidden="true" />
+        <span>{item.label}</span>
+      </WorkspaceLink>
+    );
+  }
   const links = (mobile = false) => (
     <nav aria-label={mobile ? "Mobile navigation" : "Main navigation"}>
-      {NAV_GROUPS.map((group) => (
-        <div className="atlas-nav-group" key={group.label}>
-          <h2>{group.label}</h2>
-          {group.pages.map((item) => {
-            const Icon = ICONS[item.key];
-            return (
-              <a
-                key={item.key}
-                href={pageHref(item.key, context, location.search)}
-                aria-current={page === item.key ? "page" : undefined}
-                onClick={(event) => {
-                  if (
-                    event.button !== 0 ||
-                    event.metaKey ||
-                    event.ctrlKey ||
-                    event.shiftKey ||
-                    event.altKey
-                  )
-                    return;
-                  event.preventDefault();
-                  close();
-                  navigate(item.key);
-                }}
-              >
-                <Icon size={18} aria-hidden="true" />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-        </div>
-      ))}
+      {NAV_GROUPS.map((group) => {
+        const roots = group.pages.filter((item) => !PAGE_PARENTS[item.key]);
+        if (!roots.length) return null;
+        return (
+          <div className="atlas-nav-group" key={group.label}>
+            <h2>{group.label}</h2>
+            <ul>
+              {roots.map((item) => {
+                const children = PAGES.filter(
+                  (candidate) => PAGE_PARENTS[candidate.key] === item.key,
+                );
+                return (
+                  <li key={item.key}>
+                    {link(item)}
+                    {children.length > 0 && (
+                      <ul className="atlas-nav-children">
+                        {children.map((child) => (
+                          <li key={child.key}>{link(child)}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
   return (
     <>
-      <aside className="atlas-sidebar">
-        {links()}
-        <div className="atlas-sidebar-note">
-          NewRa Atlas <span>Regulatory layer</span>
-        </div>
-      </aside>
+      <aside className="atlas-sidebar">{links()}</aside>
       <div className="atlas-mobile-nav">
         <button
           onClick={() => drawer.current.showModal()}

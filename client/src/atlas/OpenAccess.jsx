@@ -12,358 +12,406 @@ import {
   SettlementFlow,
 } from "./Infographics";
 
+const SCOPE_TITLES = {
+  "open-access": "Jurisdiction and utility",
+  settlement: "Settlement jurisdiction",
+  losses: "Network loss jurisdiction",
+};
+
 export default function OpenAccess({
   context,
   section = "open-access",
   navigate,
   onContextChange,
 }) {
-  const [reply, setReply] = useState(null),
-    [attempt, setAttempt] = useState(0);
+  const [reply, setReply] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const selected = context.state_id || "maharashtra";
   const day = context.assessment_date;
+  const utilityId = context.discom_id || "";
   const fingerprint = query({
     state_id: selected,
-    discom_id: context.discom_id,
+    discom_id: utilityId,
     assessment_date: day,
   });
   const current = reply?.fingerprint === fingerprint ? reply : null;
-  const data = current?.data,
-    error = day ? current?.error : "Choose a library assessment date.";
+  const data = day ? current?.data : null;
+  const error = day ? current?.error : "Choose a library assessment date.";
+  const directory = reply?.directory;
+  const jurisdiction = directory?.find((entry) => entry.id === selected);
+  const state = data?.jurisdictions.find((entry) => entry.id === selected);
   const heading = useRef(null);
+
   function selectState(id) {
     onContextChange?.({ state_id: id });
   }
+
   function showState(id) {
     selectState(id);
     heading.current?.scrollIntoView({ block: "start" });
     heading.current?.focus({ preventScroll: true });
   }
+
   useEffect(() => {
     if (!day) return;
     const controller = new AbortController();
-    request(`/open-access?${fingerprint}`, {
-      signal: controller.signal,
-    })
+    request(`/open-access?${fingerprint}`, { signal: controller.signal })
       .then((data) => {
-        if (!controller.signal.aborted) setReply({ fingerprint, data });
+        if (!controller.signal.aborted)
+          setReply({
+            fingerprint,
+            data,
+            directory: data.jurisdiction_directory,
+          });
       })
       .catch((e) => {
         if (!controller.signal.aborted)
-          setReply({ fingerprint, error: e.message });
+          setReply((previous) => ({
+            fingerprint,
+            error: e.message,
+            directory: previous?.directory,
+          }));
       });
     return () => controller.abort();
   }, [attempt, day, fingerprint]);
-  if (error)
-    return (
-      <section className="atlas-section">
-        <Notice error>{error}</Notice>
-        <button
-          onClick={() => {
-            setReply(null);
-            setAttempt((v) => v + 1);
-          }}
-        >
-          Retry open-access review
-        </button>
-      </section>
-    );
-  if (!data) return <Loading label="Loading state open-access checks…" />;
-  const state =
-    data.jurisdictions.find((j) => j.id === selected) || data.jurisdictions[0];
-  const stateSelector = (
-    <div className="atlas-form-grid">
-      <Field name="State or Union Territory">
-        <select value={state.id} onChange={(e) => selectState(e.target.value)}>
-          {data.jurisdiction_directory.map((j) => (
-            <option key={j.id} value={j.id}>
-              {j.name}
-            </option>
-          ))}
-        </select>
-      </Field>
-      <Field
-        name="DISCOM / licensee"
-        hint="Utility-specific evidence follows this selection; state-wide provisions remain visible."
-      >
-        <select
-          value={context.discom_id || ""}
-          onChange={(e) => onContextChange?.({ discom_id: e.target.value })}
-        >
-          <option value="">All recorded utilities in this state</option>
-          {data.jurisdiction_directory
-            .find((j) => j.id === state.id)
-            ?.discoms.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.name}
-              </option>
-            ))}
-        </select>
-      </Field>
-    </div>
-  );
-  if (section === "settlement")
-    return (
-      <>
-        <section
-          className="atlas-section"
-          aria-label="State settlement provisions"
-        >
-          <div className="atlas-section-heading">
-            <h2>State settlement context</h2>
-            <button
-              onClick={() =>
-                download(
-                  `atlas-settlement-${state.id}-${context.discom_id || "all-utilities"}.json`,
-                  {
-                    as_of: data.as_of,
-                    state: state.id,
-                    discom_id: context.discom_id || null,
-                    assessment_date: day,
-                    ...state.energy_settlement,
-                  },
-                )
-              }
-            >
+
+  function exportFindings() {
+    if (section === "settlement") {
+      download(
+        `atlas-settlement-${state.id}-${utilityId || "all-utilities"}.json`,
+        {
+          as_of: data.as_of,
+          state: state.id,
+          discom_id: utilityId || null,
+          assessment_date: day,
+          ...state.energy_settlement,
+        },
+      );
+    } else {
+      download(`atlas-open-access-review-${data.as_of}.json`, data);
+    }
+  }
+
+  return (
+    <div className="atlas-workbench">
+      <section className="atlas-card" aria-labelledby="oa-scope">
+        <div className="atlas-section-heading">
+          <h2 id="oa-scope" ref={heading} tabIndex={-1}>
+            {SCOPE_TITLES[section]}
+          </h2>
+          {section !== "losses" && (
+            <button type="button" disabled={!state} onClick={exportFindings}>
               Export selected findings
             </button>
+          )}
+        </div>
+        {directory && (
+          <div className="atlas-form-grid">
+            <Field name="State or Union Territory">
+              <select
+                value={selected}
+                onChange={(e) => selectState(e.target.value)}
+              >
+                {!jurisdiction && (
+                  <option value={selected}>Unknown jurisdiction</option>
+                )}
+                {directory.map((entry) => (
+                  <option key={entry.id} value={entry.id}>
+                    {entry.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field
+              name="DISCOM / licensee"
+              hint="State-wide rules stay visible when you select a utility."
+            >
+              <select
+                value={utilityId}
+                onChange={(e) =>
+                  onContextChange?.({ discom_id: e.target.value })
+                }
+              >
+                <option value="">All recorded utilities in this state</option>
+                {utilityId &&
+                  !jurisdiction?.discoms.some(
+                    (entry) => entry.id === utilityId,
+                  ) && (
+                    <option value={utilityId}>
+                      Unknown or out-of-state utility
+                    </option>
+                  )}
+                {jurisdiction?.discoms.map((entry) => (
+                  <option key={entry.id} value={entry.id}>
+                    {entry.name}
+                  </option>
+                ))}
+              </select>
+            </Field>
           </div>
-          {stateSelector}
-          <Notice>
-            Selected clauses are research awaiting independent review. No state
-            settlement policy is applied automatically.
-          </Notice>
-          <SectionNav
-            items={[
-              { id: "settlement-concept", name: "Energy flow" },
-              { id: "settlement-rulebook", name: "Combined rules & logic" },
-              { id: "settlement-clauses", name: "State clauses & sources" },
-              { id: "settlement-calculator", name: "Try a scenario" },
-            ]}
-          />
-          <div id="settlement-concept" tabIndex={-1}>
-            <SettlementFlow />
-          </div>
-          <details id="settlement-clauses" className="atlas-details">
-            <summary>Earlier clause inventory for {state.name}</summary>
-            <p>
-              Snapshot {data.as_of}. Use the combined rulebook below for the
-              newer extracts, conditional branches and unresolved decisions.
-            </p>
-            <SettlementFindings state={state} />
-          </details>
-          <button onClick={() => navigate("open-access")}>
-            View {state.name} open-access rules
-          </button>
-        </section>
-        <SettlementRulebook
-          key={`${state.id}:${context.discom_id}`}
+        )}
+        {error ? (
+          <>
+            <Notice error>{error}</Notice>
+            {day && (
+              <button
+                type="button"
+                onClick={() => {
+                  setReply((previous) => ({ directory: previous?.directory }));
+                  setAttempt((value) => value + 1);
+                }}
+              >
+                Retry findings
+              </button>
+            )}
+          </>
+        ) : (
+          !state && <Loading label="Loading jurisdiction findings…" />
+        )}
+      </section>
+      {state && section === "settlement" && (
+        <SettlementResearch
+          state={state}
+          data={data}
           context={context}
           onContextChange={onContextChange}
         />
-        <EnergySettlement
-          key={`${state.id}:${context.discom_id}:${context.assessment_date}`}
-          stateId={state.id}
-          stateName={state.name}
-          assessmentDate={context.assessment_date}
-          defaultOpen
+      )}
+      {state && section === "losses" && (
+        <NetworkLossCoverage state={state} data={data} />
+      )}
+      {state && section === "open-access" && (
+        <StateAccessRules
+          state={state}
+          data={data}
+          context={context}
+          navigate={navigate}
+          showState={showState}
         />
-      </>
-    );
-  if (section === "losses")
-    return (
-      <>
-        <section
-          className="atlas-section"
-          aria-label="State network loss coverage"
-        >
-          <h2>State loss-rate coverage</h2>
-          {stateSelector}
-          <Notice>
-            {state.numeric_loss_rates?.length
-              ? `${state.numeric_loss_rates.length} loss ${state.numeric_loss_rates.length === 1 ? "allowance has" : "allowances have"} been extracted from official orders for ${state.name}; independent route review is pending.`
-              : `No numeric loss allowance has been extracted for ${state.name}.`}{" "}
-            {state.published_network_packages} reviewed network packages apply
-            on {data.assessment_date}. Enter independently assessed rates in the
-            scenario below.
-          </Notice>
-          <LossFindings rows={state.official_recheck.loss_schedules} />
-          <SectionNav
-            items={[
-              { id: "loss-methodology", name: "Methodology & sources" },
-              { id: "loss-calculator", name: "Trace a scenario" },
-            ]}
-          />
-          <details id="loss-methodology" className="atlas-details">
-            <summary>Network loss methodology and central sources</summary>
-            <ul>
-              {data.loss_guidance.map((guidance) => (
-                <li key={guidance}>{guidance}</li>
-              ))}
-            </ul>
-            {data.central_sources.map((source) => (
-              <p key={source.url}>
+      )}
+    </div>
+  );
+}
+
+function SettlementResearch({ state, data, context, onContextChange }) {
+  return (
+    <>
+      <SectionNav
+        items={[
+          { id: "settlement-rulebook", name: "Combined rulebook" },
+          { id: "settlement-calculator", name: "Try a scenario" },
+          { id: "settlement-clauses", name: "Earlier clause inventory" },
+          { id: "settlement-concept", name: "Energy flow" },
+        ]}
+      />
+      <Notice>
+        The clauses are research awaiting independent review. Scenarios require
+        your own assumptions about state settlement policy.
+      </Notice>
+      <SettlementRulebook
+        key={`${state.id}:${context.discom_id}`}
+        context={context}
+        onContextChange={onContextChange}
+      />
+      <EnergySettlement
+        key={`${state.id}:${context.discom_id}:${context.assessment_date}`}
+        stateId={state.id}
+        stateName={state.name}
+        assessmentDate={context.assessment_date}
+      />
+      <div className="atlas-card-grid">
+        <details id="settlement-clauses" className="atlas-card atlas-details">
+          <summary>Earlier clause inventory for {state.name}</summary>
+          <p>
+            Research snapshot {data.as_of}. The combined rulebook contains newer
+            extracts, conditional branches and unresolved decisions.
+          </p>
+          <SettlementFindings state={state} />
+        </details>
+        <details id="settlement-concept" className="atlas-card atlas-details">
+          <summary>Where delivered energy goes</summary>
+          <SettlementFlow />
+        </details>
+      </div>
+    </>
+  );
+}
+
+function NetworkLossCoverage({ state, data }) {
+  const count = state.numeric_loss_rates?.length || 0;
+  return (
+    <>
+      <SectionNav
+        items={[
+          { id: "loss-calculator", name: "Trace a scenario" },
+          { id: "loss-methodology", name: "Methodology & sources" },
+        ]}
+      />
+      <section className="atlas-card" aria-label="State network loss coverage">
+        <h2>Loss allowances in {state.name}</h2>
+        <p>
+          {count
+            ? `${count} ${count === 1 ? "allowance extracted" : "allowances extracted"} from official orders. Independent route review is pending.`
+            : "Numeric loss allowances still need to be extracted."}{" "}
+          {state.published_network_packages} reviewed network packages apply on{" "}
+          {data.assessment_date}.
+        </p>
+        <LossFindings rows={state.official_recheck.loss_schedules} />
+      </section>
+      <NetworkLosses
+        key={`${state.id}:${data.assessment_date}`}
+        assessmentDate={data.assessment_date}
+      />
+      <details id="loss-methodology" className="atlas-card atlas-details">
+        <summary>Network loss methodology and central sources</summary>
+        <ul>
+          {data.loss_guidance.map((guidance) => (
+            <li key={guidance}>{guidance}</li>
+          ))}
+        </ul>
+        {data.central_sources.map((source) => (
+          <p key={source.url}>
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+            </a>
+            <br />
+            {source.notes}
+          </p>
+        ))}
+      </details>
+    </>
+  );
+}
+
+function StateAccessRules({ state, data, context, navigate, showState }) {
+  const rechecked = state.official_recheck.oa_findings.filter(
+    (row) => !["banking", "settlement"].includes(row.topic),
+  );
+  return (
+    <>
+      <SectionNav
+        items={[
+          { id: "oa-rules", name: "State rules" },
+          { id: "oa-sources", name: "Official sources" },
+          { id: "oa-checks", name: "Review checks" },
+          { id: "oa-compare", name: "Compare states" },
+          { id: "oa-overview", name: "How access works" },
+        ]}
+      />
+      <div className="atlas-card-grid">
+        <section className="atlas-card" aria-labelledby="oa-rules">
+          <div className="atlas-section-heading">
+            <h2 id="oa-rules" tabIndex={-1}>
+              Rules for {state.name}
+            </h2>
+            <Badge status={state.evidence_level} />
+          </div>
+          <p>{state.authority}</p>
+          <dl className="atlas-oa-rules atlas-framework">
+            <dt>Conventional open access</dt>
+            <dd>{state.conventional_framework}</dd>
+            <dt>Green energy open access</dt>
+            <dd>{state.green_framework}</dd>
+            <dt>Changes to reconcile</dt>
+            <dd>{state.latest_change}</dd>
+          </dl>
+          <p>{state.notes}</p>
+        </section>
+        <section className="atlas-card" aria-labelledby="oa-sources">
+          <h2 id="oa-sources" tabIndex={-1}>
+            Official sources
+          </h2>
+          <p>
+            Research snapshot {data.as_of} · independent review pending.
+            {rechecked.length > 0 &&
+              ` Clauses rechecked ${state.official_recheck.checked_on}.`}
+          </p>
+          <ul className="atlas-oa-sources">
+            {state.sources.map((source) => (
+              <li key={source.url}>
                 <a href={source.url} target="_blank" rel="noreferrer">
                   {source.title}
                 </a>
-                <br />
-                {source.notes}
-              </p>
+                <small>{label(source.document_status)}</small>
+              </li>
             ))}
-          </details>
+          </ul>
+          <EvidenceOverview checks={state.energy_settlement.checks} />
         </section>
-        <NetworkLosses
-          key={`${state.id}:${context.assessment_date}`}
-          assessmentDate={context.assessment_date}
-        />
-      </>
-    );
-  return (
-    <>
-      <section
-        className="atlas-section atlas-oa-review"
-        aria-label="State open-access review"
-      >
-        <div className="atlas-section-heading">
-          <h2>State access rules</h2>
-          <button
-            onClick={() =>
-              download(`atlas-open-access-review-${data.as_of}.json`, data)
-            }
-          >
-            Export selected findings
-          </button>
-        </div>
-        <p>
-          All 28 states and 8 Union Territories · national research snapshot{" "}
-          {data.as_of}; selected Maharashtra evidence rechecked{" "}
-          {state.official_recheck.checked_on}
-        </p>
-        <div className="atlas-state-context">
-          {stateSelector}
-          <div className="atlas-oa-heading" ref={heading} tabIndex={-1}>
-            <h3>{state.name}</h3>
-            <span>{state.authority}</span>
-            <Badge status={state.evidence_level} />
-          </div>
-        </div>
-        <SectionNav
-          items={[
-            { id: "oa-overview", name: "Overview" },
-            { id: "oa-rules", name: "State rules" },
-            { id: "oa-sources", name: "Official sources" },
-            { id: "oa-checks", name: "Review checks" },
-            { id: "oa-compare", name: "Compare states" },
-          ]}
-        />
-        <div id="oa-overview" tabIndex={-1}>
-          <AccessFlow context={context} navigate={navigate} />
-        </div>
-        <EvidenceOverview checks={state.energy_settlement.checks} />
-        <div className="atlas-actions">
-          <button onClick={() => navigate("settlement")}>
-            Open combined settlement rules & logic
-          </button>
-        </div>
-        <Notice>
-          Research pending independent review.{" "}
-          {state.numeric_loss_rates?.length || 0} numeric loss allowances are
-          recorded for this jurisdiction. {state.published_network_packages}{" "}
-          reviewed network packages apply on {data.assessment_date}.
-        </Notice>
-        <h3 id="oa-rules" tabIndex={-1}>
-          Rules for {state.name}
-        </h3>
-        <dl className="atlas-oa-rules atlas-framework">
-          <dt>Conventional open access</dt>
-          <dd>{state.conventional_framework}</dd>
-          <dt>Green energy open access</dt>
-          <dd>{state.green_framework}</dd>
-          <dt>Changes to reconcile</dt>
-          <dd>{state.latest_change}</dd>
-        </dl>
-        <p>{state.notes}</p>
-        <EvidenceFindings
-          rows={state.official_recheck.oa_findings.filter(
-            (r) => !["banking", "settlement"].includes(r.topic),
-          )}
-          title="Rechecked access conditions and charges"
-        />
-        <details className="atlas-details">
-          <summary>Settlement clause references</summary>
+        {rechecked.length > 0 && (
+          <details className="atlas-card atlas-card-wide atlas-details">
+            <summary>
+              Rechecked access conditions and charges ({rechecked.length})
+            </summary>
+            <EvidenceFindings rows={rechecked} />
+          </details>
+        )}
+        <details id="oa-checks" className="atlas-card atlas-details">
+          <summary>Distribution access and settlement review checks</summary>
+          <dl className="atlas-oa-rules">
+            {state.energy_settlement.checks.map((check) => (
+              <div key={check.id}>
+                <dt>
+                  {check.name} · {label(check.status)}
+                </dt>
+                <dd>{check.check}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+        <details className="atlas-card atlas-details">
+          <summary>Settlement clauses and network evidence</summary>
+          <p>
+            {state.numeric_loss_rates?.length || 0} numeric loss allowances are
+            recorded. {state.published_network_packages} reviewed network
+            packages apply on {data.assessment_date}.
+          </p>
           <SettlementFindings state={state} />
         </details>
-        <details id="oa-checks" className="atlas-details">
+        <details
+          id="oa-compare"
+          className="atlas-card atlas-card-wide atlas-details"
+        >
           <summary>
-            Distribution access and settlement checks for {state.name}
+            Compare the review status of all{" "}
+            {data.jurisdiction_directory.length} jurisdictions
           </summary>
-          <dl className="atlas-oa-rules">
-            {state.energy_settlement.checks.map((c) => (
-              <div key={c.id}>
-                <dt>
-                  {c.name} · {label(c.status)}
-                </dt>
-                <dd>{c.check}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-        <h3 id="oa-sources" tabIndex={-1}>
-          Official evidence
-        </h3>
-        <ul className="atlas-oa-sources">
-          {state.sources.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.title}
-              </a>
-              <small>{label(s.document_status)}</small>
-            </li>
-          ))}
-        </ul>
-        <details className="atlas-details">
-          <summary>What still needs checking for {state.name}</summary>
-          <dl className="atlas-oa-rules">
-            {data.logic_checks.map((c) => (
-              <div key={c.id}>
-                <dt>{c.name} · unassessed</dt>
-                <dd>{c.detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </details>
-        <details id="oa-compare" className="atlas-details">
-          <summary>Compare the review status of all 36 jurisdictions</summary>
-          <div className="atlas-table-wrap">
+          <div
+            className="atlas-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-label="Jurisdiction review comparison"
+          >
             <table>
               <thead>
                 <tr>
-                  <th>State / UT</th>
-                  <th>Evidence checked</th>
-                  <th>Loss rates</th>
-                  <th>Settlement clauses</th>
-                  <th>Details</th>
+                  <th scope="col">State / UT</th>
+                  <th scope="col">Evidence checked</th>
+                  <th scope="col">Loss rates</th>
+                  <th scope="col">Settlement clauses</th>
+                  <th scope="col">Details</th>
                 </tr>
               </thead>
               <tbody>
-                {data.jurisdiction_directory.map((j) => (
-                  <tr key={j.id}>
-                    <td>{j.name}</td>
-                    <td>{label(j.evidence_level)}</td>
+                {data.jurisdiction_directory.map((entry) => (
+                  <tr key={entry.id}>
+                    <th scope="row">{entry.name}</th>
+                    <td>{label(entry.evidence_level)}</td>
                     <td>
-                      {j.numeric_loss_count
-                        ? `${j.numeric_loss_count} extracts; review pending`
+                      {entry.numeric_loss_count
+                        ? `${entry.numeric_loss_count} extracts; review pending`
                         : "Not extracted"}
                     </td>
                     <td>
-                      {j.settlement_clause_count
+                      {entry.settlement_clause_count
                         ? "Selected clauses; review pending"
                         : "Extraction pending"}
                     </td>
                     <td>
                       <button
-                        onClick={() => showState(j.id)}
-                        aria-label={`Show open-access findings for ${j.name}`}
+                        type="button"
+                        onClick={() => showState(entry.id)}
+                        aria-label={`Show open-access findings for ${entry.name}`}
                       >
                         View findings
                       </button>
@@ -374,24 +422,42 @@ export default function OpenAccess({
             </table>
           </div>
         </details>
-        <details className="atlas-details">
+        <details
+          id="oa-overview"
+          className="atlas-card atlas-card-wide atlas-details"
+        >
+          <summary>How open access works</summary>
+          <AccessFlow context={context} navigate={navigate} />
+        </details>
+        <details className="atlas-card atlas-details">
+          <summary>What still needs checking for {state.name}</summary>
+          <dl className="atlas-oa-rules">
+            {data.logic_checks.map((check) => (
+              <div key={check.id}>
+                <dt>{check.name} · unassessed</dt>
+                <dd>{check.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+        <details className="atlas-card atlas-details">
           <summary>Central framework and loss methodology</summary>
-          {data.central_sources.map((s) => (
-            <p key={s.url}>
-              <a href={s.url} target="_blank" rel="noreferrer">
-                {s.title}
+          {data.central_sources.map((source) => (
+            <p key={source.url}>
+              <a href={source.url} target="_blank" rel="noreferrer">
+                {source.title}
               </a>
               <br />
-              {s.notes}
+              {source.notes}
             </p>
           ))}
           <ul>
-            {data.loss_guidance.map((g) => (
-              <li key={g}>{g}</li>
+            {data.loss_guidance.map((guidance) => (
+              <li key={guidance}>{guidance}</li>
             ))}
           </ul>
         </details>
-      </section>
+      </div>
     </>
   );
 }
@@ -465,11 +531,10 @@ function LossFindings({ rows }) {
   );
 }
 
-function EvidenceFindings({ rows, title }) {
+function EvidenceFindings({ rows }) {
   if (!rows.length) return null;
   return (
     <div className="atlas-rechecked-findings">
-      <h3>{title}</h3>
       <p>
         Selected official clauses · pending independent review. Utility scope
         and recorded dates apply to each finding.
