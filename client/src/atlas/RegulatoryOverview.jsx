@@ -129,10 +129,7 @@ function OverviewScope({ context, bootstrap, onContextChange }) {
           ))}
         </select>
       </Field>
-      <Field
-        name="Distribution licensee"
-        hint={selectedState ? `Optional · ${selectedState.name}` : "Optional"}
-      >
+      <Field name="Distribution licensee (optional)">
         <select
           value={context.discom_id}
           disabled={!selectedState || (!utilities.length && !context.discom_id)}
@@ -347,12 +344,8 @@ export function ChangeRegister({ context }) {
   );
 }
 
-function LibraryMetrics({ bootstrap, overview, loading }) {
+function LibraryMetrics({ bootstrap, overview, reviewedShare, loading }) {
   const catalogue = bootstrap.coverage;
-  const registry = overview?.registry;
-  const reviewed = registry?.registered_sources
-    ? `${Math.round((100 * registry.reviewed_sources) / registry.registered_sources)}%`
-    : "—";
   const metrics = [
     {
       label: "States covered",
@@ -384,14 +377,14 @@ function LibraryMetrics({ bootstrap, overview, loading }) {
     },
     {
       label: "Sources reviewed",
-      value: reviewed,
+      value: reviewedShare,
       detail: "Independently reviewed",
       Icon: CheckCircle2,
       tone: "green",
     },
     {
       label: "Under review",
-      value: registry?.pending_sources ?? catalogue.pending_sources,
+      value: overview?.registry.pending_sources ?? catalogue.pending_sources,
       detail: "Sources awaiting review",
       Icon: Clock3,
       tone: "muted",
@@ -479,6 +472,9 @@ export default function RegulatoryOverview({
       ? previousData
       : null);
   const registry = nationalOverview?.registry;
+  const reviewedShare = registry?.registered_sources
+    ? `${Math.round((100 * registry.reviewed_sources) / registry.registered_sources)}%`
+    : null;
   const sources =
     data?.sources.filter(
       (source) =>
@@ -499,24 +495,19 @@ export default function RegulatoryOverview({
         className="atlas-overview-intro"
         aria-labelledby="atlas-overview-title"
       >
-        <div className="atlas-overview-title-row">
-          <div>
-            <h1 id="atlas-overview-title">Regulatory overview</h1>
-            <p>
-              Choose a jurisdiction to find electricity tariffs, requirements
-              and official sources.
-            </p>
-          </div>
-          <a href="#india-coverage" className="atlas-overview-map-link">
-            <MapPin size={16} aria-hidden="true" /> India coverage map
-          </a>
+        <div>
+          <h1 id="atlas-overview-title">Regulatory overview</h1>
+          <p>
+            Choose a jurisdiction to find electricity tariffs, requirements and
+            official sources.
+          </p>
         </div>
+        <a href="#atlas-register-heading" className="atlas-overview-status">
+          Example tariffs
+          {reviewedShare &&
+            ` · ${reviewedShare} of sources independently reviewed`}
+        </a>
       </section>
-      <LibraryMetrics
-        bootstrap={bootstrap}
-        overview={nationalOverview}
-        loading={busy}
-      />
       <div className="atlas-filter-card atlas-overview-filters">
         <OverviewScope
           context={context}
@@ -540,7 +531,7 @@ export default function RegulatoryOverview({
             page="settlement"
             context={context}
             navigate={navigate}
-            className="atlas-button-action atlas-button-action-light"
+            className="atlas-button-action"
           >
             <ArrowLeftRight size={17} aria-hidden="true" /> Energy Settlement
           </JumpLink>
@@ -554,15 +545,26 @@ export default function RegulatoryOverview({
             <GitCompareArrows size={16} aria-hidden="true" /> Compare
             Jurisdictions
           </JumpLink>
+          <a href="#india-coverage" className="atlas-overview-map-link">
+            <MapPin size={15} aria-hidden="true" /> India coverage map
+          </a>
         </div>
       </div>
+      <LibraryMetrics
+        bootstrap={bootstrap}
+        overview={nationalOverview}
+        reviewedShare={reviewedShare}
+        loading={busy}
+      />
       <section
         className="atlas-overview-group"
         aria-labelledby="atlas-explore-heading"
       >
-        <h2 id="atlas-explore-heading">Explore the library</h2>
+        <h2 id="atlas-explore-heading" className="atlas-sr-only">
+          Explore the library
+        </h2>
         <div className="atlas-card-grid atlas-overview-grid">
-          <div className="atlas-card-wide atlas-overview-map">
+          <div className="atlas-card-wide">
             <AtlasMap
               bootstrap={bootstrap}
               context={context}
@@ -735,7 +737,9 @@ export default function RegulatoryOverview({
         aria-labelledby="atlas-register-heading"
       >
         <div className="atlas-section-heading">
-          <h2 id="atlas-register-heading">Evidence register</h2>
+          <h2 id="atlas-register-heading" tabIndex={-1}>
+            Evidence register
+          </h2>
           <button
             disabled={!data}
             onClick={() =>

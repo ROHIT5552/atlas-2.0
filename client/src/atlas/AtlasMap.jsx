@@ -251,10 +251,10 @@ export default function AtlasMap({
       className="atlas-map"
       aria-labelledby="india-coverage-heading"
     >
-      <div className="atlas-map-heading">
-        <div>
+      <div className="atlas-map-layout">
+        <div className="atlas-map-heading">
           <h2 id="india-coverage-heading">
-            <MapPin size={21} aria-hidden="true" />
+            <MapPin size={20} aria-hidden="true" />
             India coverage map
           </h2>
           <p>
@@ -262,38 +262,37 @@ export default function AtlasMap({
             Select it to open the available references.
           </p>
         </div>
-        <span className="atlas-map-total">
-          {catalogue.size
-            ? `${coveredStates} / ${states.length} covered`
-            : "Coverage unavailable"}
-        </span>
-      </div>
-      <div className="atlas-map-layout">
-        <div className="atlas-map-figure">
-          <JurisdictionMap
-            states={states}
-            catalogue={catalogue}
-            utilityCounts={utilityCounts}
-            selectedId={context.state_id}
-            onSelect={selectState}
-          />
-          <ul className="atlas-map-legend" aria-label="Coverage legend">
-            <li>
-              <i className="is-covered" aria-hidden="true" />
-              Covered
-            </li>
-            <li>
-              <i aria-hidden="true" />
-              Not covered
-            </li>
-            <li>
-              <i className="is-selected" aria-hidden="true" />
-              Selected
-            </li>
-          </ul>
+        <div className="atlas-map-stage">
+          <span className="atlas-map-total">
+            {catalogue.size
+              ? `${fmt(coveredStates)} / ${fmt(states.length)} covered`
+              : "Coverage unavailable"}
+          </span>
+          <div className="atlas-map-figure">
+            <JurisdictionMap
+              states={states}
+              catalogue={catalogue}
+              utilityCounts={utilityCounts}
+              selectedId={context.state_id}
+              onSelect={selectState}
+            />
+            <ul className="atlas-map-legend" aria-label="Coverage legend">
+              <li>
+                <i className="is-covered" aria-hidden="true" />
+                Covered
+              </li>
+              <li>
+                <i aria-hidden="true" />
+                Not covered
+              </li>
+              <li>
+                <i className="is-selected" aria-hidden="true" />
+                Selected
+              </li>
+            </ul>
+          </div>
         </div>
         <div className="atlas-map-panel">
-          <a href="#atlas-overview-scope">Change state or licensee</a>
           {selected && (
             <div className="atlas-map-profile">
               <h3>{selected.name}</h3>
@@ -338,13 +337,16 @@ export default function AtlasMap({
                     }}
                   >
                     <Icon size={16} aria-hidden="true" />
-                    {label}
+                    <span>{label}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </a>
                 ))}
               </nav>
             </div>
           )}
+          <a className="atlas-map-scope-link" href="#atlas-overview-scope">
+            Change state or licensee
+          </a>
         </div>
       </div>
     </section>
