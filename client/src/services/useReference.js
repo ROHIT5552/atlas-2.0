@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { request, query } from "./atlas";
+import { requestWithMeta, query } from "./atlas";
 
 // Only the response for the visible selection may be displayed or exported.
 export function useReference(path, filters) {
@@ -12,12 +12,13 @@ export function useReference(path, filters) {
     if (!hasDate) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      request(key, { signal: controller.signal })
-        .then((data) => {
-          if (!controller.signal.aborted) setReply({ key, data });
+      requestWithMeta(key, { signal: controller.signal })
+        .then(({ data, meta }) => {
+          if (!controller.signal.aborted) setReply({ key, data, meta });
         })
         .catch((e) => {
-          if (!controller.signal.aborted) setReply({ key, error: e.message });
+          if (!controller.signal.aborted && e.name !== "AbortError")
+            setReply({ key, error: e.message, meta: e.meta });
         });
     }, delay);
     return () => {
@@ -26,15 +27,17 @@ export function useReference(path, filters) {
     };
   }, [key, hasDate, delay, attempt]);
   const current = reply?.key === key ? reply : null;
+  function retry() {
+    setReply(null);
+    setAttempt((n) => n + 1);
+  }
   return {
     data: hasDate ? current?.data : null,
     previousData: reply?.data,
     error: hasDate ? current?.error || "" : "Choose an assessment date.",
     busy: hasDate && !current,
-    invalidate: () => setReply(null),
-    retry: () => {
-      setReply(null);
-      setAttempt((n) => n + 1);
-    },
+    meta: hasDate ? (current?.meta ?? null) : null,
+    invalidate: retry,
+    retry,
   };
 }

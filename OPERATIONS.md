@@ -41,6 +41,12 @@ Keep `server/data` on private, persistent local storage. SQLite uses foreign key
 
 Run `npm run backup -- C:\backups\atlas-2026-10-10.sqlite` with a new target filename. The online SQLite backup includes committed database data; separately back up evidence files and protect the credential file. Backups contain private projects and session/user records. Test restoration in a separate private environment; do not overwrite a running database. The existing regression suite checks backup restoration and frozen passports.
 
+### Prepare a PostgreSQL cutover
+
+Create a new private PostgreSQL database and configure `ATLAS_POSTGRES_URL` in the migration environment. Use a dedicated database account with access to create the `atlas` schema. Capture a consistent SQLite backup, then run `npm run migrate:postgres -- <path-to-sqlite-backup>`. The import uses one transaction, refuses a destination that already contains Atlas rows, and verifies row contents and counts before committing.
+
+The migration includes accounts, assessments, review history, and evidence metadata. Users will need to sign in again after a cutover because existing sessions are deliberately excluded. Preserve evidence files separately. Run `npm run verify:postgres -- <path-to-sqlite-backup>` to compare the bootstrap, coverage, and Overview responses from the migrated data. The running Atlas API still uses its SQLite repository.
+
 ## Release checks
 
 Run `npm run setup`, `npm run check`, `npm run format:check`, and both dependency audits before release. The test suite uses isolated synthetic records, never publishes test rates into the operational database, and includes Node/Python API parity. The lint command covers the active Atlas application; archived original pages remain reference code and are outside that active scope.

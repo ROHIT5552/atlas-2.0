@@ -24,6 +24,8 @@ import {
   Json,
   Components,
   Loading,
+  PageSkeleton,
+  Tooltip,
 } from "./atlas/Common";
 import Search from "./atlas/Search";
 import Catalogue from "./atlas/Library";
@@ -31,6 +33,9 @@ import Navigation, { Breadcrumbs } from "./atlas/Navigation";
 import DataQuality from "./atlas/DataQuality";
 import ContextActions from "./atlas/ContextActions";
 import LibraryTabs from "./atlas/LibraryTabs";
+import useAtlasInspector from "./atlas/useAtlasInspector";
+import useAtlasStartup from "./atlas/useAtlasStartup";
+import { useToast } from "./atlas/notificationContext";
 import {
   PAGES,
   LIBRARY_PAGES,
@@ -106,18 +111,21 @@ function locationState() {
 
 function App() {
   const [loc, setLoc] = useState(locationState),
-    [bootstrap, setBootstrap] = useState(null),
-    [startupError, setStartupError] = useState(""),
-    [user, setUser] = useState(null),
+    [workspaceError, setWorkspaceError] = useState(""),
+    [signingOut, setSigningOut] = useState(false),
     [resolution, setResolution] = useState(null),
     [resolutionFailure, setResolutionFailure] = useState(null),
     [sources, setSources] = useState([]),
     [refresh, setRefresh] = useState(0),
     [online, setOnline] = useState(navigator.onLine);
+  const { bootstrap, bootstrapError, sessionError, user, setUser } =
+    useAtlasStartup(refresh);
+  const notify = useToast();
   const main = useRef(null);
   const context = loc.context,
     fingerprint = JSON.stringify(context),
     isReady = !!bootstrap;
+  useAtlasInspector({ page: loc.page, context, bootstrap, online });
   const currentPage = PAGES.find((page) => page.key === loc.page);
   const needsResolution = ASSESSMENT_PAGES.includes(loc.page);
   const needsSources = loc.page === "workspace";
@@ -214,7 +222,10 @@ function App() {
     document.title = `${currentPage?.title || "Workspace"} · NewRa Atlas`;
   }, [currentPage]);
   useEffect(() => {
-    const connected = () => setOnline(true),
+    const connected = () => {
+        setOnline(true);
+        notify("Connection restored.", "info");
+      },
       disconnected = () => setOnline(false);
     addEventListener("online", connected);
     addEventListener("offline", disconnected);
@@ -222,7 +233,7 @@ function App() {
       removeEventListener("online", connected);
       removeEventListener("offline", disconnected);
     };
-  }, []);
+  }, [notify]);
   useEffect(() => {
     const onPop = () => setLoc(locationState());
     addEventListener("popstate", onPop);
@@ -233,28 +244,16 @@ function App() {
     };
   }, []);
   useEffect(() => {
-    const abort = new AbortController();
-    Promise.all([
-      request("/bootstrap", { signal: abort.signal }),
-      request("/session", { signal: abort.signal }),
-    ])
-      .then(([b, u]) => {
-        setBootstrap(b);
-        setUser(u.user);
-        setStartupError("");
-      })
-      .catch((e) => {
-        if (e.name !== "AbortError") setStartupError(e.message);
-      });
-    return () => abort.abort();
-  }, [refresh]);
-  useEffect(() => {
     if (!needsSources) return;
     const abort = new AbortController();
     request("/sources", { signal: abort.signal })
-      .then((result) => setSources(result.sources))
+      .then((result) => {
+        if (abort.signal.aborted) return;
+        setSources(result.sources);
+        setWorkspaceError("");
+      })
       .catch((error) => {
-        if (error.name !== "AbortError") setStartupError(error.message);
+        if (!abort.signal.aborted) setWorkspaceError(error.message);
       });
     return () => abort.abort();
   }, [needsSources, refresh]);
@@ -278,6 +277,19 @@ function App() {
       ? resolutionFailure.message
       : "";
   const reload = () => setRefresh((n) => n + 1);
+  async function signOut() {
+    setSigningOut(true);
+    setWorkspaceError("");
+    try {
+      await request("/session", { method: "DELETE" });
+      setUser(null);
+      notify("Signed out.");
+    } catch (error) {
+      setWorkspaceError(error.message);
+    } finally {
+      setSigningOut(false);
+    }
+  }
   function selectSearch(item) {
     if (item.type === "Source") {
       navigate("review", context, { source_id: item.source_id });
@@ -318,13 +330,21 @@ function App() {
   }
   if (!bootstrap)
     return (
-      <div className="atlas-loading">
-        <h1>NewRa Atlas</h1>
-        <Notice error={!!startupError}>
-          {startupError || "Opening the regulatory workspace…"}
-        </Notice>
-        {startupError && <button onClick={reload}>Try again</button>}
-      </div>
+      <main className="atlas-app">
+        <div className="atlas-loading">
+          <h1>NRG Atlas</h1>
+          {bootstrapError ? (
+            <>
+              <Notice error>{bootstrapError}</Notice>
+              <button type="button" onClick={reload}>
+                Try again
+              </button>
+            </>
+          ) : (
+            <PageSkeleton label="Opening the regulatory workspace…" />
+          )}
+        </div>
+      </main>
     );
   return (
     <div className="atlas-app">
@@ -356,21 +376,18 @@ function App() {
           {user ? `${user.username} · ${user.role}` : "Read-only access"}
         </span>
         {user ? (
-          <button
-            className="icon"
-            aria-label="Sign out"
-            onClick={async () => {
-              try {
-                await request("/session", { method: "DELETE" });
-                setUser(null);
-                setStartupError("");
-              } catch (e) {
-                setStartupError(e.message);
-              }
-            }}
-          >
-            <LogOut size={17} />
-          </button>
+          <Tooltip content="End your Atlas session">
+            <button
+              className="icon"
+              type="button"
+              aria-label="Sign out"
+              aria-busy={signingOut}
+              disabled={signingOut}
+              onClick={signOut}
+            >
+              <LogOut size={17} aria-hidden="true" />
+            </button>
+          </Tooltip>
         ) : (
           <button
             className="atlas-button-action"
@@ -384,7 +401,9 @@ function App() {
       <div className="atlas-layout">
         <Navigation page={loc.page} context={context} navigate={navigate} />
         <main id="atlas-main" className="atlas-main" ref={main} tabIndex={-1}>
-          <Notice error={!!startupError}>{startupError}</Notice>
+          <Notice error>
+            {bootstrapError || sessionError || workspaceError}
+          </Notice>
           {loc.page !== "overview" && (
             <header
               className={
@@ -577,7 +596,13 @@ function App() {
               calculation.
             </Notice>
           )}
-          <Suspense fallback={<Loading />}>
+          <Suspense
+            fallback={
+              <PageSkeleton
+                label={`Loading ${currentPage?.label || "workspace"}…`}
+              />
+            }
+          >
             {loc.page === "overview" && (
               <RegulatoryOverview
                 key={refresh}
@@ -729,13 +754,13 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
     [projects, setProjects] = useState([]),
     [project, setProject] = useState(null),
     [passports, setPassports] = useState([]),
-    [message, setMessage] = useState(""),
     [error, setError] = useState(""),
     [question, setQuestion] = useState(""),
     [answer, setAnswer] = useState(null),
     [calendar, setCalendar] = useState(null),
     [tool, setTool] = useState("evidence"),
     [busy, setBusy] = useState(false);
+  const notify = useToast();
   const key = JSON.stringify(context);
   useEffect(() => {
     if (tool !== "timeline") return;
@@ -769,7 +794,6 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
   }, [project, user]);
   async function action(fn) {
     setError("");
-    setMessage("");
     setBusy(true);
     try {
       await fn();
@@ -848,7 +872,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
             </button>
           ))}
         </div>
-        <Notice error={!!error}>{error || message}</Notice>
+        <Notice error>{error}</Notice>
         <section
           className="atlas-tool-panel"
           id="atlas-workspace-saved"
@@ -921,7 +945,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
                         p,
                         ...ps.filter((x) => x.id !== p.id),
                       ]);
-                      setMessage("Assessment saved.");
+                      notify("Assessment saved.");
                     })
                   }
                 >
@@ -943,7 +967,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
                         { method: "POST", body: {} },
                       );
                       setPassports((ps) => [p, ...ps]);
-                      setMessage("New passport saved.");
+                      notify("New passport saved.");
                     })
                   }
                 >

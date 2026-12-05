@@ -264,3 +264,93 @@ test("browser client preserves support IDs, cancellation and unreadable-response
     (error) => error.name === "AbortError",
   );
 });
+
+test("browser client correlates safe metadata without exposing request or response data", async (t) => {
+  const {
+    getAtlasRequestSnapshot,
+    request,
+    requestWithMeta,
+    subscribeToAtlasRequests,
+  } = await client;
+  const requestId = "33e0731c-0efe-46cc-87f3-15e79de1f622";
+  const snapshots = [];
+  const unsubscribe = subscribeToAtlasRequests(() =>
+    snapshots.push(getAtlasRequestSnapshot()),
+  );
+  t.after(unsubscribe);
+  t.mock.method(global, "fetch", async (_url, options) => {
+    assert.equal(options.credentials, "same-origin");
+    return Response.json(
+      { sensitive: "not part of the trace" },
+      { headers: { "X-Request-ID": requestId } },
+    );
+  });
+
+  const { data, meta } = await requestWithMeta("/search?q=private-query");
+  assert.deepEqual(data, { sensitive: "not part of the trace" });
+  assert.equal(meta.requestId, requestId);
+  assert.equal(meta.attempts, 1);
+  assert.equal(snapshots[0][0].phase, "pending");
+  const [finished] = getAtlasRequestSnapshot();
+  assert.equal(finished.phase, "success");
+  assert.equal(finished.operation, "search");
+  assert.equal(finished.status, 200);
+  assert.equal(finished.requestId, requestId);
+  assert.doesNotMatch(
+    JSON.stringify(finished),
+    /private-query|part of the trace|\/search/,
+  );
+
+  const before = getAtlasRequestSnapshot();
+  await request("/session", { method: "POST", body: { password: "private" } });
+  await request("/projects");
+  await request("/knowledge/documents");
+  assert.equal(getAtlasRequestSnapshot(), before);
+});
+
+test("browser client normalizes cancellation during retry and correlates malformed errors", async (t) => {
+  const { request, getAtlasRequestSnapshot } = await client;
+  const abort = new AbortController();
+  let calls = 0;
+  t.mock.method(global, "fetch", async () => {
+    calls++;
+    setTimeout(() => abort.abort(new Error("internal abort reason")), 0);
+    throw new TypeError("network error");
+  });
+  await assert.rejects(
+    request("/coverage", { signal: abort.signal }),
+    (error) =>
+      error.name === "AbortError" && error.message === "Request cancelled",
+  );
+  assert.equal(calls, 1);
+  assert.equal(getAtlasRequestSnapshot()[0].phase, "aborted");
+  assert.doesNotMatch(
+    JSON.stringify(getAtlasRequestSnapshot()[0]),
+    /internal abort reason/,
+  );
+
+  const requestId = "33e0731c-0efe-46cc-87f3-15e79de1f622";
+  global.fetch = async () =>
+    new Response("<html>unreadable</html>", {
+      status: 429,
+      headers: { "X-Request-ID": requestId, "Retry-After": "30" },
+    });
+  await assert.rejects(
+    request("/resolve"),
+    (error) =>
+      error.name === "AtlasRequestError" &&
+      error.code === "invalid_response" &&
+      error.status === 429 &&
+      error.requestId === requestId &&
+      error.retryAfter === "30",
+  );
+
+  global.fetch = async () => Response.json(null, { status: 422 });
+  await assert.rejects(
+    request("/resolve"),
+    (error) =>
+      error.name === "AtlasRequestError" &&
+      error.status === 422 &&
+      error.meta.attempts === 1,
+  );
+});

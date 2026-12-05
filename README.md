@@ -32,6 +32,8 @@ Library now searches on the server, pages through every matching record, switche
 
 The API adds live/readiness checks, a publisher-only operations snapshot, request IDs, structured access logs, secure response headers, bounded request sizes, JSON-object validation, sign-in/API rate limits and an OpenAPI document. A publisher can check service health inside Data review. See [OPERATIONS.md](OPERATIONS.md) for configuration, monitoring, backups, container setup and exact deployment limitations.
 
+On the local Atlas preview, open the browser console and run `atlasInspect()` to see the selected jurisdiction, public catalogue directory and recent public API request statuses, timing and correlation IDs. Browser DevTools Network shows the full responses already available to the current session. The inspector records operation names and response metadata and is exposed only on loopback hosts.
+
 `npm run check` runs syntax checks, the regression suite, active UI lint and the production build. `npm run format:check` checks active release formatting. GitHub Actions is configured to run these checks on Windows and Linux, together with dependency audits. It starts running when this repository is pushed to GitHub; no remote run has been claimed. Dependency update pull requests are configured through Dependabot.
 
 ## Working through an assessment

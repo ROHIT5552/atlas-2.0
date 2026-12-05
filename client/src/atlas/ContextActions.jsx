@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Check, Link2 } from "lucide-react";
 import { pageHref } from "./routes";
+import { useToast } from "./notificationContext";
+import { Tooltip } from "./Common";
 import "./context-actions.css";
 
 function contextHref(page, context) {
@@ -11,6 +13,7 @@ function contextHref(page, context) {
 
 export default function ContextActions({ page, context, extra }) {
   const [copy, setCopy] = useState(null);
+  const notify = useToast();
   const feedback =
     copy?.context === context && copy?.page === page ? copy : null;
   async function copyLink() {
@@ -18,6 +21,7 @@ export default function ContextActions({ page, context, extra }) {
     try {
       await navigator.clipboard.writeText(href);
       setCopy({ page, context, copied: true });
+      notify("View link copied.");
     } catch {
       setCopy({ page, context, href });
     }
@@ -26,21 +30,23 @@ export default function ContextActions({ page, context, extra }) {
   return (
     <div className="atlas-context-actions">
       {extra}
-      <button
-        className="link atlas-share-action"
-        type="button"
-        aria-label="Copy view link"
-        onClick={copyLink}
+      <Tooltip
+        className="atlas-share-action"
+        content="Copy a link with the current filters"
       >
-        {feedback?.copied ? (
-          <Check size={16} aria-hidden="true" />
-        ) : (
-          <Link2 size={16} aria-hidden="true" />
-        )}
-      </button>
-      <span className="atlas-sr-only" role="status">
-        {feedback?.copied ? "View link copied to clipboard." : ""}
-      </span>
+        <button
+          className="link"
+          type="button"
+          aria-label="Copy view link"
+          onClick={copyLink}
+        >
+          {feedback?.copied ? (
+            <Check size={16} aria-hidden="true" />
+          ) : (
+            <Link2 size={16} aria-hidden="true" />
+          )}
+        </button>
+      </Tooltip>
       {feedback?.href && (
         <label className="atlas-context-link">
           Copy this view URL

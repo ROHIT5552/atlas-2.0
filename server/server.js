@@ -35,6 +35,12 @@ function createApp(store = createStore(), options = {}) {
     service = createService(store),
     prefix = "/api/v2/atlas";
   const config = options.config || readConfig();
+  const sessionCookie = {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: config.secureCookie,
+    path: "/api",
+  };
   const knowledge = createKnowledge(store, {
     config: config.weknora,
     remote: options.weknora,
@@ -52,8 +58,6 @@ function createApp(store = createStore(), options = {}) {
   app.use(telemetry.middleware);
   app.use(security(config));
   app.use("/api", writeBoundary(config));
-  app.use(express.json({ limit: "8mb" }));
-  app.use("/api", objectBody);
   app.use(
     prefix,
     limiter(
@@ -64,6 +68,8 @@ function createApp(store = createStore(), options = {}) {
       },
     ),
   );
+  app.use("/api", express.json({ limit: "8mb" }), objectBody);
+
   function token(req) {
     return req.headers.authorization?.startsWith("Bearer ")
       ? req.headers.authorization.slice(7)
@@ -189,18 +195,15 @@ function createApp(store = createStore(), options = {}) {
     (req, res) => {
       const login = store.login(req.body.username, req.body.password);
       res.cookie("atlas_session", login.token, {
-        httpOnly: true,
-        sameSite: "strict",
-        secure: config.secureCookie,
+        ...sessionCookie,
         maxAge: 8 * 3600000,
-        path: "/api",
       });
       res.json({ user: login.user });
     },
   );
   app.delete(`${prefix}/session`, (req, res) => {
     store.logout(token(req));
-    res.clearCookie("atlas_session", { path: "/api" });
+    res.clearCookie("atlas_session", sessionCookie);
     res.json({ success: true });
   });
   const readers = ["reader", "editor", "reviewer", "publisher"];
@@ -488,6 +491,9 @@ function createApp(store = createStore(), options = {}) {
     express.static(path.join(clientDist, "assets"), {
       maxAge: "1y",
       immutable: true,
+      fallthrough: false,
+      index: false,
+      redirect: false,
     }),
   );
   app.use(
@@ -498,22 +504,25 @@ function createApp(store = createStore(), options = {}) {
       },
     }),
   );
-  app.use((req, res, next) =>
-    req.method === "GET"
-      ? res.sendFile(
-          path.join(clientDist, "index.html"),
-          (err) =>
-            err &&
-            next(
-              new AtlasError(
-                "Build the frontend with npm run build before opening Atlas.",
-                503,
-                "frontend_not_built",
-              ),
-            ),
-        )
-      : next(),
-  );
+  app.use((req, res, next) => {
+    if (
+      !["GET", "HEAD"].includes(req.method) ||
+      path.extname(req.path) ||
+      !req.accepts("html")
+    )
+      return next();
+    res.setHeader("Cache-Control", "no-cache");
+    return res.sendFile(path.join(clientDist, "index.html"), (err) => {
+      if (err)
+        next(
+          new AtlasError(
+            "Build the frontend with npm run build before opening Atlas.",
+            503,
+            "frontend_not_built",
+          ),
+        );
+    });
+  });
   app.use(errors(telemetry));
   return app;
 }

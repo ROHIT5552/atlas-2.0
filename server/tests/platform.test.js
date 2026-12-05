@@ -193,6 +193,68 @@ test("HTTP failures retain request IDs, reject malformed bodies and hide interna
   assert.ok(!logged.includes("private-database"));
 });
 
+test("API request limits run before JSON parsing", async (t) => {
+  const { fetchApi } = await serve(t, { apiRateLimit: 1 });
+  assert.equal((await fetchApi("/bootstrap")).status, 200);
+  const response = await fetchApi("/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{",
+  });
+  assert.equal(response.status, 429);
+  const problem = await response.json();
+  assert.equal(problem.code, "rate_limited");
+  assert.equal(problem.request_id, response.headers.get("X-Request-ID"));
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+});
+
+test("deep frontend routes keep document caching and missing assets return a problem", async (t) => {
+  const { base } = await serve(t);
+  for (const method of ["GET", "HEAD"]) {
+    const page = await fetch(base + "/tariffs", {
+      method,
+      headers: { Accept: "text/html" },
+    });
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get("Content-Type"), /text\/html/);
+    assert.equal(page.headers.get("Cache-Control"), "no-cache");
+  }
+  const jsonNavigation = await fetch(base + "/tariffs", {
+    headers: { Accept: "application/json" },
+  });
+  assert.equal(jsonNavigation.status, 404);
+
+  const submittedRequestId = "caller-supplied-id";
+  const asset = await fetch(base + "/assets/missing-test-file.js", {
+    headers: { "X-Request-ID": submittedRequestId },
+  });
+  assert.equal(asset.status, 404);
+  assert.match(asset.headers.get("Content-Type"), /application\/problem\+json/);
+  assert.equal(asset.headers.get("Cache-Control"), "no-store");
+  const problem = await asset.json();
+  assert.equal(problem.code, "not_found");
+  assert.equal(problem.request_id, asset.headers.get("X-Request-ID"));
+  assert.notEqual(problem.request_id, submittedRequestId);
+  assert.ok(!problem.detail.includes("missing-test-file.js"));
+  assert.equal(
+    (await fetch(base + "/brand/missing-test-logo.png")).status,
+    404,
+  );
+});
+
+test("unsupported JSON character sets produce a fixed public message", async (t) => {
+  const { fetchApi } = await serve(t);
+  const response = await fetchApi("/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json; charset=iso-8859-1" },
+    body: "{}",
+  });
+  assert.equal(response.status, 415);
+  const problem = await response.json();
+  assert.equal(problem.code, "unsupported_media_type");
+  assert.equal(problem.detail, "Send JSON using UTF-8");
+});
+
 test("origin protection compares schemes and successful logins do not consume failure budget", async (t) => {
   const { fetchApi, base, store } = await serve(t, { loginRateLimit: 2 });
   store.addUser("operator", "unique-password-123", "publisher");

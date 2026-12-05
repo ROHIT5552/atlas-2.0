@@ -22,7 +22,13 @@ import {
 } from "lucide-react";
 import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
-import { AssessmentDateField, Empty, Field, Notice } from "./Common";
+import {
+  AssessmentDateField,
+  Empty,
+  Field,
+  Notice,
+  PageSkeleton,
+} from "./Common";
 import AtlasMap from "./AtlasMap";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
@@ -80,12 +86,7 @@ function ReviewStatus({ reviewed = false, missing = false, children }) {
 
 function OverviewLoading() {
   return (
-    <div className="atlas-reg-loading" role="status">
-      <p>Reading the evidence register…</p>
-      <div aria-hidden="true" />
-      <div aria-hidden="true" />
-      <div aria-hidden="true" />
-    </div>
+    <PageSkeleton label="Reading the evidence register…" variant="table" />
   );
 }
 

@@ -3,6 +3,32 @@ const helmet = require("helmet");
 const { rateLimit } = require("express-rate-limit");
 const { AtlasError } = require("../atlas/validation");
 
+const BODY_PROBLEMS = new Map([
+  [
+    "entity.parse.failed",
+    ["invalid_json", "The request contains invalid JSON"],
+  ],
+  [
+    "entity.too.large",
+    ["payload_too_large", "The request is too large (maximum 8 MB)"],
+  ],
+  [
+    "encoding.unsupported",
+    [
+      "unsupported_media_type",
+      "The request uses an unsupported content encoding",
+    ],
+  ],
+  ["charset.unsupported", ["unsupported_media_type", "Send JSON using UTF-8"]],
+  [
+    "request.size.invalid",
+    [
+      "invalid_body",
+      "The request body length does not match the declared length",
+    ],
+  ],
+]);
+
 function createTelemetry({
   enabled = true,
   write = (line) => process.stdout.write(`${line}\n`),
@@ -71,43 +97,35 @@ function security(config) {
     xFrameOptions: { action: "deny" },
   });
 }
+function isTrustedOrigin(incoming, req, config) {
+  try {
+    const origin = new URL(incoming);
+    if (incoming !== origin.origin) return false;
+    if (config.allowedOrigins.includes(incoming)) return true;
+    if (config.publicOrigin) return incoming === config.publicOrigin;
+    return (
+      incoming === req.protocol + "://" + req.headers.host &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname)
+    );
+  } catch {
+    return false;
+  }
+}
 function writeBoundary(config) {
   return (req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
     const incoming = req.headers.origin;
-    if (incoming) {
-      let origin;
-      try {
-        origin = new URL(incoming).origin;
-      } catch {
-        /* rejected below */
-      }
-      const sameOrigin =
-        config.publicOrigin || `${req.protocol}://${req.headers.host}`;
-      const localHost = ["localhost", "127.0.0.1", "[::1]", "::1"].includes(
-        req.hostname,
-      );
-      if (
-        !origin ||
-        (!config.publicOrigin &&
-          !localHost &&
-          !config.allowedOrigins.includes(origin)) ||
-        incoming !== origin ||
-        ![sameOrigin, ...config.allowedOrigins].includes(origin)
-      )
-        throw new AtlasError(
-          "Cross-site writes are not allowed",
-          403,
-          "invalid_origin",
-        );
-    } else if (req.headers["sec-fetch-site"] === "cross-site") {
+    const invalidOrigin =
+      incoming === undefined
+        ? req.headers["sec-fetch-site"] === "cross-site"
+        : !isTrustedOrigin(incoming, req, config);
+    if (invalidOrigin)
       throw new AtlasError(
         "Cross-site writes are not allowed",
         403,
         "invalid_origin",
       );
-    }
     const hasBody =
       req.headers["transfer-encoding"] ||
       Number(req.headers["content-length"]) > 0;
@@ -151,28 +169,26 @@ function errors(telemetry) {
       Number.isInteger(err.status) && err.status >= 400 && err.status <= 599
         ? err.status
         : 500;
-    const code =
-      err.type === "entity.parse.failed"
-        ? "invalid_json"
-        : err.type === "entity.too.large"
-          ? "payload_too_large"
-          : err instanceof AtlasError
-            ? err.code
-            : "request_error";
-    const message =
+    const atlasError = err instanceof AtlasError;
+    const [code, message] =
       status >= 500
-        ? "Atlas could not complete this request. Try again or share the request ID with support."
-        : err.type === "entity.parse.failed"
-          ? "The request contains invalid JSON"
-          : err.type === "entity.too.large"
-            ? "The request is too large (maximum 8 MB)"
-            : err.message;
+        ? [
+            atlasError ? err.code : "request_error",
+            "Atlas could not complete this request. Try again or share the request ID with support.",
+          ]
+        : atlasError
+          ? [err.code, err.message]
+          : (BODY_PROBLEMS.get(err.type) ??
+            (status === 404
+              ? ["not_found", "Resource not found"]
+              : ["request_error", "Atlas rejected this request"]));
     if (status >= 500)
       telemetry.log({
         event: "http.error",
         request_id: req.id,
         code: "internal_error",
       });
+    res.setHeader("Cache-Control", "no-store");
     res
       .status(status)
       .type("application/problem+json")
@@ -183,7 +199,7 @@ function errors(telemetry) {
         detail: message,
         error: message,
         code,
-        details: err instanceof AtlasError ? err.details || [] : [],
+        details: status < 500 && atlasError ? err.details || [] : [],
         request_id: req.id,
       });
   };

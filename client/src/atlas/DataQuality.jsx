@@ -8,7 +8,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { request, query, download } from "../services/atlas";
-import { AssessmentDateField, Field, Loading, Notice } from "./Common";
+import { AssessmentDateField, Field, Notice, PageSkeleton } from "./Common";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
 
@@ -91,7 +91,7 @@ export default function DataQuality({
           </button>
         </>
       ) : !data ? (
-        <Loading label="Checking the evidence library…" />
+        <PageSkeleton label="Checking the evidence library…" variant="table" />
       ) : (
         <>
           <MetricCards

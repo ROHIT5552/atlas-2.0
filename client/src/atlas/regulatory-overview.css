@@ -385,19 +385,6 @@
 .atlas-reg-method p:first-of-type {
   margin-top: 20px;
 }
-.atlas-reg-loading {
-  min-height: 430px;
-  padding-block: 20px;
-}
-.atlas-reg-loading > div {
-  height: 64px;
-  background: #10213b;
-  margin-top: 18px;
-  max-width: 100%;
-}
-.atlas-reg-loading > div:last-child {
-  width: 65%;
-}
 @media (max-width: 1150px) {
   .atlas-app .atlas-reg-metrics button {
     padding: 10px 12px;

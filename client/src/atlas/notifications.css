@@ -1,0 +1,54 @@
+.atlas-notifications {
+  position: fixed;
+  z-index: 100;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 8px;
+  max-inline-size: min(24rem, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.atlas-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--atlas-control-line);
+  border-radius: var(--atlas-radius);
+  background: var(--atlas-panel);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 28%);
+  color: var(--atlas-ink);
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.atlas-toast > svg {
+  color: var(--atlas-accent);
+}
+
+.atlas-toast[data-tone="success"] > svg {
+  color: var(--atlas-success);
+}
+
+.atlas-toast > button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--atlas-ink);
+  background: transparent;
+  cursor: pointer;
+}
+
+.atlas-toast > button:hover {
+  background: var(--atlas-raised);
+}
+
+.atlas-toast > button:focus-visible {
+  outline: 2px solid var(--atlas-focus);
+  outline-offset: 2px;
+}

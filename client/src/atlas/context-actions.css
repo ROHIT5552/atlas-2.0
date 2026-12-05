@@ -12,6 +12,11 @@
   margin-inline-start: auto;
 }
 
+.atlas-context-actions .atlas-share-action > button {
+  min-width: inherit;
+  min-height: inherit;
+}
+
 .atlas-context-actions .atlas-context-link {
   flex: 1 0 100%;
   margin: 4px 0;

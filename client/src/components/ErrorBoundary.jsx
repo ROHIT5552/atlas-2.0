@@ -12,7 +12,8 @@ export default class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error("NewRa UI Error Caught:", error, errorInfo);
+    if (import.meta.env.DEV)
+      console.error("NewRa UI Error Caught:", error, errorInfo);
   }
 
   handleReset = () => {

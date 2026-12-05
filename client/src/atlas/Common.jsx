@@ -7,6 +7,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { label, fmt, todayInIndia } from "./format";
+import "./feedback.css";
 export function Notice({ children, error = false }) {
   return children ? (
     <div
@@ -117,6 +118,155 @@ export function Loading({ label = "Loading workspace…" }) {
     </div>
   );
 }
+
+export function PageSkeleton({
+  label = "Loading workspace…",
+  variant = "cards",
+}) {
+  return (
+    <div className="atlas-page-skeleton" data-variant={variant}>
+      <p className="atlas-page-skeleton-status" role="status">
+        {label}
+      </p>
+      <div className="atlas-page-skeleton-body" aria-hidden="true">
+        <div className="atlas-skeleton-heading atlas-skeleton-line" />
+        {variant !== "table" && (
+          <div className="atlas-skeleton-cards">
+            {[0, 1, 2].map((index) => (
+              <div className="atlas-skeleton-card" key={index}>
+                <span className="atlas-skeleton-line" />
+                <span className="atlas-skeleton-line" />
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="atlas-skeleton-content">
+          {[0, 1, 2, 3].map((index) => (
+            <span className="atlas-skeleton-line" key={index} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Tooltip({ content, children, className }) {
+  const id = React.useId();
+  const anchor = React.useRef(null);
+  const popup = React.useRef(null);
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const [tapped, setTapped] = React.useState(false);
+  const [dismissed, setDismissed] = React.useState(false);
+  const usable =
+    content != null && content !== "" && React.isValidElement(children);
+  const open = usable && !dismissed && (hovered || focused || tapped);
+
+  React.useLayoutEffect(() => {
+    if (!open) return;
+    function place() {
+      const tip = popup.current;
+      const rect = anchor.current?.getBoundingClientRect();
+      if (!rect || !tip) return;
+      const gap = 8;
+      const tipWidth = tip.offsetWidth;
+      const tipHeight = tip.offsetHeight;
+      const below =
+        rect.top < tipHeight + gap * 2 &&
+        window.innerHeight - rect.bottom > rect.top;
+      const left = Math.max(
+        gap,
+        Math.min(
+          rect.left + (rect.width - tipWidth) / 2,
+          window.innerWidth - tipWidth - gap,
+        ),
+      );
+      const y = below ? rect.bottom + gap : rect.top - tipHeight - gap;
+      const top = Math.max(
+        gap,
+        Math.min(y, window.innerHeight - tipHeight - gap),
+      );
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+      tip.style.visibility =
+        rect.bottom <= 0 || rect.top >= window.innerHeight ? "hidden" : "";
+      tip.dataset.side = below ? "below" : "above";
+    }
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [open, content]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    function dismiss(event) {
+      if (
+        event.key === "Escape" ||
+        (event.type === "pointerdown" &&
+          !anchor.current?.contains(event.target))
+      ) {
+        setTapped(false);
+        setDismissed(true);
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    document.addEventListener("pointerdown", dismiss);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("pointerdown", dismiss);
+    };
+  }, [open]);
+
+  if (!usable) return children;
+  const describedBy = [children.props["aria-describedby"], id]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <span
+      className={
+        className ? `atlas-tooltip-anchor ${className}` : "atlas-tooltip-anchor"
+      }
+      ref={anchor}
+      onFocus={() => {
+        setFocused(true);
+        setDismissed(false);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setFocused(false);
+          setTapped(false);
+        }
+      }}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "touch") return;
+        setHovered(true);
+        setDismissed(false);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      onPointerUp={(event) => {
+        if (event.pointerType !== "touch") return;
+        setTapped(true);
+        setDismissed(false);
+      }}
+    >
+      {React.cloneElement(children, { "aria-describedby": describedBy })}
+      <span
+        className="atlas-feedback-tooltip"
+        id={id}
+        role="tooltip"
+        ref={popup}
+        hidden={!open}
+      >
+        {content}
+      </span>
+    </span>
+  );
+}
+
 export function Components({ components = [], sources = [] }) {
   return (
     <div className="atlas-table-wrap">
