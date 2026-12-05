@@ -335,18 +335,15 @@ function App() {
         <button
           className="atlas-brand"
           onClick={() => navigate("overview")}
-          aria-label="NewRa Atlas home"
+          aria-label="NRG Atlas home"
         >
           <img
             className="atlas-mark"
-            src="/brand/newra-symbol-aqua.png"
+            src="/brand/atlas-logo.png"
             alt=""
-            width="32"
-            height="32"
+            width="490"
+            height="176"
           />
-          <span>
-            NewRa <strong>Atlas</strong>
-          </span>
         </button>
         <Search
           onSelect={selectSearch}
