@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "nationwide_complete": false,
+  "fields": [
+    {
+      "id": "banking_cycle",
+      "name": "Banking cycle",
+      "check": "Check the effective settlement period in the official order."
+    }
+  ],
+  "provisions": {
+    "maharashtra": [
+      {
+        "topic": "banking_cycle",
+        "finding": "Example note about banking. Replace with a source-backed finding.",
+        "evidence_level": "selected_clauses_read",
+        "source_references": [
+          {
+            "url": "https://example.invalid/atlas/example.pdf",
+            "page": 1,
+            "clause": "Example clause 1",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      }
+    ]
+  },
+  "updated_on": "2026-12-05"
+}

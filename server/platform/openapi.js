@@ -42,6 +42,30 @@ function openapi(version) {
     schema,
   });
   const context = { $ref: "#/components/schemas/Context" };
+  const contextProperties = {
+    ...Object.fromEntries(
+      [
+        "state_id",
+        "discom_id",
+        "consumer_category_id",
+        "voltage_level",
+        "connection_type",
+        "financial_year",
+        "atlas_version",
+        "procurement_type",
+        "generator_state_id",
+        "generator_voltage",
+      ].map((key) => [key, { type: "string" }]),
+    ),
+    assessment_date: { type: "string", format: "date" },
+    mode: {
+      type: "string",
+      enum: ["published", "example"],
+      default: "published",
+    },
+    historical_replay: { type: "boolean" },
+  };
+  const resolveSelection = { type: "object", properties: contextProperties };
   for (const name of [
     "bootstrap",
     "coverage",
@@ -56,6 +80,133 @@ function openapi(version) {
   ])
     add(`/${name}`, "get", `Read ${name}`);
   add("/session", "get", "Read current account");
+  const importDataset = param("dataset", "path", {
+    type: "string",
+    enum: require("../atlas/reference-import-formats")
+      .listReferenceImportFormats()
+      .map(({ id }) => id),
+  });
+  const importDraft = {
+    type: "object",
+    required: ["id", "dataset", "source_sha256", "uploaded_at", "status"],
+    properties: {
+      id: { type: "string", format: "uuid" },
+      dataset: importDataset.schema,
+      source_sha256: { type: "string", pattern: "^[a-f0-9]{64}$" },
+      uploaded_at: { type: "string", format: "date-time" },
+      uploaded_by: { type: "string" },
+      status: { type: "string", enum: ["draft", "approved", "published"] },
+      approved_by: { type: ["string", "null"] },
+      approved_at: { type: ["string", "null"], format: "date-time" },
+      published_by: { type: ["string", "null"] },
+      published_at: { type: ["string", "null"], format: "date-time" },
+      active: { type: "boolean" },
+      sample: { type: "boolean", description: "Returned on the draft preview" },
+    },
+  };
+  add("/reference-imports/formats", "get", "List reference JSON formats", {
+    schema: {
+      type: "object",
+      required: ["formats", "draft_storage_available"],
+      properties: {
+        draft_storage_available: { type: "boolean" },
+        formats: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["id", "label", "example_filename"],
+            properties: {
+              id: importDataset.schema,
+              label: { type: "string" },
+              example_filename: { type: "string" },
+            },
+          },
+        },
+      },
+    },
+  });
+  const exampleImportPath = "/reference-imports/formats/{dataset}/example";
+  add(exampleImportPath, "get", "Download a synthetic reference JSON example", {
+    parameters: [importDataset],
+  });
+  paths[exampleImportPath].get.responses["200"].headers = {
+    "Content-Disposition": { schema: { type: "string" } },
+  };
+  const importPath = "/reference-imports/{dataset}";
+  add(importPath, "get", "List recent import drafts for authorized staff", {
+    auth: true,
+    parameters: [importDataset],
+    schema: {
+      type: "object",
+      required: ["drafts"],
+      properties: { drafts: { type: "array", items: importDraft } },
+    },
+  });
+  add(
+    importPath,
+    "post",
+    "Validate and save a PostgreSQL reference import draft",
+    {
+      auth: true,
+      parameters: [importDataset],
+      body: {
+        type: "object",
+        required: ["document"],
+        additionalProperties: false,
+        properties: { document: object },
+      },
+      schema: {
+        type: "object",
+        required: ["draft", "created"],
+        properties: { draft: importDraft, created: { type: "boolean" } },
+      },
+      status: "201",
+    },
+  );
+  paths[importPath].post.responses["200"] = {
+    ...paths[importPath].post.responses["201"],
+    description: "An identical draft already exists for this dataset",
+  };
+  const importItemPath = importPath + "/{id}";
+  const importItemParams = [
+    importDataset,
+    param("id", "path", { type: "string", format: "uuid" }),
+  ];
+  add(
+    importItemPath,
+    "get",
+    "Preview a reference import and its workflow status",
+    {
+      auth: true,
+      parameters: importItemParams,
+      schema: {
+        type: "object",
+        required: ["draft", "document"],
+        properties: { draft: importDraft, document: object },
+      },
+    },
+  );
+  for (const [path, summary] of [
+    [
+      "/approve",
+      "Approve a reference import uploaded by another account (reviewer or publisher)",
+    ],
+    [
+      "/publish",
+      "Activate an approved reference version in PostgreSQL (publisher)",
+    ],
+  ]) {
+    add(importItemPath + path, "post", summary, {
+      auth: true,
+      parameters: importItemParams,
+      body: { type: "object", additionalProperties: false },
+      schema: {
+        type: "object",
+        required: ["draft"],
+        properties: { draft: importDraft },
+      },
+    });
+  }
   add(
     "/review-packet/msedcl",
     "get",
@@ -77,6 +228,67 @@ function openapi(version) {
           required: true,
         },
       ],
+    },
+  );
+  add(
+    "/regulatory-overview",
+    "post",
+    "Read the overview from JSON filters. Dashboard includes compact evidence and instrument previews, changes returns the change register, and full returns the complete export.",
+    {
+      body: {
+        type: "object",
+        additionalProperties: false,
+        required: ["state_id", "assessment_date"],
+        properties: {
+          state_id: { type: "string", maxLength: 100 },
+          discom_id: { type: "string", maxLength: 100 },
+          assessment_date: { type: "string", format: "date" },
+          representation: {
+            type: "string",
+            enum: require("../atlas/regulatory-overview")
+              .OVERVIEW_REPRESENTATIONS,
+            default: "full",
+          },
+        },
+      },
+      schema: {
+        type: "object",
+        required: [
+          "schema_version",
+          "assessment_date",
+          "scope",
+          "instrument_watchlist",
+        ],
+        properties: {
+          schema_version: { type: "string" },
+          assessment_date: { type: "string", format: "date" },
+          scope: object,
+          instrument_watchlist: {
+            type: "object",
+            required: ["recorded", "drafts"],
+            properties: {
+              recorded: { type: "array", items: object },
+              drafts: { type: "array", items: object },
+              counts: {
+                type: "object",
+                description:
+                  "Total records by status in compact representations.",
+                properties: {
+                  recorded: { type: "integer", minimum: 0 },
+                  drafts: { type: "integer", minimum: 0 },
+                },
+              },
+            },
+          },
+          activity_count: {
+            type: "integer",
+            minimum: 0,
+            description:
+              "Change-register count before limiting the preview to 20 events.",
+          },
+          activity: { type: "array", items: object },
+        },
+      },
     },
   );
   add(
@@ -250,6 +462,38 @@ function openapi(version) {
     },
   );
   add(
+    "/tariff-library",
+    "post",
+    "Read tariff catalogue data from JSON filters or return only the assessment category options.",
+    {
+      body: {
+        type: "object",
+        additionalProperties: false,
+        required: ["state_id", "discom_id"],
+        properties: {
+          state_id: { type: "string", maxLength: 250 },
+          discom_id: { type: "string", maxLength: 250 },
+          period_id: { type: "string", maxLength: 250 },
+          category_id: { type: "string", maxLength: 250 },
+          assessment_date: { type: "string", format: "date" },
+          mode: { type: "string", enum: ["reference", "published", "example"] },
+          representation: {
+            type: "string",
+            enum: ["assessment-categories", "full"],
+            default: "full",
+          },
+        },
+      },
+      schema: {
+        type: "object",
+        required: ["assessment_categories"],
+        properties: {
+          assessment_categories: { type: "array", items: object },
+        },
+      },
+    },
+  );
+  add(
     "/central-laws",
     "get",
     "Read central legal research with drafts and recorded commencement separated; no approved consolidation",
@@ -394,12 +638,20 @@ function openapi(version) {
   add(
     "/resolve",
     "post",
-    "Resolve exact applicability; examples require explicit mode",
+    "Resolve exact applicability from JSON filters. Partial selections return missing fields, and examples require explicit mode.",
     {
       body: {
         oneOf: [
-          context,
-          { type: "object", required: ["context"], properties: { context } },
+          { ...resolveSelection, not: { required: ["context"] } },
+          {
+            type: "object",
+            required: ["context"],
+            properties: {
+              context: resolveSelection,
+              atlas_version: { type: "string" },
+              historical_replay: { type: "boolean" },
+            },
+          },
         ],
       },
     },
@@ -561,6 +813,26 @@ function openapi(version) {
     "Search four collections; at most six results per collection",
     { parameters: [param("q")] },
   );
+  add(
+    "/search",
+    "post",
+    "Search four collections with JSON filters; at most six results per collection.",
+    {
+      body: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          q: { type: "string", maxLength: 200 },
+          include_examples: { type: "string", enum: ["true", "false"] },
+        },
+      },
+      schema: {
+        type: "object",
+        required: ["results"],
+        properties: { results: { type: "array", items: object } },
+      },
+    },
+  );
   for (const name of ["projects", "passports", "audit", "operations"])
     add(`/${name}`, "get", `Read ${name} (operations requires publisher)`, {
       auth: true,
@@ -639,6 +911,101 @@ function openapi(version) {
       },
     },
   );
+  const shortText = { type: "string", maxLength: 500 };
+  const dateFilter = { ...shortText, format: "date" };
+
+  function addBodyRead(path, query, overrides = {}) {
+    const { summary, security, parameters, responses } = paths[path].get;
+    const filters =
+      query ?? parameters.filter(({ in: type }) => type === "query");
+    const required = filters
+      .filter((filter) => filter.required)
+      .map((filter) => filter.name);
+    const properties = Object.fromEntries(
+      filters.map(({ name, schema, required }) => {
+        if (overrides[name]) return [name, overrides[name]];
+        const bounded =
+          schema.type === "string" ? { ...shortText, ...schema } : schema;
+        return [
+          name,
+          !required && bounded.enum
+            ? { ...bounded, enum: ["", ...bounded.enum] }
+            : bounded,
+        ];
+      }),
+    );
+    add(path, "post", `${summary} with JSON body filters`, {
+      auth: security.length > 0,
+      parameters: parameters.filter(({ in: type }) => type === "path"),
+      schema: responses["200"].content["application/json"].schema,
+      body: {
+        type: "object",
+        additionalProperties: false,
+        ...(required.length ? { required } : {}),
+        properties,
+      },
+    });
+  }
+
+  const pageBound = (minimum, maximum, defaultValue) => ({
+    default: defaultValue,
+    oneOf: [
+      { type: "integer", minimum, maximum },
+      {
+        ...shortText,
+        pattern: "^[0-9]+$",
+        description: `Integer text from ${minimum} to ${maximum}.`,
+      },
+    ],
+  });
+  const pagination = {
+    limit: pageBound(1, 100, 25),
+    offset: pageBound(0, 100000, 0),
+  };
+  const contextBody = Object.entries(contextProperties).map(([name, schema]) =>
+    param(
+      name,
+      "query",
+      name === "historical_replay"
+        ? { ...shortText, enum: ["true", "false"] }
+        : schema,
+    ),
+  );
+  for (const path of [
+    "/brain-map",
+    "/central-laws",
+    "/open-access",
+    "/tod",
+    "/passports",
+  ])
+    addBodyRead(path);
+  addBodyRead("/data-quality", [param("assessment_date", "query", dateFilter)]);
+  addBodyRead("/incentives", undefined, pagination);
+  addBodyRead("/catalogue/{kind}", undefined, pagination);
+  addBodyRead("/settlement-rules", undefined, {
+    assessment_date: dateFilter,
+    commissioned_on: dateFilter,
+    oa_granted_on: dateFilter,
+    banking_commenced_on: dateFilter,
+    capacity_pct: {
+      oneOf: [{ type: "number", minimum: 0.000001, maximum: 10000 }, shortText],
+    },
+  });
+  addBodyRead(
+    "/calendar",
+    contextBody.map((filter) => ({
+      ...filter,
+      required: ["discom_id", "consumer_category_id", "voltage_level"].includes(
+        filter.name,
+      ),
+    })),
+  );
+  addBodyRead("/feed/{product}", contextBody);
+  addBodyRead(
+    "/compare",
+    ["before", "after"].map((key) => ({ ...param(key), required: true })),
+  );
+
   return {
     openapi: "3.1.0",
     info: {
@@ -696,32 +1063,7 @@ function openapi(version) {
             "consumer_category_id",
             "voltage_level",
           ],
-          properties: Object.fromEntries(
-            [
-              "state_id",
-              "discom_id",
-              "consumer_category_id",
-              "voltage_level",
-              "assessment_date",
-              "financial_year",
-              "atlas_version",
-              "procurement_type",
-              "generator_state_id",
-              "generator_voltage",
-            ]
-              .map((k) => [k, { type: "string" }])
-              .concat([
-                [
-                  "mode",
-                  {
-                    type: "string",
-                    enum: ["published", "example"],
-                    default: "published",
-                  },
-                ],
-                ["historical_replay", { type: "boolean" }],
-              ]),
-          ),
+          properties: contextProperties,
         },
         Problem: {
           type: "object",

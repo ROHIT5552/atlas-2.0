@@ -90,3 +90,6 @@ CREATE TABLE IF NOT EXISTS atlas.knowledge_documents (
 
 CREATE INDEX IF NOT EXISTS session_expiry ON atlas.sessions (expires_at);
 CREATE INDEX IF NOT EXISTS passport_project ON atlas.passports (project_id);
+
+-- The reference_snapshots table is installed by migrate-tod-reference-to-postgres.js.
+-- The SQLite import uses the same installer inside its transaction.

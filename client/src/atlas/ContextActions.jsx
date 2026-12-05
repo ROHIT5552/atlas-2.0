@@ -1,15 +1,9 @@
 import { useState } from "react";
 import { Check, Link2 } from "lucide-react";
-import { pageHref } from "./routes";
+import { sharedPageHref } from "./location-state";
 import { useToast } from "./notificationContext";
 import { Tooltip } from "./Common";
 import "./context-actions.css";
-
-function contextHref(page, context) {
-  const params = new URLSearchParams(location.search);
-  if (page !== "review") params.delete("source_id");
-  return pageHref(page, context, params);
-}
 
 export default function ContextActions({ page, context, extra }) {
   const [copy, setCopy] = useState(null);
@@ -17,7 +11,7 @@ export default function ContextActions({ page, context, extra }) {
   const feedback =
     copy?.context === context && copy?.page === page ? copy : null;
   async function copyLink() {
-    const href = new URL(contextHref(page, context), location.href).href;
+    const href = new URL(sharedPageHref(page, context), location.href).href;
     try {
       await navigator.clipboard.writeText(href);
       setCopy({ page, context, copied: true });

@@ -1,14 +1,17 @@
-import { lazy, useEffect, useRef, useState } from "react";
+import { lazy, useEffect, useReducer, useRef, useState } from "react";
 import { Download } from "lucide-react";
-import { request, query, download } from "../services/atlas";
+import { requestRead, download } from "../services/atlas";
 import { Badge, Empty, Field, Notice, Loading } from "./Common";
 import { label } from "./format";
+import { readAtlasParams, replaceAtlasParams } from "./location-state.js";
 const TariffLibrary = lazy(() => import("./TariffLibrary"));
 const OpenAccess = lazy(() => import("./OpenAccess"));
 const TimeOfDay = lazy(() => import("./TimeOfDay"));
 const CentralLaws = lazy(() => import("./CentralLaws"));
 const Incentives = lazy(() => import("./Incentives"));
 const BrainMap = lazy(() => import("./BrainMap"));
+
+const TARIFF_KEYS = ["state_id", "discom_id", "period_id", "category_id"];
 
 const COLLECTIONS = {
   tariffs: "Tariffs",
@@ -39,55 +42,34 @@ export default function Library({
     bootstrap.discoms.find((discom) => discom.state_id === context.state_id)
       ?.id ||
     "";
-  const [selection, setSelection] = useState(() => {
-    const params = new URLSearchParams(location.search);
-    return Object.fromEntries(
-      ["state_id", "discom_id", "period_id", "category_id"].map((key) => [
-        key,
-        params.get(`tariff_${key}`) ||
-          (key === "discom_id" ? defaultDiscom : context[key]) ||
-          "",
-      ]),
-    );
-  });
-  const tariffLocationKey = [
-    "state_id",
-    "discom_id",
-    "period_id",
-    "category_id",
-  ]
-    .map(
-      (key) => new URLSearchParams(location.search).get(`tariff_${key}`) || "",
-    )
-    .join("|");
-  useEffect(() => {
-    if (section !== "tariffs") return;
-    const sync = () => {
-      const params = new URLSearchParams(location.search);
-      const matches =
-        params.get("tariff_state_id") === context.state_id &&
-        params.get("tariff_discom_id") === defaultDiscom;
-      setSelection({
-        state_id: context.state_id,
-        discom_id: defaultDiscom,
-        period_id: matches ? params.get("tariff_period_id") || "" : "",
-        category_id: matches ? params.get("tariff_category_id") || "" : "",
-      });
-    };
-    sync();
-    addEventListener("popstate", sync);
-    return () => removeEventListener("popstate", sync);
-  }, [context.state_id, defaultDiscom, tariffLocationKey, section]);
+  const [, refreshSelection] = useReducer((version) => version + 1, 0);
+  const selection = readTariffSelection(
+    readAtlasParams(),
+    context.state_id,
+    defaultDiscom,
+  );
   function selectTariff(update) {
     const next = typeof update === "function" ? update(selection) : update;
-    setSelection(next);
-    const url = new URL(location.href);
-    for (const key of ["state_id", "discom_id", "period_id", "category_id"]) {
-      if (next[key]) url.searchParams.set(`tariff_${key}`, next[key]);
-      else url.searchParams.delete(`tariff_${key}`);
+    if (
+      onContextChange &&
+      (next.state_id !== context.state_id ||
+        next.discom_id !== context.discom_id)
+    ) {
+      onContextChange(
+        { state_id: next.state_id, discom_id: next.discom_id },
+        Object.fromEntries(
+          TARIFF_KEYS.map((key) => [`tariff_${key}`, next[key] || null]),
+        ),
+      );
+      return;
     }
-    history.replaceState({}, "", url);
-    onContextChange?.({ state_id: next.state_id, discom_id: next.discom_id });
+    replaceAtlasParams((params) => {
+      for (const key of TARIFF_KEYS) {
+        if (next[key]) params.set(`tariff_${key}`, next[key]);
+        else params.delete(`tariff_${key}`);
+      }
+    });
+    refreshSelection();
   }
   return (
     <>
@@ -199,6 +181,18 @@ export default function Library({
   );
 }
 
+function readTariffSelection(params, state, discom) {
+  const savedScope =
+    params.get("tariff_state_id") === state &&
+    params.get("tariff_discom_id") === discom;
+  return {
+    state_id: state,
+    discom_id: discom,
+    period_id: savedScope ? params.get("tariff_period_id") || "" : "",
+    category_id: savedScope ? params.get("tariff_category_id") || "" : "",
+  };
+}
+
 function RecordCatalogue({ context }) {
   const inspector = useRef(null);
   const openedFrom = useRef(null);
@@ -216,15 +210,16 @@ function RecordCatalogue({ context }) {
     const abort = new AbortController();
     const timer = setTimeout(
       () => {
-        request(
-          `/catalogue/${kind}?${query({
+        requestRead(
+          `/catalogue/${kind}`,
+          {
             q: filter.trim(),
             limit,
             offset,
             ...(scope === "context"
               ? { state_id: context.state_id, discom_id: context.discom_id }
               : {}),
-          })}`,
+          },
           { signal: abort.signal },
         )
           .then((r) => {

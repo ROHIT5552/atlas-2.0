@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, FileText, MapPin } from "lucide-react";
 import { fmt } from "./format";
 import { indiaStateMap } from "./india-state-map";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 import "./atlas-map.css";
 
 const DIRECTORY_IDS = {
@@ -320,26 +320,11 @@ export default function AtlasMap({
                 aria-label={`Library shortcuts for ${selected.name}`}
               >
                 {shortcuts.map(({ page, label, Icon }) => (
-                  <a
-                    key={page}
-                    href={pageHref(page, context, location.search)}
-                    onClick={(event) => {
-                      if (
-                        event.button !== 0 ||
-                        event.ctrlKey ||
-                        event.metaKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      event.preventDefault();
-                      navigate(page);
-                    }}
-                  >
+                  <AtlasPageLink key={page} page={page} navigate={navigate}>
                     <Icon size={16} aria-hidden="true" />
                     <span>{label}</span>
                     <ArrowRight size={15} aria-hidden="true" />
-                  </a>
+                  </AtlasPageLink>
                 ))}
               </nav>
             </div>

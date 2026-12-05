@@ -6,20 +6,23 @@ import {
   ListFilter,
   RotateCw,
 } from "lucide-react";
-import { request, query, download } from "../services/atlas";
+import { requestRead, download } from "../services/atlas";
 import { Field, Notice, Loading, Empty, Badge, Json } from "./Common";
 import { fmt, label } from "./format";
+import { readAtlasParams, replaceAtlasParams } from "./location-state.js";
 import AskAtlas from "./AskAtlas";
 import TodSchedule from "./TodSchedule";
 import "./library-query.css";
 
 function useTariffs(filters) {
-  const fingerprint = query(filters);
+  const fingerprint = JSON.stringify(filters);
   const [result, setResult] = useState(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const abort = new AbortController();
-    request(`/tariff-library?${fingerprint}`, { signal: abort.signal })
+    requestRead("/tariff-library", JSON.parse(fingerprint), {
+      signal: abort.signal,
+    })
       .then((data) => {
         if (!abort.signal.aborted) setResult({ fingerprint, data });
       })
@@ -38,6 +41,15 @@ function useTariffs(filters) {
   };
 }
 
+function readShowExamples() {
+  const params = readAtlasParams();
+  return (
+    params.get("tariff_show_examples") === "true" ||
+    params.get("tariff_period_id")?.startsWith("example:") ||
+    false
+  );
+}
+
 // Assessment category options come from tariffs, never the generic entity master.
 export function TariffCategorySelect({ context, onChange }) {
   const { data, error, loading, retry } = useTariffs({
@@ -45,6 +57,7 @@ export function TariffCategorySelect({ context, onChange }) {
     discom_id: context.discom_id,
     assessment_date: context.assessment_date,
     mode: context.mode,
+    representation: "assessment-categories",
   });
   const categories = data?.assessment_categories || [];
   const selected = categories.find(
@@ -111,26 +124,7 @@ export default function TariffLibrary({
   setSelection,
   user,
 }) {
-  const [showExamples, setShowExamples] = useState(() => {
-    const p = new URLSearchParams(location.search);
-    return (
-      p.get("tariff_show_examples") === "true" ||
-      p.get("tariff_period_id")?.startsWith("example:") ||
-      false
-    );
-  });
-  useEffect(() => {
-    const sync = () => {
-      const p = new URLSearchParams(location.search);
-      setShowExamples(
-        p.get("tariff_show_examples") === "true" ||
-          p.get("tariff_period_id")?.startsWith("example:") ||
-          false,
-      );
-    };
-    addEventListener("popstate", sync);
-    return () => removeEventListener("popstate", sync);
-  }, []);
+  const showExamples = readShowExamples();
   const { data, error, loading, retry } = useTariffs({
     ...selection,
     mode: showExamples ? "" : "reference",
@@ -138,17 +132,18 @@ export default function TariffLibrary({
   const detail = data?.detail;
   const period = data?.periods.find((p) => p.id === data.selected_period_id);
   useEffect(() => {
-    const url = new URL(location.href);
+    if (!data) return;
     const current = {
       ...selection,
       period_id: data?.selected_period_id || selection.period_id,
       category_id: data?.selected_category_id || selection.category_id,
     };
-    for (const key of ["state_id", "discom_id", "period_id", "category_id"]) {
-      if (current[key]) url.searchParams.set(`tariff_${key}`, current[key]);
-      else url.searchParams.delete(`tariff_${key}`);
-    }
-    history.replaceState({}, "", url);
+    replaceAtlasParams((params) => {
+      for (const key of ["state_id", "discom_id", "period_id", "category_id"]) {
+        if (current[key]) params.set(`tariff_${key}`, current[key]);
+        else params.delete(`tariff_${key}`);
+      }
+    });
   }, [selection, data]);
   const refs = [
     ...(detail?.sources || []),
@@ -268,13 +263,12 @@ export default function TariffLibrary({
             checked={showExamples}
             onChange={(e) => {
               const enabled = e.target.checked;
-              const url = new URL(location.href);
-              if (enabled) url.searchParams.set("tariff_show_examples", "true");
-              else url.searchParams.delete("tariff_show_examples");
-              for (const key of ["tariff_period_id", "tariff_category_id"])
-                url.searchParams.delete(key);
-              history.replaceState({}, "", url);
-              setShowExamples(enabled);
+              replaceAtlasParams((params) => {
+                if (enabled) params.set("tariff_show_examples", "true");
+                else params.delete("tariff_show_examples");
+                params.delete("tariff_period_id");
+                params.delete("tariff_category_id");
+              });
               setSelection({
                 state_id: selection.state_id,
                 discom_id: selection.discom_id,

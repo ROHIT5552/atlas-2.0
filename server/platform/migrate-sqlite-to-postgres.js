@@ -1,6 +1,16 @@
 const { readFileSync, statSync } = require("node:fs");
 const { join, resolve } = require("node:path");
 const { DatabaseSync } = require("node:sqlite");
+const {
+  ATLAS_PG_MIGRATION_LOCK,
+  installTodReference,
+} = require("./migrate-tod-reference-to-postgres");
+const {
+  installReferenceImportStorage,
+} = require("./migrate-reference-imports-to-postgres");
+const {
+  installReferencePublishing,
+} = require("./migrate-reference-publishing-to-postgres");
 
 const TABLES = [
   { name: "migrations", columns: ["version", "applied_at"] },
@@ -47,7 +57,6 @@ const TABLES = [
     optional: true,
   },
 ];
-const MIGRATION_LOCK = 0x41544c4153504731n;
 const MAX_ROW_ID = (1n << 63n) - 1n;
 const BATCH_ROWS = 200;
 const BATCH_BYTES = 4 * 1024 * 1024;
@@ -204,7 +213,7 @@ async function migrateSqliteToPostgres({ sourcePath, client }) {
     await client.query("SET LOCAL lock_timeout = '15s'");
     await client.query("SET LOCAL search_path TO pg_catalog");
     await client.query("SELECT pg_advisory_xact_lock($1::bigint)", [
-      MIGRATION_LOCK.toString(),
+      ATLAS_PG_MIGRATION_LOCK.toString(),
     ]);
     await client.query(
       readFileSync(join(__dirname, "postgres-schema.sql"), "utf8"),
@@ -240,6 +249,15 @@ async function migrateSqliteToPostgres({ sourcePath, client }) {
         );
       copied += expected;
     }
+
+    stage = "installing the ToD reference snapshot";
+    await installTodReference(client);
+
+    stage = "installing reference import storage";
+    await installReferenceImportStorage(client);
+
+    stage = "installing reference publishing";
+    await installReferencePublishing(client);
 
     stage = "committing the PostgreSQL transaction";
     await client.query("COMMIT");

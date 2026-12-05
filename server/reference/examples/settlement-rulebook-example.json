@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "nationwide_complete": false,
+  "fields": [
+    {
+      "id": "banking_cycle",
+      "name": "Banking cycle"
+    }
+  ],
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "authority": "Example Electricity Commission",
+      "jurisdiction": "maharashtra",
+      "document_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "checked_on": "2026-12-05",
+      "legal_status": "reference",
+      "retrieval_status": "retrieved",
+      "pages": 1
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "maharashtra",
+      "authority": "Example Electricity Commission",
+      "framework": "Example framework",
+      "framework_checked_on": "2026-12-05",
+      "official_registers": [
+        {
+          "title": "Example source only",
+          "url": "https://example.invalid/atlas/example.pdf",
+          "document_status": "official_register"
+        }
+      ],
+      "observations": [
+        {
+          "topic": "banking_cycle",
+          "finding": "Example note about banking. Replace with a source-backed finding.",
+          "evidence_level": "selected_clauses_read",
+          "source_references": [
+            {
+              "url": "https://example.invalid/atlas/example.pdf",
+              "page": 1,
+              "clause": "Example clause 1",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "remaining_research": "Replace the example values and source fingerprints."
+    }
+  ],
+  "rules": [
+    {
+      "id": "example-rule",
+      "state_id": "maharashtra",
+      "field": "banking_cycle",
+      "value": {
+        "type": "monthly",
+        "carry_forward": false
+      },
+      "display": "Example monthly banking cycle",
+      "source_references": [
+        {
+          "source_id": "example-source",
+          "url": "https://example.invalid/atlas/example.pdf",
+          "title": "Example source only",
+          "page": 1,
+          "clause": "Example clause 1",
+          "document_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "checked_on": "2026-12-05"
+        }
+      ],
+      "when": {
+        "power_type": ["green"],
+        "route": ["intra_state"]
+      },
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "checked_on": "2026-12-05",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    }
+  ],
+  "central_references": [
+    {
+      "source_id": "example-source",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "page": 1,
+      "clause": "Example clause 1",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

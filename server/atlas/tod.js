@@ -1,5 +1,4 @@
-const snapshot = require("../reference/tod-review-2026-10-10.json");
-const census = require("../reference/regulatory-review-2026-10-10.json");
+const { getTodReference } = require("./tod-reference");
 const { AtlasError, date, number } = require("./validation");
 const { selectSlots, assessTod, energyUnit } = require("./tod-pricing");
 
@@ -10,30 +9,39 @@ function scalar(v, name) {
     throw new AtlasError(`${name} must be a short text value`);
   return v.trim();
 }
-const allProfiles = snapshot.groups.flatMap((g) =>
-  g.licensees.flatMap((licensee) =>
-    g.categories.map((category, i) => ({
-      ...g,
-      categories: undefined,
-      licensees: undefined,
-      source_ids: undefined,
-      profile_id: `${g.id}:${licensee.id}:${i + 1}`,
-      discom_id: licensee.id,
-      discom_name: licensee.name,
-      tariff_category_code: category.code,
-      tariff_category_name: category.name,
-      source_references: g.source_ids.map((id) =>
-        snapshot.sources.find((s) => s.id === id),
+const profilesBySnapshot = new WeakMap();
+function profilesFor(snapshot) {
+  if (!profilesBySnapshot.has(snapshot)) {
+    profilesBySnapshot.set(
+      snapshot,
+      snapshot.groups.flatMap((g) =>
+        g.licensees.flatMap((licensee) =>
+          g.categories.map((category, i) => ({
+            ...g,
+            categories: undefined,
+            licensees: undefined,
+            source_ids: undefined,
+            profile_id: `${g.id}:${licensee.id}:${i + 1}`,
+            discom_id: licensee.id,
+            discom_name: licensee.name,
+            tariff_category_code: category.code,
+            tariff_category_name: category.name,
+            source_references: g.source_ids.map((id) =>
+              snapshot.sources.find((s) => s.id === id),
+            ),
+          })),
+        ),
       ),
-    })),
-  ),
-);
+    );
+  }
+  return profilesBySnapshot.get(snapshot);
+}
 const active = (p, day) => p.effective_from <= day && p.effective_until >= day;
 
 // Exact source categories only. This catalogue is never a fallback for resolution.
 function categoryTod(stateId, discomId, code, from, until) {
   return clone(
-    allProfiles.filter(
+    profilesFor(getTodReference().snapshot).filter(
       (p) =>
         p.state_id === stateId &&
         p.discom_id === discomId &&
@@ -44,6 +52,8 @@ function categoryTod(stateId, discomId, code, from, until) {
   );
 }
 function timeOfDayReview(input = {}) {
+  const { snapshot, jurisdictionNames } = getTodReference();
+  const allProfiles = profilesFor(snapshot);
   const state = scalar(input.state_id, "State"),
     licensee = scalar(input.discom_id, "DISCOM"),
     code = scalar(input.tariff_category_code, "Tariff category"),
@@ -86,7 +96,7 @@ function timeOfDayReview(input = {}) {
     .map((p) => ({ ...p, slots: selectSlots(p.slots, day) }));
   const jurisdictions = snapshot.jurisdictions.map((j) => ({
     ...j,
-    name: census.jurisdictions.find((c) => c.id === j.id)?.name || j.name,
+    name: jurisdictionNames.find((c) => c.id === j.id)?.name || j.name,
     profile_count: allProfiles.filter((p) => p.state_id === j.id).length,
     active_profile_count: allProfiles.filter(
       (p) => p.state_id === j.id && active(p, day),
@@ -152,7 +162,9 @@ function illustrateTod(input = {}) {
     licensee = scalar(input.discom_id, "DISCOM"),
     code = scalar(input.tariff_category_code, "Tariff category");
   const day = date(scalar(input.assessment_date, "Assessment date"));
-  const p = allProfiles.find((p) => p.profile_id === id);
+  const p = profilesFor(getTodReference().snapshot).find(
+    (p) => p.profile_id === id,
+  );
   if (!p) throw new AtlasError("Choose a recorded ToD profile", 404);
   if (
     p.state_id !== state ||

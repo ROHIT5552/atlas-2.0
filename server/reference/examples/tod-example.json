@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "central_reference": {
+    "title": "Example source only",
+    "url": "https://example.invalid/atlas/example.pdf",
+    "note": "Placeholder central reference."
+  },
+  "page_convention": "Use the PDF page number.",
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "page": 1,
+      "clause": "Example clause 1",
+      "document_hash": null,
+      "evidence_level": "operative_clauses_read",
+      "checked_on": "2026-12-05",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "maharashtra",
+      "authority": "Example Electricity Commission",
+      "name": "Maharashtra",
+      "status": "partial_extraction",
+      "note": "One synthetic tariff category.",
+      "references": [
+        {
+          "title": "Example source only",
+          "url": "https://example.invalid/atlas/example.pdf"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "example-tod-profile",
+      "state_id": "maharashtra",
+      "licensees": [
+        {
+          "id": "example-discom",
+          "name": "Example Distribution Company"
+        }
+      ],
+      "categories": [
+        {
+          "code": "EX-01",
+          "name": "Example business tariff"
+        }
+      ],
+      "slots": [
+        {
+          "slot_name": "Off-peak",
+          "start_time": "00:00",
+          "end_time": "06:00",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "unit": "INR/kWh",
+          "rate_delta": -0.5
+        },
+        {
+          "slot_name": "Normal",
+          "start_time": "06:00",
+          "end_time": "18:00",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "unit": "INR/kWh",
+          "rate_delta": 0
+        },
+        {
+          "slot_name": "Peak",
+          "start_time": "18:00",
+          "end_time": "24:00",
+          "adjustment_type": "fixed",
+          "basis": "energy_charge",
+          "unit": "INR/kWh",
+          "rate_delta": 1
+        }
+      ],
+      "source_ids": ["example-source"],
+      "conditions": ["Example values for import testing only."],
+      "energy_units": ["INR/kWh"],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_scope": "Example 11 kV connection",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    }
+  ],
+  "unextracted_categories": [
+    {
+      "state_id": "maharashtra",
+      "discom_id": "example-discom",
+      "code": "EX-02",
+      "name": "Example category awaiting extraction",
+      "status": "not_extracted",
+      "note": "No schedule recorded in the example."
+    }
+  ],
+  "updated_on": "2026-12-05"
+}

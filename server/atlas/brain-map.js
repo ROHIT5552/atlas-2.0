@@ -74,9 +74,7 @@ function topic(
   };
 }
 
-// A read-only navigation map. Connections describe research tasks, not legal
-// applicability. No graph edge, source count or research extract approves a bill.
-function brainMap(store, input = {}) {
+function brainMapScope(store, input = {}) {
   for (const key of ["state_id", "discom_id", "assessment_date"])
     if (
       input[key] !== undefined &&
@@ -99,6 +97,12 @@ function brainMap(store, input = {}) {
       422,
       "context_conflict",
     );
+  return { day, entities, state, discom };
+}
+
+// Connections describe research tasks. No edge, count or extract approves a bill.
+function brainMap(store, input = {}) {
+  const { day, entities, state, discom } = brainMapScope(store, input);
   const quality = dataQuality(store, { assessment_date: day });
   const scope = discom
     ? "Selected utility and date"
@@ -497,4 +501,4 @@ function brainMap(store, input = {}) {
     ],
   };
 }
-module.exports = { brainMap };
+module.exports = { brainMap, brainMapScope };

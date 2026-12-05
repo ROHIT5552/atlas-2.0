@@ -1,7 +1,6 @@
 // Discovery references are isolated from approved packages and bill calculation.
-const snapshot = require("../reference/incentives-review-2026-10-12.json");
-const census = require("../reference/regulatory-review-2026-10-10.json");
-const tod = require("../reference/tod-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
+const { getTodReference } = require("./tod-reference");
 const { selectSlots } = require("./tod-pricing");
 const { AtlasError, date } = require("./validation");
 const { directory } = require("./directory");
@@ -57,6 +56,7 @@ function relation(record, day) {
 // Reuse signed source schedules, with their original source-check dates. Do not
 // reinterpret absolute rates as discounts when no normal rate is established.
 function todRecords(day) {
+  const { snapshot: tod } = getTodReference();
   return tod.groups.flatMap((group) => {
     const slotDay =
       day < group.effective_from
@@ -121,6 +121,8 @@ function todRecords(day) {
 }
 
 function incentivesReview(store, query = {}) {
+  const snapshot = getReference("incentives");
+  const census = getReference("regulatory");
   const fields = [
     "q",
     "state_id",

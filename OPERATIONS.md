@@ -1,6 +1,6 @@
 # Atlas 2.1 operations
 
-Atlas is a single Node 24 process with a durable SQLite database and a built React frontend. These services improve local operation and provide deployment foundations. The app has not been publicly deployed, and this release does not certify regulatory data or enterprise compliance.
+Atlas serves a built React frontend and the versioned APIs from a single Node 24 process. It supports SQLite for standalone operation and PostgreSQL for migrated installations.
 
 ## Configuration
 
@@ -9,6 +9,8 @@ Copy `.env.example` to a private `.env` and run `npm start` from the repository 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `HOST`, `PORT` | `127.0.0.1`, `8000` | Bind interface and port |
+| `ATLAS_STORAGE` | `sqlite` | Set to `postgresql` to serve API reads and writes from a migrated database |
+| `ATLAS_POSTGRES_URL` | Unset | Private PostgreSQL connection URL for the migration or runtime account |
 | `ATLAS_DB_PATH` | `server/data/atlas.sqlite` | Private persistent SQLite file |
 | `ATLAS_ADMIN_PASSWORD` | Random, first startup only | Bootstrap local admin; does not reset existing accounts |
 | `NODE_ENV` | Development | `production` enables deployment requirements |
@@ -23,29 +25,67 @@ Copy `.env.example` to a private `.env` and run `npm start` from the repository 
 | `ATLAS_REQUEST_TIMEOUT_MS` | `30000` | Maximum time to receive an HTTP request |
 | `ATLAS_SHUTDOWN_TIMEOUT_MS` | `10000` | Drain deadline before remaining connections close |
 
-Development writes from `http://localhost:3000` and `http://127.0.0.1:3000` are allowed for the Vite proxy. Production adds no implicit development origins. Browser origins are compared with scheme, host and port. CLI/SDK clients without an Origin header still require the same authentication and role checks on protected routes.
+For local split development, start the backend on `127.0.0.1:8001` with `npm.cmd start` and run `npm.cmd run client` in a second terminal. Vite serves the frontend on `127.0.0.1:3000` and proxies `/api` to port 8001. It fails if the requested address is occupied. If another service owns the IPv4 loopback on port 3000, `npm.cmd --prefix client run dev -- --host ::1` can serve Atlas at `http://[::1]:3000` when IPv6 loopback is available. When the backend also binds IPv6, set `ATLAS_API_TARGET=http://[::1]:8001` in the Vite terminal.
+
+Development permits the Vite origins `http://localhost:3000`, `http://127.0.0.1:3000` and `http://[::1]:3000`. Production adds no implicit development origins. Browser origins are compared with scheme, host and port. CLI/SDK clients without an Origin header still require the same authentication and role checks on protected routes.
 
 ## Health and diagnosis
 
-`GET /api/v2/atlas/health/live` indicates that the process responds. `GET /api/v2/atlas/health/ready` checks database connectivity, frontend build availability and draining state, returning 503 when unavailable. Health does not imply that regulatory packages have been approved.
+`GET /api/v2/atlas/health/live` indicates that the process responds. `GET /api/v2/atlas/health/ready` checks database connectivity, frontend build availability and draining state, returning 503 when unavailable. The `X-Atlas-Database` response header identifies the configured storage engine.
 
 `GET /api/v2/atlas/operations` requires a publisher account. It exposes process uptime, request count, active requests, cumulative request duration, server failures and schema version. Counts reset on restart and cover one process. Data review offers the same manual health snapshot. No external metrics exporter, recurring monitor or alert destination is connected.
 
 Every response carries `X-Request-ID`. Errors retain the existing `error`, `code`, `details` fields and add problem details and `request_id`. Access logs contain method, route template, status, duration and request ID. They omit queries, record IDs, credentials and bodies. Keep logs private and configure retention/rotation in the service manager. `ATLAS_LOG_REQUESTS=false` disables these logs while keeping counters.
 
-API callers should handle 401/403 (account/role), 409 (reload a changed revision), 422 (correct inputs), 429 (respect `Retry-After`) and 503 (readiness). The browser repeats a transient GET once; saves are never automatically repeated. Preserve the request ID when diagnosing a failure. `/api/v2/atlas/openapi.json` documents routes and common shapes. Detailed domain validation lives in the resolver/calculations and is exercised by the regression suite.
+API callers should handle 401/403 (account, role or origin), 409 (reload a changed revision), 422 (correct inputs), 429 (respect `Retry-After`) and 503 (readiness). The browser can retry a transient GET or designated read-only JSON POST once. Saves require an explicit retry. Preserve the request ID when diagnosing a failure. `/api/v2/atlas/openapi.json` documents routes and common shapes. Detailed domain validation lives in the resolver and calculations and is exercised by the regression suite.
+
+The frontend stores working filters in tab and history state. It sends filtered API reads to the endpoint path with an `application/json` POST body, including pagination and comparison selectors. Existing GET routes retain their query parameters for SDKs and integrations.
 
 ## Storage and backup
 
 Keep `server/data` on private, persistent local storage. SQLite uses foreign keys, WAL and a busy timeout; schema migrations are recorded. Reference reads cache immutable parsed records and invalidate on same-connection or other-connection database changes. Editing records keeps optimistic revision checks; publication and passport immutability remain unchanged.
 
-Run `npm run backup -- C:\backups\atlas-2026-10-10.sqlite` with a new target filename. The online SQLite backup includes committed database data; separately back up evidence files and protect the credential file. Backups contain private projects and session/user records. Test restoration in a separate private environment; do not overwrite a running database. The existing regression suite checks backup restoration and frozen passports.
+For SQLite, run `npm run backup -- C:\backups\atlas-2026-10-10.sqlite` with a new target filename. For PostgreSQL, use `pg_dump --format=custom` with a protected libpq credential. Back up evidence files separately. Backups contain private projects and account records. Test restoration in a separate private environment.
 
 ### Prepare a PostgreSQL cutover
 
 Create a new private PostgreSQL database and configure `ATLAS_POSTGRES_URL` in the migration environment. Use a dedicated database account with access to create the `atlas` schema. Capture a consistent SQLite backup, then run `npm run migrate:postgres -- <path-to-sqlite-backup>`. The import uses one transaction, refuses a destination that already contains Atlas rows, and verifies row contents and counts before committing.
 
-The migration includes accounts, assessments, review history, and evidence metadata. Users will need to sign in again after a cutover because existing sessions are deliberately excluded. Preserve evidence files separately. Run `npm run verify:postgres -- <path-to-sqlite-backup>` to compare the bootstrap, coverage, and Overview responses from the migrated data. The running Atlas API still uses its SQLite repository.
+The migration includes accounts, assessments, review history, and evidence metadata. Users sign in again after cutover because the import excludes existing sessions. Preserve evidence files separately. Run `npm run verify:postgres -- <path-to-sqlite-backup>` to compare bootstrap, coverage, and Overview responses with the migrated data.
+
+Stop the SQLite writer and confirm the migrated data matches its final committed snapshot. Configure the service with `ATLAS_STORAGE=postgresql`, `ATLAS_BOOTSTRAP_RESEARCH=false`, and an `ATLAS_POSTGRES_URL` using a runtime role with table access and no schema ownership. Start Atlas and check that readiness returns HTTP 200 and `X-Atlas-Database: postgresql`. Run sign-in, a protected read and sign-out to verify the live session write path.
+
+Keep the final SQLite snapshot for rollback. Restore the previous runtime settings if cutover fails before new PostgreSQL writes. If PostgreSQL has accepted new business writes, reconcile those writes before returning to SQLite.
+
+### Import ToD reference data into an existing PostgreSQL installation
+
+Run `npm.cmd run migrate:tod-postgres` with `ATLAS_POSTGRES_URL` set for the migration account. The command imports the versioned ToD snapshot and checks its stored bytes and checksum in one transaction. Running it again with the same snapshot leaves the existing version in place. New PostgreSQL cutovers import the snapshot as part of `migrate:postgres`.
+
+The publishing migration below uses the original ToD snapshot to initialize the active datasets. Standalone SQLite and offline tools continue to use the original reference files.
+
+### Store reference JSON import drafts
+
+For an existing PostgreSQL installation, run `npm.cmd run migrate:reference-imports-postgres` with the migration account. A new SQLite-to-PostgreSQL cutover creates the draft table during migration. Grant the runtime role `SELECT, INSERT` on `atlas.reference_import_drafts`. For example, run `GRANT SELECT, INSERT ON TABLE atlas.reference_import_drafts TO atlas_runtime`. Restart Atlas.
+
+In **Evidence review → Import JSON**, select a reference dataset, download its example, and upload a JSON file in that format. Editors, reviewers, and publishers can save a validated file as a draft. Identical imports of the same dataset return the existing draft. Atlas records the uploader, timestamp and SHA-256 for each new draft.
+
+### Enable approval and live reference publishing
+
+Run `npm.cmd run migrate:reference-publishing-postgres` with the migration account. The migration initializes the eight active reference datasets and preserves existing import drafts and publications. On a fresh PostgreSQL cutover, the main migration handles this setup.
+
+Grant the Atlas runtime role access to the publishing tables. Substitute your runtime role if its name differs.
+
+```sql
+GRANT SELECT ON TABLE atlas.reference_dataset_heads TO atlas_runtime;
+GRANT UPDATE (active_draft_id) ON TABLE atlas.reference_dataset_heads TO atlas_runtime;
+GRANT SELECT, INSERT ON TABLE atlas.reference_import_reviews, atlas.reference_import_publications TO atlas_runtime;
+```
+
+Restart Atlas once after installing the updated code. The readiness endpoint verifies the active PostgreSQL data. Subsequent publications take effect on the next API request, across Atlas processes.
+
+In **Evidence review → Import JSON**, open a draft to inspect its data. A reviewer or publisher from a different account can approve the upload. A publisher can then activate the approved version for the whole dataset. Atlas validates the replacement against the connected datasets and retains each draft, approval, and publication in PostgreSQL. The publication updates the research library. Commercial rule approval continues through the existing rule-set workflow.
+
+Set `ATLAS_TEST_POSTGRES_URL` to an isolated clone named `atlas_api_verify_<digits>` and run `node --test server/tests/postgres-cutover.test.js` to exercise catalogue and evidence reads, accounts, publication, assessments, and audit APIs. The test creates synthetic records in that database.
 
 ## Release checks
 

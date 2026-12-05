@@ -8,7 +8,7 @@ import {
   RotateCw,
   Waypoints,
 } from "lucide-react";
-import { request, download, query } from "../services/atlas";
+import { requestRead, download } from "../services/atlas";
 import { AssessmentDateField, Field, Notice, Badge, Loading } from "./Common";
 import { fmt, label } from "./format";
 import MetricCards from "./MetricCards";
@@ -33,7 +33,7 @@ export default function OpenAccess({
   const selected = context.state_id || "maharashtra";
   const day = context.assessment_date;
   const utilityId = context.discom_id || "";
-  const fingerprint = query({
+  const fingerprint = JSON.stringify({
     state_id: selected,
     discom_id: utilityId,
     assessment_date: day,
@@ -59,7 +59,9 @@ export default function OpenAccess({
   useEffect(() => {
     if (!day) return;
     const controller = new AbortController();
-    request(`/open-access?${fingerprint}`, { signal: controller.signal })
+    requestRead("/open-access", JSON.parse(fingerprint), {
+      signal: controller.signal,
+    })
       .then((data) => {
         if (!controller.signal.aborted)
           setReply({

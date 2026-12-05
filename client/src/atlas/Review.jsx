@@ -1,4 +1,11 @@
-import { FilePlus2, Files, LogIn, PackagePlus, Send } from "lucide-react";
+import {
+  FilePlus2,
+  Files,
+  FileUp,
+  LogIn,
+  PackagePlus,
+  Send,
+} from "lucide-react";
 import { fmt, label } from "./format";
 import React, { useEffect, useRef, useState } from "react";
 import { request } from "../services/atlas";
@@ -6,6 +13,8 @@ import { Field, Notice, Badge, Empty, Components, Json } from "./Common";
 import ServiceHealth from "./ServiceHealth";
 import KnowledgeSetup from "./KnowledgeSetup";
 import ReviewPacket from "./ReviewPacket";
+import ReferenceImport from "./ReferenceImport";
+import { readAtlasParams } from "./location-state.js";
 import "./tool-workbench.css";
 
 const SOURCE_PAGE_SIZE = 8;
@@ -25,8 +34,7 @@ export default function Review({
   const [sourceQuery, setSourceQuery] = useState("");
   const [sourcePage, setSourcePage] = useState(0);
   const [registrationOpen, setRegistrationOpen] = useState(false);
-  const searchSourceId =
-    new URLSearchParams(location.search).get("source_id") || "";
+  const searchSourceId = readAtlasParams().get("source_id") || "";
   const [sourceFocusOverride, setSourceFocusOverride] = useState(null);
   const focusedSource =
     sourceFocusOverride?.urlId === searchSourceId
@@ -136,6 +144,7 @@ export default function Review({
     ["sources", "Source register"],
     ["packages", "Packages"],
     ["packet", "MSEDCL handoff"],
+    ["imports", "Import JSON"],
     ...(canWrite ? [["corrections", "Record corrections"]] : []),
     ["workspace", "Service & accounts"],
     ...(user ? [["audit", "Audit history"]] : []),
@@ -233,6 +242,7 @@ export default function Review({
               aria-controls={"atlas-review-" + id}
               onClick={() => selectPanel(id)}
             >
+              {id === "imports" && <FileUp size={15} aria-hidden="true" />}
               {name}
             </button>
           ))}
@@ -872,6 +882,11 @@ export default function Review({
             onLoad={loadCandidate}
           />
         </div>
+        <section id="atlas-review-imports" hidden={selectedPanel !== "imports"}>
+          {selectedPanel === "imports" && (
+            <ReferenceImport user={user} reload={reload} />
+          )}
+        </section>
         {canWrite && (
           <div
             id="atlas-review-corrections"

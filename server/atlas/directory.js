@@ -1,10 +1,12 @@
-const census = require("../reference/regulatory-review-2026-10-10.json");
-const benefits = require("../reference/incentives-review-2026-10-12.json");
-const tod = require("../reference/tod-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
+const { getTodReference } = require("./tod-reference");
 
 // Entity discovery is shared across subjects. It never establishes tariff
 // applicability, licence validity, completeness or permission to calculate.
 function directory(library) {
+  const census = getReference("regulatory");
+  const benefits = getReference("incentives");
+  const { snapshot: tod } = getTodReference();
   const states = census.jurisdictions.map((j) => ({
     ...library.states.find((s) => s.id === j.id),
     id: j.id,

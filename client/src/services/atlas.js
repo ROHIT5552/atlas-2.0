@@ -5,6 +5,23 @@ const RETRY_DELAY_MS = 300;
 const MAX_REQUESTS = 20;
 const SERVER_REQUEST_ID =
   /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i;
+const BODY_READS = new Set([
+  "/brain-map",
+  "/calendar",
+  "/central-laws",
+  "/compare",
+  "/data-quality",
+  "/incentives",
+  "/open-access",
+  "/passports",
+  "/regulatory-overview",
+  "/resolve",
+  "/search",
+  "/settlement-rules",
+  "/tariff-library",
+  "/tod",
+]);
+const BODY_READ_COLLECTION = /^\/(?:catalogue|feed)\/[a-z][\da-z-]*$/i;
 const PUBLIC_READS = new Map([
   ["/bootstrap", "bootstrap"],
   ["/coverage", "coverage"],
@@ -39,11 +56,23 @@ export function subscribeToAtlasRequests(listener) {
 }
 
 function publicOperation(route, method) {
-  if (method !== "GET" || typeof route !== "string") return undefined;
+  if (typeof route !== "string" || !isReadRequest(route, method))
+    return undefined;
   const path = route.split(/[?#]/, 1)[0];
   return /^\/catalogue\/[a-z]+$/i.test(path)
     ? "catalogue"
     : PUBLIC_READS.get(path);
+}
+
+function isReadRequest(route, method) {
+  return method === "GET" || (method === "POST" && supportsReadBody(route));
+}
+
+function supportsReadBody(path) {
+  return (
+    typeof path === "string" &&
+    (BODY_READS.has(path) || BODY_READ_COLLECTION.test(path))
+  );
 }
 
 function publishRequests(entries) {
@@ -134,7 +163,7 @@ export async function requestWithMeta(
       combined.throwIfAborted();
       attempts++;
       responseMeta = {};
-      const mayRetry = method === "GET" && attempts === 1;
+      const mayRetry = isReadRequest(route, method) && attempts === 1;
       let response;
       try {
         response = await fetch(`${BASE}${route}`, {
@@ -219,12 +248,63 @@ export async function request(route, options) {
   const { data } = await requestWithMeta(route, options);
   return data;
 }
-export const query = (obj) =>
-  new URLSearchParams(
-    Object.entries(obj).filter(
-      ([, v]) => v !== undefined && v !== null && v !== "",
+
+const REFERENCE_IMPORTS = "/reference-imports";
+const referenceImportPath = (dataset) =>
+  REFERENCE_IMPORTS + "/" + encodeURIComponent(dataset);
+const referenceDraftPath = (dataset, id) =>
+  referenceImportPath(dataset) + "/" + encodeURIComponent(id);
+
+export const referenceImports = {
+  formats: (options) => request(REFERENCE_IMPORTS + "/formats", options),
+  exampleUrl: (dataset) =>
+    BASE +
+    REFERENCE_IMPORTS +
+    "/formats/" +
+    encodeURIComponent(dataset) +
+    "/example",
+  drafts: (dataset, options) => request(referenceImportPath(dataset), options),
+  draft: (dataset, id, options) =>
+    request(referenceDraftPath(dataset, id), options),
+  save: (dataset, document) =>
+    request(referenceImportPath(dataset), {
+      method: "POST",
+      body: { document },
+    }),
+  approve: (dataset, id) =>
+    request(referenceDraftPath(dataset, id) + "/approve", {
+      method: "POST",
+      body: {},
+    }),
+  publish: (dataset, id) =>
+    request(referenceDraftPath(dataset, id) + "/publish", {
+      method: "POST",
+      body: {},
+    }),
+};
+
+export function requestReadWithMeta(path, filters, { signal } = {}) {
+  if (!supportsReadBody(path)) {
+    throw new AtlasRequestError(
+      "This Atlas route does not accept JSON filters.",
+      {
+        code: "unsupported_filter_route",
+      },
+    );
+  }
+  return requestWithMeta(path, {
+    method: "POST",
+    body: Object.fromEntries(
+      Object.entries(filters).filter(([, value]) => value != null),
     ),
-  ).toString();
+    signal,
+  });
+}
+
+export async function requestRead(path, filters, options) {
+  const { data } = await requestReadWithMeta(path, filters, options);
+  return data;
+}
 export function knowledgeError(error) {
   return (
     {

@@ -1,5 +1,4 @@
-const snapshot = require("../reference/open-access-review-2026-10-10.json");
-const census = require("../reference/regulatory-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 const { AtlasError, date } = require("./validation");
 const { validatePackage } = require("./resolver");
 const { stateSettlement } = require("./state-settlement");
@@ -7,6 +6,8 @@ const { officialRecheck } = require("./official-recheck");
 const { directory } = require("./directory");
 
 function openAccessReview(store, query = {}) {
+  const snapshot = getReference("open-access");
+  const census = getReference("regulatory");
   if (
     query.state_id !== undefined &&
     (typeof query.state_id !== "string" || query.state_id.length > 100)
@@ -58,7 +59,7 @@ function openAccessReview(store, query = {}) {
     });
     return {
       ...structuredClone(j),
-      name: census.jurisdictions.find((c) => c.id === j.id).name,
+      name: census.jurisdictions.find((c) => c.id === j.id)?.name || j.name || j.id,
       checked_on: snapshot.as_of,
       review_status: snapshot.review_status,
       commercial_use: false,

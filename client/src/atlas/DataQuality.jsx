@@ -7,7 +7,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from "lucide-react";
-import { request, query, download } from "../services/atlas";
+import { requestRead, download } from "../services/atlas";
 import { AssessmentDateField, Field, Notice, PageSkeleton } from "./Common";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
@@ -25,9 +25,13 @@ export default function DataQuality({
   useEffect(() => {
     if (!day) return;
     const controller = new AbortController();
-    request(`/data-quality?${query({ assessment_date: day })}`, {
-      signal: controller.signal,
-    })
+    requestRead(
+      "/data-quality",
+      { assessment_date: day },
+      {
+        signal: controller.signal,
+      },
+    )
       .then((data) => {
         if (!controller.signal.aborted) setReply({ day, data });
       })

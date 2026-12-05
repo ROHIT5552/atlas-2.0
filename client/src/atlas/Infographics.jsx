@@ -8,33 +8,10 @@ import {
   Clock3,
   ArrowLeftRight,
 } from "lucide-react";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 import { revealSection } from "./section-navigation";
 import { fmt, label } from "./format";
 import "./infographics.css";
-
-function SubjectLink({ page, context, navigate, children, className }) {
-  return (
-    <a
-      className={className}
-      href={pageHref(page, context, window.location.search)}
-      onClick={(event) => {
-        if (
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        event.preventDefault();
-        navigate(page);
-      }}
-    >
-      {children}
-    </a>
-  );
-}
 
 function sectionClick(event, id) {
   if (
@@ -46,9 +23,7 @@ function sectionClick(event, id) {
   )
     return;
   event.preventDefault();
-  const url = new URL(window.location.href);
-  url.hash = id;
-  history.replaceState(history.state, "", url);
+  history.replaceState(history.state, "", `#${id}`);
   revealSection(id);
 }
 
@@ -101,27 +76,27 @@ export function AccessFlow({ context, navigate }) {
         </div>
       </div>
       <div className="atlas-route-topics">
-        <SubjectLink page="losses" context={context} navigate={navigate}>
+        <AtlasPageLink page="losses" context={context} navigate={navigate}>
           <Network aria-hidden="true" />
           <span>
             Account for losses<small>Injected → delivered energy</small>
           </span>
           <ChevronRight aria-hidden="true" />
-        </SubjectLink>
-        <SubjectLink page="tod" context={context} navigate={navigate}>
+        </AtlasPageLink>
+        <AtlasPageLink page="tod" context={context} navigate={navigate}>
           <Clock3 aria-hidden="true" />
           <span>
             Match time bands<small>Surcharges & rebates</small>
           </span>
           <ChevronRight aria-hidden="true" />
-        </SubjectLink>
-        <SubjectLink page="settlement" context={context} navigate={navigate}>
+        </AtlasPageLink>
+        <AtlasPageLink page="settlement" context={context} navigate={navigate}>
           <ArrowLeftRight aria-hidden="true" />
           <span>
             Settle energy<small>Direct use, banking & grid</small>
           </span>
           <ChevronRight aria-hidden="true" />
-        </SubjectLink>
+        </AtlasPageLink>
       </div>
       <p>
         Conceptual route. Network use, eligibility and settlement depend on the

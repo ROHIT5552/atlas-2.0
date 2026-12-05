@@ -14,15 +14,19 @@ const hashEqual = (a, b) =>
 function createKnowledge(store, options = {}) {
   const remote = options.remote || createWeKnora(options.config);
   const indexing = new Set();
-  store.sql.exec(`CREATE TABLE IF NOT EXISTS knowledge_documents (
-    source_id TEXT PRIMARY KEY REFERENCES sources(id), payload TEXT NOT NULL CHECK(json_valid(payload)));
-    INSERT OR IGNORE INTO migrations VALUES (3, datetime('now'));`);
+  if (!store.isPostgres)
+    store.sql.exec(`CREATE TABLE IF NOT EXISTS knowledge_documents (
+      source_id TEXT PRIMARY KEY REFERENCES sources(id), payload TEXT NOT NULL CHECK(json_valid(payload)));
+      INSERT OR IGNORE INTO migrations VALUES (3, datetime('now'));`);
   const documents = () =>
-    store.sql
-      .prepare("SELECT payload FROM knowledge_documents ORDER BY source_id")
-      .all()
-      .map((r) => JSON.parse(r.payload));
+    store.isPostgres
+      ? store.knowledgeDocuments()
+      : store.sql
+          .prepare("SELECT payload FROM knowledge_documents ORDER BY source_id")
+          .all()
+          .map((r) => JSON.parse(r.payload));
   const audit = (actor, action, sourceId, detail) => {
+    if (store.isPostgres) return store.audit(actor, action, sourceId, detail);
     const id = randomUUID(),
       at = new Date().toISOString();
     store.sql.prepare("INSERT INTO audit VALUES (?,?,?,?,?,?)").run(
@@ -42,11 +46,13 @@ function createKnowledge(store, options = {}) {
     );
   };
   const save = (binding) =>
-    store.sql
-      .prepare(
-        "INSERT INTO knowledge_documents VALUES (?,?) ON CONFLICT(source_id) DO UPDATE SET payload=excluded.payload",
-      )
-      .run(binding.source_id, JSON.stringify(binding));
+    store.isPostgres
+      ? store.saveKnowledgeDocument(binding)
+      : store.sql
+          .prepare(
+            "INSERT INTO knowledge_documents VALUES (?,?) ON CONFLICT(source_id) DO UPDATE SET payload=excluded.payload",
+          )
+          .run(binding.source_id, JSON.stringify(binding));
   function sourceScope(source) {
     const scope = sourceApplicability(source);
     if (scope.applicability_scope !== "unassessed") return scope;
@@ -465,8 +471,8 @@ function createKnowledge(store, options = {}) {
           indexed_by: actor,
           indexed_at: new Date().toISOString(),
         };
-        save(binding);
-        audit(actor, "INDEX_WEKNORA_SOURCE", source.id, {
+        await save(binding);
+        await audit(actor, "INDEX_WEKNORA_SOURCE", source.id, {
           kb_id: kbId,
           knowledge_id: binding.knowledge_id,
           document_hash: binding.document_hash,
@@ -493,8 +499,8 @@ function createKnowledge(store, options = {}) {
         throw new AtlasError("WeKnora document scope changed.", 503);
       binding.parse_status = doc.parse_status || "unknown";
       binding.checked_at = new Date().toISOString();
-      save(binding);
-      audit(actor, "CHECK_WEKNORA_SOURCE", sourceId, {
+      await save(binding);
+      await audit(actor, "CHECK_WEKNORA_SOURCE", sourceId, {
         parse_status: binding.parse_status,
       });
       return { document: binding };

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "clause": "Example clause 1",
+      "evidence_level": "official_scheme_page",
+      "checked_on": "2026-12-05"
+    }
+  ],
+  "licensees": [
+    {
+      "id": "example-discom",
+      "name": "Example Distribution Company",
+      "state_id": "maharashtra"
+    }
+  ],
+  "records": [
+    {
+      "id": "example-incentive",
+      "title": "Example installation grant",
+      "state_id": "maharashtra",
+      "scope": "discom",
+      "discom_ids": ["example-discom"],
+      "kind": "rooftop_solar",
+      "beneficiaries": ["Households"],
+      "source_ids": ["example-source"],
+      "benefit": {
+        "headline": "Example one-time installation grant",
+        "basis": "Installation cost"
+      },
+      "eligibility": ["Example eligibility condition."],
+      "exclusions": ["Example exclusion."],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "policy_status": "scheme_reference",
+      "validity_note": "Example dates only.",
+      "stacking_note": "Check whether the official scheme allows combining benefits.",
+      "application": {
+        "method": "Replace with the real application instructions.",
+        "url": "https://example.invalid/atlas/example.pdf"
+      }
+    }
+  ],
+  "updated_on": "2026-12-05"
+}

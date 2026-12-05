@@ -1,9 +1,8 @@
 const { createHash } = require("node:crypto");
-const reference = require("../reference/settlement-rulebook-review-2026-10-19.json");
+const { getReference } = require("./reference-context");
 const { AtlasError, date, number } = require("./validation");
 const { directory } = require("./directory");
 const { officialRecheck } = require("./official-recheck");
-const fields = new Map(reference.fields.map((f) => [f.id, f]));
 const bankingFields = [
   "banking_cycle",
   "banking_charge",
@@ -24,7 +23,7 @@ const topicFields = {
   effective_instruments: "instruments",
   procedure: "instruments",
 };
-function normalize(input, library) {
+function normalize(input, library, defaultAssessmentDate) {
   const c = {};
   for (const [key, values] of Object.entries({
     power_type: ["green", "conventional"],
@@ -57,7 +56,7 @@ function normalize(input, library) {
       422,
       "context_conflict",
     );
-  c.assessment_date = date(input.assessment_date || reference.as_of);
+  c.assessment_date = date(input.assessment_date || defaultAssessmentDate);
   for (const key of [
     "commissioned_on",
     "oa_granted_on",
@@ -228,20 +227,88 @@ function operation(field, value) {
       return "Reconcile base regulation, amendments, tariff directions, SLDC/licensee procedure, transitional agreements and later court orders. A later date alone does not resolve conflicts.";
   }
 }
+
+// Validate the structured values consumed by the trace and transfer table.
+function validSettlementRuleValue(field, value) {
+  const text = (item) => typeof item === "string" && item.trim().length > 0;
+  const optionalText = (item) => item === undefined || text(item);
+  const list = (items, validItem) =>
+    Array.isArray(items) && items.every(validItem);
+  const amount = (item) => Number.isFinite(item) && item >= 0;
+  switch (field) {
+    case "eligibility":
+      return typeof value.banking_allowed === "boolean";
+    case "interval":
+      return (
+        list(value.minutes, (item) => Number.isInteger(item) && item > 0) &&
+        value.minutes.length > 0 &&
+        optionalText(value.rule)
+      );
+    case "accounting_basis":
+      return value.ledger_equation
+        ? text(value.ledger_equation) && text(value.allocation)
+        : text(value.basis || value.responsibility);
+    case "losses":
+      return optionalText(value.formula);
+    case "setoff_priority":
+      return (
+        (value.order === undefined || list(value.order, text)) &&
+        optionalText(value.same_class)
+      );
+    case "banking_cycle":
+      return text(value.type) && typeof value.carry_forward === "boolean";
+    case "banking_charge":
+      return value.type === "monetary"
+        ? amount(value.rate_inr_per_kwh)
+        : text(value.type) && amount(value.rate_pct) && text(value.basis);
+    case "banking_limit":
+      return value.formula
+        ? text(value.formula)
+        : amount(value.percent) && text(value.denominator);
+    case "transfer_rules": {
+      const pair = (item) => text(item?.from_band) && text(item?.to_band);
+      const season = (item) =>
+        text(item?.rule) &&
+        list(item.months, (month) => Number.isInteger(month) && month >= 1 && month <= 12);
+      return (
+        (value.pairs === undefined || list(value.pairs, pair)) &&
+        (value.conditional_pairs === undefined ||
+          list(value.conditional_pairs, (item) => pair(item) && text(item.condition))) &&
+        (value.seasonal === undefined || list(value.seasonal, season)) &&
+        (Array.isArray(value.pairs) || Array.isArray(value.seasonal))
+      );
+    }
+    case "surplus":
+      return text(value.treatment);
+    default:
+      return true;
+  }
+}
 function settlementRulebook(store, input = {}) {
+  const reference = getReference("settlement-rulebook");
   const library = store.library(),
     entities = directory(library);
-  const { context: c, state, discom } = normalize(input, library);
+  const { context: c, state, discom } = normalize(input, library, reference.as_of);
   const national = reference.jurisdictions.map((j) => ({
     id: j.id,
-    name: entities.states.find((s) => s.id === j.id).name,
+    name: entities.states.find((s) => s.id === j.id)?.name || j.name || j.id,
     authority: j.authority,
     typed_rules: reference.rules.filter((r) => r.state_id === j.id).length,
     clause_observations: j.observations.length,
     review_status: j.review_status,
     complete: false,
   }));
-  const jurisdiction = reference.jurisdictions.find((j) => j.id === state.id);
+  const jurisdiction = reference.jurisdictions.find((j) => j.id === state.id) || {
+    id: state.id,
+    authority: state.authority,
+    framework: "No framework recorded in this reference snapshot.",
+    framework_checked_on: reference.as_of,
+    official_registers: [],
+    observations: [],
+    review_status: "incomplete",
+    commercial_use: false,
+    remaining_research: "Locate and independently review the applicable instruments.",
+  };
   const lossObservations = officialRecheck(
     state.id,
     c.discom_id,
@@ -357,7 +424,7 @@ function settlementRulebook(store, input = {}) {
     };
   });
   const prohibited =
-    parameters.find((p) => p.id === "eligibility").value?.banking_allowed ===
+    parameters.find((p) => p.id === "eligibility")?.value?.banking_allowed ===
     false;
   if (prohibited)
     for (const p of parameters.filter((p) => bankingFields.includes(p.id))) {
@@ -368,7 +435,7 @@ function settlementRulebook(store, input = {}) {
       p.display = "Not applicable to this selected banking-prohibited case.";
     }
   const period = bankingPeriod(
-    parameters.find((p) => p.id === "banking_cycle").value,
+    parameters.find((p) => p.id === "banking_cycle")?.value,
     c,
   );
   const missingContext = [
@@ -447,7 +514,7 @@ function settlementRulebook(store, input = {}) {
         source_id: s.id,
         detail: s.commencement_status,
       })),
-    ...(parameters.find((p) => p.id === "transfer_rules").value
+    ...(parameters.find((p) => p.id === "transfer_rules")?.value
       ? [
           {
             code: "tariff_clock_bands_required",
@@ -536,4 +603,10 @@ function settlementRulebook(store, input = {}) {
     calculation_ready: false,
   };
 }
-module.exports = { settlementRulebook, matches, operation, bankingPeriod };
+module.exports = {
+  settlementRulebook,
+  matches,
+  operation,
+  bankingPeriod,
+  validSettlementRuleValue,
+};

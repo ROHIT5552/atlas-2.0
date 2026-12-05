@@ -10,7 +10,7 @@ import {
   RotateCw,
   TriangleAlert,
 } from "lucide-react";
-import { request, query, download } from "../services/atlas";
+import { requestRead, download } from "../services/atlas";
 import { Field, Notice, Loading } from "./Common";
 import { fmt } from "./format";
 import MetricCards from "./MetricCards";
@@ -131,7 +131,7 @@ export default function SettlementRulebook({ context, onContextChange }) {
   });
   const [reply, setReply] = useState(null),
     [attempt, setAttempt] = useState(0);
-  const fingerprint = query({
+  const fingerprint = JSON.stringify({
     ...filters,
     procurement_type: context.procurement_type || "third-party",
     state_id: context.state_id,
@@ -150,7 +150,9 @@ export default function SettlementRulebook({ context, onContextChange }) {
   }
   useEffect(() => {
     const abort = new AbortController();
-    request(`/settlement-rules?${fingerprint}`, { signal: abort.signal })
+    requestRead("/settlement-rules", JSON.parse(fingerprint), {
+      signal: abort.signal,
+    })
       .then((data) => {
         if (!abort.signal.aborted) setReply({ fingerprint, data });
       })

@@ -226,7 +226,8 @@ test("overview API is public, validates context and documents its required selec
       `${root}/regulatory-overview?${new URLSearchParams(selection)}`,
     );
     assert.equal(reply.status, 200);
-    assert.equal((await reply.json()).selection.state.id, "maharashtra");
+    const full = await reply.json();
+    assert.equal(full.selection.state.id, "maharashtra");
     const invalid = await fetch(
       `${root}/regulatory-overview?state_id=maharashtra&discom_id=mspdcl&assessment_date=2026-10-17`,
     );
@@ -239,12 +240,108 @@ test("overview API is public, validates context and documents its required selec
       `${root}/regulatory-overview?state_id=maharashtra&state_id=gujarat&assessment_date=2026-10-17`,
     );
     assert.equal(array.status, 422);
+
+    const post = (path, filters) =>
+      fetch(root + path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(filters),
+      });
+    const overview = (representation) =>
+      post("/regulatory-overview", { ...selection, representation });
+    const dashboardResponse = await overview("dashboard");
+    assert.equal(dashboardResponse.status, 200);
+    assert.equal(dashboardResponse.headers.get("cache-control"), "no-store");
+    const dashboard = await dashboardResponse.json();
+    assert.deepEqual(dashboard.registry, full.registry);
+    assert.equal(dashboard.coverage.length, full.coverage.length);
+    assert.equal(
+      dashboard.selection.topics.length,
+      full.selection.topics.length,
+    );
+    assert.equal(dashboard.selection.topics[0].records, undefined);
+    assert.equal(dashboard.selection.sources, undefined);
+    assert.equal(dashboard.official_recheck.loss_schedules, undefined);
+    assert.equal(
+      dashboard.official_recheck.loss_schedule_count,
+      full.official_recheck.loss_schedules.length,
+    );
+    assert.equal(
+      dashboard.instrument_watchlist.counts.recorded,
+      full.instrument_watchlist.recorded.length,
+    );
+    assert.ok(dashboard.instrument_watchlist.recorded.length <= 4);
+    assert.ok(
+      Buffer.byteLength(JSON.stringify(dashboard)) <
+        Buffer.byteLength(JSON.stringify(full)) * 0.5,
+    );
+
+    const changesResponse = await overview("changes");
+    assert.equal(changesResponse.status, 200);
+    const changes = await changesResponse.json();
+    assert.equal(changes.registry, undefined);
+    assert.deepEqual(changes.scope, full.scope);
+    assert.equal(changes.activity_count, full.activity.length);
+    assert.equal(
+      changes.instrument_watchlist.recorded.length,
+      full.instrument_watchlist.recorded.length,
+    );
+
+    const exportResponse = await overview("full");
+    assert.equal(exportResponse.status, 200);
+    const exported = await exportResponse.json();
+    delete full.generated_at;
+    delete exported.generated_at;
+    assert.deepEqual(exported, full);
+
+    const unsupported = await overview("unknown");
+    assert.equal(unsupported.status, 422);
+    assert.equal((await unsupported.json()).code, "invalid_representation");
+    const unexpectedFilter = await post("/regulatory-overview", {
+      ...selection,
+      private_note: "unexpected",
+    });
+    assert.equal(unexpectedFilter.status, 422);
+
+    const tariffSelection = { ...selection, mode: "example" };
+    const tariffsResponse = await post("/tariff-library", tariffSelection);
+    const selectorResponse = await post("/tariff-library", {
+      ...tariffSelection,
+      representation: "assessment-categories",
+    });
+    assert.equal(tariffsResponse.status, 200);
+    assert.equal(selectorResponse.status, 200);
+    const tariffs = await tariffsResponse.json();
+    const selector = await selectorResponse.json();
+    assert.deepEqual(selector, {
+      assessment_categories: tariffs.assessment_categories,
+    });
+    assert.ok(selector.assessment_categories.length);
+
+    const searchResponse = await post("/search", { q: "Maharashtra" });
+    assert.equal(searchResponse.status, 200);
+    const search = await searchResponse.json();
+    assert.ok(search.results.length);
+    const resolution = await post("/resolve", selection);
+    assert.equal(resolution.status, 200);
+    assert.equal((await resolution.json()).status, "requires_verification");
+
     const api = await (await fetch(`${root}/openapi.json`)).json();
     const contract = api.paths["/regulatory-overview"].get;
     assert.ok(
       contract.parameters.find((p) => p.name === "assessment_date").required,
     );
     assert.deepEqual(contract.security, []);
+    const overviewBody =
+      api.paths["/regulatory-overview"].post.requestBody.content[
+        "application/json"
+      ].schema;
+    assert.deepEqual(overviewBody.required, ["state_id", "assessment_date"]);
+    assert.deepEqual(overviewBody.properties.representation.enum, [
+      "dashboard",
+      "changes",
+      "full",
+    ]);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     store.close();

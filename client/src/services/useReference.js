@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { requestWithMeta, query } from "./atlas";
+import { requestReadWithMeta } from "./atlas";
 
 // Only the response for the visible selection may be displayed or exported.
 export function useReference(path, filters) {
-  const key = `${path}?${query(filters)}`;
+  const selection = JSON.stringify(filters);
+  const key = `${path}:${selection}`;
   const [reply, setReply] = useState(null);
   const [attempt, setAttempt] = useState(0);
   const hasDate = Boolean(filters.assessment_date);
@@ -12,7 +13,9 @@ export function useReference(path, filters) {
     if (!hasDate) return;
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      requestWithMeta(key, { signal: controller.signal })
+      requestReadWithMeta(path, JSON.parse(selection), {
+        signal: controller.signal,
+      })
         .then(({ data, meta }) => {
           if (!controller.signal.aborted) setReply({ key, data, meta });
         })
@@ -25,7 +28,7 @@ export function useReference(path, filters) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [key, hasDate, delay, attempt]);
+  }, [key, path, selection, hasDate, delay, attempt]);
   const current = reply?.key === key ? reply : null;
   function retry() {
     setReply(null);

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "title": "Example regulatory reference",
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "authority": "Example Electricity Commission",
+      "jurisdiction": "maharashtra",
+      "legal_status": "reference",
+      "evidence_level": "register_screened",
+      "notes": "Placeholder source location.",
+      "applicability_scope": "discom",
+      "discom_ids": ["example-discom"],
+      "checked_on": "2026-12-05",
+      "review_status": "pending_independent_review",
+      "commercial_use": false
+    }
+  ],
+  "jurisdictions": [
+    {
+      "id": "maharashtra",
+      "authority": "Example Electricity Commission",
+      "name": "Maharashtra",
+      "source_url": "https://example.invalid/atlas/example.pdf",
+      "screening_status": "register_screened",
+      "findings": "Placeholder tariff reference.",
+      "in_example_catalogue": false,
+      "commercial_status": "not_published"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "example-gap",
+      "severity": "open",
+      "title": "Example evidence gap",
+      "detail": "Verify the tariff order and its dates.",
+      "status": "open"
+    }
+  ],
+  "category_candidates": [
+    {
+      "tariff_code": "EX-01",
+      "name": "Example business tariff",
+      "source_id": "example-source",
+      "page": 1,
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "licensee_id": "example-discom",
+      "jurisdiction": "maharashtra",
+      "effective_from": "2026-04-01"
+    }
+  ],
+  "tariff_extracts": [
+    {
+      "tariff_code": "EX-01",
+      "name": "Example business tariff",
+      "source_id": "example-source",
+      "page": 1,
+      "period": "FY 2026-27",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "voltage_class_as_printed": "11 kV",
+      "energy_charge": 5.75,
+      "energy_unit": "INR/kWh"
+    }
+  ],
+  "connection_dimensions": [
+    {
+      "id": "voltage",
+      "name": "Voltage",
+      "examples": ["11 kV"],
+      "status": "design_requirement_not_eligibility"
+    }
+  ],
+  "billing_layers": ["Energy charge"],
+  "updated_on": "2026-12-05"
+}

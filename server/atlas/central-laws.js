@@ -1,8 +1,9 @@
 // Read-only research. These records never enter package applicability or approval.
-const snapshot = require("../reference/central-law-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 const { AtlasError, date } = require("./validation");
 
 function centralLaws(query = {}) {
+  const snapshot = getReference("central-law");
   for (const key of ["q", "topic", "legal_status", "assessment_date"])
     if (query[key] !== undefined && typeof query[key] !== "string")
       throw new AtlasError(`${key} must be a single text value`);

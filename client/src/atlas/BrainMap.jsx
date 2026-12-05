@@ -24,7 +24,8 @@ import { useReference } from "../services/useReference";
 import { download } from "../services/atlas";
 import { AssessmentDateField, Empty, Field, Loading, Notice } from "./Common";
 import { fmt, label } from "./format";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
+import { readAtlasParams, replaceAtlasParams } from "./location-state.js";
 import {
   MAP_POSITIONS,
   COVERAGE_COLUMNS,
@@ -55,7 +56,7 @@ const COVERAGE_VISUALS = {
   active_published_packages: { Icon: ShieldCheck, tone: "green" },
 };
 function readView() {
-  const p = new URLSearchParams(location.search);
+  const p = readAtlasParams();
   return {
     topic: ICONS[p.get("map_topic")] ? p.get("map_topic") : "tariffs",
     panel: p.get("map_panel") === "coverage" ? "coverage" : "map",
@@ -284,10 +285,10 @@ export default function BrainMap({
   function updateView(fields) {
     const next = { ...view, ...fields };
     setView(next);
-    const url = new URL(location.href);
-    for (const key of ["topic", "panel", "layout"])
-      url.searchParams.set(`map_${key}`, next[key]);
-    history.replaceState({}, "", url);
+    replaceAtlasParams((params) => {
+      for (const key of ["topic", "panel", "layout"])
+        params.set(`map_${key}`, next[key]);
+    });
   }
   function selectTopic(id) {
     reveal.current = true;
@@ -321,18 +322,6 @@ export default function BrainMap({
     reveal.current = true;
     updateView({ panel: "map", topic: topicId });
     onContextChange({ state_id: stateId, discom_id: "" });
-  }
-  function goToTopic(event, id) {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
-    event.preventDefault();
-    navigate(id);
   }
   const node = data?.nodes.find((n) => n.id === view.topic);
   const matches = data ? matchingTopics(data.nodes, search) : [];
@@ -615,14 +604,14 @@ export default function BrainMap({
                             voltage, route and scope in the workspace.
                           </Notice>
                         )}
-                        <a
+                        <AtlasPageLink
                           className="atlas-brain-open primary atlas-button-action"
-                          href={pageHref(node.id, context, location.search)}
-                          onClick={(e) => goToTopic(e, node.id)}
+                          page={node.id}
+                          navigate={navigate}
                         >
                           Open {node.title.toLowerCase()}
                           <ArrowRight size={16} aria-hidden="true" />
-                        </a>
+                        </AtlasPageLink>
                         {node.related.length > 0 && (
                           <div className="atlas-brain-related">
                             <h3>Related topics</h3>

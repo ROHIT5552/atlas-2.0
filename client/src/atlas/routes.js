@@ -173,33 +173,41 @@ export const LIBRARY_PAGES = NAV_GROUPS.find(
   (group) => group.label === "Library",
 ).pages.map((page) => page.key);
 
-export function pageFromLocation(search, hash = "") {
+const PAGE_PATHS = {
+  overview: "/",
+  workspace: "/applicability",
+  scenarios: "/applicability/calculations",
+  changes: "/changes",
+  coverage: "/coverage",
+  review: "/coverage/evidence-review",
+  "brain-map": "/library/brain-map",
+  tariffs: "/library/tariffs",
+  tod: "/library/tariffs/time-of-day",
+  incentives: "/library/tariffs/incentives",
+  "open-access": "/library/open-access",
+  settlement: "/library/open-access/settlement",
+  losses: "/library/open-access/network-losses",
+  regulations: "/library/regulations",
+  "central-laws": "/library/regulations/central-laws",
+};
+
+const PATH_PAGES = new Map(
+  Object.entries(PAGE_PATHS).map(([page, pathname]) => [pathname, page]),
+);
+
+export function pagePath(page) {
+  if (page === "library") return PAGE_PATHS.tariffs;
+  return Object.hasOwn(PAGE_PATHS, page) ? PAGE_PATHS[page] : "/";
+}
+
+export function pageFromLocation(search, hash = "", pathname = "/") {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path !== "/") return PATH_PAGES.get(path) ?? "overview";
+
   const view = new URLSearchParams(search).get("view");
   if (view === "library") {
     const section = hash.slice(1);
     return LIBRARY_PAGES.includes(section) ? section : "tariffs";
   }
   return PAGES.some((page) => page.key === view) ? view : "overview";
-}
-
-export function pageHref(page, context, search = "") {
-  const params = new URLSearchParams(search);
-  // Keep tariff selections when visiting another subject and returning later.
-  for (const key of [...params.keys()]) {
-    if (
-      !key.startsWith("tariff_") &&
-      !["map_topic", "map_panel", "map_layout", "source_id"].includes(key)
-    )
-      params.delete(key);
-  }
-  params.set("view", page === "library" ? "tariffs" : page);
-  for (const [key, value] of Object.entries(context)) {
-    if (
-      value !== undefined &&
-      value !== null &&
-      (value !== "" || key === "discom_id")
-    )
-      params.set(key, value);
-  }
-  return `?${params}`;
 }

@@ -5,14 +5,31 @@ const path = require("node:path");
 const { importReview } = require("../atlas/import-regulatory-review");
 const VERSION = require("../package.json").version;
 
-function start() {
+async function start() {
   const config = readConfig();
-  const store = createStore();
+  let store;
+  if (config.storage === "postgresql") {
+    if (config.bootstrapResearch)
+      throw new Error(
+        "Migrate the seeded Atlas database before starting PostgreSQL storage.",
+      );
+    const { createPostgresStore } = require("../atlas/postgres-store");
+    store = createPostgresStore(process.env.ATLAS_POSTGRES_URL);
+    try {
+      if (!(await store.ping())) throw new Error();
+    } catch (error) {
+      await store.close();
+      if (error.code === "ATLAS_REFERENCE_DATA_UNAVAILABLE") throw error;
+      throw new Error("Atlas could not open the migrated PostgreSQL database.");
+    }
+  } else {
+    store = createStore();
+  }
   try {
     if (config.bootstrapResearch)
       importReview(store, path.join(__dirname, "../reference/evidence"));
   } catch (error) {
-    store.close();
+    await store.close();
     throw error;
   }
   const app = createApp(store, { config });
@@ -23,6 +40,7 @@ function start() {
       version: VERSION,
       host: config.host,
       port: config.port,
+      database_backend: config.storage,
     }),
   );
   server.requestTimeout = config.requestTimeout;
@@ -36,12 +54,15 @@ function start() {
     log({ event: "service.stopping", signal });
     const deadline = setTimeout(() => {
       server.closeAllConnections();
-      store.close();
       process.exit(exitCode || 1);
     }, config.shutdownTimeout).unref();
-    server.close(() => {
+    server.close(async () => {
+      try {
+        await store.close();
+      } catch {
+        exitCode ||= 1;
+      }
       clearTimeout(deadline);
-      store.close();
       process.exit(exitCode);
     });
   };

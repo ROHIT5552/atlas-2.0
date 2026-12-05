@@ -1,5 +1,5 @@
 const { AtlasError, same, date, digest, fiscalYear } = require("./validation");
-const research = require("../reference/regulatory-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 const { categoryTod } = require("./tod");
 const { directory } = require("./directory");
 const { validatePackage } = require("./resolver");
@@ -31,6 +31,7 @@ const charge = (name, value, unit, basis) => ({
 
 // This is a reading catalogue. Research extracts never enter resolve/calculations.
 function tariffLibrary(store, input = {}) {
+  const research = getReference("regulatory");
   const stateId = scalar(input.state_id, "State"),
     discomId = scalar(input.discom_id, "DISCOM"),
     periodId = scalar(input.period_id, "Tariff period"),

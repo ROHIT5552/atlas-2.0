@@ -12,7 +12,7 @@ import { download } from "../services/atlas";
 import { useReference } from "../services/useReference";
 import { AssessmentDateField, Empty, Field, Loading, Notice } from "./Common";
 import { fmt, label } from "./format";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 import "./incentives.css";
 
 const DATE_LABELS = {
@@ -115,34 +115,19 @@ function BenefitRecord({ record, kinds, context, navigate }) {
         )}
         {r.kind === "tod_rebate" && (
           <p>
-            <a
-              href={pageHref("tod", {
+            <AtlasPageLink
+              page="tod"
+              context={{
                 ...context,
                 state_id: r.state_id,
                 discom_id: r.discom_ids[0],
                 assessment_date: r.slots_assessment_date,
-              })}
-              onClick={(event) => {
-                if (
-                  event.button !== 0 ||
-                  event.ctrlKey ||
-                  event.metaKey ||
-                  event.shiftKey ||
-                  event.altKey
-                )
-                  return;
-                event.preventDefault();
-                navigate("tod", {
-                  ...context,
-                  state_id: r.state_id,
-                  discom_id: r.discom_ids[0],
-                  assessment_date: r.slots_assessment_date,
-                });
               }}
+              navigate={navigate}
             >
               Open the complete ToD schedule{" "}
               <ArrowRight size={14} aria-hidden="true" />
-            </a>
+            </AtlasPageLink>
           </p>
         )}
         <h4>Official evidence</h4>

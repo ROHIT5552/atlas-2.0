@@ -6,28 +6,17 @@ const { directory } = require("./directory");
 const { validatePackage } = require("./resolver");
 const { daySlots, validationDates, energyUnit } = require("./tod-pricing");
 const { officialRecheck } = require("./official-recheck");
+const { REFERENCE_FILES, getReference } = require("./reference-context");
 
-const REFERENCES = Object.fromEntries(
-  [
-    "regulatory",
-    "open-access",
-    "tod",
-    "state-settlement",
-    "central-law",
-    "incentives",
-  ].map((name) => [
-    name,
-    require(
-      `../reference/${name}-review-${name === "incentives" ? "2026-10-12" : "2026-10-10"}.json`,
-    ),
-  ]),
+const REFERENCES = Object.defineProperties(
+  {},
+  Object.fromEntries(
+    Object.keys(REFERENCE_FILES).map((dataset) => [
+      dataset,
+      { enumerable: true, get: () => getReference(dataset) },
+    ]),
+  ),
 );
-REFERENCES[
-  "official-recheck"
-] = require("../reference/official-recheck-2026-10-17.json");
-REFERENCES[
-  "settlement-rulebook"
-] = require("../reference/settlement-rulebook-review-2026-10-19.json");
 const referenceRoot = path.resolve(__dirname, "../reference");
 const dateKeys = new Set([
   "as_of",

@@ -6,6 +6,7 @@ const { createStore } = require("../atlas/store");
 const { createCatalogue } = require("../atlas/catalogue");
 const { readConfig } = require("../platform/config");
 const { createTelemetry } = require("../platform/http");
+const { context: fixtureContext, publish } = require("./fixtures");
 
 async function serve(t, options = {}) {
   const store = createStore(":memory:");
@@ -331,4 +332,104 @@ test("readiness fails if the frontend is missing; API documentation covers pagin
   assert.equal(data.pagination.total, 882);
   assert.ok(JSON.stringify(data).length < 40000);
   assert.equal((await fetchApi("/catalogue/tariffs?limit=101")).status, 422);
+});
+
+test("JSON body reads match legacy GET filters and preserve authentication and origin checks", async (t) => {
+  const { fetchApi, base, store } = await serve(t);
+  const published = publish(store);
+  const scope = {
+    state_id: fixtureContext.state_id,
+    discom_id: fixtureContext.discom_id,
+    assessment_date: fixtureContext.assessment_date,
+  };
+  const comparison = {
+    before: published.atlas_version,
+    after: published.atlas_version,
+  };
+  for (const [path, filters] of [
+    ["/passports", {}],
+    ["/compare", comparison],
+  ])
+    assert.equal((await fetchApi(path, post(filters))).status, 401, path);
+
+  const credentials = {
+    username: "read-only-user",
+    password: "isolated-test-password",
+  };
+  store.addUser(credentials.username, credentials.password, "reader");
+  const login = await fetchApi("/session", post(credentials));
+  assert.equal(login.status, 200);
+  const Cookie = login.headers.get("set-cookie").split(";")[0];
+  const document = await (await fetchApi("/openapi.json")).json();
+
+  for (const [path, filters, specPath = path] of [
+    ["/brain-map", scope],
+    [
+      "/central-laws",
+      { q: "electricity", assessment_date: scope.assessment_date },
+    ],
+    ["/data-quality", { assessment_date: scope.assessment_date }],
+    ["/incentives", { ...scope, limit: 2, offset: 0 }],
+    ["/open-access", scope],
+    [
+      "/settlement-rules",
+      { ...scope, power_type: "green", capacity_pct: 50.5 },
+    ],
+    ["/tod", scope],
+    ["/calendar", fixtureContext],
+    ["/feed/lens", fixtureContext, "/feed/{product}"],
+    ["/catalogue/tariffs", { limit: 2, offset: 1 }, "/catalogue/{kind}"],
+    ["/passports", {}],
+    ["/compare", comparison],
+  ]) {
+    const route = document.paths[specPath];
+    assert.ok(route.get, `${specPath} retains GET`);
+    assert.deepEqual(route.post.security, route.get.security);
+    assert.deepEqual(
+      route.post.parameters,
+      route.get.parameters.filter((parameter) => parameter.in === "path"),
+    );
+    assert.equal(
+      route.post.requestBody.content["application/json"].schema
+        .additionalProperties,
+      false,
+    );
+
+    const legacy = await fetchApi(`${path}?${new URLSearchParams(filters)}`, {
+      headers: { Cookie },
+    });
+    const current = await fetchApi(
+      path,
+      post(filters, { Cookie, Origin: base }),
+    );
+    assert.equal(legacy.status, 200, `GET ${path}`);
+    assert.equal(current.status, 200, `POST ${path}`);
+    assert.equal(current.headers.get("Cache-Control"), "no-store");
+    const before = await legacy.json();
+    const after = await current.json();
+    if (path === "/data-quality") {
+      delete before.assessed_at;
+      delete after.assessed_at;
+    }
+    assert.deepEqual(after, before, path);
+  }
+  for (const filters of [
+    { limit: 101 },
+    { offset: 0.5 },
+    { unknown: "not a filter" },
+    { state_id: [] },
+  ])
+    assert.equal(
+      (await fetchApi("/catalogue/tariffs", post(filters))).status,
+      422,
+    );
+  assert.equal(
+    (
+      await fetchApi(
+        "/catalogue/tariffs",
+        post({ limit: 1 }, { Origin: "https://outside.example" }),
+      )
+    ).status,
+    403,
+  );
 });

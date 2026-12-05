@@ -1,7 +1,8 @@
 // Research references never supply rates to the applicability resolver.
-const snapshot = require("../reference/regulatory-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 
 function reviewCoverage(library, published) {
+  const snapshot = getReference("regulatory");
   const catalogue = new Map(library.states.map((s) => [s.id, s]));
   const jurisdictions = [
     ...snapshot.jurisdictions,
@@ -42,7 +43,7 @@ function reviewCoverage(library, published) {
 }
 
 function regulatoryReview(store) {
-  const data = structuredClone(snapshot);
+  const data = structuredClone(getReference("regulatory"));
   const library = store.library();
   const published = store
     .packages()

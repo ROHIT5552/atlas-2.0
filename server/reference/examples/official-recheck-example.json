@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "sources": [
+    {
+      "id": "example-source",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "authority": "Example Electricity Commission",
+      "jurisdiction": "maharashtra",
+      "legal_status": "reference",
+      "page": 1,
+      "clause": "Example clause 1",
+      "publication_date": null,
+      "effective_from": "2026-04-01",
+      "notes": "Replace the placeholder fingerprint with the verified source fingerprint.",
+      "evidence_level": "selected_clauses_read",
+      "local_evidence": "example-evidence-file",
+      "document_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "document_pages": 1,
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-12-05",
+      "applicability_scope": "discom",
+      "discom_ids": ["example-discom"]
+    }
+  ],
+  "additional_source_ids": ["example-source"],
+  "checks": [
+    {
+      "id": "example-check",
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "jurisdiction": "maharashtra",
+      "checked_on": "2026-12-05",
+      "classification": "official_document_register",
+      "retrieval_status": "retrieval_gap",
+      "check_result": "retrieval_gap",
+      "retrieved_sha256": null,
+      "registered_sha256": null,
+      "fingerprint_matches": null,
+      "finding": "Synthetic evidence check.",
+      "independent_approval": false
+    }
+  ],
+  "loss_schedules": [
+    {
+      "id": "example-loss",
+      "state_id": "maharashtra",
+      "discom_ids": ["example-discom"],
+      "network": "distribution",
+      "stage": "wheeling",
+      "voltage_scope": "11 kV",
+      "rate_percent": 1.5,
+      "rate_basis": "Example loss basis",
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "source_references": [
+        {
+          "source_id": "example-source",
+          "url": "https://example.invalid/atlas/example.pdf",
+          "title": "Example source only",
+          "page": 1,
+          "clause": "Example clause 1",
+          "document_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "checked_on": "2026-12-05"
+        }
+      ],
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-12-05"
+    }
+  ],
+  "oa_findings": [
+    {
+      "id": "example-oa-finding",
+      "title": "Example finding",
+      "topic": "eligibility",
+      "finding": "Replace with a source-backed observation.",
+      "state_id": "maharashtra",
+      "discom_ids": ["example-discom"],
+      "source_references": [
+        {
+          "source_id": "example-source",
+          "url": "https://example.invalid/atlas/example.pdf",
+          "title": "Example source only",
+          "page": 1,
+          "clause": "Example clause 1",
+          "document_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "checked_on": "2026-12-05"
+        }
+      ],
+      "effective_from": "2026-04-01",
+      "effective_until": "2027-03-31",
+      "review_status": "pending_independent_review",
+      "commercial_use": false,
+      "checked_on": "2026-12-05"
+    }
+  ],
+  "demo_gaps": [
+    {
+      "id": "example-gap",
+      "title": "Missing example evidence",
+      "detail": "Replace the example URL with a source from your evidence register."
+    }
+  ],
+  "untrusted_directory_links": []
+}

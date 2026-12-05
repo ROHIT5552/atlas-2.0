@@ -8,7 +8,7 @@ import {
   Network,
   Scale,
 } from "lucide-react";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 
 const TAB_ICONS = {
   tariffs: [BookOpen, "gold"],
@@ -21,7 +21,7 @@ const TAB_ICONS = {
   "central-laws": [Scale, "lavender"],
 };
 
-export default function LibraryTabs({ group, page, context, navigate }) {
+export default function LibraryTabs({ group, page, navigate }) {
   const tabs = group.tabs;
   function moveFocus(event, index) {
     const next = {
@@ -41,10 +41,11 @@ export default function LibraryTabs({ group, page, context, navigate }) {
       {tabs.map((tab, index) => {
         const [Icon, tone] = TAB_ICONS[tab.key];
         return (
-          <a
+          <AtlasPageLink
             key={tab.key}
             id={`atlas-tab-${tab.key}`}
-            href={pageHref(tab.key, context, location.search)}
+            page={tab.key}
+            navigate={navigate}
             role="tab"
             aria-selected={tab.key === page}
             aria-controls="atlas-library-panel"
@@ -56,16 +57,7 @@ export default function LibraryTabs({ group, page, context, navigate }) {
               } else moveFocus(event, index);
             }}
             onClick={(event) => {
-              if (
-                event.button !== 0 ||
-                event.metaKey ||
-                event.ctrlKey ||
-                event.shiftKey ||
-                event.altKey
-              )
-                return;
-              event.preventDefault();
-              if (tab.key !== page) navigate(tab.key);
+              if (tab.key === page) event.preventDefault();
             }}
           >
             <Icon
@@ -75,7 +67,7 @@ export default function LibraryTabs({ group, page, context, navigate }) {
               aria-hidden="true"
             />
             {tab.label}
-          </a>
+          </AtlasPageLink>
         );
       })}
     </div>

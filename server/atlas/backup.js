@@ -2,6 +2,8 @@ const path = require("node:path");
 const fs = require("node:fs");
 const { createStore } = require("./store");
 async function main() {
+  if (process.env.ATLAS_STORAGE === "postgresql")
+    throw new Error("Use pg_dump to back up the active PostgreSQL database.");
   const target = process.argv[2];
   if (!target)
     throw new Error(

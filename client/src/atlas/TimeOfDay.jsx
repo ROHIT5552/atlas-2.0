@@ -11,7 +11,7 @@ import {
   RotateCw,
   Scale,
 } from "lucide-react";
-import { request, query, download } from "../services/atlas";
+import { request, requestRead, download } from "../services/atlas";
 import {
   AssessmentDateField,
   Badge,
@@ -45,9 +45,13 @@ export default function TimeOfDay({ context, onContextChange }) {
   useEffect(() => {
     if (!day) return;
     const controller = new AbortController();
-    request(`/tod?${query({ assessment_date: day })}`, {
-      signal: controller.signal,
-    })
+    requestRead(
+      "/tod",
+      { assessment_date: day },
+      {
+        signal: controller.signal,
+      },
+    )
       .then((data) => {
         if (!controller.signal.aborted) setReply({ day, data });
       })

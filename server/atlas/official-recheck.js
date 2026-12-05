@@ -1,4 +1,4 @@
-const snapshot = require("../reference/official-recheck-2026-10-17.json");
+const { getReference } = require("./reference-context");
 
 const active = (row, day) =>
   (!row.notification_date || row.notification_date <= day) &&
@@ -15,6 +15,7 @@ function officialRecheck(
   day,
   { includeInventory = true } = {},
 ) {
+  const snapshot = getReference("official-recheck");
   const refs = (rows) =>
     structuredClone(
       rows.filter((r) => applies(r, stateId, discomId) && active(r, day)),
@@ -60,6 +61,7 @@ function officialRecheck(
 }
 
 function sourceCheck(url) {
+  const snapshot = getReference("official-recheck");
   const check = snapshot.checks.find((c) => c.url === url);
   if (check) return structuredClone(check);
   const source = snapshot.sources.find((s) => s.url === url);

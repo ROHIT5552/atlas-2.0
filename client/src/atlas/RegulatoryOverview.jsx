@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ArrowLeftRight,
@@ -21,7 +21,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useReference } from "../services/useReference";
-import { download } from "../services/atlas";
+import { download, requestRead } from "../services/atlas";
 import {
   AssessmentDateField,
   Empty,
@@ -33,7 +33,7 @@ import AtlasMap from "./AtlasMap";
 import MetricCards from "./MetricCards";
 import { fmt, label } from "./format";
 import { coverageSummary } from "./brain-map-data";
-import { pageHref } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 import "./regulatory-overview.css";
 
 function JumpLink({
@@ -44,28 +44,17 @@ function JumpLink({
   className = "",
   viewParams = {},
 }) {
-  const search = new URLSearchParams(location.search);
-  for (const [key, value] of Object.entries(viewParams)) search.set(key, value);
   return (
-    <a
+    <AtlasPageLink
       className={className}
-      href={pageHref(page, context, search.toString())}
-      onClick={(event) => {
-        if (
-          event.button !== 0 ||
-          event.ctrlKey ||
-          event.metaKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        event.preventDefault();
-        navigate(page, context, viewParams);
-      }}
+      page={page}
+      context={context}
+      navigate={navigate}
+      viewParams={viewParams}
     >
       {children}
       <ArrowRight size={15} aria-hidden="true" />
-    </a>
+    </AtlasPageLink>
   );
 }
 
@@ -185,18 +174,17 @@ function OverviewCard({ title, preview, group, children, cardRef }) {
   );
 }
 
-function InstrumentWatchlist({ data, expanded = false }) {
+function InstrumentWatchlist({ data, context, navigate, expanded = false }) {
   const [kind, setKind] = useState("recorded");
   const watchlist = data.instrument_watchlist;
   const records = watchlist[kind];
+  const counts = watchlist.counts;
   return (
     <div>
       <div className="atlas-reg-section-heading">
-        <a
-          href={pageHref("central-laws", data.scope.selection, location.search)}
-        >
-          Full central-law register <ArrowRight size={15} aria-hidden="true" />
-        </a>
+        <JumpLink page="central-laws" context={context} navigate={navigate}>
+          Full central-law register
+        </JumpLink>
       </div>
       <p className="atlas-reg-muted">
         References checked {watchlist.checked_on}. The register is a dated
@@ -211,13 +199,13 @@ function InstrumentWatchlist({ data, expanded = false }) {
           aria-pressed={kind === "recorded"}
           onClick={() => setKind("recorded")}
         >
-          Recorded instruments <span>{watchlist.recorded.length}</span>
+          Recorded instruments <span>{counts.recorded}</span>
         </button>
         <button
           aria-pressed={kind === "drafts"}
           onClick={() => setKind("drafts")}
         >
-          Draft proposals <span>{watchlist.drafts.length}</span>
+          Draft proposals <span>{counts.drafts}</span>
         </button>
       </div>
       {kind === "drafts" && (
@@ -273,10 +261,10 @@ function InstrumentWatchlist({ data, expanded = false }) {
           recorded on or before this assessment date.
         </Empty>
       )}
-      {!expanded && records.length > 4 && (
+      {!expanded && counts[kind] > records.length && (
         <small>
-          Showing 4 of {records.length} dated references. The full register
-          includes undated and historical references.
+          Showing {records.length} of {counts[kind]} dated references. The full
+          register includes undated and historical references.
         </small>
       )}
     </div>
@@ -307,11 +295,12 @@ function PublicationActivity({ data }) {
   );
 }
 
-export function ChangeRegister({ context }) {
+export function ChangeRegister({ context, navigate }) {
   const { data, error, busy, retry } = useReference("/regulatory-overview", {
     state_id: context.state_id,
     discom_id: context.discom_id,
     assessment_date: context.assessment_date,
+    representation: "changes",
   });
   return (
     <div className="atlas-reg-overview">
@@ -327,14 +316,19 @@ export function ChangeRegister({ context }) {
         <div className="atlas-card-grid atlas-overview-grid">
           <OverviewCard
             title="Dated central instruments"
-            preview={`${fmt(data.instrument_watchlist.recorded.length)} recorded · ${fmt(data.instrument_watchlist.drafts.length)} draft proposals`}
+            preview={`${fmt(data.instrument_watchlist.counts.recorded)} recorded · ${fmt(data.instrument_watchlist.counts.drafts)} draft proposals`}
             group="atlas-change-register"
           >
-            <InstrumentWatchlist data={data} expanded />
+            <InstrumentWatchlist
+              data={data}
+              context={context}
+              navigate={navigate}
+              expanded
+            />
           </OverviewCard>
           <OverviewCard
             title="Publication activity"
-            preview={`${fmt(data.activity.length)} rule-set workflow events`}
+            preview={`${fmt(data.activity_count)} rule-set workflow events`}
             group="atlas-change-register"
           >
             <PublicationActivity data={data} />
@@ -371,7 +365,7 @@ function LibraryMetrics({ bootstrap, overview, reviewedShare, loading }) {
     },
     {
       label: "Orders & acts",
-      value: overview?.instrument_watchlist.recorded.length,
+      value: overview?.instrument_watchlist.counts.recorded,
       detail: "Recorded central instruments",
       Icon: FileCheck2,
       tone: "lavender",
@@ -435,19 +429,67 @@ function OverviewMetric({
   );
 }
 
+function OverviewExport({ disabled, filters }) {
+  const active = useRef(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => () => active.current?.abort(), []);
+
+  async function exportReport() {
+    if (active.current) return;
+    const controller = new AbortController();
+    active.current = controller;
+    setBusy(true);
+    setError("");
+    try {
+      const report = await requestRead(
+        "/regulatory-overview",
+        { ...filters, representation: "full" },
+        { signal: controller.signal },
+      );
+      if (!controller.signal.aborted)
+        download(
+          `atlas-regulatory-overview-${filters.assessment_date}.json`,
+          report,
+        );
+    } catch (failure) {
+      if (!controller.signal.aborted) setError(failure.message);
+    } finally {
+      active.current = null;
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+
+  return (
+    <div>
+      <button
+        type="button"
+        disabled={disabled || busy}
+        onClick={exportReport}
+        aria-busy={busy}
+      >
+        <Download size={16} aria-hidden="true" />
+        {busy ? "Preparing export…" : "Export overview"}
+      </button>
+      <Notice error>{error}</Notice>
+    </div>
+  );
+}
+
 export default function RegulatoryOverview({
   context,
   bootstrap,
   onContextChange,
   navigate,
 }) {
+  const filters = {
+    state_id: context.state_id,
+    discom_id: context.discom_id,
+    assessment_date: context.assessment_date,
+  };
   const { data, previousData, error, busy, retry } = useReference(
     "/regulatory-overview",
-    {
-      state_id: context.state_id,
-      discom_id: context.discom_id,
-      assessment_date: context.assessment_date,
-    },
+    { ...filters, representation: "dashboard" },
   );
   const [sourceFilter, setSourceFilter] = useState("pending");
   const [search, setSearch] = useState("");
@@ -712,10 +754,14 @@ export default function RegulatoryOverview({
               </OverviewCard>
               <OverviewCard
                 title="Dated central instruments"
-                preview={`${fmt(data.instrument_watchlist.recorded.length)} recorded · ${fmt(data.instrument_watchlist.drafts.length)} draft proposals`}
+                preview={`${fmt(data.instrument_watchlist.counts.recorded)} recorded · ${fmt(data.instrument_watchlist.counts.drafts)} draft proposals`}
                 group="atlas-overview-explore"
               >
-                <InstrumentWatchlist data={data} />
+                <InstrumentWatchlist
+                  data={data}
+                  context={context}
+                  navigate={navigate}
+                />
               </OverviewCard>
               <section
                 className="atlas-card atlas-overview-tile"
@@ -741,18 +787,11 @@ export default function RegulatoryOverview({
           <h2 id="atlas-register-heading" tabIndex={-1}>
             Evidence register
           </h2>
-          <button
+          <OverviewExport
+            key={JSON.stringify(filters)}
+            filters={filters}
             disabled={!data}
-            onClick={() =>
-              download(
-                `atlas-regulatory-overview-${context.assessment_date}.json`,
-                data,
-              )
-            }
-          >
-            <Download size={16} aria-hidden="true" />
-            Export overview
-          </button>
+          />
         </div>
         {error ? (
           <ReadError error={error} retry={retry} />
@@ -1148,10 +1187,10 @@ export default function RegulatoryOverview({
                   ))}
                 </dl>
               </details>
-              {data.official_recheck.loss_schedules.length > 0 && (
+              {data.official_recheck.loss_schedule_count > 0 && (
                 <div className="atlas-reg-recheck-links">
                   <JumpLink page="losses" context={context} navigate={navigate}>
-                    Read {data.official_recheck.loss_schedules.length} loss
+                    Read {data.official_recheck.loss_schedule_count} loss
                     allowances
                   </JumpLink>
                   <JumpLink

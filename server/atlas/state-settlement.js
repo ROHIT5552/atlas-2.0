@@ -1,9 +1,10 @@
-const snapshot = require("../reference/state-settlement-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 const { AtlasError } = require("./validation");
 
 function stateSettlement(stateId, input = {}) {
-  const oa = require("../reference/open-access-review-2026-10-10.json");
-  if (!oa.jurisdictions.some((j) => j.id === stateId))
+  const snapshot = getReference("state-settlement");
+  const { jurisdictions } = getReference("regulatory");
+  if (!jurisdictions.some((j) => j.id === stateId))
     throw new AtlasError("Unknown state or Union Territory", 404, "not_found");
   const provisions = structuredClone(
     (snapshot.provisions[stateId] || []).filter(

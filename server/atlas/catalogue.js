@@ -1,4 +1,5 @@
 const { AtlasError } = require("./validation");
+const { getReference } = require("./reference-context");
 const { TABLES } = require("./store");
 
 function createCatalogue(store) {
@@ -35,10 +36,18 @@ function createCatalogue(store) {
           "invalid_pagination",
         );
       const q = scalar(query.q, "Search").toLowerCase();
+      const scope = Object.fromEntries(
+        ["state_id", "discom_id", "review_status"].map((name) => [
+          name,
+          scalar(query[name], name, 150),
+        ]),
+      );
+      if (store.isPostgres) {
+        return store.cataloguePage(kind, { q, limit, offset, ...scope });
+      }
       const filters = ["kind=?"],
         values = [kind];
-      for (const key of ["state_id", "discom_id", "review_status"]) {
-        const value = scalar(query[key], key, 150);
+      for (const [key, value] of Object.entries(scope)) {
         if (!value) continue;
         if (
           (kind === "states" && key === "state_id") ||
@@ -89,7 +98,7 @@ function createCatalogue(store) {
       const needle = normalize(q),
         terms = needle.split(/\s+/).filter(Boolean);
       if (!terms.length) return { results: [] };
-      const census = require("../reference/regulatory-review-2026-10-10.json");
+      const census = getReference("regulatory");
       const entities = require("./directory").directory(store.library());
       const results = [
         ...entities.states.map((r) => ({

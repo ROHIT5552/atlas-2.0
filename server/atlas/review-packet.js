@@ -1,13 +1,20 @@
-const regulatory = require("../reference/regulatory-review-2026-10-10.json");
-const tod = require("../reference/tod-review-2026-10-10.json");
-const settlement = require("../reference/state-settlement-review-2026-10-10.json");
-const recheck = require("../reference/official-recheck-2026-10-17.json");
+const { getReference } = require("./reference-context");
+const { getTodReference } = require("./tod-reference");
 const { officialRecheck } = require("./official-recheck");
 const { validatePackage } = require("./resolver");
+// The dated candidate transcribes rates from these exact PDF versions.
+const candidateFingerprints = {
+  "msedcl-march-2026": "5b1111fa8a7d8f3c44669b649bb12ca9bf3f8a19b8cbac2aa274de51718cd9b3",
+  "msedcl-myt-2025": "934701e580059cdf7923aa066117364c413ace1bf7a3c0a599c05357a7558671",
+};
 
 // A review handoff, not a package registration, approval or legal opinion.
 // Runtime source IDs are bound by official URL, never hardcoded database UUIDs.
 function msedclReviewPacket(store) {
+  const regulatory = getReference("regulatory");
+  const settlement = getReference("state-settlement");
+  const recheck = getReference("official-recheck");
+  const { snapshot: tod } = getTodReference();
   const day = "2026-10-17";
   const registered = store.sources();
   const ids = [
@@ -26,7 +33,17 @@ function msedclReviewPacket(store) {
   ];
   const sources = ids.map((id) => {
     const evidence = regulatory.sources.find((s) => s.id === id);
-    if (!evidence) throw new Error(`Review packet evidence is missing: ${id}`);
+    if (!evidence)
+      return {
+        reference_id: id,
+        title: id,
+        url: null,
+        registered: false,
+        review_status: "not_registered",
+        fingerprint_matches: false,
+        metadata_missing: ["Evidence is absent from the current reference snapshot"],
+        purpose: "Dated review evidence",
+      };
     const current = registered.find((s) => s.url === evidence.url);
     return {
       ...structuredClone(evidence),
@@ -115,8 +132,16 @@ function msedclReviewPacket(store) {
     interpretation_notes:
       "Prepared definition for independent review, not an approved or published rule set. Single 33 kV HT I(A) connection, FY 2026-27, base retail schedule rates only. Confirm category eligibility, source publication metadata and later orders/appeals/stays before approval. ToD, complete billing, FAC, taxes, rebates, OA charges, banking, network route and settlement are outside this candidate's scope. Do not treat these rates as a complete delivered-power price or as a finding on third-party OA eligibility.",
   };
+  const hasCandidateEvidence = Object.entries(candidateFingerprints).every(
+    ([id, fingerprint]) =>
+      sources.find((s) => s.reference_id === id)?.document_hash === fingerprint,
+  );
   let technicalValidation;
   try {
+    if (!hasCandidateEvidence)
+      throw new Error(
+        "The current reference snapshot lacks the exact PDF versions used for this extraction.",
+      );
     if (
       sources.some(
         (s) =>
@@ -241,7 +266,7 @@ function msedclReviewPacket(store) {
     review_status: "pending_independent_review",
     commercial_use: false,
     readiness: {
-      prepared_for_independent_review: true,
+      prepared_for_independent_review: hasCandidateEvidence,
       retrieval_gaps: officialRecheck("maharashtra", "msedcl", day)
         .original_inventory.retrieval_gaps,
       publication_ready: false,
@@ -280,7 +305,7 @@ function msedclReviewPacket(store) {
         ),
       ),
       settlement_provisions: structuredClone(
-        settlement.provisions.maharashtra.filter(
+        (settlement.provisions.maharashtra || []).filter(
           (p) => !p.discom_ids?.length || p.discom_ids.includes("msedcl"),
         ),
       ),

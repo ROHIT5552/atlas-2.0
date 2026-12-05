@@ -23,6 +23,57 @@
   margin-bottom: 0;
 }
 
+.atlas-reference-drafts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atlas-reference-drafts li {
+  border-bottom: 1px solid var(--atlas-line);
+  padding-block: 0.55rem;
+}
+
+.atlas-reference-draft-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.atlas-reference-draft-heading > span {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+}
+
+.atlas-reference-draft-body {
+  overflow-wrap: anywhere;
+  padding-block: 0.6rem 0.2rem;
+}
+
+.atlas-reference-draft-body h4 {
+  margin-block: 0 0.3rem;
+}
+
+.atlas-reference-draft-body p {
+  margin-block: 0 0.4rem;
+}
+
+.atlas-reference-draft-body pre {
+  max-block-size: min(20rem, 45vh);
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.atlas-reference-drafts time {
+  color: var(--atlas-muted);
+  font-size: 0.875rem;
+}
+
 .atlas-review-body > [hidden] {
   display: none;
 }

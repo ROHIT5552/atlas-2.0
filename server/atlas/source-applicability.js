@@ -1,8 +1,9 @@
 const { AtlasError } = require("./validation");
-const reference = require("../reference/regulatory-review-2026-10-10.json");
+const { getReference } = require("./reference-context");
 const PILOT_URL =
   "https://www.mahadiscom.in/consumer/wp-content/uploads/2025/06/Order_Case-No.75-of-2025.pdf";
 function sourceApplicability(source) {
+  const reference = getReference("regulatory");
   const known = reference.sources.find((s) => s.url === source.url);
   const scope =
     source.applicability_scope ||

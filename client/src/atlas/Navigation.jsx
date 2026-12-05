@@ -20,13 +20,8 @@ import {
   GitBranch,
   LayoutDashboard,
 } from "lucide-react";
-import {
-  NAV_GROUPS,
-  PAGE_PARENTS,
-  PAGES,
-  libraryGroupFor,
-  pageHref,
-} from "./routes";
+import { NAV_GROUPS, PAGE_PARENTS, PAGES, libraryGroupFor } from "./routes";
+import AtlasPageLink from "./AtlasPageLink";
 
 const ICONS = {
   overview: LayoutDashboard,
@@ -48,38 +43,24 @@ const ICONS = {
 
 function WorkspaceLink({
   destination,
-  context,
   navigate,
   onSelect,
   children,
   ...attributes
 }) {
-  const params = new URLSearchParams(location.search);
-  if (destination !== "review") params.delete("source_id");
   return (
-    <a
+    <AtlasPageLink
       {...attributes}
-      href={pageHref(destination, context, params)}
-      onClick={(event) => {
-        if (
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        event.preventDefault();
-        onSelect?.();
-        navigate(destination);
-      }}
+      page={destination}
+      navigate={navigate}
+      onClick={onSelect}
     >
       {children}
-    </a>
+    </AtlasPageLink>
   );
 }
 
-export function Breadcrumbs({ page, context, navigate }) {
+export function Breadcrumbs({ page, navigate }) {
   const current = PAGES.find((item) => item.key === page);
   const library = libraryGroupFor(page);
   const parent = library
@@ -100,11 +81,7 @@ export function Breadcrumbs({ page, context, navigate }) {
             {item.key === page ? (
               <span aria-current="page">{item.label}</span>
             ) : (
-              <WorkspaceLink
-                destination={item.key}
-                context={context}
-                navigate={navigate}
-              >
+              <WorkspaceLink destination={item.key} navigate={navigate}>
                 {item.label}
               </WorkspaceLink>
             )}
@@ -115,7 +92,7 @@ export function Breadcrumbs({ page, context, navigate }) {
   );
 }
 
-export default function Navigation({ page, context, navigate }) {
+export default function Navigation({ page, navigate }) {
   const drawer = useRef(null);
   const [disclosure, setDisclosure] = useState(null);
   const library = libraryGroupFor(page);
@@ -142,7 +119,6 @@ export default function Navigation({ page, context, navigate }) {
     return (
       <WorkspaceLink
         destination={item.key}
-        context={context}
         navigate={navigate}
         onSelect={close}
         aria-current={

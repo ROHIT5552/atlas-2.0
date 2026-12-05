@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Search as SearchIcon } from "lucide-react";
-import { request } from "../services/atlas";
+import { requestRead } from "../services/atlas";
 import { PAGES } from "./routes";
 
 const QUICK_PAGES = ["tariffs", "open-access", "workspace", "overview"];
@@ -119,11 +119,11 @@ export default function Search({
     if (!canSearchRecords) return;
     const abort = new AbortController();
     const timer = setTimeout(() => {
-      const params = new URLSearchParams({
-        q: term,
-        include_examples: String(includeExamples),
-      });
-      request(`/search?${params}`, { signal: abort.signal })
+      requestRead(
+        "/search",
+        { q: term, ...(includeExamples ? { include_examples: "true" } : {}) },
+        { signal: abort.signal },
+      )
         .then(({ results }) => {
           if (!abort.signal.aborted)
             setReply({ term, includeExamples, results });

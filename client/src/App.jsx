@@ -14,7 +14,7 @@ import {
   LogOut,
   PackageCheck,
 } from "lucide-react";
-import { request, query, download } from "./services/atlas";
+import { request, requestRead, download } from "./services/atlas";
 import {
   AssessmentDateField,
   Field,
@@ -36,13 +36,13 @@ import LibraryTabs from "./atlas/LibraryTabs";
 import useAtlasInspector from "./atlas/useAtlasInspector";
 import useAtlasStartup from "./atlas/useAtlasStartup";
 import { useToast } from "./atlas/notificationContext";
+import { PAGES, LIBRARY_PAGES, libraryGroupFor } from "./atlas/routes";
 import {
-  PAGES,
-  LIBRARY_PAGES,
-  libraryGroupFor,
-  pageFromLocation,
-  pageHref,
-} from "./atlas/routes";
+  contextFromParams,
+  navigateAtlas,
+  readAtlasLocation,
+  syncAtlasLocation,
+} from "./atlas/location-state";
 const TariffCategorySelect = lazy(() =>
   import("./atlas/TariffLibrary").then((module) => ({
     default: module.TariffCategorySelect,
@@ -88,29 +88,17 @@ const INITIAL = {
   mode: "published",
 };
 
-function locationState() {
-  const p = new URLSearchParams(location.search);
-  const page = pageFromLocation(location.search, location.hash);
-  const context = Object.fromEntries(
-    Object.entries(INITIAL).map(([key, value]) => [
-      key,
-      p.has(key) ? p.get(key) : value,
-    ]),
-  );
-  if (!p.has("discom_id") && context.state_id !== INITIAL.state_id)
-    context.discom_id = "";
-  if (p.get("view") === "library" && page === "tariffs") {
-    context.state_id = p.get("tariff_state_id") || context.state_id;
-    context.discom_id = p.get("tariff_discom_id") || context.discom_id;
-  }
+function locationState({ page, anchor, params } = readAtlasLocation()) {
   return {
     page,
-    context,
+    anchor,
+    context: contextFromParams(params, INITIAL),
+    selection: params.toString(),
   };
 }
 
 function App() {
-  const [loc, setLoc] = useState(locationState),
+  const [loc, setLoc] = useState(() => locationState()),
     [workspaceError, setWorkspaceError] = useState(""),
     [signingOut, setSigningOut] = useState(false),
     [resolution, setResolution] = useState(null),
@@ -128,23 +116,25 @@ function App() {
   useAtlasInspector({ page: loc.page, context, bootstrap, online });
   const currentPage = PAGES.find((page) => page.key === loc.page);
   const needsResolution = ASSESSMENT_PAGES.includes(loc.page);
-  const needsSources = loc.page === "workspace";
+  const needsSources =
+    loc.page === "workspace" &&
+    resolution?.fingerprint === fingerprint &&
+    resolution.components?.some((component) =>
+      component.source_references?.some((ref) => ref.source_id),
+    );
   const libraryView = LIBRARY_PAGES.includes(loc.page);
   const libraryGroup = libraryGroupFor(loc.page);
   const workspaceKey = libraryGroup?.key ?? loc.page;
-  function navigate(page, c = context, viewParams = {}, hash = "") {
-    const destination = page === "library" ? "tariffs" : page;
-    const search = new URLSearchParams(location.search);
-    if (destination !== "review") search.delete("source_id");
-    for (const [key, value] of Object.entries(viewParams))
-      search.set(key, value);
-    history.pushState(
-      {},
-      "",
-      pageHref(destination, c, search.toString()) + hash,
+  function navigate(page, nextContext = context, viewParams = {}, hash = "") {
+    const next = locationState(
+      navigateAtlas(page, nextContext, viewParams, hash),
     );
-    setLoc({ page: destination, context: c });
-    if (destination !== loc.page)
+    setLoc({
+      ...next,
+      context:
+        JSON.stringify(next.context) === fingerprint ? context : next.context,
+    });
+    if (next.page !== loc.page)
       window.scrollTo({ top: 0, behavior: "instant" });
   }
   function openCoverageMap() {
@@ -152,12 +142,13 @@ function App() {
       navigate("overview", context, {}, "#india-coverage");
       return;
     }
-    if (location.hash !== "#india-coverage") location.hash = "india-coverage";
+    if (location.hash !== "#india-coverage")
+      navigate("overview", context, {}, "#india-coverage");
     const map = document.getElementById("india-coverage");
     map?.scrollIntoView({ block: "start" });
     map?.focus({ preventScroll: true });
   }
-  function changeBrowseContext(fields) {
+  function changeBrowseContext(fields, viewParams = {}) {
     const next = { ...context, ...fields };
     if (fields.state_id && fields.state_id !== context.state_id)
       next.discom_id =
@@ -173,11 +164,11 @@ function App() {
       next.voltage_level = "";
       delete next.connection_type;
     }
-    if (JSON.stringify(next) !== fingerprint)
+    if (JSON.stringify(next) !== fingerprint || Object.keys(viewParams).length)
       navigate(
         loc.page,
         next,
-        {},
+        viewParams,
         location.hash === "#india-coverage" ? location.hash : "",
       );
     else setLoc((currentLocation) => ({ ...currentLocation }));
@@ -202,19 +193,7 @@ function App() {
     navigate(loc.page, next);
   }
   useEffect(() => {
-    if (new URLSearchParams(location.search).get("view") === "library") {
-      const currentLocation = locationState();
-      history.replaceState(
-        {},
-        "",
-        pageHref(
-          currentLocation.page,
-          currentLocation.context,
-          location.search,
-        ),
-      );
-    }
-    if (location.hash !== "#india-coverage") {
+    if (!location.hash) {
       main.current?.focus({ preventScroll: true });
     }
   }, [workspaceKey, isReady]);
@@ -235,7 +214,21 @@ function App() {
     };
   }, [notify]);
   useEffect(() => {
-    const onPop = () => setLoc(locationState());
+    const onPop = () => {
+      const next = locationState(syncAtlasLocation());
+      setLoc((current) => {
+        if (
+          current.page === next.page &&
+          current.anchor === next.anchor &&
+          current.selection === next.selection
+        )
+          return current;
+        if (JSON.stringify(current.context) === JSON.stringify(next.context))
+          next.context = current.context;
+        return next;
+      });
+    };
+    onPop();
     addEventListener("popstate", onPop);
     addEventListener("hashchange", onPop);
     return () => {
@@ -260,7 +253,7 @@ function App() {
   useEffect(() => {
     if (!needsResolution) return;
     const abort = new AbortController();
-    request(`/resolve?${query(context)}`, { signal: abort.signal })
+    requestRead("/resolve", context, { signal: abort.signal })
       .then((r) => {
         setResolution({ ...r, fingerprint });
         setResolutionFailure(null);
@@ -399,7 +392,7 @@ function App() {
         )}
       </header>
       <div className="atlas-layout">
-        <Navigation page={loc.page} context={context} navigate={navigate} />
+        <Navigation page={loc.page} navigate={navigate} />
         <main id="atlas-main" className="atlas-main" ref={main} tabIndex={-1}>
           <Notice error>
             {bootstrapError || sessionError || workspaceError}
@@ -412,11 +405,7 @@ function App() {
                   : "atlas-page-heading"
               }
             >
-              <Breadcrumbs
-                page={loc.page}
-                context={context}
-                navigate={navigate}
-              />
+              <Breadcrumbs page={loc.page} navigate={navigate} />
               <h1>{libraryGroup?.title ?? currentPage?.title}</h1>
               <ContextActions
                 page={loc.page}
@@ -426,7 +415,6 @@ function App() {
                     <LibraryTabs
                       group={libraryGroup}
                       page={loc.page}
-                      context={context}
                       navigate={navigate}
                     />
                   )
@@ -659,7 +647,11 @@ function App() {
             )}
             {loc.page === "changes" && (
               <div className="atlas-card-grid">
-                <ChangeRegister key={refresh} context={context} />
+                <ChangeRegister
+                  key={refresh}
+                  context={context}
+                  navigate={navigate}
+                />
                 <Changes refresh={refresh} />
               </div>
             )}
@@ -765,7 +757,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
   useEffect(() => {
     if (tool !== "timeline") return;
     const abort = new AbortController();
-    request(`/calendar?${query(context)}`, { signal: abort.signal })
+    requestRead("/calendar", context, { signal: abort.signal })
       .then((r) => setCalendar({ ...r, key }))
       .catch((e) => {
         if (e.name !== "AbortError") setError(e.message);
@@ -785,7 +777,11 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
   useEffect(() => {
     if (!project || !user) return;
     const abort = new AbortController();
-    request(`/passports?project_id=${project.id}`, { signal: abort.signal })
+    requestRead(
+      "/passports",
+      { project_id: project.id },
+      { signal: abort.signal },
+    )
       .then((r) => setPassports(r.passports))
       .catch((e) => {
         if (e.name !== "AbortError") setError(e.message);
@@ -1109,7 +1105,7 @@ function Workspace({ context, resolution, user, sources, refresh, navigate }) {
                   action(async () =>
                     download(
                       `atlas-${product}-contract.json`,
-                      await request(`/feed/${product}?${query(context)}`),
+                      await requestRead(`/feed/${product}`, context),
                     ),
                   )
                 }
@@ -1178,9 +1174,7 @@ function Changes({ refresh }) {
             disabled={!before || !after}
             onClick={async () => {
               try {
-                setResult(
-                  await request(`/compare?${query({ before, after })}`),
-                );
+                setResult(await requestRead("/compare", { before, after }));
               } catch (e) {
                 setError(e.message);
               }

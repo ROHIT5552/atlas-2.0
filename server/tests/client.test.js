@@ -8,6 +8,11 @@ const client = import(
 const routes = import(
   pathToFileURL(path.resolve(__dirname, "../../client/src/atlas/routes.js"))
 );
+const locationState = import(
+  pathToFileURL(
+    path.resolve(__dirname, "../../client/src/atlas/location-state.js"),
+  )
+);
 const visuals = import(
   pathToFileURL(
     path.resolve(__dirname, "../../client/src/atlas/visual-data.js"),
@@ -31,23 +36,75 @@ test("research answers inherit the assessment date, use Indian local midnight an
 });
 
 test("brain-map bookmarks and cross-subject links preserve the selected visualization and exact context", async () => {
-  const { pageFromLocation, pageHref } = await routes;
-  assert.equal(pageFromLocation("?view=brain-map"), "brain-map");
-  const href = pageHref(
+  const { navigateAtlas, readAtlasParams } = await locationState;
+  const tab = browserTab(
+    "/?view=brain-map&map_topic=tod&map_panel=coverage&map_layout=outline&unknown=value",
+  );
+  const destination = navigateAtlas(
     "tod",
     { state_id: "manipur", discom_id: "mspdcl", assessment_date: "2026-10-17" },
-    "?view=brain-map&map_topic=tod&map_panel=coverage&map_layout=outline&unknown=value",
+    {},
+    "",
+    tab,
   );
-  const p = new URLSearchParams(href);
+  assert.equal(destination.page, "tod");
+  assert.equal(tab.location.pathname, "/library/tariffs/time-of-day");
+  assert.equal(tab.location.search, "");
+  const p = readAtlasParams(tab);
   assert.equal(p.get("map_topic"), "tod");
   assert.equal(p.get("map_panel"), "coverage");
   assert.equal(p.get("map_layout"), "outline");
   assert.equal(p.get("state_id"), "manipur");
   assert.equal(p.get("discom_id"), "mspdcl");
   assert.equal(p.get("assessment_date"), "2026-10-17");
-  assert.equal(p.get("view"), "tod");
   assert.equal(p.has("unknown"), false);
+  tab.back();
+  assert.equal(tab.location.pathname, "/library/brain-map");
 });
+
+function browserTab(pathname) {
+  const url = (path) => new URL(path, "http://atlas.test");
+  const entries = [{ url: url(pathname), state: null }];
+  const session = new Map();
+  let index = 0;
+  return {
+    get location() {
+      return entries[index].url;
+    },
+    history: {
+      get state() {
+        return entries[index].state;
+      },
+      replaceState(state, _, href) {
+        entries[index] = { url: url(href), state };
+      },
+      pushState(state, _, href) {
+        index++;
+        entries.splice(index, entries.length - index, {
+          url: url(href),
+          state,
+        });
+      },
+    },
+    sessionStorage: {
+      getItem(key) {
+        return session.get(key);
+      },
+      setItem(key, value) {
+        session.set(key, value);
+      },
+    },
+    open(href) {
+      this.history.pushState(null, "", href);
+    },
+    back() {
+      index--;
+    },
+    forward() {
+      index++;
+    },
+  };
+}
 
 test("ToD visual splits overnight bands and applies both season and validity dates", async () => {
   const { todDaySegments } = await visuals;
@@ -118,7 +175,7 @@ test("absolute ToD rates need a known normal rate before the visual calls them a
 });
 
 test("existing library bookmarks open their subject and new subject URLs resolve directly", async () => {
-  const { pageFromLocation } = await routes;
+  const { PAGES, pageFromLocation, pagePath } = await routes;
   assert.equal(
     pageFromLocation("?view=library", "#open-access"),
     "open-access",
@@ -133,6 +190,16 @@ test("existing library bookmarks open their subject and new subject URLs resolve
   assert.equal(pageFromLocation("?view=regulations"), "regulations");
   assert.equal(pageFromLocation("?view=unknown"), "overview");
   assert.equal(pageFromLocation(""), "overview");
+  for (const { key } of PAGES) {
+    const pathname = pagePath(key);
+    assert.equal(pageFromLocation("", "", pathname), key);
+    assert.doesNotMatch(pathname, /[?#]/);
+  }
+  assert.equal(pagePath("library"), "/library/tariffs");
+  assert.equal(
+    pageFromLocation("?view=workspace", "", "/coverage"),
+    "coverage",
+  );
 });
 
 test("regulatory navigation keeps subject bookmarks and assessment tools while making overview the entry point", async () => {
@@ -156,7 +223,7 @@ test("library tabs share one workspace while retaining subject bookmarks", async
     PAGE_PARENTS,
     libraryGroupFor,
     pageFromLocation,
-    pageHref,
+    pagePath,
   } = await routes;
   const subjects = {
     tariffs: ["tariffs", "tod", "incentives"],
@@ -173,40 +240,111 @@ test("library tabs share one workspace while retaining subject bookmarks", async
       assert.ok(LIBRARY_PAGES.includes(child));
       assert.equal(libraryGroupFor(child), group);
       if (child !== parent) assert.equal(PAGE_PARENTS[child], parent);
-      const link = pageHref(child, {
-        state_id: "bihar",
-        discom_id: "",
-        assessment_date: "2026-12-04",
-      });
-      assert.equal(pageFromLocation(link), child);
-      assert.equal(new URLSearchParams(link).get("discom_id"), "");
+      assert.equal(pageFromLocation("", "", pagePath(child)), child);
     }
   }
   assert.equal(libraryGroupFor("brain-map"), undefined);
 });
 
-test("subject links retain tariff selection, assessment date and an explicit all-DISCOM scope", async () => {
-  const { pageHref, pageFromLocation } = await routes;
-  const href = pageHref(
+test("legacy filters migrate to clean addresses and survive tab navigation, refresh, and history", async () => {
+  const { navigateAtlas, replaceAtlasParams, syncAtlasLocation } =
+    await locationState;
+  const tab = browserTab(
+    "/?view=library&state_id=maharashtra&tariff_state_id=bihar&tariff_discom_id=&tariff_period_id=period-1&assessment_date=2026-10-10&stale_filter=old#tariffs",
+  );
+  const original = syncAtlasLocation(tab);
+  assert.equal(original.page, "tariffs");
+  assert.equal(tab.location.pathname, "/library/tariffs");
+  assert.equal(tab.location.search + tab.location.hash, "");
+  assert.equal(original.params.get("state_id"), "bihar");
+  assert.equal(original.params.get("discom_id"), "");
+  assert.equal(original.params.get("assessment_date"), "2026-10-10");
+  assert.equal(original.params.has("stale_filter"), false);
+
+  replaceAtlasParams((p) => p.set("tariff_category_id", "HT-I"), tab);
+  const moved = navigateAtlas(
     "regulations",
+    { state_id: "maharashtra", discom_id: "" },
+    {},
+    "",
+    tab,
+  );
+  assert.equal(moved.params.get("tariff_category_id"), "HT-I");
+  assert.equal(syncAtlasLocation(tab).params.get("state_id"), "maharashtra");
+  tab.back();
+  assert.equal(syncAtlasLocation(tab).params.get("state_id"), "bihar");
+  tab.forward();
+  assert.equal(syncAtlasLocation(tab).params.get("state_id"), "maharashtra");
+  tab.open("/coverage");
+  assert.equal(syncAtlasLocation(tab).params.get("state_id"), "maharashtra");
+});
+
+test("explicit share links carry only approved view filters and are consumed on open", async () => {
+  const { sharedPageHref, syncAtlasLocation } = await locationState;
+  const href = sharedPageHref(
+    "tariffs",
     {
-      state_id: "maharashtra",
+      state_id: "bihar",
       discom_id: "",
       assessment_date: "2026-10-10",
-      mode: "published",
+      password: "ignore",
     },
-    "?view=library&tariff_period_id=period-1&tariff_category_id=HT-I&stale_filter=old",
+    new URLSearchParams({
+      tariff_category_id: "LT I(A)",
+      tariff_period_id: "research:fy2026",
+      map_layout: "outline",
+      source_id: "unrelated",
+    }),
   );
-  const params = new URLSearchParams(href);
-  assert.equal(pageFromLocation(href), "regulations");
-  assert.equal(params.get("tariff_category_id"), "HT-I");
-  assert.equal(params.get("tariff_period_id"), "period-1");
-  assert.equal(params.get("assessment_date"), "2026-10-10");
-  assert.equal(params.get("state_id"), "maharashtra");
-  assert.equal(params.has("discom_id"), true);
-  assert.equal(params.get("discom_id"), "");
-  assert.equal(params.has("stale_filter"), false);
-  assert.equal(pageFromLocation(pageHref("library", {})), "tariffs");
+  const recipient = browserTab(href);
+  const shared = syncAtlasLocation(recipient);
+  assert.equal(shared.page, "tariffs");
+  assert.equal(recipient.location.pathname, "/library/tariffs");
+  assert.equal(recipient.location.search + recipient.location.hash, "");
+  assert.equal(shared.params.get("tariff_category_id"), "LT I(A)");
+  assert.equal(shared.params.get("tariff_period_id"), "research:fy2026");
+  assert.equal(shared.params.get("discom_id"), "");
+  for (const key of ["map_layout", "source_id", "password"])
+    assert.equal(shared.params.has(key), false);
+
+  const invalid = browserTab("/applicability?mode=permission#filters=%ZZ");
+  assert.equal(syncAtlasLocation(invalid).params.size, 0);
+  assert.equal(invalid.location.search + invalid.location.hash, "");
+  const anchored = browserTab("/#atlas-main");
+  assert.equal(syncAtlasLocation(anchored).anchor, "#atlas-main");
+  assert.equal(anchored.location.hash, "#atlas-main");
+});
+
+test("context API reads send selectors in a JSON request to a clean URL", async (t) => {
+  const { requestRead } = await client;
+  const calls = [];
+  t.mock.method(global, "fetch", async (url, options) => {
+    assert.equal(options.method, "POST");
+    calls.push({ url, body: JSON.parse(options.body) });
+    return Response.json({ status: "requires_verification" });
+  });
+  assert.deepEqual(
+    await requestRead("/resolve", { state_id: "maharashtra", discom_id: "" }),
+    { status: "requires_verification" },
+  );
+  await requestRead("/catalogue/tariffs", { limit: 2, offset: 0 });
+  await requestRead("/feed/load-dna", { assessment_date: "2026-12-05" });
+  await requestRead("/passports", { project_id: "project" });
+  await assert.rejects(requestRead("/packages", {}), {
+    code: "unsupported_filter_route",
+  });
+  assert.deepEqual(calls, [
+    {
+      url: "/api/v2/atlas/resolve",
+      body: { state_id: "maharashtra", discom_id: "" },
+    },
+    { url: "/api/v2/atlas/catalogue/tariffs", body: { limit: 2, offset: 0 } },
+    {
+      url: "/api/v2/atlas/feed/load-dna",
+      body: { assessment_date: "2026-12-05" },
+    },
+    { url: "/api/v2/atlas/passports", body: { project_id: "project" } },
+  ]);
 });
 
 test("browser client retries a transient read once but never repeats a save", async (t) => {

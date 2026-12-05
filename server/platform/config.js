@@ -30,6 +30,9 @@ function readConfig(env = process.env) {
     return url.origin;
   };
   const production = env.NODE_ENV === "production";
+  const storage = env.ATLAS_STORAGE || "sqlite";
+  if (!["sqlite", "postgresql"].includes(storage))
+    throw new Error("ATLAS_STORAGE must be sqlite or postgresql");
   const publicUrl =
     env.ATLAS_PUBLIC_URL ||
     (production && env.RAILWAY_PUBLIC_DOMAIN
@@ -47,9 +50,14 @@ function readConfig(env = process.env) {
     .filter(Boolean)
     .map(origin);
   if (!production)
-    allowedOrigins.push("http://localhost:3000", "http://127.0.0.1:3000");
+    allowedOrigins.push(
+      "http://localhost:3000",
+      "http://127.0.0.1:3000",
+      "http://[::1]:3000",
+    );
   return Object.freeze({
     production,
+    storage,
     publicOrigin,
     secureCookie,
     allowedOrigins,

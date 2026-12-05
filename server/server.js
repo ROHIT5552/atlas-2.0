@@ -29,7 +29,29 @@ const { settlementRulebook } = require("./atlas/settlement-rulebook");
 const { tariffLibrary } = require("./atlas/tariff-library");
 const { timeOfDayReview, illustrateTod } = require("./atlas/tod");
 const { createKnowledge } = require("./atlas/knowledge");
+const {
+  getReferenceImportExample,
+  listReferenceImportFormats,
+  requireReferenceImportFormat,
+  validateReferenceImport,
+} = require("./atlas/reference-import-formats");
 const { AtlasError, same, voltageMatches } = require("./atlas/validation");
+
+const JURISDICTION_FILTERS = ["state_id", "discom_id", "assessment_date"];
+const CONTEXT_FILTERS = [
+  ...JURISDICTION_FILTERS,
+  "consumer_category_id",
+  "voltage_level",
+  "generator_state_id",
+  "generator_voltage",
+  "procurement_type",
+  "mode",
+  "financial_year",
+  "connection_type",
+  "atlas_version",
+  "historical_replay",
+];
+
 function createApp(store = createStore(), options = {}) {
   const app = express(),
     service = createService(store),
@@ -41,6 +63,8 @@ function createApp(store = createStore(), options = {}) {
     secure: config.secureCookie,
     path: "/api",
   };
+  const writers = ["editor", "reviewer", "publisher"];
+  const readers = ["reader", ...writers];
   const knowledge = createKnowledge(store, {
     config: config.weknora,
     remote: options.weknora,
@@ -48,7 +72,9 @@ function createApp(store = createStore(), options = {}) {
   const telemetry =
     options.telemetry || createTelemetry({ enabled: config.logging });
   const catalogue = createCatalogue(store);
-  const referenceDataReady = referenceIntegrity().status === "passed";
+  const localReferenceDataReady = store.isPostgres
+    ? false
+    : referenceIntegrity().status === "passed";
   app.disable("x-powered-by");
   app.set("trust proxy", config.trustProxy);
   app.locals.store = store;
@@ -79,9 +105,18 @@ function createApp(store = createStore(), options = {}) {
           .find((s) => s.startsWith("atlas_session="))
           ?.slice(14);
   }
-  function role(allowed = ["editor", "reviewer", "publisher"]) {
-    return (req, res, next) => {
-      const user = store.authenticate(token(req));
+  function then(value, next) {
+    return typeof value?.then === "function" ? value.then(next) : next(value);
+  }
+
+  function withStore(options, action) {
+    return typeof store.withRequest === "function"
+      ? store.withRequest(options, action)
+      : action();
+  }
+
+  function authorize(req, allowed) {
+    return then(store.authenticate(token(req)), (user) => {
       if (!user)
         throw new AtlasError(
           "Sign in to save or review data.",
@@ -95,29 +130,111 @@ function createApp(store = createStore(), options = {}) {
           "forbidden",
         );
       req.user = user;
-      next();
+    });
+  }
+
+  // The existing knowledge rate limiters follow authorization. These routes
+  // use a short auth scope before entering the knowledge action's own scope.
+  function role(allowed = writers) {
+    return (req, res, next) =>
+      then(
+        withStore({ write: false, readModel: false }, () =>
+          authorize(req, allowed),
+        ),
+        () => next(),
+      );
+  }
+
+  function atlasResponse(
+    action,
+    { write = false, readModel = true, allowed, status = 200, send } = {},
+  ) {
+    return (req, res) =>
+      then(
+        withStore({ write, readModel }, () =>
+          allowed
+            ? then(authorize(req, allowed), () => action(req))
+            : action(req),
+        ),
+        // PostgreSQL has committed here. No handler sends a body or cookie
+        // while a database write can still fail.
+        (result) =>
+          send ? send(res, result) : res.status(status).json(result),
+      );
+  }
+
+  // Body-based queries keep view filters out of request URLs. GET remains
+  // available for existing clients and retains its existing response contract.
+  function readFilters(
+    fields,
+    read,
+    { numeric = [], usesStore = true, ...options } = {},
+  ) {
+    const allowed = new Set(fields);
+    const numbers = new Set(numeric);
+    const result = (req) => read(req.atlasReadFilters, req.params);
+    const respond = usesStore
+      ? atlasResponse(result, options)
+      : (req, res) => res.json(result(req));
+    return (req, res) => {
+      req.atlasReadFilters = Object.fromEntries(
+        Object.entries(req.body).map(([key, value]) => {
+          if (allowed.has(key)) {
+            if (typeof value === "string" && value.length <= 500)
+              return [key, value];
+            // Share the legacy validators, which receive scalar query strings.
+            if (numbers.has(key) && Number.isFinite(value))
+              return [key, String(value)];
+          }
+          throw new AtlasError(
+            "Send supported filters as short text or a number for numeric fields",
+            422,
+            "invalid_filters",
+          );
+        }),
+      );
+      return respond(req, res);
     };
+  }
+
+  function filteredRead(route, fields, read, options = {}) {
+    const path = prefix + route;
+    const fromQuery = (req) => read(req.query, req.params);
+    app.get(
+      path,
+      options.usesStore === false
+        ? (req, res) => res.json(fromQuery(req))
+        : atlasResponse(fromQuery, options),
+    );
+    app.post(path, readFilters(fields, read, options));
   }
   app.get(`${prefix}/health/live`, (req, res) =>
     res.json({ status: "alive", version: VERSION }),
   );
-  app.get(`${prefix}/health/ready`, (req, res) => {
+  app.get(`${prefix}/health/ready`, async (req, res) => {
     let database = false;
     try {
-      database = store.sql.prepare("SELECT 1 AS ready").get().ready === 1;
+      database =
+        typeof store.ping === "function"
+          ? await store.ping()
+          : store.sql.prepare("SELECT 1 AS ready").get().ready === 1;
     } catch {
       /* report dependency failure without internal details */
     }
     const frontend = fs.existsSync(path.join(config.clientDist, "index.html"));
-    const ready =
-      database && frontend && referenceDataReady && !app.locals.draining;
+    const referenceData = store.isPostgres ? database : localReferenceDataReady;
+    const ready = database && frontend && referenceData && !app.locals.draining;
+    res.setHeader(
+      "X-Atlas-Database",
+      store.isPostgres ? "postgresql" : "sqlite",
+    );
     res.status(ready ? 200 : 503).json({
       status: ready ? "ready" : "unavailable",
       version: VERSION,
       checks: {
         database,
         frontend,
-        reference_data: referenceDataReady,
+        reference_data: referenceData,
         accepting_requests: !app.locals.draining,
       },
     });
@@ -131,59 +248,142 @@ function createApp(store = createStore(), options = {}) {
       contract: `${prefix}/bootstrap`,
     }),
   );
-  app.get(`${prefix}/bootstrap`, (req, res) => {
-    const l = store.library();
-    const entities = directory(l);
-    res.json({
-      version: VERSION,
-      states: entities.states,
-      discoms: entities.discoms,
-      directory: { complete: entities.complete, note: entities.note },
-      categories: l.consumerCategories,
-      voltages: l.voltageLevels,
-      coverage: service.coverage(),
-    });
-  });
-  app.get(`${prefix}/coverage`, (req, res) => res.json(service.coverage()));
-  app.get(`${prefix}/data-quality`, (req, res) =>
-    res.json(dataQuality(store, req.query)),
+  app.get(
+    `${prefix}/bootstrap`,
+    atlasResponse(() => {
+      const library = store.library();
+      const entities = directory(library);
+      return {
+        version: VERSION,
+        states: entities.states,
+        discoms: entities.discoms,
+        directory: { complete: entities.complete, note: entities.note },
+        categories: library.consumerCategories,
+        voltages: library.voltageLevels,
+        coverage: service.coverage(),
+      };
+    }),
   );
-  app.get(`${prefix}/brain-map`, (req, res) =>
-    res.json(brainMap(store, req.query)),
+  app.get(
+    `${prefix}/coverage`,
+    atlasResponse(() => service.coverage()),
   );
-  app.get(`${prefix}/regulatory-overview`, (req, res) =>
-    res.json(regulatoryOverview(store, req.query)),
+  filteredRead("/data-quality", ["assessment_date"], (filters) =>
+    dataQuality(store, filters),
   );
-  app.get(`${prefix}/review-packet/msedcl`, (req, res) =>
-    res.json(msedclReviewPacket(store)),
+  filteredRead("/brain-map", JURISDICTION_FILTERS, (filters) =>
+    brainMap(store, filters),
   );
-  app.get(`${prefix}/regulatory-review`, (req, res) =>
-    res.json(regulatoryReview(store)),
+  app.get(
+    `${prefix}/regulatory-overview`,
+    atlasResponse((req) => regulatoryOverview(store, req.query)),
   );
-  app.get(`${prefix}/open-access`, (req, res) =>
-    res.json(openAccessReview(store, req.query)),
+  app.post(
+    `${prefix}/regulatory-overview`,
+    readFilters(
+      ["state_id", "discom_id", "assessment_date", "representation"],
+      (filters) =>
+        regulatoryOverview(store, filters, {
+          representation: filters.representation,
+        }),
+    ),
   );
-  app.get(`${prefix}/central-laws`, (req, res) =>
-    res.json(centralLaws(req.query)),
+  app.get(
+    `${prefix}/review-packet/msedcl`,
+    atlasResponse(() => msedclReviewPacket(store)),
   );
-  app.post(`${prefix}/calculate/settlement-scenario`, (req, res) =>
-    res.json(settlementScenario(req.body)),
+  app.get(
+    `${prefix}/regulatory-review`,
+    atlasResponse(() => regulatoryReview(store)),
   );
-  app.get(`${prefix}/settlement-rules`, (req, res) =>
-    res.json(settlementRulebook(store, req.query)),
+  filteredRead("/open-access", JURISDICTION_FILTERS, (filters) =>
+    openAccessReview(store, filters),
   );
-  app.get(`${prefix}/tariff-library`, (req, res) =>
-    res.json(tariffLibrary(store, req.query)),
+  filteredRead(
+    "/central-laws",
+    ["q", "topic", "legal_status", "assessment_date"],
+    centralLaws,
+    { readModel: false },
   );
-  app.get(`${prefix}/incentives`, (req, res) =>
-    res.json(incentivesReview(store, req.query)),
+  app.post(
+    `${prefix}/calculate/settlement-scenario`,
+    atlasResponse((req) => settlementScenario(req.body), { readModel: false }),
   );
-  app.get(`${prefix}/tod`, (req, res) => res.json(timeOfDayReview(req.query)));
-  app.post(`${prefix}/tod/illustrate`, (req, res) =>
-    res.json(illustrateTod(req.body)),
+  filteredRead(
+    "/settlement-rules",
+    [
+      ...JURISDICTION_FILTERS,
+      "power_type",
+      "procurement_type",
+      "technology",
+      "route",
+      "installation",
+      "capacity_pct",
+      "commissioned_on",
+      "oa_granted_on",
+      "banking_commenced_on",
+    ],
+    (filters) => settlementRulebook(store, filters),
+    { numeric: ["capacity_pct"] },
   );
-  app.get(`${prefix}/session`, (req, res) =>
-    res.json({ user: store.authenticate(token(req)) }),
+  app.get(
+    `${prefix}/tariff-library`,
+    atlasResponse((req) => tariffLibrary(store, req.query)),
+  );
+  app.post(
+    `${prefix}/tariff-library`,
+    readFilters(
+      [
+        "state_id",
+        "discom_id",
+        "assessment_date",
+        "mode",
+        "period_id",
+        "category_id",
+        "representation",
+      ],
+      (filters) => {
+        const { representation = "full", ...selection } = filters;
+        if (!["full", "assessment-categories"].includes(representation))
+          throw new AtlasError("Unsupported tariff library representation");
+        const data = tariffLibrary(store, selection);
+        return representation === "assessment-categories"
+          ? { assessment_categories: data.assessment_categories }
+          : data;
+      },
+    ),
+  );
+  filteredRead(
+    "/incentives",
+    [
+      ...JURISDICTION_FILTERS,
+      "q",
+      "tariff_category_code",
+      "kind",
+      "beneficiary",
+      "period",
+      "offset",
+      "limit",
+    ],
+    (filters) => incentivesReview(store, filters),
+    { numeric: ["offset", "limit"] },
+  );
+  filteredRead(
+    "/tod",
+    [...JURISDICTION_FILTERS, "tariff_category_code"],
+    timeOfDayReview,
+    { readModel: false },
+  );
+  app.post(
+    `${prefix}/tod/illustrate`,
+    atlasResponse((req) => illustrateTod(req.body), { readModel: false }),
+  );
+  app.get(
+    `${prefix}/session`,
+    atlasResponse(
+      (req) => then(store.authenticate(token(req)), (user) => ({ user })),
+      { readModel: false },
+    ),
   );
   app.post(
     `${prefix}/session`,
@@ -192,36 +392,48 @@ function createApp(store = createStore(), options = {}) {
       "Too many sign-in attempts. Try again in one minute.",
       { skipSuccessfulRequests: true },
     ),
-    (req, res) => {
-      const login = store.login(req.body.username, req.body.password);
-      res.cookie("atlas_session", login.token, {
-        ...sessionCookie,
-        maxAge: 8 * 3600000,
-      });
-      res.json({ user: login.user });
-    },
+    atlasResponse((req) => store.login(req.body.username, req.body.password), {
+      write: true,
+      readModel: false,
+      send: (res, login) =>
+        res
+          .cookie("atlas_session", login.token, {
+            ...sessionCookie,
+            maxAge: 8 * 3600000,
+          })
+          .json({ user: login.user }),
+    }),
   );
-  app.delete(`${prefix}/session`, (req, res) => {
-    store.logout(token(req));
-    res.clearCookie("atlas_session", sessionCookie);
-    res.json({ success: true });
-  });
-  const readers = ["reader", "editor", "reviewer", "publisher"];
+  app.delete(
+    `${prefix}/session`,
+    atlasResponse((req) => store.logout(token(req)), {
+      write: true,
+      readModel: false,
+      send: (res) =>
+        res.clearCookie("atlas_session", sessionCookie).json({ success: true }),
+    }),
+  );
   // One cancellation boundary covers upstream work; a normal request close is not an abort.
-  const knowledgeAction = (action) => async (req, res) => {
-    const controller = new AbortController();
-    const cancel = () => {
-      if (!res.writableEnded) controller.abort();
+  const knowledgeAction =
+    (action, { write = false, usesStore = true } = {}) =>
+    async (req, res) => {
+      const controller = new AbortController();
+      const cancel = () => {
+        if (!res.writableEnded) controller.abort();
+      };
+      req.once("aborted", cancel);
+      res.once("close", cancel);
+      try {
+        const run = () => action(req, controller.signal);
+        const result = usesStore
+          ? await withStore({ write, readModel: true }, run)
+          : await run();
+        if (!res.destroyed) res.json(result);
+      } finally {
+        req.off("aborted", cancel);
+        res.off("close", cancel);
+      }
     };
-    req.once("aborted", cancel);
-    res.once("close", cancel);
-    try {
-      res.json(await action(req, controller.signal));
-    } finally {
-      req.off("aborted", cancel);
-      res.off("close", cancel);
-    }
-  };
   const researchLimit = limiter(
     20,
     "Too many research requests. Try again in one minute.",
@@ -230,32 +442,39 @@ function createApp(store = createStore(), options = {}) {
     5,
     "Too many AI requests. Try again in one minute.",
   );
-  app.get(`${prefix}/knowledge/status`, (req, res) =>
-    res.json(knowledge.status()),
+  app.get(
+    `${prefix}/knowledge/status`,
+    atlasResponse(() => knowledge.status()),
   );
-  app.get(`${prefix}/knowledge/documents`, role(readers), (req, res) =>
-    res.json(knowledge.documents()),
+  app.get(
+    `${prefix}/knowledge/documents`,
+    atlasResponse(() => knowledge.documents(), { allowed: readers }),
   );
   app.post(
     `${prefix}/knowledge/check`,
     role(),
     researchLimit,
-    knowledgeAction((req, signal) => knowledge.check(signal)),
+    knowledgeAction((req, signal) => knowledge.check(signal), {
+      usesStore: false,
+    }),
   );
   app.post(
     `${prefix}/knowledge/documents`,
     role(),
     researchLimit,
-    knowledgeAction((req, signal) =>
-      knowledge.index(req.body, req.user.username, signal),
+    knowledgeAction(
+      (req, signal) => knowledge.index(req.body, req.user.username, signal),
+      { write: true },
     ),
   );
   app.post(
     `${prefix}/knowledge/documents/:id/refresh`,
     role(),
     researchLimit,
-    knowledgeAction((req, signal) =>
-      knowledge.refresh(req.params.id, req.user.username, signal),
+    knowledgeAction(
+      (req, signal) =>
+        knowledge.refresh(req.params.id, req.user.username, signal),
+      { write: true },
     ),
   );
   app.post(
@@ -269,153 +488,339 @@ function createApp(store = createStore(), options = {}) {
     explanationLimit,
     knowledgeAction((req, signal) => knowledge.explain(req.body, signal)),
   );
-  app.get(`${prefix}/operations`, role(["publisher"]), (req, res) =>
-    res.json({
-      version: VERSION,
-      runtime: telemetry.snapshot(),
-      database: {
-        schema_version: store.sql
-          .prepare("SELECT MAX(version) AS version FROM migrations")
-          .get().version,
-      },
-      scope:
-        "Single Atlas process; counters reset on restart. No external monitoring is connected.",
-    }),
+  app.get(
+    `${prefix}/operations`,
+    atlasResponse(
+      async () => ({
+        version: VERSION,
+        runtime: telemetry.snapshot(),
+        database: {
+          schema_version:
+            typeof store.schemaVersion === "function"
+              ? await store.schemaVersion()
+              : store.sql
+                  .prepare("SELECT MAX(version) AS version FROM migrations")
+                  .get().version,
+        },
+        scope:
+          "Single Atlas process; counters reset on restart. No external monitoring is connected.",
+      }),
+      { allowed: ["publisher"], readModel: false },
+    ),
   );
-  app.get(`${prefix}/catalogue/:kind`, (req, res) =>
-    res.json(catalogue.page(req.params.kind, req.query)),
+  filteredRead(
+    "/catalogue/:kind",
+    ["q", "state_id", "discom_id", "review_status", "limit", "offset"],
+    (filters, { kind }) => catalogue.page(kind, filters),
+    { numeric: ["limit", "offset"] },
   );
 
-  app.post(`${prefix}/users`, role(["publisher"]), (req, res) => {
-    if (!req.body.role) throw new AtlasError("Choose an account role");
-    store.addUser(req.body.username, req.body.password, req.body.role);
-    store.audit(req.user.username, "MANAGE_USER", req.body.username, {
-      role: req.body.role,
-    });
-    res.status(201).json({ success: true });
-  });
-  app.get(`${prefix}/resolve`, (req, res) =>
-    res.json(service.resolution(req.query)),
+  app.post(
+    `${prefix}/users`,
+    atlasResponse(
+      async (req) => {
+        if (!req.body.role) throw new AtlasError("Choose an account role");
+        await store.addUser(
+          req.body.username,
+          req.body.password,
+          req.body.role,
+        );
+        await store.audit(req.user.username, "MANAGE_USER", req.body.username, {
+          role: req.body.role,
+        });
+        return { success: true };
+      },
+      { write: true, readModel: false, allowed: ["publisher"], status: 201 },
+    ),
   );
-  app.post(`${prefix}/resolve`, (req, res) =>
-    res.json(service.resolution(req.body)),
+  app.get(
+    `${prefix}/resolve`,
+    atlasResponse((req) => service.resolution(req.query)),
   );
-  app.post(`${prefix}/calculate/:kind`, (req, res) =>
-    res.json(service.calculate(req.params.kind, req.body)),
+  app.post(
+    `${prefix}/resolve`,
+    atlasResponse((req) => service.resolution(req.body)),
   );
-  app.get(`${prefix}/calendar`, (req, res) =>
-    res.json(service.calendar(req.query)),
+  app.post(
+    `${prefix}/calculate/:kind`,
+    atlasResponse((req) => service.calculate(req.params.kind, req.body)),
   );
-  app.post(`${prefix}/assistant`, (req, res) =>
-    res.json(service.assistant(req.body)),
+  filteredRead("/calendar", CONTEXT_FILTERS, (filters) =>
+    service.calendar(filters),
   );
-  app.get(`${prefix}/feed/:product`, (req, res) =>
-    res.json(service.feed(req.params.product, req.query)),
+  app.post(
+    `${prefix}/assistant`,
+    atlasResponse((req) => service.assistant(req.body)),
   );
-  app.get(`${prefix}/sources`, (req, res) =>
-    res.json({
+  filteredRead("/feed/:product", CONTEXT_FILTERS, (filters, { product }) =>
+    service.feed(product, filters),
+  );
+  app.get(
+    `${prefix}/sources`,
+    atlasResponse(() => ({
       sources: store.sources().map((s) => ({
         ...s,
         review_prerequisites:
           require("./atlas/source-applicability").reviewPrerequisites(s),
       })),
-    }),
+    })),
   );
-  app.post(`${prefix}/sources`, role(), (req, res) =>
-    res.status(201).json(store.saveSource(req.body, req.user.username)),
+  app.post(
+    `${prefix}/sources`,
+    atlasResponse((req) => store.saveSource(req.body, req.user.username), {
+      write: true,
+      allowed: writers,
+      status: 201,
+    }),
   );
   app.post(
     `${prefix}/sources/:id/review`,
-    role(["reviewer", "publisher"]),
-    (req, res) =>
-      res.json(
+    atlasResponse(
+      (req) =>
         store.reviewSource(req.params.id, req.user.username, req.body.notes),
+      { write: true, allowed: ["reviewer", "publisher"] },
+    ),
+  );
+  app.get(`${prefix}/reference-imports/formats`, (req, res) =>
+    res.json({
+      formats: listReferenceImportFormats(),
+      draft_storage_available: store.isPostgres === true,
+    }),
+  );
+  app.get(
+    `${prefix}/reference-imports/formats/:dataset/example`,
+    (req, res) => {
+      const { filename, document } = getReferenceImportExample(
+        req.params.dataset,
+      );
+      res
+        .attachment(filename)
+        .type("application/json")
+        .send(JSON.stringify(document, null, 2) + "\n");
+    },
+  );
+  function requireImportStorage() {
+    if (!store.isPostgres)
+      throw new AtlasError(
+        "Saving import drafts requires PostgreSQL storage.",
+        409,
+        "reference_import_storage_unavailable",
+      );
+  }
+  app.get(
+    `${prefix}/reference-imports/:dataset`,
+    atlasResponse(
+      async (req) => {
+        const { dataset } = req.params;
+        requireReferenceImportFormat(dataset);
+        requireImportStorage();
+        return { drafts: await store.listReferenceImports(dataset) };
+      },
+      { allowed: writers, readModel: false },
+    ),
+  );
+  app.post(
+    `${prefix}/reference-imports/:dataset`,
+    atlasResponse(
+      (req) => {
+        requireImportStorage();
+        if (
+          Object.keys(req.body).length !== 1 ||
+          !Object.hasOwn(req.body, "document")
+        )
+          throw new AtlasError(
+            "Send one reference JSON document in the document field.",
+            422,
+            "invalid_reference_import",
+            ["document"],
+          );
+        const { dataset } = req.params;
+        const document = validateReferenceImport(dataset, req.body.document);
+        return store.saveReferenceImport({
+          dataset,
+          document,
+          uploaded_by: req.user.username,
+        });
+      },
+      {
+        allowed: writers,
+        readModel: false,
+        write: true,
+        send: (res, result) =>
+          res.status(result.created ? 201 : 200).json(result),
+      },
+    ),
+  );
+  function referenceDraftTarget(req) {
+    requireImportStorage();
+    const { dataset, id } = req.params;
+    requireReferenceImportFormat(dataset);
+    if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id))
+      throw new AtlasError(
+        "Import draft not found for this dataset.",
+        404,
+        "not_found",
+      );
+    return [dataset, id];
+  }
+  app.get(
+    `${prefix}/reference-imports/:dataset/:id`,
+    atlasResponse(
+      (req) => store.getReferenceImport(...referenceDraftTarget(req)),
+      { allowed: writers, readModel: false },
+    ),
+  );
+  for (const [action, operation, allowed] of [
+    ["approve", "approveReferenceImport", ["reviewer", "publisher"]],
+    ["publish", "publishReferenceImport", ["publisher"]],
+  ]) {
+    app.post(
+      `${prefix}/reference-imports/:dataset/:id/${action}`,
+      atlasResponse(
+        (req) => {
+          const target = referenceDraftTarget(req);
+          if (Object.keys(req.body).length)
+            throw new AtlasError("Send an empty JSON object for this action.");
+          return store[operation](...target, req.user.username);
+        },
+        { allowed, readModel: false, write: true },
       ),
+    );
+  }
+  app.get(
+    `${prefix}/packages`,
+    atlasResponse(() => ({ packages: store.packages() })),
   );
-  app.get(`${prefix}/packages`, (req, res) =>
-    res.json({ packages: store.packages() }),
+  app.get(
+    `${prefix}/packages/:version`,
+    atlasResponse((req) => {
+      const p = store.getPackage(req.params.version);
+      if (!p) throw new AtlasError("Package not found", 404);
+      return p;
+    }),
   );
-  app.get(`${prefix}/packages/:version`, (req, res) => {
-    const p = store.getPackage(req.params.version);
-    if (!p) throw new AtlasError("Package not found", 404);
-    res.json(p);
-  });
-  app.post(`${prefix}/packages`, role(), (req, res) =>
-    res.status(201).json(service.createPackage(req.body, req.user.username)),
+  app.post(
+    `${prefix}/packages`,
+    atlasResponse((req) => service.createPackage(req.body, req.user.username), {
+      write: true,
+      allowed: writers,
+      status: 201,
+    }),
   );
   app.post(
     `${prefix}/packages/:version/:action`,
-    role(["reviewer", "publisher"]),
-    (req, res) => {
-      const next = {
-        review: "reviewed",
-        publish: "published",
-        withdraw: "withdrawn",
-      }[req.params.action];
-      if (!next) throw new AtlasError("Unknown action", 404);
-      if (next !== "reviewed" && req.user.role !== "publisher")
-        throw new AtlasError(
-          "Publishing requires a publisher account",
-          403,
-          "forbidden",
-        );
-      res.json(
-        service.transition(
+    atlasResponse(
+      (req) => {
+        const next = {
+          review: "reviewed",
+          publish: "published",
+          withdraw: "withdrawn",
+        }[req.params.action];
+        if (!next) throw new AtlasError("Unknown action", 404);
+        if (next !== "reviewed" && req.user.role !== "publisher")
+          throw new AtlasError(
+            "Publishing requires a publisher account",
+            403,
+            "forbidden",
+          );
+        return service.transition(
           req.params.version,
           next,
           req.user.username,
           req.body.notes,
-        ),
-      );
-    },
-  );
-  app.get(`${prefix}/compare`, role(readers), (req, res) =>
-    res.json(service.compareVersions(req.query.before, req.query.after)),
-  );
-  app.get(`${prefix}/projects`, role(readers), (req, res) =>
-    res.json({ projects: store.projects() }),
-  );
-  app.post(`${prefix}/projects`, role(), (req, res) =>
-    res.status(201).json(service.saveProject(req.body, req.user.username)),
-  );
-  app.get(`${prefix}/passports`, role(readers), (req, res) =>
-    res.json({ passports: store.passports(req.query.project_id) }),
-  );
-  app.post(`${prefix}/projects/:id/passports`, role(), (req, res) =>
-    res
-      .status(201)
-      .json(service.savePassport(req.params.id, req.body, req.user.username)),
-  );
-  app.get(`${prefix}/events`, (req, res) =>
-    res.json({ events: store.events() }),
-  );
-  app.get(`${prefix}/audit`, role(readers), (req, res) =>
-    res.json({ audit_logs: store.auditLogs() }),
-  );
-  app.get(`${prefix}/records/:kind`, (req, res) => {
-    if (!TABLES.includes(req.params.kind))
-      throw new AtlasError("Unknown record type", 404);
-    res.json({ records: store.records(req.params.kind) });
-  });
-  app.post(`${prefix}/records/:kind`, role(), (req, res) =>
-    res
-      .status(201)
-      .json(store.createRecord(req.params.kind, req.body, req.user.username)),
-  );
-  app.patch(`${prefix}/records/:kind/:id`, role(), (req, res) =>
-    res.json(
-      store.updateRecord(
-        req.params.kind,
-        req.params.id,
-        req.body.fields,
-        req.user.username,
-        req.body.revision,
-      ),
+        );
+      },
+      { write: true, allowed: ["reviewer", "publisher"] },
     ),
   );
-  app.get(`${prefix}/search`, (req, res) =>
-    res.json(
+  filteredRead(
+    "/compare",
+    ["before", "after"],
+    ({ before, after }) => service.compareVersions(before, after),
+    { allowed: readers },
+  );
+  app.get(
+    `${prefix}/projects`,
+    atlasResponse(() => ({ projects: store.projects() }), { allowed: readers }),
+  );
+  app.post(
+    `${prefix}/projects`,
+    atlasResponse((req) => service.saveProject(req.body, req.user.username), {
+      write: true,
+      allowed: writers,
+      status: 201,
+    }),
+  );
+  filteredRead(
+    "/passports",
+    ["project_id"],
+    ({ project_id }) => ({ passports: store.passports(project_id) }),
+    { allowed: readers },
+  );
+  app.post(
+    `${prefix}/projects/:id/passports`,
+    atlasResponse(
+      (req) => service.savePassport(req.params.id, req.body, req.user.username),
+      {
+        write: true,
+        allowed: writers,
+        status: 201,
+      },
+    ),
+  );
+  app.get(
+    `${prefix}/events`,
+    atlasResponse(() => ({ events: store.events() })),
+  );
+  app.get(
+    `${prefix}/audit`,
+    atlasResponse(() => ({ audit_logs: store.auditLogs() }), {
+      allowed: readers,
+    }),
+  );
+  app.get(
+    `${prefix}/records/:kind`,
+    atlasResponse((req) => {
+      if (!TABLES.includes(req.params.kind))
+        throw new AtlasError("Unknown record type", 404);
+      return { records: store.records(req.params.kind) };
+    }),
+  );
+  app.post(
+    `${prefix}/records/:kind`,
+    atlasResponse(
+      (req) => store.createRecord(req.params.kind, req.body, req.user.username),
+      {
+        write: true,
+        allowed: writers,
+        status: 201,
+      },
+    ),
+  );
+  app.patch(
+    `${prefix}/records/:kind/:id`,
+    atlasResponse(
+      (req) =>
+        store.updateRecord(
+          req.params.kind,
+          req.params.id,
+          req.body.fields,
+          req.user.username,
+          req.body.revision,
+        ),
+      { write: true, allowed: writers },
+    ),
+  );
+  app.get(
+    `${prefix}/search`,
+    atlasResponse((req) =>
       catalogue.search(req.query.q, req.query.include_examples === "true"),
+    ),
+  );
+  app.post(
+    `${prefix}/search`,
+    readFilters(["q", "include_examples"], ({ q, include_examples }) =>
+      catalogue.search(q, include_examples === "true"),
     ),
   );
   // Catalogue aliases intentionally avoid the retired v1 calculation module.
@@ -432,22 +837,25 @@ function createApp(store = createStore(), options = {}) {
     documents: ["regulatoryDocuments", "documents"],
   };
   for (const [route, [table, output]] of Object.entries(aliases))
-    app.get(`/api/${route}`, (req, res) => {
-      const rows = store
-        .records(table)
-        .filter((r) =>
-          Object.entries(req.query).every(([k, v]) =>
-            k === "search"
-              ? JSON.stringify(r)
-                  .toLowerCase()
-                  .includes(String(v).toLowerCase())
-              : k === "voltage_level"
-                ? voltageMatches(r[k], v)
-                : same(r[k], v),
-          ),
-        );
-      res.json({ count: rows.length, [output]: rows });
-    });
+    app.get(
+      `/api/${route}`,
+      atlasResponse((req) => {
+        const rows = store
+          .records(table)
+          .filter((r) =>
+            Object.entries(req.query).every(([k, v]) =>
+              k === "search"
+                ? JSON.stringify(r)
+                    .toLowerCase()
+                    .includes(String(v).toLowerCase())
+                : k === "voltage_level"
+                  ? voltageMatches(r[k], v)
+                  : same(r[k], v),
+            ),
+          );
+        return { count: rows.length, [output]: rows };
+      }),
+    );
   for (const [route, table] of Object.entries({
     "open-access": "openAccessRules",
     banking: "bankingRules",
@@ -456,16 +864,20 @@ function createApp(store = createStore(), options = {}) {
     scheduling: "schedulingRules",
     dsm: "dsmRules",
   }))
-    app.get(`/api/${route}`, (req, res) => {
-      if (!req.query.state_id) throw new AtlasError("state_id is required");
-      res.json(
-        store
-          .records(table)
-          .find((r) => same(r.state_id, req.query.state_id)) || null,
-      );
-    });
-  app.get("/api/regulatory-profile", (req, res) =>
-    res.json(service.resolution(req.query)),
+    app.get(
+      `/api/${route}`,
+      atlasResponse((req) => {
+        if (!req.query.state_id) throw new AtlasError("state_id is required");
+        return (
+          store
+            .records(table)
+            .find((r) => same(r.state_id, req.query.state_id)) || null
+        );
+      }),
+    );
+  app.get(
+    "/api/regulatory-profile",
+    atlasResponse((req) => service.resolution(req.query)),
   );
   app.get("/api/search", (req, res) =>
     res.redirect(
@@ -473,7 +885,10 @@ function createApp(store = createStore(), options = {}) {
       `${prefix}/search?q=${encodeURIComponent(req.query.q || "")}`,
     ),
   );
-  app.get("/api/stats", (req, res) => res.json(service.coverage()));
+  app.get(
+    "/api/stats",
+    atlasResponse(() => service.coverage()),
+  );
   app.all("/api/v1/{*path}", (req, res) =>
     res.status(410).json({
       error:
@@ -527,4 +942,12 @@ function createApp(store = createStore(), options = {}) {
   return app;
 }
 module.exports = { createApp };
-if (require.main === module) require("./platform/start").start();
+if (require.main === module)
+  Promise.resolve()
+    .then(() => require("./platform/start").start())
+    .catch(() => {
+      console.error(
+        "Atlas could not start. Check the server and database configuration.",
+      );
+      process.exitCode = 1;
+    });

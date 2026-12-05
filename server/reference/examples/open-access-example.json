@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-05",
+  "review_status": "pending_independent_review",
+  "commercial_use": false,
+  "scope_note": "Synthetic import example. Replace the example values and add your source evidence.",
+  "central_sources": [
+    {
+      "title": "Example source only",
+      "url": "https://example.invalid/atlas/example.pdf",
+      "notes": "Placeholder national framework document."
+    }
+  ],
+  "logic_checks": [
+    {
+      "id": "eligibility",
+      "name": "Eligibility",
+      "detail": "Check whether the consumer meets the published criteria."
+    }
+  ],
+  "loss_guidance": [
+    "Confirm the applicable network loss rate for the assessment date."
+  ],
+  "jurisdictions": [
+    {
+      "id": "maharashtra",
+      "authority": "Example Electricity Commission",
+      "evidence_level": "register_screened",
+      "conventional_framework": "Example framework",
+      "green_framework": "Example green framework",
+      "latest_change": "Enter a source-backed change note.",
+      "notes": "Placeholder only.",
+      "sources": [
+        {
+          "title": "Example source only",
+          "url": "https://example.invalid/atlas/example.pdf",
+          "document_status": "official_register"
+        }
+      ]
+    }
+  ],
+  "updated_on": "2026-12-05"
+}
